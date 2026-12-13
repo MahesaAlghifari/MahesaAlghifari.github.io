@@ -37,9 +37,9 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
 
   const sectionBg =
     variantStyle === 'swiss'
-      ? 'bg-gradient-to-b from-white to-[#EEF4FA] text-[#0B0D12]'
+      ? 'bg-transparent text-[#0B0D12]'
       : variantStyle === 'darkroom'
-        ? 'bg-[#08090C] text-white'
+        ? 'bg-transparent text-white'
         : 'bg-[#0A0B0E] pt-14 pb-8 text-white sm:pt-18 sm:pb-12'
 
   const panelClass = isDark

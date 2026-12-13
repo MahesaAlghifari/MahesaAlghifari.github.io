@@ -33,6 +33,7 @@ export interface ExperienceRow {
   role: string
   place: string
   discipline: ProjectDiscipline
+  summary: string
   outcome: string
 }
 
@@ -70,6 +71,8 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     role: 'Lead Designer & Web Dev',
     place: 'Independent Studio · Bogor',
     discipline: 'Design',
+    summary:
+      'Leading end-to-end digital product architecture from semantic Figma token libraries to strict React & TypeScript production builds.',
     outcome: 'Architecture, Figma systems & production React delivery',
   },
   {
@@ -79,6 +82,8 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     role: 'Frontend & Design Systems',
     place: 'Dexs Digital',
     discipline: 'Web Development',
+    summary:
+      'Engineered reusable UI systems, Supabase Row Level Security CMS dashboards, and automated WebP asset optimization pipelines.',
     outcome: 'Modular UI libraries, CMS workflows & WebP optimization',
   },
   {
@@ -88,6 +93,8 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     role: 'Editorial & Portrait Photo',
     place: 'Jabodetabek Commissions',
     discipline: 'Photography',
+    summary:
+      'Directed natural-light founder portraits and architectural workspace series with calibrated Lightroom & filmic tonal grading.',
     outcome: 'Founder portraits, spatial studies & filmic color grading',
   },
   {
@@ -97,6 +104,8 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     role: 'UI/UX & Interactive Web',
     place: 'Creative Practice',
     discipline: 'Design',
+    summary:
+      'Crafted Swiss-grid editorial websites, accessible keyboard interactions, and clean brand identities for emerging teams.',
     outcome: 'Swiss editorial grids & responsive landing systems',
   },
 ]
