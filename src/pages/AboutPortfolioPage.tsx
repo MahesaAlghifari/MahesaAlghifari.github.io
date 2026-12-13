@@ -6,7 +6,6 @@ import {
   AWARDS_LIST,
   CERTIFICATIONS_LIST,
   type CertificationItem,
-  CORE_SKILL_GROUPS,
   EDUCATION_INFO,
   EXPERIENCE_ROWS,
   ORGANIZATIONAL_INFO,
@@ -462,8 +461,8 @@ export default function AboutPortfolioPage() {
         </div>
       </section>
 
-      {/* Section 6: 05 / Certifications & Training (With Clickable Image Preview) */}
-      <section className="relative z-10 bg-transparent py-14 sm:py-20">
+      {/* Section 6: 05 / Certifications & Training (With Clickable Image Preview) + Closing Strip */}
+      <section className="relative z-10 bg-transparent pt-14 pb-24 sm:pt-20 sm:pb-32">
         <div className="shell space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -530,55 +529,9 @@ export default function AboutPortfolioPage() {
               </article>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* Section 7: 06 / Core Skills & Workflow (Vertical Stacked Centered Header + 3-Tier Matrix) + Closing Strip */}
-      <section className="relative z-10 bg-transparent pt-14 pb-24 sm:pt-20 sm:pb-32">
-        <div className="shell space-y-14">
-          <div className="mx-auto max-w-2xl space-y-3 text-center">
-            <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-              06 / Competencies
-            </span>
-            <h2 className={`font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-              <span className="font-light">Core </span>
-              <span className="font-extrabold">Skills &amp; Workflow</span>
-            </h2>
-            <p className={`font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-              Practical capabilities bridging user research, visual design systems, API engineering, and manual QA
-              across product teams.
-            </p>
-          </div>
-
-          <div className={`mx-auto max-w-4xl divide-y border-y ${isDark ? 'divide-white/10 border-white/10' : 'divide-zinc-200/80 border-zinc-200/80'}`}>
-            {CORE_SKILL_GROUPS.map((group) => (
-              <div
-                key={group.category}
-                className="space-y-4 py-7 text-center"
-              >
-                <h3 className={`font-display text-base font-bold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                  {group.category}
-                </h3>
-                <div className="flex flex-wrap items-center justify-center gap-2.5">
-                  {group.items.map((skill) => (
-                    <span
-                      key={skill}
-                      className={`inline-flex items-center rounded-full border px-4 py-1.5 font-sans text-xs font-medium ${
-                        isDark
-                          ? 'border-white/10 bg-white/[0.03] text-zinc-200'
-                          : 'border-[#245bdb]/15 bg-[#245bdb]/[0.05] text-[#0B0D12]'
-                      }`}
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
 
           {/* Closing Strip */}
-          <div className={`flex flex-wrap items-center justify-between gap-4 border-t pt-8 ${dividerBorder}`}>
+          <div className={`mt-14 flex flex-wrap items-center justify-between gap-4 border-t pt-8 ${dividerBorder}`}>
             <p className={`font-sans text-sm font-light ${bodyText}`}>
               Ready to explore case studies or discuss a role or project?
             </p>
