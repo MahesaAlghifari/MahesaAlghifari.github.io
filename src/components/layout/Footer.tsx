@@ -17,8 +17,9 @@ export function Footer({ settings, inert = false, theme = 'light' }: FooterProps
       }`}
     >
       <div className="shell flex items-center justify-center text-center">
-        <p className="font-sans text-xs font-light tracking-wide">
-          © {new Date().getFullYear()} {settings.siteName || 'Mahesa Alghifari'}. All rights reserved.
+        <p className="font-sans text-xs font-light leading-relaxed tracking-wide">
+          <span>© {new Date().getFullYear()} {settings.siteName || 'Mahesa Alghifari'}.</span>{' '}
+          <span className="mt-0.5 block sm:mt-0 sm:inline">All rights reserved.</span>
         </p>
       </div>
     </footer>

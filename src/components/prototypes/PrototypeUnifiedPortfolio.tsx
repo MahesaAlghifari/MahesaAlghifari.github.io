@@ -78,7 +78,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
       {/* 1. Hero Section */}
       <section
         id="hero"
-        className="relative z-10 flex min-h-[100svh] flex-col justify-between bg-transparent pt-24 pb-6 lg:pt-28 lg:pb-10"
+        className="relative z-10 flex min-h-[100svh] flex-col justify-between bg-transparent pt-20 pb-6 lg:pt-28 lg:pb-10"
       >
         <svg
           aria-hidden="true"
@@ -137,22 +137,20 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           </span>
         </div>
 
-        <div className="shell relative z-10 my-auto py-6 lg:py-8">
+        <div className="shell relative z-10 mt-2 mb-auto py-2 lg:my-auto lg:py-8">
           <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-8">
-            <div className="space-y-5 text-center lg:col-span-8 lg:space-y-6 lg:text-left">
+            <div className="space-y-4 text-center lg:col-span-8 lg:space-y-6 lg:text-left">
               <p className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
                 Multidisciplinary Portfolio
               </p>
               <h1
-                className={`font-display text-[clamp(38px,9.2vw,54px)] tracking-[-0.04em] leading-[0.94] uppercase lg:text-[clamp(44px,7.5vw,96px)] ${
+                className={`font-display text-[clamp(34px,8.6vw,54px)] tracking-[-0.01em] leading-[1.06] uppercase lg:text-[clamp(44px,7.5vw,96px)] lg:tracking-[-0.025em] lg:leading-[0.98] ${
                   isDark ? 'text-white' : 'text-[#0B0D12]'
                 }`}
               >
-                <span className="font-light">Design.</span>
+                <span className="font-light">Intuitive UI.</span>
                 <br />
-                <span className="font-extrabold">Engineering.</span>
-                <br />
-                <span className="font-light">Craft.</span>
+                <span className="font-extrabold">Functional Web.</span>
               </h1>
 
               {/* Mobile-only compact bio + portrait merged into Hero */}
@@ -164,7 +162,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 Designer &amp; Web Developer crafting clear visual identities, UI/UX systems, and fast web products.
               </p>
 
-              <div className="mt-4 lg:hidden">
+              <div className="mt-3 lg:hidden">
                 <AboutPortraitStage
                   compact
                   isDark={isDark}
@@ -181,7 +179,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                     isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#0B0D12] hover:bg-[#245bdb]'
                   }`}
                 >
-                  <span>Our Project</span>
+                  <span>View Projects</span>
                   <IconArrowUpRight className="h-3.5 w-3.5" />
                 </button>
                 <Link
@@ -233,7 +231,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           <button
             type="button"
             onClick={() => document.getElementById('disciplines')?.scrollIntoView({ behavior: 'smooth' })}
-            className={`transition-colors ${
+            className={`hidden transition-colors lg:inline-flex ${
               isDark ? 'text-[#93C5FD] hover:text-white' : 'text-[#245bdb] hover:text-[#0B0D12]'
             }`}
           >
@@ -484,8 +482,8 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                   isDark ? 'text-white' : 'text-[#0B0D12]'
                 }`}
               >
-                <span className="font-light">Our </span>
-                <span className="font-extrabold">Project</span>
+                <span className="font-light">Selected </span>
+                <span className="font-extrabold">Work</span>
               </h2>
             </div>
 

@@ -21,7 +21,7 @@ export function AboutPortraitStage({
   const accentText = isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
   const portraitFilterClass = exposureMode === 'monochrome' ? 'grayscale contrast-125' : ''
   const widthClass = compact
-    ? 'max-w-[250px] sm:max-w-[290px] lg:max-w-[340px]'
+    ? 'max-w-[230px] sm:max-w-[260px] lg:max-w-[340px]'
     : 'max-w-[290px] sm:max-w-[340px]'
 
   const glassFloatClass = isDark
@@ -64,16 +64,30 @@ export function AboutPortraitStage({
           />
         </svg>
 
-        <img
-          src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
-          alt={ABOUT_SNAPSHOT.portraitCaption}
-          className={`aspect-[4/5] w-full bg-transparent object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] transition-all duration-500 ${portraitFilterClass}`}
-        />
+        <div
+          className={
+            compact
+              ? 'aspect-[1/0.92] w-full overflow-hidden [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)] lg:aspect-[4/5] lg:[mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]'
+              : 'w-full'
+          }
+        >
+          <img
+            src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
+            alt={ABOUT_SNAPSHOT.portraitCaption}
+            className={`${
+              compact
+                ? 'aspect-[4/5] w-full origin-top scale-[1.26] bg-transparent object-cover object-top lg:scale-100'
+                : 'aspect-[4/5] w-full bg-transparent object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]'
+            } transition-all duration-500 ${portraitFilterClass}`}
+          />
+        </div>
 
         {/* Top-Left Mobile Floating Bubble */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute top-[12%] -left-2 z-10 -rotate-2 rounded-full px-3 py-1.5 sm:-left-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
+          className={`pointer-events-none absolute ${
+            compact ? 'top-[10%]' : 'top-[12%]'
+          } -left-2 z-10 -rotate-2 rounded-full px-3 py-1.5 sm:-left-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
         >
           <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
             Experience
@@ -86,7 +100,9 @@ export function AboutPortraitStage({
         {/* Top-Right Mobile Floating Bubble */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute top-[28%] -right-2 z-10 rotate-3 rounded-2xl px-3 py-1.5 sm:-right-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
+          className={`pointer-events-none absolute ${
+            compact ? 'top-[24%]' : 'top-[28%]'
+          } -right-2 z-10 rotate-3 rounded-2xl px-3 py-1.5 sm:-right-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
         >
           <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
             Projects
@@ -99,7 +115,9 @@ export function AboutPortraitStage({
         {/* Mid/Bottom-Left Mobile Floating Bubble */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute bottom-[28%] -left-2 z-10 flex -rotate-2 items-center gap-2 rounded-full px-3 py-1.5 sm:-left-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
+          className={`pointer-events-none absolute ${
+            compact ? 'bottom-[22%]' : 'bottom-[28%]'
+          } -left-2 z-10 flex -rotate-2 items-center gap-2 rounded-full px-3 py-1.5 sm:-left-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
         >
           <span
             className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white ${
@@ -121,7 +139,9 @@ export function AboutPortraitStage({
         {/* Bottom-Right Mobile Floating Bubble */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute bottom-[10%] -right-2 z-10 rotate-2 rounded-2xl px-3 py-1.5 sm:-right-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
+          className={`pointer-events-none absolute ${
+            compact ? 'bottom-[6%]' : 'bottom-[10%]'
+          } -right-2 z-10 rotate-2 rounded-2xl px-3 py-1.5 sm:-right-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
         >
           <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
             Availability
