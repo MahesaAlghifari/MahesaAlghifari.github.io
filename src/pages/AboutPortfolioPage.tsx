@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import {
   ABOUT_FULL_BIO,
-  ABOUT_SNAPSHOT,
   AWARDS_LIST,
   CERTIFICATIONS_LIST,
   type CertificationItem,
@@ -15,6 +14,7 @@ import { getCertifications } from '@/services/portfolioContentService'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
 import { useUnifiedThemeMode } from '@/utils/prototypeVariant'
+import { AboutPortraitStage, type ExposureMode } from '@/components/prototypes/AboutPortraitStage'
 import { PageBackdrop } from '@/components/prototypes/PageBackdrop'
 import {
   IconArrowUpRight,
@@ -22,8 +22,6 @@ import {
   IconBriefcase,
   IconGraduationCap,
 } from '@/components/prototypes/PortfolioIcons'
-
-type ExposureMode = 'natural' | 'monochrome'
 
 const CV_STATS = [
   { value: '15+', label: 'Project' },
@@ -37,6 +35,8 @@ export default function AboutPortfolioPage() {
   const [theme] = useUnifiedThemeMode()
   const isDark = theme === 'dark'
   const [exposureMode, setExposureMode] = useState<ExposureMode>('natural')
+  const [openWorkIdx, setOpenWorkIdx] = useState<number>(0)
+  const [openProjectIdx, setOpenProjectIdx] = useState<number>(0)
   const [certifications, setCertifications] = useState<CertificationItem[]>(CERTIFICATIONS_LIST)
   const [activeCert, setActiveCert] = useState<CertificationItem | null>(null)
 
@@ -66,7 +66,6 @@ export default function AboutPortfolioPage() {
     }
   }, [activeCert])
 
-  const portraitFilterClass = exposureMode === 'monochrome' ? 'grayscale contrast-125' : ''
   const accentText = isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
   const mutedText = isDark ? 'text-zinc-400' : 'text-zinc-500'
   const bodyText = isDark ? 'text-zinc-300' : 'text-zinc-600'
@@ -86,33 +85,12 @@ export default function AboutPortfolioPage() {
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left: Alpha Cutout Portrait */}
             <div className="flex flex-col items-center lg:col-span-5">
-              <div className="w-full max-w-[290px] sm:max-w-[360px]">
-                <img
-                  src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
-                  alt={ABOUT_SNAPSHOT.portraitCaption}
-                  className={`aspect-[4/5] w-full bg-transparent object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] transition-all duration-500 ${portraitFilterClass}`}
+              <div className="w-full max-w-[290px] sm:max-w-[340px]">
+                <AboutPortraitStage
+                  isDark={isDark}
+                  exposureMode={exposureMode}
+                  onChangeExposure={setExposureMode}
                 />
-
-                <div className="mt-3 hidden items-center justify-center gap-1.5 font-sans text-[11px] font-medium tracking-wider uppercase lg:flex">
-                  {(['natural', 'monochrome'] as const).map((mode) => (
-                    <button
-                      key={mode}
-                      type="button"
-                      onClick={() => setExposureMode(mode)}
-                      className={`rounded-full px-3 py-1 transition-colors ${
-                        exposureMode === mode
-                          ? isDark
-                            ? 'bg-[#3B82F6] font-semibold text-white'
-                            : 'bg-[#245bdb] font-semibold text-white'
-                          : isDark
-                            ? 'text-zinc-400 hover:text-white'
-                            : 'text-zinc-500 hover:text-[#0B0D12]'
-                      }`}
-                    >
-                      {mode === 'monochrome' ? 'B&W' : 'Natural'}
-                    </button>
-                  ))}
-                </div>
 
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                   <span
@@ -150,7 +128,7 @@ export default function AboutPortfolioPage() {
                 {ABOUT_FULL_BIO}
               </p>
 
-              <div className={`grid grid-cols-2 gap-6 border-y py-6 sm:grid-cols-4 ${dividerBorder}`}>
+              <div className={`hidden grid-cols-2 gap-6 border-y py-6 sm:grid sm:grid-cols-4 ${dividerBorder}`}>
                 {CV_STATS.map((stat) => (
                   <div key={stat.label} className="space-y-1">
                     <p
@@ -294,31 +272,57 @@ export default function AboutPortfolioPage() {
           </div>
 
           <div className={`divide-y border-y ${isDark ? 'divide-white/10 border-white/10' : 'divide-zinc-200/80 border-zinc-200/80'}`}>
-            {EXPERIENCE_ROWS.map((row, idx) => (
-              <article
-                key={`${row.period}-${row.role}`}
-                className="grid grid-cols-1 gap-4 py-7 lg:grid-cols-12 lg:gap-8"
-              >
-                <div className="space-y-1 lg:col-span-4">
-                  <span className={`font-sans text-[11px] font-medium tracking-[0.18em] uppercase ${mutedText}`}>
-                    {String(idx + 1).padStart(2, '0')} · {row.period}
-                  </span>
-                  <h3 className={`font-display text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                    {row.role}
-                  </h3>
-                  <p className={`font-sans text-xs font-medium ${accentText}`}>{row.place}</p>
-                </div>
+            {EXPERIENCE_ROWS.map((row, idx) => {
+              const isOpen = openWorkIdx === idx
+              return (
+                <article
+                  key={`${row.period}-${row.role}`}
+                  className="grid grid-cols-1 gap-0 py-6 md:gap-4 md:py-7 lg:grid-cols-12 lg:gap-8"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenWorkIdx((prev) => (prev === idx ? -1 : idx))}
+                    className="flex w-full items-start justify-between gap-3 text-left md:cursor-default lg:col-span-4"
+                  >
+                    <div className="space-y-1">
+                      <span className={`font-sans text-[11px] font-medium tracking-[0.18em] uppercase ${mutedText}`}>
+                        {String(idx + 1).padStart(2, '0')} · {row.period}
+                      </span>
+                      <h3 className={`font-display text-lg font-bold tracking-tight sm:text-xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+                        {row.role}
+                      </h3>
+                      <p className={`font-sans text-xs font-medium ${accentText}`}>{row.place}</p>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className={`mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-sans text-sm font-medium md:hidden ${
+                        isOpen ? accentText : mutedText
+                      }`}
+                    >
+                      {isOpen ? '−' : '+'}
+                    </span>
+                  </button>
 
-                <div className="space-y-2.5 lg:col-span-8">
-                  <p className={`font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-                    {row.summary}
-                  </p>
-                  <p className={`font-sans text-xs font-semibold tracking-wide ${accentText}`}>
-                    {row.outcome} · {row.durationLabel}
-                  </p>
-                </div>
-              </article>
-            ))}
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out md:grid-rows-[1fr] md:opacity-100 lg:col-span-8 ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="space-y-2.5 pt-3.5 md:pt-0">
+                        <p className={`font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
+                          {row.summary}
+                        </p>
+                        <p className={`font-sans text-xs font-semibold tracking-wide ${accentText}`}>
+                          {row.outcome} · {row.durationLabel}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -342,44 +346,70 @@ export default function AboutPortfolioPage() {
           </div>
 
           <div className={`divide-y border-y ${isDark ? 'divide-white/10 border-white/10' : 'divide-zinc-200/80 border-zinc-200/80'}`}>
-            {PROJECT_EXPERIENCE_LIST.map((proj, idx) => (
-              <article
-                key={proj.name}
-                className="grid grid-cols-1 gap-4 py-7 lg:grid-cols-12 lg:gap-8"
-              >
-                <div className="space-y-1 lg:col-span-4">
-                  <span className={`font-sans text-[11px] font-medium tracking-[0.18em] uppercase ${mutedText}`}>
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className={`font-display text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                    {proj.name}
-                  </h3>
-                  <p className={`font-sans text-xs font-medium ${accentText}`}>{proj.mode}</p>
-                </div>
+            {PROJECT_EXPERIENCE_LIST.map((proj, idx) => {
+              const isOpen = openProjectIdx === idx
+              return (
+                <article
+                  key={proj.name}
+                  className="grid grid-cols-1 gap-0 py-6 md:gap-4 md:py-7 lg:grid-cols-12 lg:gap-8"
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenProjectIdx((prev) => (prev === idx ? -1 : idx))}
+                    className="flex w-full items-start justify-between gap-3 text-left md:cursor-default lg:col-span-4"
+                  >
+                    <div className="space-y-1">
+                      <span className={`font-sans text-[11px] font-medium tracking-[0.18em] uppercase ${mutedText}`}>
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <h3 className={`font-display text-lg font-bold tracking-tight sm:text-xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+                        {proj.name}
+                      </h3>
+                      <p className={`font-sans text-xs font-medium ${accentText}`}>{proj.mode}</p>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className={`mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-sans text-sm font-medium md:hidden ${
+                        isOpen ? accentText : mutedText
+                      }`}
+                    >
+                      {isOpen ? '−' : '+'}
+                    </span>
+                  </button>
 
-                <div className="space-y-3 lg:col-span-8">
-                  <p className={`font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-                    {proj.summary}
-                  </p>
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out md:grid-rows-[1fr] md:opacity-100 lg:col-span-8 ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="space-y-3 pt-3.5 md:pt-0">
+                        <p className={`font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
+                          {proj.summary}
+                        </p>
 
-                  {proj.points && proj.points.length > 0 && (
-                    <ul className="space-y-2 pt-1">
-                      {proj.points.map((pt) => (
-                        <li key={pt} className={`flex items-start gap-2.5 font-sans text-sm leading-relaxed font-light ${bodyText}`}>
-                          <span
-                            aria-hidden="true"
-                            className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${
-                              isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'
-                            }`}
-                          />
-                          <span>{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </article>
-            ))}
+                        {proj.points && proj.points.length > 0 && (
+                          <ul className="space-y-2 pt-1">
+                            {proj.points.map((pt) => (
+                              <li key={pt} className={`flex items-start gap-2.5 font-sans text-sm leading-relaxed font-light ${bodyText}`}>
+                                <span
+                                  aria-hidden="true"
+                                  className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${
+                                    isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'
+                                  }`}
+                                />
+                                <span>{pt}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -525,7 +555,7 @@ export default function AboutPortfolioPage() {
 
                 <p className={`font-sans text-xs font-medium ${mutedText}`}>{cert.issuer}</p>
 
-                <p className={`font-sans text-sm leading-relaxed font-light ${bodyText}`}>{cert.summary}</p>
+                <p className={`line-clamp-2 font-sans text-sm leading-relaxed font-light md:line-clamp-none ${bodyText}`}>{cert.summary}</p>
               </article>
             ))}
           </div>

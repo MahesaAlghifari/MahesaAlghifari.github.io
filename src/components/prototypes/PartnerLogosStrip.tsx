@@ -29,6 +29,25 @@ function buildLogoRows(logos: PartnerLogoItem[]): PartnerLogoItem[][] {
   return [row1, row2, overflow].filter((row) => row.length > 0)
 }
 
+/** Renders a single partner logo image with consistent grayscale-to-color hover styling. */
+function renderPartnerImage(
+  partner: PartnerLogoItem,
+  isDark: boolean,
+  logoFilterClass: string,
+) {
+  const src = isDark && partner.darkImageUrl ? partner.darkImageUrl : partner.imageUrl
+  return (
+    <img
+      src={resolveMediaUrl(src)}
+      alt={partner.name}
+      title={partner.name}
+      loading="lazy"
+      decoding="async"
+      className={`h-full w-full cursor-pointer object-contain transition-all duration-300 ease-out hover:scale-[1.03] ${logoFilterClass}`}
+    />
+  )
+}
+
 /** Renders partner logos statically across full container width with grayscale-to-color hover. */
 export function PartnerLogosStrip({ theme }: PartnerLogosStripProps) {
   const isDark = theme === 'dark'
@@ -45,6 +64,8 @@ export function PartnerLogosStrip({ theme }: PartnerLogosStripProps) {
   }, [])
 
   const rows = buildLogoRows(logos)
+  const squareItems = logos.filter((logo) => logo.shape === 'square')
+  const wideItems = logos.filter((logo) => logo.shape === 'wide')
   const logoFilterClass = isDark
     ? 'grayscale brightness-90 opacity-50 hover:grayscale-0 hover:brightness-100 hover:opacity-100'
     : 'grayscale contrast-75 brightness-110 opacity-50 hover:grayscale-0 hover:contrast-100 hover:brightness-100 hover:opacity-100'
@@ -63,27 +84,47 @@ export function PartnerLogosStrip({ theme }: PartnerLogosStripProps) {
           Trusted &amp; Collaborated With
         </p>
 
-        <div className="w-full space-y-8 sm:space-y-10">
+        {/* Mobile & Tablet (< lg): 3 square per row + 2 wide per row */}
+        <div className="w-full lg:hidden">
+          {squareItems.length > 0 && (
+            <div className="flex flex-wrap justify-center gap-x-4 gap-y-5">
+              {squareItems.map((partner) => (
+                <div
+                  key={partner.id}
+                  className="flex h-14 w-[calc((100%-2rem)/3)] max-w-[104px] items-center justify-center sm:h-16"
+                >
+                  {renderPartnerImage(partner, isDark, logoFilterClass)}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {wideItems.length > 0 && (
+            <div className="mt-7 grid grid-cols-2 items-center justify-items-center gap-x-5 gap-y-5">
+              {wideItems.map((partner) => (
+                <div
+                  key={partner.id}
+                  className="flex h-10 w-full max-w-[165px] items-center justify-center sm:h-11"
+                >
+                  {renderPartnerImage(partner, isDark, logoFilterClass)}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Desktop (lg+): 2 symmetric rows [2 square - 3 wide - 2 square] */}
+        <div className="hidden w-full space-y-8 lg:block lg:space-y-10">
           {rows.map((row, rowIndex) => (
             <div
               key={`partner-row-${rowIndex + 1}`}
               className={row.length === 7 ? SYMMETRIC_ROW_CLASS : FALLBACK_ROW_CLASS}
             >
-              {row.map((partner) => {
-                const src = isDark && partner.darkImageUrl ? partner.darkImageUrl : partner.imageUrl
-                return (
-                  <div key={partner.id} className={SLOT_CLASS_BY_SHAPE[partner.shape]}>
-                    <img
-                      src={resolveMediaUrl(src)}
-                      alt={partner.name}
-                      title={partner.name}
-                      loading="lazy"
-                      decoding="async"
-                      className={`h-full w-full cursor-pointer object-contain transition-all duration-300 ease-out hover:scale-[1.03] ${logoFilterClass}`}
-                    />
-                  </div>
-                )
-              })}
+              {row.map((partner) => (
+                <div key={partner.id} className={SLOT_CLASS_BY_SHAPE[partner.shape]}>
+                  {renderPartnerImage(partner, isDark, logoFilterClass)}
+                </div>
+              ))}
             </div>
           ))}
         </div>

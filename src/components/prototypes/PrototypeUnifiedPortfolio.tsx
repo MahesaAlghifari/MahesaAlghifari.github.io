@@ -7,7 +7,7 @@ import {
   HIGHLIGHT_STATEMENTS,
 } from '@/data/portfolioExtended'
 import type { Project, ProjectDiscipline, SiteSettings } from '@/types'
-import { resolveMediaUrl } from '@/utils/mediaUrl'
+import { AboutPortraitStage, type ExposureMode } from './AboutPortraitStage'
 import { PageBackdrop } from './PageBackdrop'
 import { PartnerLogosStrip } from './PartnerLogosStrip'
 import {
@@ -32,8 +32,6 @@ interface PrototypeUnifiedPortfolioProps {
   theme: 'light' | 'dark'
 }
 
-type ExposureMode = 'natural' | 'monochrome'
-
 function getBogorTime(): string {
   try {
     return new Intl.DateTimeFormat('en-GB', {
@@ -51,6 +49,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
   const isDark = theme === 'dark'
   const [wibTime, setWibTime] = useState(getBogorTime)
   const [exposureMode, setExposureMode] = useState<ExposureMode>('natural')
+  const [openDisciplineCode, setOpenDisciplineCode] = useState<string>('01')
   const [activeHighlightIdx, setActiveHighlightIdx] = useState(0)
 
   useEffect(() => {
@@ -63,14 +62,9 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
     [projects],
   )
 
-  const portraitFilterClass = exposureMode === 'monochrome' ? 'grayscale contrast-125' : ''
-
   const leftHighlights = ABOUT_SNAPSHOT.highlights.slice(0, 2)
   const rightHighlights = ABOUT_SNAPSHOT.highlights.slice(2, 4)
   const accentText = isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
-  const glassFloatClass = isDark
-    ? 'border border-white/15 bg-[#101521]/92 text-white shadow-[0_14px_34px_rgba(0,0,0,0.45)] backdrop-blur-md'
-    : 'border border-zinc-200/80 bg-white/95 text-[#0B0D12] shadow-[0_12px_30px_rgba(11,13,18,0.09)] backdrop-blur-md'
 
   return (
     <div
@@ -84,7 +78,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
       {/* 1. Hero Section */}
       <section
         id="hero"
-        className="relative z-10 flex min-h-[100svh] flex-col justify-between bg-transparent pt-24 pb-8 sm:pt-28 sm:pb-10"
+        className="relative z-10 flex min-h-[100svh] flex-col justify-between bg-transparent pt-20 pb-6 lg:pt-28 lg:pb-10"
       >
         <svg
           aria-hidden="true"
@@ -143,9 +137,9 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           </span>
         </div>
 
-        <div className="shell relative z-10 my-auto py-8">
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-            <div className="space-y-6 lg:col-span-8">
+        <div className="shell relative z-10 my-auto py-6 lg:py-8">
+          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="space-y-5 lg:col-span-8 lg:space-y-6">
               <p className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
                 Multidisciplinary Portfolio
               </p>
@@ -160,7 +154,26 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 <br />
                 <span className="font-light">Craft.</span>
               </h1>
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+
+              {/* Mobile-only compact bio + portrait merged into Hero */}
+              <p
+                className={`max-w-md font-sans text-sm leading-relaxed font-light lg:hidden ${
+                  isDark ? 'text-zinc-300' : 'text-zinc-700'
+                }`}
+              >
+                Designer &amp; Web Developer crafting clear visual identities, UI/UX systems, and fast web products.
+              </p>
+
+              <div className="mt-4 lg:hidden">
+                <AboutPortraitStage
+                  compact
+                  isDark={isDark}
+                  exposureMode={exposureMode}
+                  onChangeExposure={setExposureMode}
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-1 lg:justify-start lg:pt-2">
                 <button
                   type="button"
                   onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
@@ -171,10 +184,20 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                   <span>Our Project</span>
                   <IconArrowUpRight className="h-3.5 w-3.5" />
                 </button>
+                <Link
+                  to="/about"
+                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-5 py-3 font-sans text-xs font-semibold transition-colors lg:hidden ${
+                    isDark
+                      ? 'border-white/20 bg-white/[0.04] text-[#93C5FD] hover:border-[#3B82F6]'
+                      : 'border-zinc-300 bg-white/85 text-[#245bdb] hover:border-[#245bdb]'
+                  }`}
+                >
+                  <span>Full Profile &amp; Journey →</span>
+                </Link>
                 <button
                   type="button"
                   onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-                  className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-6 py-3 font-sans text-xs font-medium transition-colors ${
+                  className={`hidden min-h-11 items-center gap-2 rounded-full border px-6 py-3 font-sans text-xs font-medium transition-colors lg:inline-flex ${
                     isDark
                       ? 'border-white/20 bg-white/[0.04] text-white hover:border-white/40'
                       : 'border-zinc-300 bg-white/85 text-[#0B0D12] hover:border-[#0B0D12]'
@@ -185,9 +208,9 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               </div>
             </div>
 
-            <div className="space-y-2.5 lg:col-span-4 lg:text-right">
+            <div className="hidden space-y-2.5 lg:col-span-4 lg:block lg:text-right">
               <p
-                className={`hidden font-sans text-[11px] font-medium tracking-[0.2em] uppercase sm:block ${
+                className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
                   isDark ? 'text-zinc-400' : 'text-zinc-500'
                 }`}
               >
@@ -240,55 +263,90 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               isDark ? 'divide-white/10 border-white/10' : 'divide-zinc-200/80 border-zinc-200/80'
             }`}
           >
-            {HOME_DISCIPLINE_PILLARS.map((pillar) => (
-              <div
-                key={pillar.code}
-                className="group flex flex-col items-center space-y-3 px-5 py-6 text-center sm:px-6 sm:py-8 lg:px-8 lg:py-10"
-              >
-                <DisciplineIcon discipline={pillar.discipline} className={`h-5 w-5 ${accentText}`} />
-
-                <p
-                  className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
-                    isDark ? 'text-zinc-400' : 'text-zinc-500'
-                  }`}
+            {HOME_DISCIPLINE_PILLARS.map((pillar) => {
+              const isOpen = openDisciplineCode === pillar.code
+              return (
+                <div
+                  key={pillar.code}
+                  className="group flex flex-col items-center px-5 py-5 text-center sm:px-6 md:py-8 lg:px-8 lg:py-10"
                 >
-                  {pillar.code} · {pillar.shortTag}
-                </p>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() =>
+                      setOpenDisciplineCode((prev) => (prev === pillar.code ? '' : pillar.code))
+                    }
+                    className="flex w-full flex-col items-center space-y-2.5 text-center md:cursor-default"
+                  >
+                    <div className="flex w-full items-center justify-between md:justify-center">
+                      <span className="h-5 w-5 md:hidden" aria-hidden="true" />
+                      <DisciplineIcon discipline={pillar.discipline} className={`h-5 w-5 ${accentText}`} />
+                      <span
+                        aria-hidden="true"
+                        className={`inline-flex h-6 w-6 items-center justify-center rounded-full font-sans text-sm font-medium md:hidden ${
+                          isOpen
+                            ? accentText
+                            : isDark
+                              ? 'text-zinc-400'
+                              : 'text-zinc-500'
+                        }`}
+                      >
+                        {isOpen ? '−' : '+'}
+                      </span>
+                    </div>
 
-                <h3
-                  className={`font-display text-2xl font-extrabold tracking-tight sm:text-3xl ${
-                    isDark ? 'text-white' : 'text-[#0B0D12]'
-                  }`}
-                >
-                  {pillar.title}
-                </h3>
+                    <p
+                      className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                        isDark ? 'text-zinc-400' : 'text-zinc-500'
+                      }`}
+                    >
+                      {pillar.code} · {pillar.shortTag}
+                    </p>
 
-                <span
-                  aria-hidden="true"
-                  className={`h-px w-10 transition-all duration-300 group-hover:w-16 ${
-                    isDark
-                      ? 'bg-[#3B82F6]/65 group-hover:bg-[#3B82F6]'
-                      : 'bg-[#245bdb]/50 group-hover:bg-[#245bdb]'
-                  }`}
-                />
+                    <h3
+                      className={`font-display text-xl font-extrabold tracking-tight sm:text-2xl lg:text-3xl ${
+                        isDark ? 'text-white' : 'text-[#0B0D12]'
+                      }`}
+                    >
+                      {pillar.title}
+                    </h3>
+                  </button>
 
-                <p
-                  className={`mx-auto max-w-xs font-sans text-sm leading-relaxed font-light ${
-                    isDark ? 'text-zinc-300' : 'text-zinc-600'
-                  }`}
-                >
-                  {pillar.focusNote}
-                </p>
-              </div>
-            ))}
+                  <div
+                    className={`grid w-full transition-[grid-template-rows,opacity] duration-300 ease-out md:grid-rows-[1fr] md:opacity-100 ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="flex flex-col items-center overflow-hidden">
+                      <span
+                        aria-hidden="true"
+                        className={`my-3 h-px w-10 transition-all duration-300 group-hover:w-16 ${
+                          isDark
+                            ? 'bg-[#3B82F6]/65 group-hover:bg-[#3B82F6]'
+                            : 'bg-[#245bdb]/50 group-hover:bg-[#245bdb]'
+                        }`}
+                      />
+
+                      <p
+                        className={`mx-auto max-w-xs font-sans text-sm leading-relaxed font-light ${
+                          isDark ? 'text-zinc-300' : 'text-zinc-600'
+                        }`}
+                      >
+                        {pillar.focusNote}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
 
-      {/* 2. About (#about: True Alpha Cutout Portrait Centered + Targeted Head Reticle) */}
+      {/* 2. About (#about: Desktop-Only Classic Layout; Mobile Snapshot is merged into Hero) */}
       <section
         id="about"
-        className="relative z-10 scroll-mt-24 bg-transparent py-12 sm:py-20"
+        className="relative z-10 hidden scroll-mt-24 bg-transparent py-12 sm:py-20 lg:block"
       >
         <div className="shell relative z-10">
           <div className="mx-auto mb-8 max-w-2xl space-y-3 text-center sm:mb-10">
@@ -353,139 +411,13 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               </div>
             </div>
 
-            {/* Center Cutout Portrait + Targeted Head Reticle + Mobile-Only Floating Bubbles */}
+            {/* Center Cutout Portrait + Targeted Head Reticle */}
             <div className="order-1 lg:order-2 lg:col-span-4">
-              <div className="relative mx-auto max-w-[300px] sm:max-w-[340px]">
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 380 380"
-                  fill="none"
-                  className={`pointer-events-none absolute top-[22%] left-1/2 -z-10 h-[250px] w-[250px] -translate-x-1/2 -translate-y-1/2 overflow-visible sm:h-[370px] sm:w-[370px] ${
-                    isDark ? 'text-[#93C5FD]/18' : 'text-[#245bdb]/18'
-                  }`}
-                >
-                  <circle cx="190" cy="190" r="48" stroke="currentColor" strokeWidth="1" />
-                  <circle
-                    cx="190"
-                    cy="190"
-                    r="88"
-                    stroke="currentColor"
-                    strokeWidth="0.9"
-                    strokeDasharray="6 8"
-                  />
-                  <circle cx="190" cy="190" r="130" stroke="currentColor" strokeWidth="0.85" />
-                  <circle
-                    cx="190"
-                    cy="190"
-                    r="172"
-                    stroke="currentColor"
-                    strokeWidth="0.7"
-                    strokeDasharray="4 10"
-                  />
-                  <path
-                    d="M190 8v34M190 338v34M8 190h34M338 190h34"
-                    stroke="currentColor"
-                    strokeWidth="1"
-                  />
-                </svg>
-
-                <img
-                  src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
-                  alt={ABOUT_SNAPSHOT.portraitCaption}
-                  className={`aspect-[4/5] w-full bg-transparent object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] transition-all duration-500 ${portraitFilterClass}`}
-                />
-
-                {/* Top-Left Mobile Floating Bubble */}
-                <div
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute top-[12%] -left-1 z-10 -rotate-2 rounded-full px-3 py-1.5 sm:-left-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
-                >
-                  <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                    Total Experience
-                  </p>
-                  <p className={`font-display text-xs font-extrabold leading-tight sm:text-sm ${accentText}`}>
-                    4+ Yrs
-                  </p>
-                </div>
-
-                {/* Top-Right Mobile Floating Bubble */}
-                <div
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute top-[28%] -right-1 z-10 rotate-3 rounded-2xl px-3 py-1.5 sm:-right-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
-                >
-                  <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                    Total Project
-                  </p>
-                  <p className="font-display text-xs font-extrabold leading-tight sm:text-sm">
-                    15+ Shipped
-                  </p>
-                </div>
-
-                {/* Mid/Bottom-Left Mobile Floating Bubble */}
-                <div
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute bottom-[28%] -left-1 z-10 flex -rotate-2 items-center gap-2 rounded-full px-3 py-1.5 sm:-left-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
-                >
-                  <span
-                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white ${
-                      isDark ? 'bg-[#3B82F6]' : 'bg-[#0B0D12]'
-                    }`}
-                  >
-                    <IconCode className="h-3 w-3" />
-                  </span>
-                  <div>
-                    <p className={`font-sans text-[9px] font-medium sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                      Track Record
-                    </p>
-                    <p className="font-display text-[11px] font-extrabold leading-tight sm:text-xs">
-                      5 Roles
-                    </p>
-                  </div>
-                </div>
-
-                {/* Bottom-Right Mobile Floating Bubble */}
-                <div
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute bottom-[10%] -right-1 z-10 rotate-2 rounded-2xl px-3 py-1.5 sm:-right-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
-                >
-                  <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                    Availability
-                  </p>
-                  <p className="font-display text-[11px] font-extrabold leading-tight sm:text-xs">
-                    Jabodetabek
-                  </p>
-                </div>
-              </div>
-
-              <div className="mt-2 hidden items-center justify-center gap-3 lg:flex">
-                <span
-                  className={`font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${
-                    isDark ? 'text-zinc-400' : 'text-zinc-500'
-                  }`}
-                >
-                  Tone
-                </span>
-                <div className="flex gap-1.5 font-sans text-[11px] font-medium tracking-wider uppercase">
-                  {(['natural', 'monochrome'] as const).map((mode) => (
-                    <button
-                      key={mode}
-                      type="button"
-                      onClick={() => setExposureMode(mode)}
-                      className={`rounded-full px-2.5 py-0.5 transition-colors ${
-                        exposureMode === mode
-                          ? isDark
-                            ? 'bg-[#3B82F6] font-semibold text-white'
-                            : 'bg-[#245bdb] font-semibold text-white'
-                          : isDark
-                            ? 'text-zinc-400 hover:text-white'
-                            : 'text-zinc-500 hover:text-[#0B0D12]'
-                      }`}
-                    >
-                      {mode === 'monochrome' ? 'B&W' : 'Natural'}
-                    </button>
-                  ))}
-                </div>
-              </div>
+              <AboutPortraitStage
+                isDark={isDark}
+                exposureMode={exposureMode}
+                onChangeExposure={setExposureMode}
+              />
 
               <div className="mt-4 flex justify-center">
                 <Link
