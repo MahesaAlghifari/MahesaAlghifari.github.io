@@ -137,7 +137,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           </span>
         </div>
 
-        <div className="shell relative z-10 flex flex-1 flex-col pt-1 pb-4 lg:my-auto lg:block lg:flex-initial lg:py-8">
+        <div className="shell relative z-10 flex flex-1 flex-col pt-5 pb-4 lg:my-auto lg:block lg:flex-initial lg:py-8">
           <div className="flex flex-1 flex-col lg:grid lg:grid-cols-12 lg:items-end lg:gap-8">
             <div className="flex flex-1 flex-col gap-3 text-center lg:col-span-8 lg:block lg:space-y-6 lg:text-left">
               <p className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
