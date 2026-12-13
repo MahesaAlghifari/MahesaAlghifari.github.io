@@ -137,9 +137,9 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           </span>
         </div>
 
-        <div className="shell relative z-10 mt-2 mb-auto py-2 lg:my-auto lg:py-8">
-          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-8">
-            <div className="space-y-4 text-center lg:col-span-8 lg:space-y-6 lg:text-left">
+        <div className="shell relative z-10 flex flex-1 flex-col pt-1 pb-4 lg:my-auto lg:block lg:flex-initial lg:py-8">
+          <div className="flex flex-1 flex-col lg:grid lg:grid-cols-12 lg:items-end lg:gap-8">
+            <div className="flex flex-1 flex-col gap-3 text-center lg:col-span-8 lg:block lg:space-y-6 lg:text-left">
               <p className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
                 Multidisciplinary Portfolio
               </p>
@@ -162,7 +162,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 Designer &amp; Web Developer crafting clear visual identities, UI/UX systems, and fast web products.
               </p>
 
-              <div className="mt-3 lg:hidden">
+              <div className="my-auto py-2 lg:hidden">
                 <AboutPortraitStage
                   compact
                   isDark={isDark}
@@ -171,7 +171,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 />
               </div>
 
-              <div className="flex flex-col items-center justify-center gap-2.5 pt-1 lg:flex-row lg:flex-wrap lg:justify-start lg:gap-3 lg:pt-2">
+              <div className="mt-auto flex flex-col items-center justify-center gap-2.5 pt-2 lg:mt-0 lg:flex-row lg:flex-wrap lg:justify-start lg:gap-3 lg:pt-2">
                 <button
                   type="button"
                   onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
