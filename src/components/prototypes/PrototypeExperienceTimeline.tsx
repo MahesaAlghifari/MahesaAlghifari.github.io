@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { EXPERIENCE_ROWS } from '@/data/portfolioExtended'
-import { SectionOrnaments } from './SectionOrnaments'
 
 interface PrototypeExperienceTimelineProps {
   theme: 'light' | 'dark'
@@ -17,11 +16,9 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
   return (
     <section
       id="experience"
-      className="relative scroll-mt-24 overflow-hidden bg-transparent py-16 sm:py-24"
+      className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
     >
-      <SectionOrnaments variant="experience" theme={theme} />
-
-      <div className="shell relative z-10">
+      <div className="shell">
         <div className="mb-14 flex items-end justify-between">
           <div>
             <span
@@ -42,9 +39,8 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
           <span className="font-mono text-xs text-zinc-500">CLICK NODE TO EXPAND</span>
         </div>
 
-        {/* Timeline Axis */}
+        {/* Center-Line Timeline */}
         <div className="relative">
-          {/* Vertical Center Line (Desktop) / Left Line (Mobile) */}
           <div
             aria-hidden="true"
             className={`absolute top-2 bottom-2 left-5 w-px md:left-1/2 md:-translate-x-1/2 ${
@@ -63,7 +59,6 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                   key={row.period + row.role}
                   className="relative grid grid-cols-1 items-start md:grid-cols-2"
                 >
-                  {/* Interactive Center Number Node */}
                   <button
                     type="button"
                     aria-expanded={isOpen}
@@ -82,7 +77,6 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                     {nodeNumber}
                   </button>
 
-                  {/* Content Column Alternating Left/Right on Desktop */}
                   <div
                     className={`pl-16 md:pl-0 ${
                       isRightSide
@@ -132,7 +126,6 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                       <p className="mt-1 font-mono text-xs text-zinc-500">{row.place}</p>
                     </button>
 
-                    {/* Smooth Expand Accordion */}
                     <div
                       className={`grid transition-[grid-template-rows,opacity] duration-400 ease-out ${
                         isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'

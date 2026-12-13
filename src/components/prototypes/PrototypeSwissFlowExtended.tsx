@@ -11,6 +11,7 @@ import { DISCIPLINE_FILTERS, resolveProjectDiscipline } from '@/data/projects'
 import type { Project, ProjectDiscipline, SiteSettings } from '@/types'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
 import { getStackItem, StackLogoIcon } from '@/components/work/StackLogoRegistry'
+import { PageBackdrop } from './PageBackdrop'
 import {
   DisciplineIcon,
   IconArrowUpRight,
@@ -66,17 +67,15 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
   const rightHighlights = ABOUT_SNAPSHOT.highlights.slice(2, 4)
 
   return (
-    <div className="bg-gradient-to-b from-[#EAF2FA] via-[#F7FAFD] via-50% to-[#EEF4FB] text-[#0B0D12]">
-      {/* 1. Hero Section (min-h-100svh, seamless, 0 Images) */}
+    <div className="relative overflow-x-clip bg-[#F4F8FD] text-[#0B0D12]">
+      {/* Single Continuous Full-Page Backdrop */}
+      <PageBackdrop theme="light" />
+
+      {/* 1. Hero Section */}
       <section
         id="hero"
-        className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-transparent pt-20 pb-8 sm:pt-24 sm:pb-10"
+        className="relative z-10 flex min-h-[100svh] flex-col justify-between bg-transparent pt-20 pb-8 sm:pt-24 sm:pb-10"
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 h-[440px] w-[440px] -translate-x-1/2 rounded-full bg-[#245bdb]/12 blur-3xl"
-        />
-
         <svg
           aria-hidden="true"
           viewBox="0 0 600 600"
@@ -173,10 +172,10 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 2. About (#about — Transparent Cutout Portrait, Zero Card Frame) */}
+      {/* 2. About (#about — True Alpha Cutout Portrait Centered) */}
       <section
         id="about"
-        className="relative scroll-mt-24 overflow-hidden bg-transparent py-16 sm:py-24"
+        className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
       >
         <SectionOrnaments variant="about" theme="light" />
 
@@ -219,13 +218,13 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
               </div>
             </div>
 
-            {/* Center Cutout Portrait — No Card, No Box Background */}
+            {/* Center Cutout Portrait — Pure Alpha PNG, Zero Box Shadow/Background */}
             <div className="order-1 lg:order-2 lg:col-span-4">
               <div className="mx-auto max-w-[340px]">
                 <img
                   src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
                   alt={ABOUT_SNAPSHOT.portraitCaption}
-                  className={`aspect-[4/5] w-full bg-transparent object-cover object-top drop-shadow-[0_24px_44px_rgba(11,13,18,0.16)] [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)] transition-all duration-500 ${
+                  className={`aspect-[4/5] w-full bg-transparent object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] transition-all duration-500 ${
                     portraitMono ? 'grayscale contrast-125' : ''
                   }`}
                 />
@@ -328,14 +327,12 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 3. Discipline (#disciplines — Open Kinetic Typography Without Divider Lines, ZERO Logos) */}
+      {/* 3. Discipline (#disciplines — Zero Ornaments, Zero Divider Lines, Zero Logos) */}
       <section
         id="disciplines"
-        className="relative scroll-mt-24 overflow-hidden bg-transparent py-16 sm:py-24"
+        className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
       >
-        <SectionOrnaments variant="disciplines" theme="light" />
-
-        <div className="shell relative z-10">
+        <div className="shell">
           <div className="mb-10 flex items-end justify-between">
             <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#245bdb] uppercase">
               03 / DISCIPLINES (INTERACTIVE)
@@ -426,10 +423,10 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 4. Tools & Stack (#stack — Seamless Canvas) */}
+      {/* 4. Tools & Stack (#stack) */}
       <section
         id="stack"
-        className="relative scroll-mt-24 overflow-hidden bg-transparent py-14 sm:py-20"
+        className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
       >
         <SectionOrnaments variant="stack" theme="light" />
 
@@ -461,7 +458,7 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
       {/* 5. Our Project (#work — Behance-Style Compact 2-Column Showcase) */}
       <section
         id="work"
-        className="relative scroll-mt-24 overflow-hidden bg-transparent py-16 sm:py-24"
+        className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
       >
         <SectionOrnaments variant="work" theme="light" />
 
@@ -559,13 +556,13 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 6. Experience (#experience — Center Line Number Nodes + Smooth Expand) */}
+      {/* 6. Experience (#experience — Zero Ornaments, Full-Viewport) */}
       <PrototypeExperienceTimeline theme="light" />
 
-      {/* 7. Highlights (#highlights — Clean Open Manifesto, Zero Divider Lines) */}
+      {/* 7. Highlights (#highlights) */}
       <section
         id="highlights"
-        className="relative scroll-mt-24 overflow-hidden bg-transparent py-16 sm:py-22"
+        className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
       >
         <SectionOrnaments variant="highlights" theme="light" />
 

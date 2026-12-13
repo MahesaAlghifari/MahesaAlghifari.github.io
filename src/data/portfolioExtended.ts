@@ -53,7 +53,7 @@ export const ABOUT_SNAPSHOT: AboutSnapshot = {
   tagline: 'Bogor-based creative blending interfaces, code, and photography.',
   studioNote:
     'Working across interface systems, strict TypeScript frontends, and natural-light studio framing — without handoff gaps.',
-  portraitUrl: '/media/team/mahesa-alghifari.webp',
+  portraitUrl: '/media/team/mahesa-alghifari-cutout.png',
   portraitCaption: 'Mahesa Alghifari — Bogor, ID',
   highlights: [
     { value: '4+ Yrs', label: 'Practice', note: 'Product & Visual Craft' },

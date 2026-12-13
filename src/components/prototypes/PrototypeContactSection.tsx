@@ -61,7 +61,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
   return (
     <section
       id="contact"
-      className={`scroll-mt-24 ${variantStyle === 'hybrid' ? '' : 'py-14 sm:py-20'} ${sectionBg}`}
+      className={`relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center py-16 sm:py-24 ${sectionBg}`}
     >
       <div className="shell">
         <div className={`rounded-3xl border p-6 sm:p-10 ${panelClass}`}>
