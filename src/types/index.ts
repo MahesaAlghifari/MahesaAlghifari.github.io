@@ -12,6 +12,8 @@ export type MockupFitMode = 'fill' | 'fit' | 'crop'
 
 export type ProjectCategory = 'Web Development' | 'Performance Marketing' | 'Digital Experience'
 
+export type ProjectDiscipline = 'Design' | 'Web Development' | 'Photography'
+
 export type ProjectStackKey =
   // Programming & Markup (12)
   | 'typescript'
@@ -123,6 +125,8 @@ export interface Project {
   name: string
   industry: string
   category: ProjectCategory
+  discipline?: ProjectDiscipline
+  year?: string
   services: string
   overview: string
   tone: ProjectTone

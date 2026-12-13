@@ -3,19 +3,23 @@ import type { SiteSettings } from '@/types'
 export const SITE_SETTINGS: SiteSettings = {
   siteName: 'Mahesa Alghifari',
   tagline:
-    'Web Developer & Digital Product Builder crafting fast, conversion-focused websites and scalable web applications.',
-  officeAddress: 'Kabupaten Bogor\nJawa Barat 16710\nIndonesia',
+    'Designer, Web Developer, and Photographer crafting minimalist digital products, high-speed web apps, and visual stories.',
+  officeAddress: 'Bogor, Indonesia',
   contactEmail: 'dexsinfo@dexsdigital.com',
   whatsappNumber: '6285117625951',
   whatsappMessage: 'Hello Mahesa, I would like to discuss a project.',
   responseTimeText: 'Within 1x24 hours.',
   copyrightStartYear: 2025,
-  navLinks: [{ label: 'Work', to: '/' }],
+  navLinks: [
+    { label: 'Work', to: '/#work' },
+    { label: 'Photography', to: '/#photography' },
+  ],
   footerServices: [],
   footerCompany: [],
   socialLinks: [
-    { label: 'LinkedIn', href: '' },
+    { label: 'GitHub', href: 'https://github.com/MahesaAlghifari' },
     { label: 'Instagram', href: '' },
+    { label: 'LinkedIn', href: '' },
   ],
   legalLinks: [],
 }
