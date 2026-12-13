@@ -232,7 +232,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
             </h2>
           </div>
 
-          <div className="mx-auto grid w-full max-w-4xl grid-cols-1 gap-10 md:grid-cols-2 lg:gap-14">
+          <div className="grid w-full grid-cols-1 gap-8 md:grid-cols-3 lg:gap-10">
             {HOME_DISCIPLINE_PILLARS.map((pillar) => (
               <div
                 key={pillar.code}

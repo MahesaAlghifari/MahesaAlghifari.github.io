@@ -13,15 +13,9 @@ const SERVICE_PILLARS = DISCIPLINE_PILLARS.filter((pillar) =>
   SERVICE_DISCIPLINES.has(pillar.discipline),
 )
 
-const STACK_GROUP_TITLES: Record<ProjectDiscipline, string> = {
-  Design: 'Design / UI/UX',
-  'Web Development': 'Web Engineering',
-  Photography: 'Camera & Visual Gear',
-}
-
 const STACK_ECOSYSTEM_GROUPS = DISCIPLINE_PILLARS.map((pillar) => ({
   code: pillar.code,
-  title: STACK_GROUP_TITLES[pillar.discipline],
+  title: pillar.discipline === 'Photography' ? 'Camera & Visual Gear' : pillar.title,
   stackKeys: pillar.stackKeys,
 }))
 
@@ -31,16 +25,11 @@ const TOTAL_SERVICE_TOOLS = STACK_ECOSYSTEM_GROUPS.reduce(
 )
 
 const SERVICE_STATS = [
-  { value: '2 Disciplines', label: 'Core Service' },
+  { value: `${SERVICE_PILLARS.length} Disciplines`, label: 'Core Service' },
   { value: `${TOTAL_SERVICE_TOOLS} Tools`, label: 'Production Stack' },
   { value: '4 Phases', label: 'Delivery Workflow' },
   { value: 'End-to-End', label: 'Concept to Launch' },
 ] as const
-
-const DISCIPLINE_DISPLAY_TITLES: Partial<Record<ProjectDiscipline, string>> = {
-  Design: 'Design / UI/UX',
-  'Web Development': 'Web Engineering',
-}
 
 const WORKFLOW_PHASES = [
   {
@@ -174,14 +163,12 @@ export default function ServicePortfolioPage() {
               </h2>
             </div>
             <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${mutedText}`}>
-              Design · Web Engineering
+              Graphic Design · UI/UX · Web
             </span>
           </div>
 
           <div className={`divide-y border-y ${divideSection}`}>
-            {SERVICE_PILLARS.map((pillar) => {
-              const title = DISCIPLINE_DISPLAY_TITLES[pillar.discipline] ?? pillar.title
-              return (
+            {SERVICE_PILLARS.map((pillar) => (
                 <article
                   key={pillar.code}
                   className="grid grid-cols-1 gap-4 py-8 lg:grid-cols-12 lg:gap-8"
@@ -194,7 +181,7 @@ export default function ServicePortfolioPage() {
                     <div className="flex items-center gap-2.5">
                       <DisciplineIcon discipline={pillar.discipline} className={`h-5 w-5 shrink-0 ${accentText}`} />
                       <h3 className={`font-display text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                        {title}
+                        {pillar.title}
                       </h3>
                     </div>
 
@@ -226,9 +213,8 @@ export default function ServicePortfolioPage() {
                       ))}
                     </div>
                   </div>
-                </article>
-              )
-            })}
+              </article>
+            ))}
           </div>
         </div>
       </section>
