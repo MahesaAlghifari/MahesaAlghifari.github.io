@@ -98,8 +98,8 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     hidden: true,
   },
   {
-    period: 'Feb 2020 – Mar 2021',
-    durationLabel: '1 Year 2 Months',
+    period: 'Feb 2020 – Apr 2021',
+    durationLabel: '1 Year 3 Months',
     spanPercent: 80,
     role: 'Graphic Designer',
     place: 'Second Green Studio Agency · Bogor',
