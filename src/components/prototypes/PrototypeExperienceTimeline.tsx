@@ -123,7 +123,16 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                               : 'text-zinc-700 group-hover:text-[#245bdb]'
                         }`}
                       >
-                        {row.role}
+                        {(() => {
+                          const match = isOpen ? row.role.match(/^(.+?)\s*(\(.+\))$/) : null
+                          if (!match) return row.role
+                          return (
+                            <>
+                              {match[1]}
+                              <span className="block">{match[2]}</span>
+                            </>
+                          )
+                        })()}
                       </h3>
 
                       <p className="mt-1 font-sans text-xs font-light text-zinc-500">{row.place}</p>
