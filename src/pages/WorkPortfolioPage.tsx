@@ -5,6 +5,7 @@ import { usePageMeta } from '@/hooks/usePageMeta'
 import type { Project, ProjectDiscipline } from '@/types'
 import { useUnifiedThemeMode } from '@/utils/prototypeVariant'
 import { PageBackdrop } from '@/components/prototypes/PageBackdrop'
+import { PartnerLogosStrip } from '@/components/prototypes/PartnerLogosStrip'
 import { DisciplineIcon } from '@/components/prototypes/PortfolioIcons'
 import { UnifiedProjectGrid } from '@/components/prototypes/UnifiedProjectGrid'
 
@@ -53,7 +54,7 @@ export default function WorkPortfolioPage() {
     >
       <PageBackdrop theme={theme} />
 
-      <section className="relative z-10 min-h-[100svh] bg-transparent pt-32 pb-24 sm:pt-36 sm:pb-32">
+      <section className="relative z-10 bg-transparent pt-32 pb-10 sm:pt-36 sm:pb-14">
         <div className="shell relative z-10 space-y-10 sm:space-y-12">
           {/* Centered Editorial Header */}
           <div className="mx-auto max-w-3xl space-y-5 text-center">
@@ -116,6 +117,8 @@ export default function WorkPortfolioPage() {
           <UnifiedProjectGrid projects={filteredProjects} isDark={isDark} align="center" />
         </div>
       </section>
+
+      <PartnerLogosStrip theme={theme} />
     </div>
   )
 }

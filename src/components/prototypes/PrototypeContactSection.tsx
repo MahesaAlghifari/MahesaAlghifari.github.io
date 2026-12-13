@@ -51,11 +51,11 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
   return (
     <section
       id="contact"
-      className={`relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center py-16 sm:py-24 ${sectionBg}`}
+      className={`relative z-10 scroll-mt-24 py-14 sm:py-20 ${sectionBg}`}
     >
       <div className="shell">
         {/* Top / Center Editorial Stage */}
-        <div className="mx-auto max-w-3xl space-y-8 text-center">
+        <div className="mx-auto max-w-3xl space-y-6 text-center sm:space-y-7">
           <span
             className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
               isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
@@ -129,7 +129,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
 
         {/* Bottom 3-Column Hairline Contact Strip */}
         <div
-          className={`mt-14 grid grid-cols-1 gap-8 border-t pt-8 text-center sm:grid-cols-3 ${
+          className={`mt-10 grid grid-cols-1 gap-8 border-t pt-8 text-center sm:mt-12 sm:grid-cols-3 ${
             isDark ? 'border-white/10' : 'border-zinc-200/80'
           }`}
         >

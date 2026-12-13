@@ -220,9 +220,9 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
       {/* 1. Craft & Capabilities (#disciplines — Darkroom v2 3-Col Clean Selector + Large Tool Logos Only) */}
       <section
         id="disciplines"
-        className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
+        className="relative z-10 scroll-mt-24 bg-transparent py-12 sm:py-16"
       >
-        <div className="shell space-y-12">
+        <div className="shell space-y-8 sm:space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
@@ -281,7 +281,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           {/* Large Tool Logos Stage — Zero Metric / FocusNote / Deliverables */}
           <div
             key={activePillar.code}
-            className={`flex flex-col justify-between gap-8 border-t pt-10 transition-all duration-300 lg:flex-row lg:items-end ${
+            className={`flex flex-col justify-between gap-8 border-t pt-8 transition-all duration-300 lg:flex-row lg:items-end ${
               isDark ? 'border-white/10' : 'border-zinc-200/80'
             }`}
           >
@@ -344,10 +344,10 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
       {/* 2. About (#about — True Alpha Cutout Portrait Centered + Targeted Head Reticle) */}
       <section
         id="about"
-        className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
+        className="relative z-10 scroll-mt-24 bg-transparent py-14 sm:py-20"
       >
         <div className="shell relative z-10">
-          <div className="mx-auto mb-10 max-w-2xl space-y-3 text-center">
+          <div className="mx-auto mb-8 max-w-2xl space-y-3 text-center sm:mb-10">
             <div className="flex flex-wrap items-center justify-center gap-3">
               <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
                 02 / About Mahesa
@@ -534,12 +534,12 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
       {/* 3. Selected Showcase (#work — Featured 1+2 Layout without Filter Tabs) */}
       <section
         id="work"
-        className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
+        className="relative z-10 scroll-mt-24 bg-transparent py-14 sm:py-20"
       >
         <SectionOrnaments variant="work" theme={theme} />
 
         <div className="shell relative z-10">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
             <div>
               <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
                 03 / Selected Showcase
@@ -565,7 +565,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
 
           <UnifiedProjectGrid projects={featuredProjects} isDark={isDark} layout="featured" />
 
-          <div className="mt-10 flex justify-center">
+          <div className="mt-8 flex justify-center sm:mt-10">
             <Link
               to="/work"
               className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-6 py-2.5 font-sans text-xs font-semibold transition-colors ${
@@ -589,11 +589,11 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
       {/* 6. Highlights (#highlights — 05 / Darkroom Manifesto Editorial Split + Principle Index) */}
       <section
         id="highlights"
-        className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
+        className="relative z-10 scroll-mt-24 bg-transparent py-12 sm:py-16"
       >
         <SectionOrnaments variant="highlights" theme={theme} />
 
-        <div className="shell relative z-10 space-y-14">
+        <div className="shell relative z-10 space-y-10">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
             <div className="space-y-4 lg:col-span-9">
               <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>

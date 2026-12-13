@@ -415,13 +415,6 @@ export const PARTNER_LOGOS: PartnerLogoItem[] = [
     darkImageUrl: '/media/partners/kemnaker-dark.svg',
   },
   {
-    id: 'pupr',
-    name: 'PUPR',
-    shortLabel: 'Kementerian PUPR',
-    shape: 'square',
-    imageUrl: '/media/partners/pupr.svg',
-  },
-  {
     id: 'saudagar-properti-syariah',
     name: 'Saudagar Properti Syariah',
     shortLabel: 'Saudagar Properti',

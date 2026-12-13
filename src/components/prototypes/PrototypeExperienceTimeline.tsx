@@ -16,10 +16,10 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
   return (
     <section
       id="experience"
-      className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
+      className="relative z-10 scroll-mt-24 bg-transparent py-14 sm:py-20"
     >
       <div className="shell">
-        <div className="mb-14 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-4 sm:mb-12">
           <div>
             <span
               className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
@@ -55,7 +55,7 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
             }`}
           />
 
-          <div className="space-y-12">
+          <div className="space-y-10">
             {EXPERIENCE_ROWS.map((row, idx) => {
               const isOpen = expandedIndex === idx
               const isRightSide = idx % 2 === 1

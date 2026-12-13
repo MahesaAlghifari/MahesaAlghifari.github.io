@@ -34,9 +34,9 @@ export function PartnerLogosStrip({ theme }: PartnerLogosStripProps) {
   return (
     <section
       aria-label="Clients and partner institutions"
-      className="relative z-10 bg-transparent py-10 sm:py-14"
+      className="relative z-10 bg-transparent py-10 sm:py-12"
     >
-      <div className="shell space-y-8 sm:space-y-10">
+      <div className="shell space-y-6 sm:space-y-8">
         <p
           className={`text-center font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
             isDark ? 'text-zinc-400' : 'text-zinc-500'
