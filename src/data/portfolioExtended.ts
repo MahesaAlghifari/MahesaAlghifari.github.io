@@ -60,7 +60,7 @@ export const ABOUT_SNAPSHOT: AboutSnapshot = {
   highlights: [
     { value: '4+ Yrs', label: 'Total Experience', note: '2020–2026 Cross-Functional' },
     { value: '15+', label: 'Total Project', note: 'Web Apps, AI Workflows & UI/UX' },
-    { value: '5 Roles', label: 'Track Record', note: 'Ministry, EdTech, Agency, Property & Teaching' },
+    { value: '6 Roles', label: 'Track Record', note: 'Ministry, EdTech, Agency, Property & Teaching' },
     { value: 'Jabodetabek', label: 'Availability', note: 'On-Site, Hybrid & Remote Ready' },
   ],
 }
@@ -89,6 +89,17 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     outcome: 'UI/UX Design, Admin Dashboards & Learning Analytics Frontend',
   },
   {
+    period: 'Feb 2025 – May 2025',
+    durationLabel: '4 Months',
+    spanPercent: 75,
+    role: 'Graphic Designer',
+    place: 'Bestari Property · Bogor',
+    discipline: 'Design',
+    summary:
+      'Developed monthly content calendars and visual strategies, designing digital and print-ready marketing content for housing promotions.',
+    outcome: '+163.5% Instagram Impressions (9.7K) & +190% Content Engagement',
+  },
+  {
     period: 'Aug 2024 – Aug 2025',
     durationLabel: '1 Year',
     spanPercent: 85,
@@ -100,15 +111,15 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     outcome: 'Multimedia, UI/UX Slicing, Tailwind, Laravel CRUD & MERN Mentoring',
   },
   {
-    period: 'Sep 2022 – Feb 2023',
-    durationLabel: '6 Months',
-    spanPercent: 65,
-    role: 'UI/UX Designer',
-    place: 'SLB Bogor & IBI Kesatuan Bogor · Bogor',
+    period: 'Oct 2021 – Apr 2022',
+    durationLabel: '7 Months',
+    spanPercent: 70,
+    role: 'Graphic & Social Media Designer',
+    place: 'PT Saudagar Property Syariah · Bogor',
     discipline: 'Design',
     summary:
-      'Designed the interface and user flow of a web-based Augmentative and Alternative Communication (AAC) therapy application supporting children with ASD and ADHD through image- and text-to-speech interaction.',
-    outcome: 'Accessible AAC Therapy Web App UI/UX (Image & Text-to-Speech)',
+      'Formulated monthly content calendars and visual strategies, designing marketing materials for social media and print platforms to maintain consistent housing listing and project promotions and support sales targets.',
+    outcome: 'Consistent Brand Promotion & Sales Campaign Support',
   },
   {
     period: 'Feb 2020 – Mar 2021',
@@ -235,7 +246,6 @@ export interface CertificationItem {
 
 export interface ProjectExperienceItem {
   name: string
-  period: string
   mode: string
   summary: string
   points?: string[]
@@ -329,7 +339,6 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
 export const PROJECT_EXPERIENCE_LIST: ProjectExperienceItem[] = [
   {
     name: 'SUN89 Birojasa',
-    period: 'Dec 2025 – Dec 2026',
     mode: 'Remote',
     summary:
       'Developed an integrated digital service system for a vehicle documentation company covering both internal back-office operations and a customer-facing web platform.',
@@ -339,18 +348,10 @@ export const PROJECT_EXPERIENCE_LIST: ProjectExperienceItem[] = [
     ],
   },
   {
-    name: 'Bestari Property',
-    period: 'Feb 2025 – May 2025',
-    mode: 'Bogor',
+    name: 'SLB Bogor & IBI Kesatuan Bogor',
+    mode: 'Bogor · UI/UX Designer',
     summary:
-      'Developed monthly content calendars and visual strategies, designing digital and print-ready marketing content to support housing listing promotions—achieving a 163.5% growth in Instagram impressions (9.7K impressions) alongside a 190% increase in overall content engagement.',
-  },
-  {
-    name: 'PT Saudagar Property Syariah',
-    period: 'Oct 2021 – Apr 2022',
-    mode: 'Bogor',
-    summary:
-      'Formulated monthly content calendars and visual strategies, designing marketing materials for social media and print platforms—maintaining consistent housing listing and project promotions to increase brand awareness and support sales targets.',
+      'Designed the interface and user flow of a web-based Augmentative and Alternative Communication (AAC) therapy application supporting children with Autism Spectrum Disorder (ASD) and ADHD through image- and text-to-speech interaction.',
   },
 ]
 

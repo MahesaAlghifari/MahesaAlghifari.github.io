@@ -338,7 +338,7 @@ export default function AboutPortfolioPage() {
               >
                 <div className="space-y-1 lg:col-span-4">
                   <span className={`font-sans text-[11px] font-medium tracking-[0.18em] uppercase ${mutedText}`}>
-                    {String(idx + 1).padStart(2, '0')} · {proj.period}
+                    {String(idx + 1).padStart(2, '0')}
                   </span>
                   <h3 className={`font-display text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
                     {proj.name}
