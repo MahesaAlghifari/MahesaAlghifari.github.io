@@ -52,9 +52,9 @@ export interface HighlightStatements {
 
 export const ABOUT_SNAPSHOT: AboutSnapshot = {
   headline: 'Design. Code. Capture.',
-  tagline: 'Bogor-based creative blending interfaces, code, and photography.',
+  tagline: 'Multidisciplinary Designer & Developer — visual craft, UI/UX & end-to-end web.',
   studioNote:
-    'Working across interface systems, strict TypeScript frontends, and natural-light studio framing — without handoff gaps.',
+    'Detail-oriented Designer & Developer crafting visual communication, intuitive UI/UX, and functional web solutions—end-to-end from concept and design to API integration and testing.',
   portraitUrl: '/media/team/mahesa-alghifari-cutout.png',
   portraitCaption: 'Mahesa Alghifari — Bogor, ID',
   highlights: [
@@ -70,45 +70,45 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     period: 'Nov 2025 – Aug 2026',
     durationLabel: '10 Months',
     spanPercent: 95,
-    role: 'Visual & UI/UX Designer',
+    role: 'Designer & Web Developer',
     place: 'Kementerian Ketenagakerjaan RI · South Jakarta',
     discipline: 'Design',
     summary:
-      'Designed social branding and ministry-level digital and print assets for national apprenticeship programs—growing Instagram from 9,000 to 160,000 followers (+1,600%)—and conceptualized the UI/UX for an alumni Learning Management System (LMS) platform.',
-    outcome: '9K → 160K Instagram Followers (+1,600%) & Nationwide Alumni LMS UI/UX',
+      'Designed social branding and ministry-level digital and print campaign assets—growing Instagram from 9,000 to 160,000 followers (+1,600%)—and contributed to UI/UX design and web development for a nationwide apprenticeship alumni Learning Management System (LMS).',
+    outcome: '9K → 160K Instagram Followers (+1,600%) & Alumni LMS Design + Web',
   },
   {
     period: 'Aug 2025 – May 2026',
     durationLabel: '10 Months',
     spanPercent: 90,
-    role: 'UI/UX Designer & Frontend Developer',
+    role: 'Frontend Developer',
     place: 'Eduprima & IBI Kesatuan Bogor · Bogor',
     discipline: 'Web Development',
     summary:
-      'Collaborated in a product team to design and build a web-based early childhood school information system, delivering interactive administrative dashboards, user data management, academic activity tracking, and learning analytics interfaces.',
-    outcome: 'Web School Information System, Admin Dashboards & Learning Analytics',
+      'Built frontend interfaces for a web-based early childhood school information system in a collaborative team—developing interactive administrative dashboards, user data management views, academic activity tracking, and learning analytics.',
+    outcome: 'Interactive Admin Dashboards & Learning Analytics Frontend',
   },
   {
     period: 'Feb 2025 – May 2025',
     durationLabel: '4 Months',
     spanPercent: 75,
-    role: 'Creative & Social Visual Designer',
+    role: 'Graphic Designer',
     place: 'Bestari Property · Bogor',
     discipline: 'Design',
     summary:
-      'Planned monthly content calendars and designed digital and print-ready marketing materials for housing promotions, strengthening brand awareness on Instagram.',
+      'Planned monthly content calendars and designed digital and print-ready promotional visuals for housing listings, driving stronger brand awareness on Instagram.',
     outcome: '+163.5% Instagram Impressions (9.7K) & +190% Content Engagement',
   },
   {
     period: 'Aug 2024 – Aug 2025',
     durationLabel: '1 Year',
     spanPercent: 85,
-    role: 'Teaching Assistant (UI/UX & Web Programming)',
+    role: 'Teaching Assistant (Multimedia & Web Programming)',
     place: 'Yayasan Kesatuan · Bogor',
     discipline: 'Web Development',
     summary:
-      'Mentored practicum sessions and evaluated student assignments across UI/UX design and slicing, responsive layouts with Bootstrap and Tailwind CSS, Laravel CRUD development, and MERN Stack fundamentals.',
-    outcome: 'UI/UX Slicing, Tailwind CSS, Laravel CRUD & MERN Stack Mentoring',
+      'Mentored practicum sessions and evaluated student projects across multimedia & UI/UX slicing, responsive Bootstrap and Tailwind CSS layouts, Laravel CRUD applications, and MERN Stack fundamentals.',
+    outcome: 'Multimedia, UI/UX Slicing, Tailwind, Laravel CRUD & MERN Mentoring',
   },
   {
     period: 'Sep 2022 – Feb 2023',

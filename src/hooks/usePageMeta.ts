@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
 const DEFAULT_DESCRIPTION =
-  'Personal portfolio and selected web development & digital product case studies by Mahesa Alghifari.'
+  'Portfolio of Mahesa Alghifari — multidisciplinary Designer, Web Developer & Photographer crafting visual systems, intuitive UI/UX, and end-to-end web solutions.'
 
 export interface PageMetaOptions {
   noIndex?: boolean
