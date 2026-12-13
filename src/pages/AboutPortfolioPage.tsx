@@ -6,10 +6,10 @@ import {
   CERTIFICATIONS_LIST,
   type CertificationItem,
   EDUCATION_INFO,
-  EXPERIENCE_ROWS,
   ORGANIZATIONAL_INFO,
   PROJECT_EXPERIENCE_LIST,
   splitRoleSubtitle,
+  VISIBLE_EXPERIENCE_ROWS,
 } from '@/data/portfolioExtended'
 import { getCertifications } from '@/services/portfolioContentService'
 import { usePageMeta } from '@/hooks/usePageMeta'
@@ -273,7 +273,7 @@ export default function AboutPortfolioPage() {
           </div>
 
           <div className={`divide-y border-y ${isDark ? 'divide-white/10 border-white/10' : 'divide-zinc-200/80 border-zinc-200/80'}`}>
-            {EXPERIENCE_ROWS.map((row, idx) => {
+            {VISIBLE_EXPERIENCE_ROWS.map((row, idx) => {
               const isOpen = openWorkIdx === idx
               return (
                 <article

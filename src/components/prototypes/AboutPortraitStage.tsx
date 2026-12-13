@@ -133,7 +133,7 @@ export function AboutPortraitStage({
               Track Record
             </p>
             <p className="font-display text-[11px] font-extrabold leading-tight sm:text-xs">
-              6 Roles
+              {ABOUT_SNAPSHOT.highlights[2]?.value || '5 Roles'}
             </p>
           </div>
         </div>

@@ -37,6 +37,7 @@ export interface ExperienceRow {
   discipline: ProjectDiscipline
   summary: string
   outcome: string
+  hidden?: boolean
 }
 
 export interface HighlightLine {
@@ -48,21 +49,6 @@ export interface HighlightLine {
 export interface HighlightStatements {
   manifesto: string
   lines: HighlightLine[]
-}
-
-export const ABOUT_SNAPSHOT: AboutSnapshot = {
-  headline: 'Design. Code. Deliver.',
-  tagline: 'Multidisciplinary Designer & Developer.',
-  studioNote:
-    'Detail-oriented Designer and Developer crafting visual communication, intuitive UI/UX systems, and functional web solutions, built end-to-end from concept and design to API integration and testing.',
-  portraitUrl: '/media/team/mahesa-alghifari-cutout.webp',
-  portraitCaption: 'Mahesa Alghifari · Bogor, ID',
-  highlights: [
-    { value: '4+ Yrs', label: 'Total Experience', note: '2020–2026 Cross-Functional' },
-    { value: '15+', label: 'Total Project', note: 'Web Apps, UI/UX & Brand Systems' },
-    { value: '6 Roles', label: 'Track Record', note: 'Ministry, EdTech, Agency, Property & Teaching' },
-    { value: 'Jabodetabek', label: 'Availability', note: 'On-Site, Hybrid & Remote Ready' },
-  ],
 }
 
 export const EXPERIENCE_ROWS: ExperienceRow[] = [
@@ -109,6 +95,7 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     summary:
       'Planned monthly content calendars, designed promotional graphics, shot product photography, assisted with video content production, and scheduled social media posts to keep brand publishing consistent.',
     outcome: 'Content Calendars, Product Photography, Video Support & Scheduled Publishing',
+    hidden: true,
   },
   {
     period: 'Feb 2020 – Mar 2021',
@@ -133,6 +120,27 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     outcome: 'Public Communication Visual Assets & Editorial Content Support',
   },
 ]
+
+export const VISIBLE_EXPERIENCE_ROWS: ExperienceRow[] = EXPERIENCE_ROWS.filter((row) => !row.hidden)
+
+export const ABOUT_SNAPSHOT: AboutSnapshot = {
+  headline: 'Design. Code. Deliver.',
+  tagline: 'Multidisciplinary Designer & Developer.',
+  studioNote:
+    'Detail-oriented Designer and Developer crafting visual communication, intuitive UI/UX systems, and functional web solutions, built end-to-end from concept and design to API integration and testing.',
+  portraitUrl: '/media/team/mahesa-alghifari-cutout.webp',
+  portraitCaption: 'Mahesa Alghifari · Bogor, ID',
+  highlights: [
+    { value: '4+ Yrs', label: 'Total Experience', note: '2020–2026 Cross-Functional' },
+    { value: '15+', label: 'Total Project', note: 'Web Apps, UI/UX & Brand Systems' },
+    {
+      value: `${VISIBLE_EXPERIENCE_ROWS.length} Roles`,
+      label: 'Track Record',
+      note: 'Ministry, EdTech, Agency, Property & Teaching',
+    },
+    { value: 'Jabodetabek', label: 'Availability', note: 'On-Site, Hybrid & Remote Ready' },
+  ],
+}
 
 export const HIGHLIGHT_STATEMENTS: HighlightStatements = {
   manifesto:

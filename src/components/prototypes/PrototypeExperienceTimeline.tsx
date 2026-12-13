@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { EXPERIENCE_ROWS, splitRoleSubtitle } from '@/data/portfolioExtended'
+import { splitRoleSubtitle, VISIBLE_EXPERIENCE_ROWS } from '@/data/portfolioExtended'
 
 interface PrototypeExperienceTimelineProps {
   theme: 'light' | 'dark'
@@ -56,7 +56,7 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
           />
 
           <div className="space-y-8 md:space-y-12">
-            {EXPERIENCE_ROWS.slice(0, 5).map((row, idx) => {
+            {VISIBLE_EXPERIENCE_ROWS.slice(0, 5).map((row, idx) => {
               const isOpen = expandedIndex === idx
               const isRightSide = idx % 2 === 1
               const nodeNumber = String(idx + 1).padStart(2, '0')
