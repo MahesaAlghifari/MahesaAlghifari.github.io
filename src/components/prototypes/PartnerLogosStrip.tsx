@@ -7,25 +7,29 @@ interface PartnerLogosStripProps {
 
 const GROUP_CONFIG: ReadonlyArray<{
   shape: PartnerLogoItem['shape']
-  gridClass: string
+  containerClass: string
   slotClass: string
 }> = [
   {
     shape: 'square',
-    gridClass: 'mx-auto grid max-w-2xl grid-cols-2 items-center justify-items-center gap-8 sm:grid-cols-4 sm:gap-10',
+    containerClass:
+      'mx-auto flex max-w-4xl flex-wrap items-center justify-center gap-x-10 gap-y-6 sm:gap-x-12',
     slotClass: 'flex h-12 w-24 items-center justify-center sm:h-14 sm:w-28',
   },
   {
     shape: 'wide',
-    gridClass:
-      'mx-auto mt-8 grid max-w-4xl grid-cols-2 items-center justify-items-center gap-x-8 gap-y-7 sm:mt-10 sm:grid-cols-3 sm:gap-x-12 sm:gap-y-8',
-    slotClass: 'flex h-8 w-40 items-center justify-center sm:h-9 sm:w-44',
+    containerClass:
+      'mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-6 sm:gap-x-14 sm:gap-y-8',
+    slotClass: 'flex h-8 w-36 items-center justify-center sm:h-9 sm:w-44',
   },
 ]
 
-/** Renders partner logos statically on a transparent backdrop grouped by aspect shape. */
+/** Renders partner logos statically on a transparent backdrop with grayscale-to-color hover. */
 export function PartnerLogosStrip({ theme }: PartnerLogosStripProps) {
   const isDark = theme === 'dark'
+  const logoFilterClass = isDark
+    ? 'grayscale brightness-90 opacity-50 hover:grayscale-0 hover:brightness-100 hover:opacity-100'
+    : 'grayscale contrast-75 brightness-110 opacity-50 hover:grayscale-0 hover:contrast-100 hover:brightness-100 hover:opacity-100'
 
   return (
     <section
@@ -41,11 +45,11 @@ export function PartnerLogosStrip({ theme }: PartnerLogosStripProps) {
           Trusted &amp; Collaborated With
         </p>
 
-        <div>
-          {GROUP_CONFIG.map(({ shape, gridClass, slotClass }) => {
+        <div className="space-y-8">
+          {GROUP_CONFIG.map(({ shape, containerClass, slotClass }) => {
             const items = PARTNER_LOGOS.filter((partner) => partner.shape === shape)
             return (
-              <div key={shape} className={gridClass}>
+              <div key={shape} className={containerClass}>
                 {items.map((partner) => {
                   const src = isDark && partner.darkImageUrl ? partner.darkImageUrl : partner.imageUrl
                   return (
@@ -56,7 +60,7 @@ export function PartnerLogosStrip({ theme }: PartnerLogosStripProps) {
                         title={partner.name}
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-contain opacity-85 transition-opacity duration-200 hover:opacity-100"
+                        className={`h-full w-full cursor-pointer object-contain transition-all duration-300 ease-out hover:scale-[1.03] ${logoFilterClass}`}
                       />
                     </div>
                   )

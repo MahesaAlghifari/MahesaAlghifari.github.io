@@ -422,12 +422,19 @@ export const PARTNER_LOGOS: PartnerLogoItem[] = [
     imageUrl: '/media/partners/pupr.svg',
   },
   {
-    id: 'saudagar-property-syariah',
-    name: 'PT Saudagar Property Syariah · Bogor',
-    shortLabel: 'Saudagar Property',
+    id: 'saudagar-properti-syariah',
+    name: 'Saudagar Properti Syariah',
+    shortLabel: 'Saudagar Properti',
     shape: 'square',
-    imageUrl: '/media/partners/saudagar-properti.webp',
-    darkImageUrl: '/media/partners/saudagar-properti-dark.webp',
+    imageUrl: '/media/partners/saudagar-properti-syariah.webp',
+  },
+  {
+    id: 'antuisi-studio',
+    name: 'Antuisi Studio',
+    shortLabel: 'Antuisi Studio',
+    shape: 'square',
+    imageUrl: '/media/partners/antuisi-studio.webp',
+    darkImageUrl: '/media/partners/antuisi-studio-dark.webp',
   },
   {
     id: 'pertamina-patra-niaga',
@@ -446,39 +453,18 @@ export const PARTNER_LOGOS: PartnerLogoItem[] = [
     darkImageUrl: '/media/partners/klevv-dark.svg',
   },
   {
-    id: 'yayasan-kesatuan-bogor',
-    name: 'Yayasan Kesatuan Bogor',
-    shortLabel: 'Yayasan Kesatuan',
+    id: 'bestari-property',
+    name: 'Bestari Property',
+    shortLabel: 'Bestari Property',
     shape: 'wide',
-    // TODO: replace placeholder with official logo file if provided
-    imageUrl: '/media/partners/yayasan-kesatuan-bogor.svg',
-    darkImageUrl: '/media/partners/yayasan-kesatuan-bogor-dark.svg',
+    imageUrl: '/media/partners/bestari-property.webp',
+    darkImageUrl: '/media/partners/bestari-property-dark.webp',
   },
   {
-    id: 'sun89-birojasa',
-    name: 'Sun89 BiroJasa',
-    shortLabel: 'Sun89 BiroJasa',
+    id: 'dexs-digital',
+    name: 'DEXS Digital',
+    shortLabel: 'DEXS',
     shape: 'wide',
-    // TODO: replace placeholder with official logo file if provided
-    imageUrl: '/media/partners/sun89-birojasa.svg',
-    darkImageUrl: '/media/partners/sun89-birojasa-dark.svg',
-  },
-  {
-    id: 'yayasan-eduprima',
-    name: 'Yayasan Eduprima',
-    shortLabel: 'Yayasan Eduprima',
-    shape: 'wide',
-    // TODO: replace placeholder with official logo file if provided
-    imageUrl: '/media/partners/yayasan-eduprima.svg',
-    darkImageUrl: '/media/partners/yayasan-eduprima-dark.svg',
-  },
-  {
-    id: 'second-green-studio',
-    name: 'Second Green Studio Bogor',
-    shortLabel: 'Second Green Studio',
-    shape: 'wide',
-    // TODO: replace placeholder with official logo file if provided
-    imageUrl: '/media/partners/second-green-studio.svg',
-    darkImageUrl: '/media/partners/second-green-studio-dark.svg',
+    imageUrl: '/media/partners/dexs-digital.webp',
   },
 ]
