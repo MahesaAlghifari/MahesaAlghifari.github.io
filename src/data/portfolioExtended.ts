@@ -52,9 +52,9 @@ export interface HighlightStatements {
 
 export const ABOUT_SNAPSHOT: AboutSnapshot = {
   headline: 'Design. Code. Capture.',
-  tagline: 'Multidisciplinary Designer & Developer — visual craft, UI/UX & end-to-end web.',
+  tagline: 'Multidisciplinary Designer, Developer, Photographer & AI Engineer.',
   studioNote:
-    'Detail-oriented Designer, Web & AI Engineer crafting visual communication, intuitive UI/UX, and AI-powered web solutions—end-to-end from concept and design to API integration and testing.',
+    'Detail-oriented Designer, Developer, Photographer & AI Engineer crafting visual communication, intuitive UI/UX, and AI-powered web solutions—end-to-end from concept and design to API integration and testing.',
   portraitUrl: '/media/team/mahesa-alghifari-cutout.webp',
   portraitCaption: 'Mahesa Alghifari — Bogor, ID',
   highlights: [

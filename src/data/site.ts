@@ -3,7 +3,7 @@ import type { SiteSettings } from '@/types'
 export const SITE_SETTINGS: SiteSettings = {
   siteName: 'Mahesa Alghifari',
   tagline:
-    'Detail-oriented Designer, Web Developer & Photographer crafting visual communication, intuitive UI/UX, and end-to-end web solutions.',
+    'Detail-oriented Designer, Developer, Photographer & AI Engineer crafting visual communication, intuitive UI/UX, and AI-powered web solutions.',
   officeAddress: 'Bogor, Indonesia',
   contactEmail: 'mahesawork.19@gmail.com',
   whatsappNumber: '6287767279345',

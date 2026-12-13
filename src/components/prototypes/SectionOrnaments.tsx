@@ -1,4 +1,4 @@
-export type OrnamentVariant = 'about' | 'work' | 'highlights'
+export type OrnamentVariant = 'work' | 'highlights'
 
 interface SectionOrnamentsProps {
   variant: OrnamentVariant
@@ -13,28 +13,6 @@ export function SectionOrnaments({ variant, theme }: SectionOrnamentsProps) {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 select-none"
     >
-      {variant === 'about' && (
-        <svg
-          viewBox="0 0 1200 700"
-          className={`h-full w-full ${strokeClass}`}
-          fill="none"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          <circle cx="600" cy="350" r="210" stroke="currentColor" strokeWidth="1" />
-          <circle
-            cx="600"
-            cy="350"
-            r="310"
-            stroke="currentColor"
-            strokeWidth="0.9"
-            strokeDasharray="6 10"
-          />
-          <circle cx="600" cy="350" r="420" stroke="currentColor" strokeWidth="0.7" />
-          <line x1="80" y1="350" x2="1120" y2="350" stroke="currentColor" strokeWidth="0.8" />
-          <line x1="600" y1="40" x2="600" y2="660" stroke="currentColor" strokeWidth="0.8" />
-        </svg>
-      )}
-
       {variant === 'work' && (
         <svg
           viewBox="0 0 1200 800"

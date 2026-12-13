@@ -223,13 +223,11 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
         </div>
       </section>
 
-      {/* 2. About (#about — True Alpha Cutout Portrait Centered) */}
+      {/* 2. About (#about — True Alpha Cutout Portrait Centered + Targeted Head Reticle) */}
       <section
         id="about"
         className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
       >
-        <SectionOrnaments variant="about" theme={theme} />
-
         <div className="shell relative z-10">
           <div className="mx-auto mb-10 max-w-2xl space-y-3 text-center">
             <div className="flex flex-wrap items-center justify-center gap-3">
@@ -302,9 +300,34 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               </div>
             </div>
 
-            {/* Center Cutout Portrait */}
+            {/* Center Cutout Portrait + Targeted Head Reticle */}
             <div className="order-1 lg:order-2 lg:col-span-4">
-              <div className="mx-auto max-w-[340px]">
+              <div className="relative mx-auto max-w-[340px]">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 320 320"
+                  fill="none"
+                  className={`pointer-events-none absolute top-[22%] left-1/2 -z-10 h-[250px] w-[250px] -translate-x-1/2 -translate-y-1/2 overflow-visible sm:h-[310px] sm:w-[310px] ${
+                    isDark ? 'text-[#93C5FD]/18' : 'text-[#245bdb]/18'
+                  }`}
+                >
+                  <circle cx="160" cy="160" r="46" stroke="currentColor" strokeWidth="1" />
+                  <circle
+                    cx="160"
+                    cy="160"
+                    r="88"
+                    stroke="currentColor"
+                    strokeWidth="0.9"
+                    strokeDasharray="6 8"
+                  />
+                  <circle cx="160" cy="160" r="126" stroke="currentColor" strokeWidth="0.75" />
+                  <path
+                    d="M160 12v32M160 276v32M12 160h32M276 160h32"
+                    stroke="currentColor"
+                    strokeWidth="1"
+                  />
+                </svg>
+
                 <img
                   src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
                   alt={ABOUT_SNAPSHOT.portraitCaption}
@@ -340,6 +363,19 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                     ))}
                   </div>
                 </div>
+
+                <div className="mt-5 flex justify-center">
+                  <Link
+                    to="/about"
+                    className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-5 py-2 font-sans text-xs font-medium transition-colors ${
+                      isDark
+                        ? 'border-white/15 bg-white/[0.04] text-[#93C5FD] hover:border-[#3B82F6] hover:text-white'
+                        : 'border-zinc-300/80 bg-white/70 text-[#245bdb] hover:border-[#245bdb] hover:bg-white'
+                    }`}
+                  >
+                    <span>Full Profile &amp; Journey →</span>
+                  </Link>
+                </div>
               </div>
             </div>
 
@@ -374,40 +410,6 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                     <p className={`font-sans text-xs font-normal ${accentText}`}>{item.note}</p>
                   </div>
                 ))}
-              </div>
-
-              <div className="flex flex-wrap gap-2.5 pt-1">
-                <button
-                  type="button"
-                  onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
-                  className={`inline-flex min-h-10 items-center gap-1.5 rounded-full px-4 py-2 font-sans text-xs font-semibold text-white transition-colors ${
-                    isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#0B0D12] hover:bg-[#245bdb]'
-                  }`}
-                >
-                  <span>Our Project</span>
-                  <IconArrowUpRight className="h-3.5 w-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                  className={`inline-flex min-h-10 items-center rounded-full px-4 py-2 font-sans text-xs font-medium transition-colors ${
-                    isDark
-                      ? 'bg-white/[0.06] text-white hover:bg-white/[0.12]'
-                      : 'bg-white/80 text-[#0B0D12] hover:bg-white'
-                  }`}
-                >
-                  Contact
-                </button>
-                <Link
-                  to="/about"
-                  className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-4 py-2 font-sans text-xs font-medium transition-colors ${
-                    isDark
-                      ? 'border-white/15 bg-transparent text-[#93C5FD] hover:border-[#3B82F6] hover:text-white'
-                      : 'border-zinc-300/80 bg-white/60 text-[#245bdb] hover:border-[#245bdb]'
-                  }`}
-                >
-                  <span>Full Profile &amp; Journey →</span>
-                </Link>
               </div>
             </div>
           </div>
