@@ -199,13 +199,11 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                   isDark ? 'text-zinc-400' : 'text-zinc-500'
                 }`}
               >
-                {isDark ? 'Darkroom Craft · Precision Code' : 'Swiss Clarity · Precision Code'}
+                Visual Design · UI/UX · Web Dev
               </p>
               <p className={`font-display text-xl tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                <span className="font-extrabold">4+</span>{' '}
-                <span className="font-light">Years · </span>
-                <span className="font-extrabold">24+</span>{' '}
-                <span className="font-light">Projects</span>
+                <span className="font-extrabold">2020 — 2026</span>
+                <span className="font-light"> · Cross-Functional</span>
               </p>
             </div>
           </div>
@@ -338,9 +336,9 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
 
             {/* Right Info Flanking Cutout */}
             <div className="order-3 space-y-6 lg:col-span-4">
-              <div className="flex items-center justify-between font-sans text-[11px] font-medium tracking-[0.2em] uppercase">
-                <span className={accentText}>Telemetry</span>
-                <span className="text-zinc-500">Bogor · GMT+7</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] font-medium tracking-[0.2em] uppercase">
+                <span className={accentText}>Core Strengths</span>
+                <span className="text-zinc-500">Open for Full-Time &amp; Contract</span>
               </div>
 
               <div className="space-y-4">

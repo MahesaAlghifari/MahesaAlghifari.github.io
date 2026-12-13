@@ -93,8 +93,8 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                       className={`group w-full text-left ${isRightSide ? '' : 'md:text-right'}`}
                     >
                       <div
-                        className={`flex items-center gap-3 font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
-                          isRightSide ? '' : 'md:justify-end'
+                        className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                          isRightSide ? '' : 'md:text-right'
                         }`}
                       >
                         <span
@@ -108,8 +108,6 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                         >
                           {row.period}
                         </span>
-                        <span className="text-zinc-400">·</span>
-                        <span className="text-zinc-500">{row.discipline}</span>
                       </div>
 
                       <h3

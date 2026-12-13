@@ -58,10 +58,10 @@ export const ABOUT_SNAPSHOT: AboutSnapshot = {
   portraitUrl: '/media/team/mahesa-alghifari-cutout.png',
   portraitCaption: 'Mahesa Alghifari — Bogor, ID',
   highlights: [
-    { value: '4+ Yrs', label: 'Practice', note: 'Product & Visual Craft' },
-    { value: '24+', label: 'Launches', note: 'Shipped End-to-End' },
-    { value: '6.59°S', label: 'Bogor, ID', note: 'GMT+7 · Remote Ready' },
-    { value: '35mm', label: 'Prime', note: 'Natural Light Framing' },
+    { value: '+1,600%', label: 'Audience Growth', note: '9K → 160K IG at Kemnaker RI' },
+    { value: 'End-to-End', label: 'Delivery', note: 'Concept, UI/UX, API & Testing' },
+    { value: '5 Roles', label: 'Track Record', note: 'Ministry, EdTech, Agency & Teaching' },
+    { value: 'Jabodetabek', label: 'Availability', note: 'On-Site, Hybrid & Remote Ready' },
   ],
 }
 
@@ -78,26 +78,15 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     outcome: '9K → 160K Instagram Followers (+1,600%) & Alumni LMS Design + Web',
   },
   {
-    period: 'Aug 2025 – May 2026',
-    durationLabel: '10 Months',
-    spanPercent: 90,
+    period: 'Aug 2025 – Aug 2026',
+    durationLabel: '1 Year',
+    spanPercent: 95,
     role: 'Frontend Developer',
     place: 'Eduprima & IBI Kesatuan Bogor · Bogor',
     discipline: 'Web Development',
     summary:
       'Built frontend interfaces for a web-based early childhood school information system in a collaborative team—developing interactive administrative dashboards, user data management views, academic activity tracking, and learning analytics.',
     outcome: 'Interactive Admin Dashboards & Learning Analytics Frontend',
-  },
-  {
-    period: 'Feb 2025 – May 2025',
-    durationLabel: '4 Months',
-    spanPercent: 75,
-    role: 'Graphic Designer',
-    place: 'Bestari Property · Bogor',
-    discipline: 'Design',
-    summary:
-      'Planned monthly content calendars and designed digital and print-ready promotional visuals for housing listings, driving stronger brand awareness on Instagram.',
-    outcome: '+163.5% Instagram Impressions (9.7K) & +190% Content Engagement',
   },
   {
     period: 'Aug 2024 – Aug 2025',
@@ -120,6 +109,17 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     summary:
       'Designed the interface and user flow of a web-based Augmentative and Alternative Communication (AAC) therapy application supporting children with ASD and ADHD through image- and text-to-speech interaction.',
     outcome: 'Accessible AAC Therapy Web App UI/UX (Image & Text-to-Speech)',
+  },
+  {
+    period: 'Feb 2020 – Mar 2021',
+    durationLabel: '1 Year 2 Months',
+    spanPercent: 80,
+    role: 'Graphic & Social Media Designer',
+    place: 'Second Green Studio Agency · Bogor',
+    discipline: 'Design',
+    summary:
+      'Formulated monthly content calendars, designed visual assets, and wrote brand-aligned copywriting—systematically scheduling and publishing content to maintain brand consistency and improve client digital communications.',
+    outcome: 'Brand Consistency, Content Calendars & Client Digital Growth',
   },
 ]
 

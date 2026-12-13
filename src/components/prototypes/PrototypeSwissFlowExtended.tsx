@@ -153,13 +153,11 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
 
             <div className="space-y-2.5 lg:col-span-4 lg:text-right">
               <p className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
-                Swiss Clarity · Precision Code
+                Visual Design · UI/UX · Web Dev
               </p>
               <p className="font-display text-xl tracking-tight text-[#0B0D12]">
-                <span className="font-extrabold">4+</span>{' '}
-                <span className="font-light">Years · </span>
-                <span className="font-extrabold">24+</span>{' '}
-                <span className="font-light">Projects</span>
+                <span className="font-extrabold">2020 — 2026</span>
+                <span className="font-light"> · Cross-Functional</span>
               </p>
             </div>
           </div>
@@ -264,7 +262,7 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
                       : 'text-zinc-400 hover:text-zinc-700'
                   }`}
                 >
-                  01 · Profile
+                  Core Strengths
                 </button>
                 <button
                   type="button"
@@ -277,7 +275,7 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
                       : 'text-zinc-400 hover:text-zinc-700'
                   }`}
                 >
-                  02 · Telemetry
+                  Open for Full-Time &amp; Contract
                 </button>
               </div>
 
