@@ -60,7 +60,7 @@ export const ABOUT_SNAPSHOT: AboutSnapshot = {
   highlights: [
     { value: '4+ Yrs', label: 'Total Experience', note: '2020–2026 Cross-Functional' },
     { value: '15+', label: 'Total Project', note: 'Web Apps, UI/UX & Brand Systems' },
-    { value: '5 Roles', label: 'Track Record', note: 'Ministry, EdTech, Agency, Property & Teaching' },
+    { value: '6 Roles', label: 'Track Record', note: 'Ministry, EdTech, Agency, Property & Teaching' },
     { value: 'Jabodetabek', label: 'Availability', note: 'On-Site, Hybrid & Remote Ready' },
   ],
 }
@@ -120,6 +120,17 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     summary:
       'Formulated monthly content calendars, designed visual assets, and wrote brand-aligned copywriting, systematically scheduling and publishing content to maintain brand consistency and improve client digital communications.',
     outcome: 'Brand Consistency, Content Calendars & Client Digital Growth',
+  },
+  {
+    period: 'Oct 2018 – Dec 2018',
+    durationLabel: '3 Months',
+    spanPercent: 60,
+    role: 'Graphic Designer',
+    place: 'Bureau of Communication and Public Services (BKLM), Ministry of Education and Culture RI · Central Jakarta',
+    discipline: 'Design',
+    summary:
+      'Collaborated on visual content creation projects for the Bureau of Communication and Public Services (BKLM) at the Ministry of Education and Culture RI, supporting public communication initiatives and bureau publications.',
+    outcome: 'Public Communication Visual Assets & Bureau Content Support',
   },
 ]
 

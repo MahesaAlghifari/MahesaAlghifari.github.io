@@ -267,7 +267,7 @@ export default function AboutPortfolioPage() {
               </h2>
             </div>
             <span className={`hidden font-sans text-[11px] font-medium tracking-[0.2em] uppercase sm:inline-block ${mutedText}`}>
-              2020 – 2026 Chronology
+              2018 – 2026 Chronology
             </span>
           </div>
 

@@ -56,7 +56,7 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
           />
 
           <div className="space-y-8 md:space-y-12">
-            {EXPERIENCE_ROWS.map((row, idx) => {
+            {EXPERIENCE_ROWS.slice(0, 5).map((row, idx) => {
               const isOpen = expandedIndex === idx
               const isRightSide = idx % 2 === 1
               const nodeNumber = String(idx + 1).padStart(2, '0')
