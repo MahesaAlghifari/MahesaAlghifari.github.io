@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react'
 import type { ProjectStackKey } from '@/types'
+import { resolveMediaUrl } from '@/utils/mediaUrl'
 
 export type StackGroup = 'language' | 'framework' | 'backend' | 'design' | 'ads' | 'analytics'
 
@@ -694,6 +695,37 @@ function renderStackIcon(key: ProjectStackKey, accent: string, className: string
   }
 }
 
+const OFFICIAL_LOGO_KEYS = new Set<ProjectStackKey>([
+  'illustrator',
+  'photoshop',
+  'figma',
+  'whimsical',
+  'canva',
+  'notion',
+  'react',
+  'laravel',
+  'tailwindcss',
+  'bootstrap',
+  'vite',
+  'nextjs',
+  'supabase',
+  'git',
+  'github',
+  'vscode',
+  'antigravity',
+  'html5',
+  'javascript',
+  'typescript',
+  'nodejs',
+  'phpmyadmin',
+  'postgresql',
+  'lightroom',
+  'capcut',
+  'sony',
+  'canon',
+  'nikon',
+])
+
 export function StackLogoIcon({
   stackKey,
   className = 'h-7 w-7 shrink-0',
@@ -703,6 +735,17 @@ export function StackLogoIcon({
 }) {
   const item = getStackItem(stackKey)
   if (!item) return null
+  if (OFFICIAL_LOGO_KEYS.has(item.key)) {
+    return (
+      <img
+        src={resolveMediaUrl(`/logos/${item.key}.svg`)}
+        alt={item.label}
+        loading="lazy"
+        decoding="async"
+        className={`${className} object-contain`}
+      />
+    )
+  }
   return renderStackIcon(item.key, item.accent, className)
 }
 
@@ -722,7 +765,7 @@ export function StackLogoBadge({
     return (
       <div className={`group inline-flex flex-col items-center gap-2.5 border-0 text-center ${className}`}>
         <div className="flex h-16 w-16 items-center justify-center rounded-none bg-ice transition-transform duration-200 group-hover:-translate-y-0.5 sm:h-20 sm:w-20">
-          {renderStackIcon(item.key, item.accent, 'h-9 w-9 shrink-0 sm:h-11 sm:w-11')}
+          <StackLogoIcon stackKey={item.key} className="h-9 w-9 shrink-0 sm:h-11 sm:w-11" />
         </div>
         <span className="font-display text-sm font-medium text-navy">{item.label}</span>
       </div>
@@ -733,7 +776,7 @@ export function StackLogoBadge({
     return (
       <div className={`flex items-center gap-3.5 border border-line bg-white p-4 ${className}`}>
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-ice">
-          {renderStackIcon(item.key, item.accent, 'h-6 w-6 shrink-0')}
+          <StackLogoIcon stackKey={item.key} className="h-6 w-6 shrink-0" />
         </div>
         <div className="min-w-0">
           <p className="truncate font-display text-sm font-bold text-navy">{item.label}</p>
@@ -747,7 +790,7 @@ export function StackLogoBadge({
     <span
       className={`inline-flex items-center gap-1.5 rounded-none border border-line bg-white px-3 py-1 text-xs font-medium text-navy ${className}`}
     >
-      {renderStackIcon(item.key, item.accent, 'h-4 w-4 shrink-0')}
+      <StackLogoIcon stackKey={item.key} className="h-4 w-4 shrink-0" />
       <span>{item.label}</span>
     </span>
   )
