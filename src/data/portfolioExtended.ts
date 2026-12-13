@@ -60,7 +60,7 @@ export const ABOUT_SNAPSHOT: AboutSnapshot = {
   highlights: [
     { value: '4+ Yrs', label: 'Total Experience', note: '2020–2026 Cross-Functional' },
     { value: '15+', label: 'Total Project', note: 'Web Apps, AI Workflows & UI/UX' },
-    { value: '6 Roles', label: 'Track Record', note: 'Ministry, EdTech, Agency, Property & Teaching' },
+    { value: '5 Roles', label: 'Track Record', note: 'Ministry, EdTech, Agency, Property & Teaching' },
     { value: 'Jabodetabek', label: 'Availability', note: 'On-Site, Hybrid & Remote Ready' },
   ],
 }
@@ -76,17 +76,6 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     summary:
       'Designed social branding and ministry-level digital and print campaign assets—growing Instagram from 9,000 to 160,000 followers (+1,600%)—and contributed to UI/UX design and web development for a nationwide apprenticeship alumni Learning Management System (LMS).',
     outcome: '9K → 160K Instagram Followers (+1,600%) & Alumni LMS Design + Web',
-  },
-  {
-    period: 'Aug 2025 – Aug 2026',
-    durationLabel: '1 Year',
-    spanPercent: 95,
-    role: 'UI/UX Designer & Frontend Developer',
-    place: 'Eduprima & IBI Kesatuan Bogor · Bogor',
-    discipline: 'Web Development',
-    summary:
-      'Designed UI/UX flows and built frontend interfaces for a web-based early childhood school information system in a collaborative team—developing interactive administrative dashboards, user data management views, academic activity tracking, and learning analytics.',
-    outcome: 'UI/UX Design, Admin Dashboards & Learning Analytics Frontend',
   },
   {
     period: 'Feb 2025 – May 2025',
@@ -346,6 +335,12 @@ export const PROJECT_EXPERIENCE_LIST: ProjectExperienceItem[] = [
       'System Planning & Design: Analyzed business requirements, defined workflows, designed UI/UX, and authored technical documentation for both platforms.',
       'Development, Integration & Testing: Built the back-office and customer-facing web platforms, wrote user manuals, integrated APIs between systems, and executed manual testing & debugging.',
     ],
+  },
+  {
+    name: 'Eduprima & IBI Kesatuan Bogor',
+    mode: 'Bogor · UI/UX Designer & Frontend Developer',
+    summary:
+      'Designed UI/UX flows and built frontend interfaces for a web-based early childhood school information system in a collaborative team—developing interactive administrative dashboards, user data management views, academic activity tracking, and learning analytics.',
   },
   {
     name: 'SLB Bogor & IBI Kesatuan Bogor',
