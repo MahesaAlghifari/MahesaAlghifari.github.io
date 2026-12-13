@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import {
   ABOUT_SNAPSHOT,
-  CAMERA_GEAR_ITEMS,
   DISCIPLINE_PILLARS,
   EXPERIENCE_ROWS,
   getVisibleWorkProjects,
@@ -15,7 +14,6 @@ import { resolveMediaUrl } from '@/utils/mediaUrl'
 import { getStackItem, StackLogoIcon } from '@/components/work/StackLogoRegistry'
 import {
   DisciplineIcon,
-  GearKindIcon,
   IconArrowUpRight,
   IconCamera,
   IconCode,
@@ -41,6 +39,12 @@ function getBogorTime(): string {
   }
 }
 
+const STAGGERED_SPREAD_SPANS = [
+  'md:col-span-8 md:col-start-1',
+  'md:col-span-7 md:col-start-6',
+  'md:col-span-8 md:col-start-2',
+] as const
+
 export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwissFlowExtendedProps) {
   const [workFilter, setWorkFilter] = useState<'All' | ProjectDiscipline>('All')
   const [wibTime, setWibTime] = useState(getBogorTime)
@@ -59,6 +63,8 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
     [projects, workFilter],
   )
 
+  const activeExp = EXPERIENCE_ROWS[activeExpIdx] ?? EXPERIENCE_ROWS[0]
+
   function handleDisciplineJump(discipline: ProjectDiscipline) {
     setWorkFilter(discipline)
     document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
@@ -66,7 +72,7 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
 
   return (
     <div className="bg-white text-[#0B0D12]">
-      {/* 1. Hero Section (Preserved Flow v2 Full-Screen Typographic Poster, 0 Images) */}
+      {/* 1. Hero Section (Flow v2 Full-Screen Typographic Poster, 0 Images) */}
       <section className="relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-between overflow-hidden border-b border-zinc-200/80 bg-gradient-to-b from-[#EEF4FA] via-[#F7FAFD] to-white py-8 sm:py-10">
         <div
           aria-hidden="true"
@@ -169,11 +175,10 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 2. About (#about — Anti-Mainstream Editorial Offset + Live Tone Switcher) */}
+      {/* 2. About (#about — Asymmetric Editorial Dossier + Live Tone Switcher) */}
       <section id="about" className="scroll-mt-24 overflow-hidden border-b border-zinc-200 bg-white py-16 sm:py-24">
         <div className="shell">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            {/* Offset Architectural Portrait Column */}
             <div className="flex items-stretch gap-4 lg:col-span-5">
               <div className="hidden shrink-0 flex-col justify-between border-r border-zinc-200 pr-3 font-mono text-[10px] tracking-[0.25em] text-zinc-400 uppercase sm:flex">
                 <span className="[writing-mode:vertical-rl] rotate-180">6.5971° S / 106.8060° E</span>
@@ -189,13 +194,11 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
                       portraitMono ? 'grayscale contrast-125' : ''
                     }`}
                   />
-                  {/* Floating Year Stamp */}
                   <span className="pointer-events-none absolute top-4 left-4 bg-[#0B0D12] px-3 py-1 font-mono text-[10px] font-semibold tracking-widest text-white">
                     &apos;22 — &apos;26
                   </span>
                 </div>
 
-                {/* Live Tone Switcher Strip */}
                 <div className="mt-3 flex items-center justify-between border-b border-zinc-200 pb-2">
                   <span className="font-mono text-[11px] text-zinc-500">
                     {ABOUT_SNAPSHOT.portraitCaption}
@@ -211,7 +214,6 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
               </div>
             </div>
 
-            {/* Asymmetric Editorial Narrative + Switchable Spec Ledger */}
             <div className="space-y-8 lg:col-span-7 lg:pt-6">
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-4">
                 <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#245bdb] uppercase">
@@ -303,7 +305,7 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 3. Discipline (#disciplines — Anti-Mainstream Kinetic Typographic Bands, ZERO Logos) */}
+      {/* 3. Discipline (#disciplines — Kinetic Typographic Bands, ZERO Logos) */}
       <section id="disciplines" className="scroll-mt-24 border-b border-zinc-200 bg-[#F7FAFD] py-16 sm:py-24">
         <div className="shell">
           <div className="mb-10 flex items-end justify-between">
@@ -388,14 +390,14 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 4. Tools & Stack (#stack — 0 Images) */}
+      {/* 4. Tools & Stack (#stack — Design & Engineering Stack Only, Zero Camera Gear) */}
       <section id="stack" className="scroll-mt-24 border-b border-zinc-200 bg-white py-14 sm:py-20">
         <div className="shell space-y-10">
           <div className="flex items-end justify-between gap-4">
             <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#0B0D12] sm:text-3xl">
               Tools &amp; Stack
             </h2>
-            <span className="font-mono text-xs text-zinc-400">STACK · OPTICS</span>
+            <span className="font-mono text-xs text-[#245bdb]">DESIGN · CODE STACK</span>
           </div>
 
           <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-7">
@@ -412,35 +414,18 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
               )
             })}
           </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {CAMERA_GEAR_ITEMS.map((gear) => (
-              <div
-                key={gear.id}
-                className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-3.5"
-              >
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF4FA] text-[#245bdb]">
-                  <GearKindIcon kind={gear.kind} className="h-5 w-5" />
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-[#0B0D12]">{gear.name}</p>
-                  <p className="truncate font-mono text-[10px] text-zinc-500">{gear.spec}</p>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* 5. Our Project (#work) */}
-      <section id="work" className="scroll-mt-24 border-b border-zinc-200 bg-[#F7FAFD] py-16 sm:py-22">
+      {/* 5. Our Project (#work — Staggered Asymmetric Overlap Spreads, Anti-Mainstream) */}
+      <section id="work" className="scroll-mt-24 border-b border-zinc-200 bg-[#F7FAFD] py-16 sm:py-24">
         <div className="shell">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="mb-14 flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-6">
             <div>
               <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#245bdb] uppercase">
-                05 / CURATED ARCHIVE
+                05 / EDITORIAL ARCHIVE
               </span>
-              <h2 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[#0B0D12]">
+              <h2 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[#0B0D12] sm:text-4xl">
                 Our Project
               </h2>
             </div>
@@ -469,63 +454,78 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-y-16 md:grid-cols-12 md:gap-y-20">
             {filteredProjects.map((project, idx) => {
               const discipline = resolveProjectDiscipline(project)
+              const spreadSpan = STAGGERED_SPREAD_SPANS[idx % STAGGERED_SPREAD_SPANS.length]
+              const indexLabel = String(idx + 1).padStart(2, '0')
+
               return (
-                <Link
-                  key={project.slug}
-                  to={`/work/${project.slug}`}
-                  className="group overflow-hidden rounded-3xl border border-zinc-200/90 bg-white p-3 transition-all hover:border-[#245bdb]/50 hover:shadow-md"
-                >
-                  <div className="relative overflow-hidden rounded-2xl bg-zinc-100">
-                    <img
-                      src={resolveMediaUrl(project.coverImageUrl || '/work/dexs-digital/cover-overview.webp')}
-                      alt={project.name}
-                      loading="lazy"
-                      className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/92 px-3 py-1 text-[11px] font-semibold text-[#0B0D12] backdrop-blur-sm">
-                      <DisciplineIcon discipline={discipline} className="h-3.5 w-3.5 text-[#245bdb]" />
-                      <span>{discipline}</span>
-                    </div>
-                    <span className="absolute top-3 right-3 rounded-full bg-[#0B0D12]/80 px-2.5 py-1 font-mono text-[10px] font-semibold text-white">
-                      {String(idx + 1).padStart(2, '0')} · {project.year || '2026'}
-                    </span>
-                  </div>
-
-                  <div className="mt-4 flex items-center justify-between gap-2 px-1">
-                    <h3 className="truncate font-display text-lg font-bold text-[#0B0D12] group-hover:text-[#245bdb]">
-                      {project.name}
-                    </h3>
-                    <IconArrowUpRight className="h-4 w-4 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#245bdb]" />
-                  </div>
-
-                  <div className="mt-3 flex items-center gap-2 px-1 pb-1">
-                    {project.stackKeys.slice(0, 5).map((key) => (
-                      <span
-                        key={key}
-                        title={getStackItem(key)?.label ?? key}
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-zinc-200 bg-[#F7FAFD]"
-                      >
-                        <StackLogoIcon stackKey={key} className="h-4 w-4" />
+                <article key={project.slug} className={`group relative ${spreadSpan}`}>
+                  <Link to={`/work/${project.slug}`} className="block">
+                    {/* Oversized Index Overlapping Outer Top-Left */}
+                    <div className="mb-2 flex items-baseline justify-between">
+                      <span className="font-display text-5xl font-extrabold tracking-tighter text-[#0B0D12]/18 transition-colors group-hover:text-[#245bdb] sm:text-6xl">
+                        {indexLabel}
                       </span>
-                    ))}
-                  </div>
-                </Link>
+                      <span className="font-mono text-[11px] font-semibold tracking-widest text-zinc-500 uppercase">
+                        {discipline} · {project.year || '2026'}
+                      </span>
+                    </div>
+
+                    {/* Sharp Frameless Image Spread */}
+                    <div className="overflow-hidden rounded-none bg-zinc-200">
+                      <img
+                        src={resolveMediaUrl(project.coverImageUrl || '/work/dexs-digital/cover-overview.webp')}
+                        alt={project.name}
+                        loading="lazy"
+                        className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      />
+                    </div>
+
+                    {/* Floating Overlapping Info Panel */}
+                    <div className="relative z-10 -mt-10 mr-4 ml-4 border-l-4 border-[#245bdb] bg-white/95 p-5 shadow-[0_18px_40px_rgba(11,13,18,0.08)] backdrop-blur-md transition-transform duration-300 group-hover:translate-x-2 sm:ml-8 md:-mt-14 md:p-6">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono text-[11px] font-semibold text-[#245bdb] uppercase">
+                          {project.scopeLabel}
+                        </span>
+                        <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#0B0D12]">
+                          <span>Case Study</span>
+                          <span>→</span>
+                        </span>
+                      </div>
+
+                      <h3 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#0B0D12] group-hover:text-[#245bdb]">
+                        {project.name}
+                      </h3>
+
+                      <div className="mt-4 flex items-center gap-2.5">
+                        {project.stackKeys.slice(0, 5).map((key) => (
+                          <span
+                            key={key}
+                            title={getStackItem(key)?.label ?? key}
+                            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-zinc-200 bg-[#F7FAFD]"
+                          >
+                            <StackLogoIcon stackKey={key} className="h-4 w-4" />
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </Link>
+                </article>
               )
             })}
           </div>
         </div>
       </section>
 
-      {/* 6. Experience (#experience — Interactive Proportional Span Ledger, ZERO Logos) */}
+      {/* 6. Experience (#experience — Horizontal Architectural Chronology + Active Stage, ZERO Logos) */}
       <section id="experience" className="scroll-mt-24 border-b border-zinc-200 bg-white py-16 sm:py-24">
         <div className="shell">
-          <div className="mb-10 flex items-end justify-between">
+          <div className="mb-12 flex items-end justify-between">
             <div>
               <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#245bdb] uppercase">
-                06 / CHRONOLOGY LEDGER
+                06 / HORIZON CHRONOLOGY
               </span>
               <h2 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[#0B0D12]">
                 Experience
@@ -534,56 +534,84 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
             <span className="font-mono text-xs text-zinc-500">2022 — NOW</span>
           </div>
 
-          <div className="divide-y divide-zinc-200 border-y border-zinc-200">
-            {EXPERIENCE_ROWS.map((row, idx) => {
-              const isSelected = activeExpIdx === idx
-              return (
-                <button
-                  key={row.period + row.role}
-                  type="button"
-                  onMouseEnter={() => setActiveExpIdx(idx)}
-                  onClick={() => setActiveExpIdx(idx)}
-                  className="block w-full py-6 text-left transition-colors hover:bg-[#F7FAFD]/60"
-                >
-                  <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-12">
-                    <div className="flex items-baseline gap-3 md:col-span-3">
-                      <span className={`font-mono text-xs font-bold ${isSelected ? 'text-[#245bdb]' : 'text-zinc-400'}`}>
-                        {row.period}
-                      </span>
-                    </div>
+          {/* Top Interactive Horizon Rail */}
+          <div className="relative pb-10">
+            <div aria-hidden="true" className="hidden h-px w-full bg-zinc-200 md:block">
+              <div
+                className="h-0.5 bg-[#245bdb] transition-all duration-500"
+                style={{ width: `${((activeExpIdx + 1) / EXPERIENCE_ROWS.length) * 100}%` }}
+              />
+            </div>
 
-                    <div className="md:col-span-5">
-                      <p className="font-display text-xl font-bold tracking-tight text-[#0B0D12]">
-                        {row.role}
-                      </p>
-                      <p className="font-mono text-xs text-zinc-500">{row.place}</p>
-                    </div>
-
-                    <div className="space-y-2 md:col-span-4">
-                      <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500 uppercase">
-                        <span>{row.discipline}</span>
-                        <span className={isSelected ? 'font-bold text-[#245bdb]' : ''}>{row.durationLabel}</span>
-                      </div>
-                      <div className="h-0.5 w-full bg-zinc-200">
-                        <div
-                          className={`h-full transition-all duration-500 ${
-                            isSelected ? 'bg-[#245bdb]' : 'bg-zinc-400'
-                          }`}
-                          style={{ width: `${row.spanPercent}%` }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {isSelected && (
-                    <p className="mt-4 font-mono text-xs text-[#245bdb] md:pl-[25%]">
-                      ↳ {row.outcome}
-                    </p>
-                  )}
-                </button>
-              )
-            })}
+            <div className="grid grid-cols-1 gap-4 pt-4 md:grid-cols-4 md:gap-6 md:pt-0">
+              {EXPERIENCE_ROWS.map((row, idx) => {
+                const isActive = activeExpIdx === idx
+                return (
+                  <button
+                    key={row.period + row.role}
+                    type="button"
+                    onMouseEnter={() => setActiveExpIdx(idx)}
+                    onClick={() => setActiveExpIdx(idx)}
+                    className="group relative flex flex-col items-start text-left md:pt-6"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`mb-3 inline-block h-3 w-3 rounded-full border-2 transition-colors md:absolute md:-top-[6px] md:left-0 ${
+                        isActive
+                          ? 'border-[#245bdb] bg-[#245bdb]'
+                          : 'border-zinc-300 bg-white group-hover:border-[#245bdb]'
+                      }`}
+                    />
+                    <span
+                      className={`font-mono text-xs font-bold transition-colors ${
+                        isActive ? 'text-[#245bdb]' : 'text-zinc-500'
+                      }`}
+                    >
+                      {row.period}
+                    </span>
+                    <span className="mt-1 font-mono text-[11px] tracking-wider text-zinc-400 uppercase">
+                      {row.discipline}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
           </div>
+
+          {/* Bottom Open-Canvas Active Era Stage */}
+          {activeExp && (
+            <div className="grid grid-cols-1 items-center gap-8 border-t border-zinc-200 pt-10 lg:grid-cols-12">
+              <div className="flex items-start gap-6 lg:col-span-6">
+                <span className="font-display text-5xl font-extrabold tracking-tighter text-[#245bdb]/25 sm:text-6xl">
+                  {String(activeExpIdx + 1).padStart(2, '0')}
+                </span>
+                <div className="space-y-1.5">
+                  <h3 className="font-display text-2xl font-extrabold tracking-tight text-[#0B0D12] sm:text-3xl">
+                    {activeExp.role}
+                  </h3>
+                  <p className="font-mono text-xs font-semibold text-zinc-500">
+                    {activeExp.place} · {activeExp.durationLabel}
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-4 border-l-2 border-[#245bdb] pl-5 lg:col-span-6">
+                <p className="text-base font-medium text-zinc-700 sm:text-lg">{activeExp.outcome}</p>
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500 uppercase">
+                    <span>TIMELINE SPAN</span>
+                    <span className="font-bold text-[#245bdb]">{activeExp.spanPercent}%</span>
+                  </div>
+                  <div className="h-1 w-full bg-zinc-200">
+                    <div
+                      className="h-full bg-[#245bdb] transition-all duration-500"
+                      style={{ width: `${activeExp.spanPercent}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 

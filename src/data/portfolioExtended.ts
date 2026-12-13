@@ -11,13 +11,6 @@ export interface DisciplineVisualPillar {
   deliverables: string[]
 }
 
-export interface CameraGearItem {
-  id: string
-  name: string
-  spec: string
-  kind: 'camera' | 'lens' | 'aperture' | 'monitor'
-}
-
 export interface AboutHighlight {
   value: string
   label: string
@@ -175,15 +168,6 @@ export const STACK_VISUAL_KEYS: ProjectStackKey[] = [
   'postgresql',
   'git',
   'vercel',
-]
-
-export const CAMERA_GEAR_ITEMS: CameraGearItem[] = [
-  { id: 'gear-01', name: 'Sony A7 IV', spec: '33MP Full Frame', kind: 'camera' },
-  { id: 'gear-02', name: '35mm f/1.4 GM', spec: 'Story & Space', kind: 'lens' },
-  { id: 'gear-03', name: '85mm f/1.8', spec: 'Portrait Prime', kind: 'aperture' },
-  { id: 'gear-04', name: '50mm f/1.4', spec: 'Natural Light', kind: 'lens' },
-  { id: 'gear-05', name: 'Lightroom', spec: 'Color Grade', kind: 'monitor' },
-  { id: 'gear-06', name: 'Capture One', spec: 'Tethered RAW', kind: 'monitor' },
 ]
 
 const CURATED_ORDER: ProjectDiscipline[] = ['Design', 'Web Development', 'Photography']

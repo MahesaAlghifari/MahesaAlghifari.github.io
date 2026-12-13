@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import {
   ABOUT_SNAPSHOT,
-  CAMERA_GEAR_ITEMS,
   DISCIPLINE_PILLARS,
   EXPERIENCE_ROWS,
   HIGHLIGHT_STATEMENTS,
@@ -14,7 +13,6 @@ import { resolveMediaUrl } from '@/utils/mediaUrl'
 import { getStackItem, StackLogoIcon } from '@/components/work/StackLogoRegistry'
 import {
   DisciplineIcon,
-  GearKindIcon,
   IconArrowUpRight,
   IconCamera,
   IconCode,
@@ -60,14 +58,15 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
     return projects.filter((p) => resolveProjectDiscipline(p) === workFilter)
   }, [projects, workFilter])
 
-  const spotlightProject = useMemo(() => {
+  const spotlightIndex = useMemo(() => {
     if (activeSlug) {
-      const match = filteredProjects.find((p) => p.slug === activeSlug)
-      if (match) return match
+      const idx = filteredProjects.findIndex((p) => p.slug === activeSlug)
+      if (idx >= 0) return idx
     }
-    return filteredProjects[0] ?? projects[0]
-  }, [activeSlug, filteredProjects, projects])
+    return 0
+  }, [activeSlug, filteredProjects])
 
+  const spotlightProject = filteredProjects[spotlightIndex] ?? projects[0]
   const activeDial = DISCIPLINE_PILLARS[activeDialIdx] ?? DISCIPLINE_PILLARS[0]
 
   function handleDisciplineFilterJump(discipline: ProjectDiscipline) {
@@ -103,7 +102,6 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
           <path d="M60 300H540M300 60V540" stroke="currentColor" strokeWidth="0.5" opacity="0.55" />
         </svg>
 
-        {/* Giant Watermark */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 overflow-hidden text-center select-none"
@@ -113,7 +111,6 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
           </p>
         </div>
 
-        {/* Top Bar */}
         <div className="shell relative z-10 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#101218]/90 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
@@ -135,7 +132,6 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
           </span>
         </div>
 
-        {/* Center Monumental Typography */}
         <div className="shell relative z-10 my-auto py-8">
           <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-8">
@@ -179,7 +175,6 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
           </div>
         </div>
 
-        {/* Bottom Scroll & Clock Row */}
         <div className="shell relative z-10 flex items-center justify-between text-[11px] font-semibold tracking-[0.18em] text-zinc-500 uppercase">
           <span className="font-mono text-zinc-300">BOGOR · {wibTime} WIB</span>
           <button
@@ -192,11 +187,10 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         </div>
       </section>
 
-      {/* 2. About (#about — Anti-Mainstream Darkroom Contact-Sheet Proof + Live Exposure Switch) */}
+      {/* 2. About (#about — Darkroom Contact-Sheet Proof + Live Exposure Switch) */}
       <section id="about" className="scroll-mt-24 border-b border-white/10 bg-[#0B0D12] py-16 sm:py-24">
         <div className="shell">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            {/* Bio & Asymmetric Hairline Index Left */}
             <div className="order-2 space-y-8 lg:order-1 lg:col-span-7">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <span className="font-mono text-xs tracking-[0.2em] text-[#93C5FD] uppercase">
@@ -213,7 +207,6 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                 {ABOUT_SNAPSHOT.studioNote}
               </p>
 
-              {/* Hairline 2x2 Matrix (No detached rounded cards) */}
               <div className="grid grid-cols-2 divide-x divide-y divide-white/10 border border-white/10">
                 {ABOUT_SNAPSHOT.highlights.map((item) => (
                   <div key={item.label} className="space-y-1 p-5">
@@ -227,7 +220,6 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
               </div>
             </div>
 
-            {/* Right Interactive Proof Portrait */}
             <div className="order-1 lg:order-2 lg:col-span-5">
               <div className="mx-auto max-w-sm border border-white/15 bg-[#050608] p-4">
                 <div className="mb-3 flex items-center justify-between font-mono text-[10px] text-zinc-400">
@@ -271,7 +263,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         </div>
       </section>
 
-      {/* 3. Discipline (#disciplines — Anti-Mainstream Interactive Aperture Dial, ZERO Logos) */}
+      {/* 3. Discipline (#disciplines — Interactive Aperture Dial, ZERO Logos) */}
       <section id="disciplines" className="scroll-mt-24 border-b border-white/10 bg-[#08090C] py-16 sm:py-24">
         <div className="shell">
           <div className="mb-10 flex items-end justify-between">
@@ -282,7 +274,6 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
           </div>
 
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            {/* Left Vertical Ring Readout */}
             <div className="divide-y divide-white/10 border-y border-white/10 lg:col-span-5">
               {DISCIPLINE_PILLARS.map((pillar, idx) => {
                 const isSelected = activeDialIdx === idx
@@ -320,10 +311,11 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
               })}
             </div>
 
-            {/* Right Open-Canvas Active Focus Readout */}
             <div className="space-y-6 lg:col-span-7 lg:border-l lg:border-white/10 lg:pl-12">
               <div className="flex items-center justify-between font-mono text-xs text-[#93C5FD]">
-                <span>MODE {activeDial.code} // {activeDial.shortTag.toUpperCase()}</span>
+                <span>
+                  MODE {activeDial.code} // {activeDial.shortTag.toUpperCase()}
+                </span>
                 <span className="font-bold text-white">{activeDial.metric}</span>
               </div>
 
@@ -331,9 +323,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                 {activeDial.title}
               </h3>
 
-              <p className="max-w-xl text-base leading-relaxed text-zinc-400">
-                {activeDial.focusNote}
-              </p>
+              <p className="max-w-xl text-base leading-relaxed text-zinc-400">{activeDial.focusNote}</p>
 
               <div className="grid grid-cols-2 gap-3 border-y border-white/10 py-5 font-mono text-xs text-zinc-300">
                 {activeDial.deliverables.map((item, i) => (
@@ -357,14 +347,14 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         </div>
       </section>
 
-      {/* 4. Tools & Stack (#stack — Darkroom Icon Matrix, 0 Images) */}
+      {/* 4. Tools & Stack (#stack — Darkroom Icon Matrix, Design & Code Stack Only, Zero Camera Gear) */}
       <section id="stack" className="scroll-mt-24 border-b border-white/10 py-14 sm:py-20">
         <div className="shell space-y-10">
           <div className="flex items-center justify-between gap-4">
             <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Tools &amp; Stack
             </h2>
-            <span className="font-mono text-xs text-[#93C5FD]">STACK · OPTICS</span>
+            <span className="font-mono text-xs text-[#93C5FD]">DESIGN · CODE STACK</span>
           </div>
 
           <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-7">
@@ -383,30 +373,13 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
               )
             })}
           </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {CAMERA_GEAR_ITEMS.map((gear) => (
-              <div
-                key={gear.id}
-                className="flex flex-col items-start gap-2 rounded-2xl border border-[#3B82F6]/25 bg-[#101218] p-4"
-              >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#3B82F6]/15 text-[#93C5FD]">
-                  <GearKindIcon kind={gear.kind} className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-xs font-bold text-white">{gear.name}</p>
-                  <p className="font-mono text-[10px] text-zinc-400">{gear.spec}</p>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* 5. Our Project (#work — 1 Featured Spotlight + Index List) */}
-      <section id="work" className="scroll-mt-24 border-b border-white/10 py-14 sm:py-20">
+      {/* 5. Our Project (#work — Frameless Exposure Crop-Mark Plate + Kinetic Index) */}
+      <section id="work" className="scroll-mt-24 border-b border-white/10 py-16 sm:py-24">
         <div className="shell">
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
             <div>
               <span className="font-mono text-xs tracking-[0.18em] text-[#93C5FD] uppercase">
                 05 / SELECTED PROJECTS
@@ -441,35 +414,49 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
             </div>
           </div>
 
+          {/* Frameless Darkroom Exposure Plate with 4 Corner L Crop Marks */}
           {spotlightProject && (
             <Link
               to={`/work/${spotlightProject.slug}`}
-              className="group grid grid-cols-1 overflow-hidden rounded-3xl border border-white/12 bg-[#101218] transition-colors hover:border-[#3B82F6]/60 lg:grid-cols-12"
+              className="group relative grid grid-cols-1 items-end lg:grid-cols-12"
             >
-              <div className="overflow-hidden bg-black lg:col-span-7">
+              <div className="relative overflow-hidden bg-black lg:col-span-8">
+                {/* 4 L-Bracket Crop Marks */}
+                <span aria-hidden="true" className="pointer-events-none absolute top-3 left-3 z-20 h-5 w-5 border-t-2 border-l-2 border-[#93C5FD]" />
+                <span aria-hidden="true" className="pointer-events-none absolute top-3 right-3 z-20 h-5 w-5 border-t-2 border-r-2 border-[#93C5FD]" />
+                <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 z-20 h-5 w-5 border-b-2 border-l-2 border-[#93C5FD]" />
+                <span aria-hidden="true" className="pointer-events-none absolute right-3 bottom-3 z-20 h-5 w-5 border-r-2 border-b-2 border-[#93C5FD]" />
+
+                {/* Transparent Index Overlay + Discipline/Year Badge */}
+                <span className="pointer-events-none absolute top-6 left-7 z-20 font-display text-6xl font-extrabold tracking-tighter text-white/30 select-none sm:text-7xl">
+                  {String(spotlightIndex + 1).padStart(2, '0')}
+                </span>
+                <div className="pointer-events-none absolute top-6 right-6 z-20 inline-flex items-center gap-2 bg-[#08090C]/85 px-3 py-1 font-mono text-[11px] text-[#93C5FD] backdrop-blur-sm">
+                  <DisciplineIcon discipline={resolveProjectDiscipline(spotlightProject)} className="h-3.5 w-3.5" />
+                  <span>
+                    {resolveProjectDiscipline(spotlightProject)} · {spotlightProject.year || '2026'}
+                  </span>
+                </div>
+
                 <img
                   src={resolveMediaUrl(spotlightProject.coverImageUrl || '/work/dexs-digital/cover-overview.webp')}
                   alt={spotlightProject.name}
-                  className="aspect-[16/9] h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
               </div>
 
-              <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-5">
+              {/* Offset Overlapping Typography Panel */}
+              <div className="relative z-10 mt-4 border border-white/15 bg-[#08090C]/92 p-6 backdrop-blur-md transition-transform duration-300 group-hover:translate-x-1 lg:col-span-5 lg:mt-0 lg:mb-6 lg:-ml-16">
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between font-mono text-[11px] text-[#93C5FD]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <DisciplineIcon discipline={resolveProjectDiscipline(spotlightProject)} className="h-3.5 w-3.5" />
-                      <span>{resolveProjectDiscipline(spotlightProject)}</span>
-                    </span>
-                    <span>{spotlightProject.year || '2026'}</span>
-                  </div>
-                  <h3 className="font-display text-2xl font-bold text-white group-hover:text-[#93C5FD]">
+                  <p className="font-mono text-[11px] tracking-[0.16em] text-[#93C5FD] uppercase">
+                    EXPOSURE PLATE · {spotlightProject.scopeLabel}
+                  </p>
+                  <h3 className="font-display text-2xl font-extrabold text-white group-hover:text-[#93C5FD] sm:text-3xl">
                     {spotlightProject.name}
                   </h3>
-                  <p className="font-mono text-xs text-zinc-400">{spotlightProject.scopeLabel}</p>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-white/10 pt-4">
+                <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
                   <div className="flex items-center gap-2">
                     {spotlightProject.stackKeys.slice(0, 5).map((key) => (
                       <span
@@ -480,8 +467,8 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                       </span>
                     ))}
                   </div>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#93C5FD]">
-                    <span>Open</span>
+                  <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#93C5FD]">
+                    <span>Open Plate</span>
                     <IconArrowUpRight className="h-3.5 w-3.5" />
                   </span>
                 </div>
@@ -489,7 +476,8 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
             </Link>
           )}
 
-          <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
+          {/* Kinetic Index Rows Below Plate */}
+          <div className="mt-12 divide-y divide-white/10 border-y border-white/10">
             {filteredProjects.map((project, idx) => {
               const discipline = resolveProjectDiscipline(project)
               const isSpotlight = spotlightProject?.slug === project.slug
@@ -509,7 +497,13 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
 
                   <div className="col-span-8 flex items-center gap-3 sm:col-span-5">
                     <DisciplineIcon discipline={discipline} className="h-4 w-4 shrink-0 text-[#93C5FD]" />
-                    <span className="truncate font-display text-base font-bold text-white group-hover:text-[#93C5FD]">
+                    <span
+                      className={`truncate font-display text-base font-bold transition-transform duration-300 ${
+                        isSpotlight
+                          ? 'translate-x-2 text-[#93C5FD]'
+                          : 'text-white group-hover:translate-x-2 group-hover:text-[#93C5FD]'
+                      }`}
+                    >
                       {project.name}
                     </span>
                   </div>
@@ -539,7 +533,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         </div>
       </section>
 
-      {/* 6. Experience (#experience — Anti-Mainstream Staggered Architectural Chronology, ZERO Logos) */}
+      {/* 6. Experience (#experience — Staggered Architectural Chronology, ZERO Logos) */}
       <section id="experience" className="scroll-mt-24 border-b border-white/10 bg-[#0A0C10] py-16 sm:py-24">
         <div className="shell">
           <div className="mb-12 flex items-end justify-between">
@@ -584,11 +578,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                     </p>
                     <p className="mt-1 font-mono text-xs text-zinc-400">{row.place}</p>
 
-                    {isSelected && (
-                      <p className="mt-3 font-mono text-xs text-[#93C5FD]">
-                        {row.outcome}
-                      </p>
-                    )}
+                    {isSelected && <p className="mt-3 font-mono text-xs text-[#93C5FD]">{row.outcome}</p>}
                   </button>
                 </div>
               )
