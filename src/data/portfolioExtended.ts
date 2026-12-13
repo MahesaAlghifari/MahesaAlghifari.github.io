@@ -122,8 +122,8 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     outcome: 'Consistent Brand Promotion & Sales Campaign Support',
   },
   {
-    period: 'Feb 2020 – Mar 2021',
-    durationLabel: '1 Year 2 Months',
+    period: 'Feb 2020 – May 2021',
+    durationLabel: '1 Year 4 Months',
     spanPercent: 80,
     role: 'Graphic & Social Media Designer',
     place: 'Second Green Studio Agency · Bogor',
