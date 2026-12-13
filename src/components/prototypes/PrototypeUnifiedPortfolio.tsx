@@ -266,28 +266,6 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               </div>
             ))}
           </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <button
-              type="button"
-              onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
-              className={`inline-flex items-center gap-2 font-sans text-xs font-semibold tracking-[0.16em] uppercase transition-colors ${
-                isDark ? 'text-[#93C5FD] hover:text-white' : 'text-[#245bdb] hover:text-[#0B0D12]'
-              }`}
-            >
-              <span>View Selected Work →</span>
-            </button>
-            <Link
-              to="/service"
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-sans text-xs font-semibold transition-colors ${
-                isDark
-                  ? 'border-white/15 bg-white/[0.04] text-white hover:border-[#3B82F6] hover:text-[#93C5FD]'
-                  : 'border-zinc-300/80 bg-white/80 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
-              }`}
-            >
-              <span>Explore Services &amp; Stack →</span>
-            </Link>
-          </div>
         </div>
       </section>
 
