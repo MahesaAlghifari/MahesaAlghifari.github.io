@@ -162,7 +162,7 @@ export default function ServicePortfolioPage() {
                 <span className="font-extrabold">Capabilities</span>
               </h2>
             </div>
-            <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${mutedText}`}>
+            <span className={`hidden font-sans text-[11px] font-medium tracking-[0.2em] uppercase sm:inline-block ${mutedText}`}>
               Graphic Design · UI/UX · Web
             </span>
           </div>
@@ -232,7 +232,7 @@ export default function ServicePortfolioPage() {
                 <span className="font-extrabold">Workflow</span>
               </h2>
             </div>
-            <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${mutedText}`}>
+            <span className={`hidden font-sans text-[11px] font-medium tracking-[0.2em] uppercase sm:inline-block ${mutedText}`}>
               Concept → Testing &amp; Launch
             </span>
           </div>

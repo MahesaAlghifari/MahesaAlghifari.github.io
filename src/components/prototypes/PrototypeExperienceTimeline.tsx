@@ -38,7 +38,7 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
             </h2>
           </div>
           <span
-            className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+            className={`hidden font-sans text-[11px] font-medium tracking-[0.2em] uppercase sm:inline-block ${
               isDark ? 'text-zinc-400' : 'text-zinc-500'
             }`}
           >
@@ -55,7 +55,7 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
             }`}
           />
 
-          <div className="space-y-10">
+          <div className="space-y-8 md:space-y-12">
             {EXPERIENCE_ROWS.map((row, idx) => {
               const isOpen = expandedIndex === idx
               const isRightSide = idx % 2 === 1

@@ -73,7 +73,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
           </h2>
 
           {/* Static Non-Clickable Discipline Labels */}
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          <div className="hidden flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:flex">
             {DISCIPLINE_LABELS.map((item) => (
               <span
                 key={item.value}
@@ -96,7 +96,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex min-h-12 items-center gap-2.5 rounded-full px-7 py-3 font-sans text-sm font-semibold text-white transition-colors ${
+                className={`inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full px-7 py-3 font-sans text-sm font-semibold text-white transition-colors sm:w-auto ${
                   isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#0B0D12] hover:bg-[#245bdb]'
                 }`}
               >
@@ -109,7 +109,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
             <button
               type="button"
               onClick={() => void copy(settings.contactEmail)}
-              className={`inline-flex min-h-12 items-center gap-2 rounded-full border px-6 py-3 font-sans text-sm font-medium transition-colors ${subtleBtnClass}`}
+              className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border px-6 py-3 font-sans text-sm font-medium transition-colors sm:w-auto ${subtleBtnClass}`}
             >
               {copied ? (
                 <>

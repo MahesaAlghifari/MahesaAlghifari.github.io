@@ -68,6 +68,12 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
   const leftHighlights = ABOUT_SNAPSHOT.highlights.slice(0, 2)
   const rightHighlights = ABOUT_SNAPSHOT.highlights.slice(2, 4)
   const accentText = isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
+  const glassFloatClass = isDark
+    ? 'border border-white/15 bg-[#101521]/92 text-white shadow-[0_14px_34px_rgba(0,0,0,0.45)] backdrop-blur-md'
+    : 'border border-zinc-200/80 bg-white/95 text-[#0B0D12] shadow-[0_12px_30px_rgba(11,13,18,0.09)] backdrop-blur-md'
+  const highlightCardClass = isDark
+    ? 'rounded-2xl border border-white/10 bg-white/[0.025] backdrop-blur-sm'
+    : 'rounded-2xl border border-zinc-200/80 bg-white/70 backdrop-blur-sm'
 
   return (
     <div
@@ -101,7 +107,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           className="pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 overflow-hidden text-center select-none"
         >
           <p
-            className={`font-display text-[clamp(96px,22vw,290px)] font-extrabold tracking-[-0.06em] leading-[0.84] ${
+            className={`font-display text-[clamp(64px,21vw,290px)] font-extrabold tracking-[-0.06em] leading-[0.84] ${
               isDark ? 'text-white/[0.04]' : 'text-[#0B0D12]/[0.05]'
             }`}
           >
@@ -184,7 +190,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
 
             <div className="space-y-2.5 lg:col-span-4 lg:text-right">
               <p
-                className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                className={`hidden font-sans text-[11px] font-medium tracking-[0.2em] uppercase sm:block ${
                   isDark ? 'text-zinc-400' : 'text-zinc-500'
                 }`}
               >
@@ -240,7 +246,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
             {HOME_DISCIPLINE_PILLARS.map((pillar) => (
               <div
                 key={pillar.code}
-                className="group flex flex-col items-center space-y-3 px-5 py-8 text-center sm:px-6 lg:px-8 lg:py-10"
+                className="group flex flex-col items-center space-y-3 px-5 py-6 text-center sm:px-6 sm:py-8 lg:px-8 lg:py-10"
               >
                 <DisciplineIcon discipline={pillar.discipline} className={`h-5 w-5 ${accentText}`} />
 
@@ -312,21 +318,21 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
             {/* Left Info Flanking Cutout */}
-            <div className="order-2 space-y-6 lg:order-1 lg:col-span-4 lg:text-right">
+            <div className="order-2 space-y-5 lg:order-1 lg:col-span-4 lg:text-right">
               <p
-                className={`font-sans text-sm leading-relaxed font-light sm:text-base ${
+                className={`mx-auto max-w-md text-center font-sans text-sm leading-relaxed font-light sm:text-base lg:mx-0 lg:max-w-none lg:text-right ${
                   isDark ? 'text-zinc-300' : 'text-zinc-700'
                 }`}
               >
                 {ABOUT_SNAPSHOT.studioNote}
               </p>
 
-              <div className="space-y-4">
+              <div className="hidden space-y-3 lg:block">
                 {leftHighlights.map((item) => (
-                  <div key={item.label} className="space-y-1">
-                    <div className="flex items-center gap-3 lg:justify-end">
+                  <div key={item.label} className={`space-y-1 p-4 ${highlightCardClass}`}>
+                    <div className="flex items-center justify-end gap-3">
                       <span
                         className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
                           isDark ? 'text-zinc-400' : 'text-zinc-500'
@@ -336,7 +342,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                       </span>
                       <span
                         aria-hidden="true"
-                        className={`hidden h-px w-8 lg:inline-block ${
+                        className={`inline-block h-px w-8 ${
                           isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'
                         }`}
                       />
@@ -350,9 +356,9 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               </div>
             </div>
 
-            {/* Center Cutout Portrait + Targeted Head Reticle */}
+            {/* Center Cutout Portrait + Targeted Head Reticle + 4 Floating Glass Cards */}
             <div className="order-1 lg:order-2 lg:col-span-4">
-              <div className="relative mx-auto max-w-[280px] sm:max-w-[340px]">
+              <div className="relative mx-auto max-w-[300px] sm:max-w-[360px]">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 380 380"
@@ -392,63 +398,141 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                   className={`aspect-[4/5] w-full bg-transparent object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] transition-all duration-500 ${portraitFilterClass}`}
                 />
 
-                <div className="mt-2 flex items-center justify-center gap-3">
+                {/* Top-Left Floating Pill */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute top-[12%] -left-1 z-10 -rotate-2 rounded-full px-3 py-1.5 sm:-left-6 sm:px-3.5 sm:py-2 ${glassFloatClass}`}
+                >
+                  <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                    Turning Ideas Into
+                  </p>
+                  <p className="font-display text-[11px] font-extrabold leading-tight sm:text-xs">
+                    Digital Craft
+                  </p>
+                </div>
+
+                {/* Top-Right Floating Card */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute top-[28%] -right-1 z-10 rotate-3 rounded-2xl px-3 py-1.5 sm:-right-6 sm:px-3.5 sm:py-2 ${glassFloatClass}`}
+                >
+                  <p className={`font-display text-xs font-extrabold leading-none sm:text-sm ${accentText}`}>
+                    4+ Yrs
+                  </p>
+                  <p className={`mt-0.5 font-sans text-[10px] font-medium sm:text-[11px] ${isDark ? 'text-zinc-300' : 'text-zinc-600'}`}>
+                    Design &amp; Web Dev
+                  </p>
+                </div>
+
+                {/* Mid/Bottom-Left Floating Pill */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute bottom-[28%] -left-1 z-10 flex -rotate-2 items-center gap-2 rounded-full px-3 py-1.5 sm:-left-6 sm:px-3.5 sm:py-2 ${glassFloatClass}`}
+                >
                   <span
-                    className={`font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${
-                      isDark ? 'text-zinc-400' : 'text-zinc-500'
+                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white ${
+                      isDark ? 'bg-[#3B82F6]' : 'bg-[#0B0D12]'
                     }`}
                   >
-                    Tone
+                    <IconCode className="h-3 w-3" />
                   </span>
-                  <div className="flex gap-1.5 font-sans text-[11px] font-medium tracking-wider uppercase">
-                    {(['natural', 'monochrome'] as const).map((mode) => (
-                      <button
-                        key={mode}
-                        type="button"
-                        onClick={() => setExposureMode(mode)}
-                        className={`rounded-full px-2.5 py-0.5 transition-colors ${
-                          exposureMode === mode
-                            ? isDark
-                              ? 'bg-[#3B82F6] font-semibold text-white'
-                              : 'bg-[#245bdb] font-semibold text-white'
-                            : isDark
-                              ? 'text-zinc-400 hover:text-white'
-                              : 'text-zinc-500 hover:text-[#0B0D12]'
-                        }`}
-                      >
-                        {mode === 'monochrome' ? 'B&W' : 'Natural'}
-                      </button>
-                    ))}
+                  <div>
+                    <p className="font-display text-[10px] font-bold leading-tight sm:text-xs">
+                      UI/UX &amp; Frontend
+                    </p>
+                    <p className={`font-sans text-[9px] font-medium sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                      Problem Solver
+                    </p>
                   </div>
                 </div>
 
-                <div className="mt-4 flex justify-center">
-                  <Link
-                    to="/about"
-                    className={`inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-wide underline-offset-4 transition-all hover:gap-2.5 hover:underline ${
-                      isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
-                    }`}
-                  >
-                    <span>Full Profile &amp; Journey →</span>
-                  </Link>
+                {/* Bottom-Right Floating Card */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute bottom-[10%] -right-1 z-10 rotate-2 rounded-2xl px-3 py-1.5 sm:-right-5 sm:px-3.5 sm:py-2 ${glassFloatClass}`}
+                >
+                  <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                    Design With
+                  </p>
+                  <p className="font-display text-[10px] font-extrabold leading-tight sm:text-xs">
+                    Intent · 15+ Shipped
+                  </p>
                 </div>
+              </div>
+
+              <div className="mt-2 flex items-center justify-center gap-3">
+                <span
+                  className={`font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${
+                    isDark ? 'text-zinc-400' : 'text-zinc-500'
+                  }`}
+                >
+                  Tone
+                </span>
+                <div className="flex gap-1.5 font-sans text-[11px] font-medium tracking-wider uppercase">
+                  {(['natural', 'monochrome'] as const).map((mode) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => setExposureMode(mode)}
+                      className={`rounded-full px-2.5 py-0.5 transition-colors ${
+                        exposureMode === mode
+                          ? isDark
+                            ? 'bg-[#3B82F6] font-semibold text-white'
+                            : 'bg-[#245bdb] font-semibold text-white'
+                          : isDark
+                            ? 'text-zinc-400 hover:text-white'
+                            : 'text-zinc-500 hover:text-[#0B0D12]'
+                      }`}
+                    >
+                      {mode === 'monochrome' ? 'B&W' : 'Natural'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-4 flex justify-center">
+                <Link
+                  to="/about"
+                  className={`inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-wide underline-offset-4 transition-all hover:gap-2.5 hover:underline ${
+                    isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
+                  }`}
+                >
+                  <span>Full Profile &amp; Journey →</span>
+                </Link>
               </div>
             </div>
 
-            {/* Right Info Flanking Cutout */}
-            <div className="order-3 space-y-6 lg:col-span-4">
+            {/* Mobile 2x2 Compact Bento Grid (< lg) */}
+            <div className="order-3 grid grid-cols-2 gap-2.5 lg:hidden">
+              {ABOUT_SNAPSHOT.highlights.map((item) => (
+                <div
+                  key={item.label}
+                  className={`p-3.5 text-center ${highlightCardClass}`}
+                >
+                  <p className={`font-display text-xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+                    {item.value}
+                  </p>
+                  <p className={`mt-1 font-sans text-[10px] font-medium tracking-[0.14em] uppercase ${accentText}`}>
+                    {item.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Right Info Flanking Cutout (Desktop lg+) */}
+            <div className="hidden space-y-5 lg:order-3 lg:col-span-4 lg:block">
               <div className="flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] font-medium tracking-[0.2em] uppercase">
                 <span className={accentText}>Core Strengths</span>
                 <span className={isDark ? 'text-zinc-400' : 'text-zinc-500'}>Open for Full-Time &amp; Contract</span>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {rightHighlights.map((item) => (
-                  <div key={item.label} className="space-y-1">
+                  <div key={item.label} className={`space-y-1 p-4 ${highlightCardClass}`}>
                     <div className="flex items-center gap-3">
                       <span
                         aria-hidden="true"
-                        className={`hidden h-px w-8 lg:inline-block ${
+                        className={`inline-block h-px w-8 ${
                           isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'
                         }`}
                       />
@@ -494,7 +578,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
             </div>
 
             <span
-              className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+              className={`hidden font-sans text-[11px] font-medium tracking-[0.2em] uppercase sm:inline-block ${
                 isDark ? 'text-zinc-400' : 'text-zinc-500'
               }`}
             >
@@ -552,7 +636,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               </p>
             </div>
 
-            <div className="lg:col-span-3 lg:text-right">
+            <div className="hidden lg:col-span-3 lg:block lg:text-right">
               <span
                 className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
                   isDark ? 'text-zinc-400' : 'text-zinc-500'
@@ -572,12 +656,12 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                     key={line.tag}
                     onMouseEnter={() => setActiveHighlightIdx(idx)}
                     onClick={() => setActiveHighlightIdx(idx)}
-                    className={`group flex cursor-pointer items-center gap-4 py-3 transition-all duration-300 sm:gap-10 ${
+                    className={`group flex cursor-pointer items-center gap-3.5 py-3 transition-all duration-300 sm:gap-10 ${
                       active ? 'sm:translate-x-2' : 'opacity-65 hover:opacity-100'
                     }`}
                   >
                     <span
-                      className={`w-11 shrink-0 font-display text-4xl font-light tracking-tighter transition-colors sm:w-20 sm:text-5xl ${
+                      className={`w-8 shrink-0 font-display text-2xl font-light tracking-tighter transition-colors sm:w-20 sm:text-5xl ${
                         active
                           ? accentText
                           : isDark
@@ -588,9 +672,9 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                       {line.tag}
                     </span>
 
-                    <div className="flex flex-1 flex-wrap items-center justify-between gap-4">
+                    <div className="flex flex-1 flex-wrap items-center justify-between gap-2 sm:gap-4">
                       <p
-                        className={`font-display text-xl tracking-tight transition-colors sm:text-2xl ${
+                        className={`font-display text-base tracking-tight transition-colors sm:text-2xl ${
                           active
                             ? isDark
                               ? 'font-bold text-white'

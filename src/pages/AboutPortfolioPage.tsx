@@ -288,7 +288,7 @@ export default function AboutPortfolioPage() {
                 <span className="font-extrabold">Experience</span>
               </h2>
             </div>
-            <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${mutedText}`}>
+            <span className={`hidden font-sans text-[11px] font-medium tracking-[0.2em] uppercase sm:inline-block ${mutedText}`}>
               2020 – 2026 Chronology
             </span>
           </div>
@@ -336,7 +336,7 @@ export default function AboutPortfolioPage() {
                 <span className="font-extrabold">Experience</span>
               </h2>
             </div>
-            <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${mutedText}`}>
+            <span className={`hidden font-sans text-[11px] font-medium tracking-[0.2em] uppercase sm:inline-block ${mutedText}`}>
               End-to-End Systems
             </span>
           </div>
@@ -400,7 +400,7 @@ export default function AboutPortfolioPage() {
                 </h2>
               </div>
             </div>
-            <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${mutedText}`}>
+            <span className={`hidden font-sans text-[11px] font-medium tracking-[0.2em] uppercase sm:inline-block ${mutedText}`}>
               National &amp; Regional Competitions
             </span>
           </div>
@@ -474,7 +474,7 @@ export default function AboutPortfolioPage() {
                 <span className="font-extrabold">Training</span>
               </h2>
             </div>
-            <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${mutedText}`}>
+            <span className={`hidden font-sans text-[11px] font-medium tracking-[0.2em] uppercase sm:inline-block ${mutedText}`}>
               Click certificate to inspect
             </span>
           </div>
