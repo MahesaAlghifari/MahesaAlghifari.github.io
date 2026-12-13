@@ -71,20 +71,20 @@ export function Header({
   }, [menuOpen, setMenuOpen, toggleButtonRef])
 
   const capsuleSurface = isDark
-    ? `border-white/12 text-white shadow-[0_8px_30px_rgba(0,0,0,0.45)] ring-1 ring-white/[0.06] ${
+    ? `border-white/12 text-white shadow-[0_8px_30px_rgba(0,0,0,0.45)] ring-1 ring-white/[0.06] hover:border-white/25 hover:bg-[#0C1018]/70 hover:shadow-[0_12px_36px_rgba(59,130,246,0.14)] ${
         scrolled ? 'bg-[#0C1018]/75' : 'bg-[#0C1018]/55'
       }`
-    : `border-white/60 text-[#0B0D12] shadow-[0_8px_30px_rgba(11,13,18,0.06)] ring-1 ring-zinc-900/[0.04] ${
+    : `border-white/60 text-[#0B0D12] shadow-[0_8px_30px_rgba(11,13,18,0.06)] ring-1 ring-zinc-900/[0.04] hover:border-white/90 hover:bg-white/60 hover:shadow-[0_12px_36px_rgba(36,91,219,0.08)] ${
         scrolled ? 'bg-white/65' : 'bg-white/45'
       }`
 
   const mobileDrawerSurface = isDark
-    ? 'border-white/12 bg-[#0C1018]/85 text-white shadow-[0_20px_50px_rgba(0,0,0,0.6)] ring-1 ring-white/[0.06]'
-    : 'border-white/60 bg-white/80 text-[#0B0D12] shadow-[0_20px_50px_rgba(11,13,18,0.1)] ring-1 ring-zinc-900/[0.05]'
+    ? 'max-lg:border-white/12 max-lg:bg-[#0C1018]/85 max-lg:text-white max-lg:shadow-[0_20px_50px_rgba(0,0,0,0.6)] max-lg:ring-1 max-lg:ring-white/[0.06]'
+    : 'max-lg:border-white/60 max-lg:bg-white/80 max-lg:text-[#0B0D12] max-lg:shadow-[0_20px_50px_rgba(11,13,18,0.1)] max-lg:ring-1 max-lg:ring-zinc-900/[0.05]'
 
   const themeToggleSurface = isDark
-    ? 'border-white/15 bg-white/[0.07] text-[#93C5FD] hover:border-white/30 hover:text-white'
-    : 'border-zinc-300/70 bg-white/70 text-[#0B0D12] hover:border-[#0B0D12]'
+    ? 'border-white/15 bg-white/[0.07] text-[#93C5FD] hover:scale-[1.03] hover:border-white/30 hover:text-white'
+    : 'border-zinc-300/70 bg-white/70 text-[#0B0D12] hover:scale-[1.03] hover:border-[#0B0D12]'
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3 z-50 sm:top-4">
@@ -96,7 +96,7 @@ export function Header({
           <div className="flex min-w-0 items-center gap-3">
             <Link
               to="/"
-              className={`inline-flex min-h-10 items-center gap-2.5 rounded-full pr-1 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+              className={`inline-flex min-h-10 items-center gap-2.5 rounded-full pr-1 transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 ${
                 isDark ? 'focus-visible:outline-white' : 'focus-visible:outline-[#0B0D12]'
               }`}
               onClick={() => setMenuOpen(false)}
@@ -134,14 +134,14 @@ export function Header({
             </span>
           </div>
 
-          {/* Center / Right — Page Routes + Theme Switch + Contact CTA */}
+          {/* Center / Right — Transparent Desktop Menu + Underline Active + Theme Switch + Contact CTA */}
           <nav
             id="main-navigation"
             aria-label="Main navigation"
-            className={`fixed top-[74px] right-4 left-4 z-2 flex flex-col gap-1.5 rounded-2xl border p-4 backdrop-blur-xl backdrop-saturate-150 transition-[opacity,transform,visibility] duration-200 ease-out sm:top-[82px] lg:static lg:flex lg:flex-row lg:items-center lg:gap-1 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:ring-0 lg:backdrop-blur-none ${mobileDrawerSurface} ${
+            className={`max-lg:fixed max-lg:top-[74px] max-lg:right-4 max-lg:left-4 max-lg:z-2 max-lg:flex max-lg:flex-col max-lg:gap-2 max-lg:rounded-2xl max-lg:border max-lg:p-4 max-lg:backdrop-blur-xl max-lg:backdrop-saturate-150 transition-[opacity,transform,visibility] duration-200 ease-out sm:max-lg:top-[82px] lg:static lg:flex lg:flex-row lg:items-center lg:gap-5 ${mobileDrawerSurface} ${
               menuOpen
-                ? 'visible translate-y-0 opacity-100'
-                : 'pointer-events-none invisible -translate-y-2 opacity-0 lg:pointer-events-auto lg:visible lg:translate-y-0 lg:opacity-100'
+                ? 'max-lg:visible max-lg:translate-y-0 max-lg:opacity-100'
+                : 'max-lg:pointer-events-none max-lg:invisible max-lg:-translate-y-2 max-lg:opacity-0'
             }`}
           >
             {PAGE_NAV.map((item) => (
@@ -150,25 +150,39 @@ export function Header({
                 to={item.to}
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
-                  isDark
-                    ? `inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 font-sans text-xs transition-all sm:text-[13px] ${
-                        isActive
-                          ? 'bg-white/12 font-semibold text-white'
-                          : 'font-normal text-zinc-300 hover:bg-white/[0.07] hover:text-white'
-                      }`
-                    : `inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 font-sans text-xs transition-all sm:text-[13px] ${
-                        isActive
-                          ? 'bg-white/65 font-semibold text-[#0B0D12] shadow-2xs'
-                          : 'font-medium text-zinc-600 hover:bg-white/45 hover:text-[#0B0D12]'
-                      }`
+                  `relative inline-flex items-center gap-2.5 px-1.5 py-2 font-sans text-xs transition-colors duration-200 sm:text-[13px] max-lg:after:hidden after:content-[''] after:absolute after:bottom-0.5 after:left-0 after:right-0 after:h-[2px] after:rounded-full after:origin-center after:transition-transform after:duration-300 ${
+                    isDark
+                      ? isActive
+                        ? 'font-semibold text-white after:scale-x-100 after:bg-[#3B82F6]'
+                        : 'font-normal text-zinc-300 hover:text-[#93C5FD] after:scale-x-0 after:bg-[#93C5FD] hover:after:scale-x-100'
+                      : isActive
+                        ? 'font-semibold text-[#0B0D12] after:scale-x-100 after:bg-[#245bdb]'
+                        : 'font-medium text-zinc-600 hover:text-[#245bdb] after:scale-x-0 after:bg-[#245bdb] hover:after:scale-x-100'
+                  }`
                 }
               >
-                {item.label}
+                {({ isActive }) => (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className={`h-1.5 w-1.5 rounded-full transition-colors lg:hidden ${
+                        isActive
+                          ? isDark
+                            ? 'bg-[#3B82F6]'
+                            : 'bg-[#245bdb]'
+                          : isDark
+                            ? 'bg-white/20'
+                            : 'bg-zinc-300'
+                      }`}
+                    />
+                    <span>{item.label}</span>
+                  </>
+                )}
               </NavLink>
             ))}
 
             <div
-              className={`mt-2 flex flex-col gap-2 border-t pt-3 lg:mt-0 lg:ml-2 lg:flex-row lg:items-center lg:border-t-0 lg:pt-0 ${
+              className={`mt-2 flex flex-col gap-2 border-t pt-3 lg:mt-0 lg:ml-1 lg:flex-row lg:items-center lg:border-t-0 lg:pt-0 ${
                 isDark ? 'border-white/10' : 'border-zinc-200/70'
               }`}
             >
@@ -177,7 +191,7 @@ export function Header({
                   type="button"
                   onClick={onToggleTheme}
                   aria-label={isDark ? 'Switch to Light mode' : 'Switch to Dark mode'}
-                  className={`inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border px-3.5 py-2 font-sans text-xs font-medium transition-colors ${themeToggleSurface}`}
+                  className={`inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border px-3.5 py-2 font-sans text-xs font-medium transition-all duration-200 ${themeToggleSurface}`}
                 >
                   {isDark ? <IconSun className="h-3.5 w-3.5" /> : <IconMoon className="h-3.5 w-3.5" />}
                   <span>{isDark ? 'Light' : 'Dark'}</span>
@@ -187,7 +201,7 @@ export function Header({
               <Link
                 to="/contact"
                 onClick={() => setMenuOpen(false)}
-                className={`inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full px-4 py-2 font-sans text-xs font-semibold tracking-wide transition-colors lg:w-auto ${
+                className={`inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full px-4 py-2 font-sans text-xs font-semibold tracking-wide transition-all duration-200 hover:scale-[1.02] lg:w-auto ${
                   isDark
                     ? isContactActive
                       ? 'bg-[#3B82F6] text-white'
@@ -210,7 +224,7 @@ export function Header({
                 type="button"
                 onClick={onToggleTheme}
                 aria-label={isDark ? 'Switch to Light mode' : 'Switch to Dark mode'}
-                className={`inline-flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md transition-colors ${themeToggleSurface}`}
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 ${themeToggleSurface}`}
               >
                 {isDark ? <IconSun className="h-4 w-4" /> : <IconMoon className="h-4 w-4" />}
               </button>
