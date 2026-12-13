@@ -343,6 +343,15 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
     imageUrl: '/media/certificates/mikrotik-mtcna-2023.webp',
   },
   {
+    title: 'Junior Web Developer (VSGA · Digital Talent Scholarship)',
+    issuer: 'Kominfo (Vocational School Graduate Academy)',
+    period: 'May 2023 – Jun 2023',
+    location: 'Jakarta',
+    summary:
+      'Completed 67 training hours in the Vocational School Graduate Academy (Digital Talent Scholarship) covering structured programming, guidelines & best practices, pre-existing libraries, and UI implementation (No. 1936376860-39/VSGA/BLSDM.Kominfo/2023).',
+    imageUrl: '/media/certificates/kominfo-vsga-jwd-2023.webp',
+  },
+  {
     title: 'Intermediate Multimedia Designer (BNSP)',
     issuer: 'LSP Komputer (Indonesian Professional Certification Authority)',
     period: 'Aug 2020',
