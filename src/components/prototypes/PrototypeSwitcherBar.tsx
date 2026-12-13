@@ -10,15 +10,18 @@ const OPTIONS: Array<{ id: PrototypeVariant; label: string }> = [
   { id: '1', label: '01 · Swiss Flow' },
   { id: '2', label: '02 · Swiss Index' },
   { id: '3', label: '03 · Darkroom' },
+  { id: '4', label: '04 · Flow v2' },
+  { id: '5', label: '05 · Darkroom v2' },
+  { id: '6', label: '06 · Flow × Darkroom' },
 ]
 
 export function PrototypeSwitcherBar({ activeVariant, onSelect }: PrototypeSwitcherBarProps) {
   const [collapsed, setCollapsed] = useState(false)
-  const isDark = activeVariant === '3'
+  const isDark = activeVariant === '3' || activeVariant === '5'
 
   const surfaceClass = isDark
-    ? 'border-white/15 bg-[#12141A]/85 text-zinc-100 shadow-[0_14px_40px_rgba(0,0,0,0.65)]'
-    : 'border-zinc-200/90 bg-white/88 text-zinc-900 shadow-[0_12px_36px_rgba(11,13,18,0.14)]'
+    ? 'border-white/15 bg-[#12141A]/88 text-zinc-100 shadow-[0_14px_40px_rgba(0,0,0,0.65)]'
+    : 'border-zinc-200/90 bg-white/90 text-zinc-900 shadow-[0_12px_36px_rgba(11,13,18,0.14)]'
 
   if (collapsed) {
     return (
@@ -45,10 +48,10 @@ export function PrototypeSwitcherBar({ activeVariant, onSelect }: PrototypeSwitc
   return (
     <aside
       aria-label="Prototype layout switcher"
-      className="fixed bottom-4 left-1/2 z-40 max-w-[calc(100vw-2rem)] -translate-x-1/2 sm:bottom-5"
+      className="fixed bottom-4 left-1/2 z-40 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 sm:bottom-5"
     >
       <div
-        className={`flex items-center gap-1 rounded-full border p-1.5 backdrop-blur-md ${surfaceClass}`}
+        className={`flex flex-wrap items-center justify-center gap-1 rounded-2xl border p-1.5 backdrop-blur-md lg:flex-nowrap lg:rounded-full ${surfaceClass}`}
       >
         {OPTIONS.map((option) => {
           const active = activeVariant === option.id
@@ -58,7 +61,7 @@ export function PrototypeSwitcherBar({ activeVariant, onSelect }: PrototypeSwitc
               type="button"
               onClick={() => onSelect(option.id)}
               aria-pressed={active}
-              className={`min-h-9 rounded-full px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap transition-colors sm:px-3.5 sm:text-xs ${
+              className={`min-h-8 rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap transition-colors sm:min-h-9 sm:px-3 sm:text-xs ${
                 active
                   ? isDark
                     ? 'bg-[#3B82F6] text-white'

@@ -1,13 +1,20 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
 
-export type PrototypeVariant = '1' | '2' | '3'
+export type PrototypeVariant = '1' | '2' | '3' | '4' | '5' | '6'
 
 export const PROTOTYPE_STORAGE_KEY = 'mahesa_proto_variant'
 export const PROTOTYPE_CHANGE_EVENT = 'mahesa:prototype-variant-change'
 
 export function isPrototypeVariant(value: string | null | undefined): value is PrototypeVariant {
-  return value === '1' || value === '2' || value === '3'
+  return (
+    value === '1' ||
+    value === '2' ||
+    value === '3' ||
+    value === '4' ||
+    value === '5' ||
+    value === '6'
+  )
 }
 
 export function getStoredPrototypeVariant(): PrototypeVariant | null {
