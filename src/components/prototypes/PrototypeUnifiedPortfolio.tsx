@@ -6,7 +6,7 @@ import {
   getVisibleWorkProjects,
   HIGHLIGHT_STATEMENTS,
 } from '@/data/portfolioExtended'
-import { DISCIPLINE_FILTERS, resolveProjectDiscipline } from '@/data/projects'
+import { DISCIPLINE_FILTERS } from '@/data/projects'
 import type { Project, ProjectDiscipline, SiteSettings } from '@/types'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
 import { getStackItem, StackLogoIcon } from '@/components/work/StackLogoRegistry'
@@ -21,6 +21,7 @@ import {
 import { PrototypeContactSection } from './PrototypeContactSection'
 import { PrototypeExperienceTimeline } from './PrototypeExperienceTimeline'
 import { SectionOrnaments } from './SectionOrnaments'
+import { UnifiedProjectGrid } from './UnifiedProjectGrid'
 
 interface PrototypeUnifiedPortfolioProps {
   projects: Project[]
@@ -397,6 +398,16 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 >
                   Contact
                 </button>
+                <Link
+                  to="/about"
+                  className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-4 py-2 font-sans text-xs font-medium transition-colors ${
+                    isDark
+                      ? 'border-white/15 bg-transparent text-[#93C5FD] hover:border-[#3B82F6] hover:text-white'
+                      : 'border-zinc-300/80 bg-white/60 text-[#245bdb] hover:border-[#245bdb]'
+                  }`}
+                >
+                  <span>Full Profile &amp; Journey →</span>
+                </Link>
               </div>
             </div>
           </div>
@@ -502,16 +513,28 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               })}
             </div>
 
-            <button
-              type="button"
-              onClick={() => handleDisciplineJump(activePillar.discipline)}
-              className={`inline-flex shrink-0 items-center gap-2 font-sans text-xs font-semibold tracking-[0.16em] uppercase transition-colors ${
-                isDark ? 'text-[#93C5FD] hover:text-white' : 'text-[#245bdb] hover:text-[#0B0D12]'
-              }`}
-            >
-              <span>Filter Our Project</span>
-              <span>→</span>
-            </button>
+            <div className="flex shrink-0 flex-wrap items-center gap-5">
+              <button
+                type="button"
+                onClick={() => handleDisciplineJump(activePillar.discipline)}
+                className={`inline-flex items-center gap-2 font-sans text-xs font-semibold tracking-[0.16em] uppercase transition-colors ${
+                  isDark ? 'text-[#93C5FD] hover:text-white' : 'text-[#245bdb] hover:text-[#0B0D12]'
+                }`}
+              >
+                <span>Filter Our Project</span>
+                <span>→</span>
+              </button>
+              <Link
+                to="/service"
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-sans text-xs font-semibold transition-colors ${
+                  isDark
+                    ? 'border-white/15 bg-white/[0.04] text-white hover:border-[#3B82F6] hover:text-[#93C5FD]'
+                    : 'border-zinc-300/80 bg-white/80 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
+                }`}
+              >
+                <span>Explore Services →</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -567,89 +590,19 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
-            {filteredProjects.map((project, idx) => {
-              const discipline = resolveProjectDiscipline(project)
-              const indexLabel = String(idx + 1).padStart(2, '0')
-              return (
-                <Link key={project.slug} to={`/work/${project.slug}`} className="group block">
-                  <div
-                    className={`relative aspect-[16/10] overflow-hidden rounded-xl ${
-                      isDark ? 'bg-[#101218]' : 'bg-zinc-200/70'
-                    }`}
-                  >
-                    <img
-                      src={resolveMediaUrl(project.coverImageUrl || '/work/dexs-digital/cover-overview.webp')}
-                      alt={project.name}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
+          <UnifiedProjectGrid projects={filteredProjects} isDark={isDark} />
 
-                    <div className="pointer-events-none absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-[#0B0D12]/80 via-[#0B0D12]/20 to-[#0B0D12]/35 p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/92 px-3 py-1 font-sans text-[11px] font-medium text-[#0B0D12]">
-                          <DisciplineIcon discipline={discipline} className="h-3.5 w-3.5 text-[#245bdb]" />
-                          <span>{discipline}</span>
-                        </span>
-                        <span className="rounded-full bg-black/75 px-2.5 py-1 font-sans text-[11px] font-medium tracking-[0.14em] text-white">
-                          {project.year || '2026'}
-                        </span>
-                      </div>
-
-                      <div className="flex justify-end">
-                        <span
-                          className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-sans text-xs font-semibold text-white shadow-sm ${
-                            isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'
-                          }`}
-                        >
-                          <span>View Case Study ↗</span>
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-2.5 flex items-center justify-between gap-3 px-0.5">
-                    <div className="min-w-0">
-                      <h3
-                        className={`truncate font-display text-base font-bold transition-colors ${
-                          isDark
-                            ? 'text-white group-hover:text-[#93C5FD]'
-                            : 'text-[#0B0D12] group-hover:text-[#245bdb]'
-                        }`}
-                      >
-                        {project.name}
-                      </h3>
-                      <p className={`truncate font-sans text-xs font-light ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                        {project.scopeLabel}
-                      </p>
-                    </div>
-
-                    <div className="flex shrink-0 items-center gap-2">
-                      <div className="flex items-center gap-1.5">
-                        {project.stackKeys.slice(0, 4).map((key) => (
-                          <span
-                            key={key}
-                            title={getStackItem(key)?.label ?? key}
-                            className={`inline-flex h-6 w-6 items-center justify-center rounded-full ${
-                              isDark ? 'bg-white/95' : 'border border-zinc-200/80 bg-white'
-                            }`}
-                          >
-                            <StackLogoIcon stackKey={key} className="h-4 w-4" />
-                          </span>
-                        ))}
-                      </div>
-                      <span
-                        className={`font-sans text-[11px] font-medium tracking-[0.16em] ${
-                          isDark ? 'text-zinc-400' : 'text-zinc-500'
-                        }`}
-                      >
-                        {indexLabel}
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              )
-            })}
+          <div className="mt-10 flex justify-center">
+            <Link
+              to="/work"
+              className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-6 py-2.5 font-sans text-xs font-semibold transition-colors ${
+                isDark
+                  ? 'border-white/15 bg-white/[0.04] text-white hover:border-[#3B82F6] hover:text-[#93C5FD]'
+                  : 'border-zinc-300 bg-white/85 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
+              }`}
+            >
+              <span>View All Projects →</span>
+            </Link>
           </div>
         </div>
       </section>

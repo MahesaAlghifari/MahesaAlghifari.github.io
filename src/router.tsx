@@ -7,6 +7,10 @@ import { getProjectBySlug, getProjects } from '@/services/projectsService'
 import { getSiteSettings } from '@/services/siteService'
 
 const WorkPage = lazy(() => import('@/pages/WorkPage'))
+const WorkPortfolioPage = lazy(() => import('@/pages/WorkPortfolioPage'))
+const AboutPortfolioPage = lazy(() => import('@/pages/AboutPortfolioPage'))
+const ServicePortfolioPage = lazy(() => import('@/pages/ServicePortfolioPage'))
+const ContactPortfolioPage = lazy(() => import('@/pages/ContactPortfolioPage'))
 const CaseStudyPage = lazy(() => import('@/pages/CaseStudyPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
@@ -43,12 +47,30 @@ export const router = createBrowserRouter(
         },
         {
           path: 'work',
-          element: <Navigate to="/" replace />,
+          loader: () => getProjects(),
+          shouldRevalidate: ({ currentUrl, nextUrl }) => currentUrl.pathname !== nextUrl.pathname,
+          element: withSuspense(<WorkPortfolioPage />),
         },
         {
           path: 'work/:slug',
           loader: ({ params }) => getProjectBySlug(params.slug ?? ''),
           element: withSuspense(<CaseStudyPage />),
+        },
+        {
+          path: 'about',
+          element: withSuspense(<AboutPortfolioPage />),
+        },
+        {
+          path: 'service',
+          element: withSuspense(<ServicePortfolioPage />),
+        },
+        {
+          path: 'services',
+          element: <Navigate to="/service" replace />,
+        },
+        {
+          path: 'contact',
+          element: withSuspense(<ContactPortfolioPage />),
         },
         {
           path: '*',

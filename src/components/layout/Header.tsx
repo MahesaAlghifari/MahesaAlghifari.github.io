@@ -1,8 +1,7 @@
 import { type RefObject, useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router'
+import { Link, NavLink, useLocation } from 'react-router'
 import type { SiteSettings } from '@/types'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
-import { buildWhatsAppUrl } from '@/utils/whatsapp'
 import { IconMoon, IconSun } from '@/components/prototypes/PortfolioIcons'
 import { ArrowIcon } from '@/components/ui/ArrowIcon'
 
@@ -16,10 +15,10 @@ interface HeaderProps {
   onToggleTheme?: () => void
 }
 
-const ANCHOR_NAV = [
-  { label: 'About', hash: '#about' },
-  { label: 'Work', hash: '#work' },
-  { label: 'Service', hash: '#disciplines' },
+const PAGE_NAV = [
+  { label: 'About', to: '/about' },
+  { label: 'Work', to: '/work' },
+  { label: 'Service', to: '/service' },
 ] as const
 
 export function Header({
@@ -31,14 +30,10 @@ export function Header({
   showThemeToggle = false,
   onToggleTheme,
 }: HeaderProps) {
-  const { pathname, search } = useLocation()
+  const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
-  const [activeHash, setActiveHash] = useState<string>('')
   const isDark = theme === 'dark'
-  const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappMessage)
-  const contactHref = whatsappUrl ?? `mailto:${settings.contactEmail}`
-  const isExternalContact = Boolean(whatsappUrl)
-  const isHome = pathname === '/' || pathname === '/work'
+  const isContactActive = pathname === '/contact'
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16)
@@ -46,37 +41,6 @@ export function Header({
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-
-  useEffect(() => {
-    if (!isHome) {
-      setActiveHash('')
-      return
-    }
-
-    const elements = ANCHOR_NAV.map((item) => document.getElementById(item.hash.slice(1))).filter(
-      (el): el is HTMLElement => el !== null,
-    )
-
-    if (elements.length === 0) {
-      setActiveHash('')
-      return
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-        if (visible[0]?.target.id) {
-          setActiveHash(`#${visible[0].target.id}`)
-        }
-      },
-      { rootMargin: '-32% 0px -45% 0px', threshold: [0.08, 0.25, 0.5] },
-    )
-
-    for (const el of elements) observer.observe(el)
-    return () => observer.disconnect()
-  }, [isHome, pathname, search])
 
   useEffect(() => {
     setMenuOpen(false)
@@ -105,16 +69,6 @@ export function Header({
       window.removeEventListener('keydown', closeOnEscape)
     }
   }, [menuOpen, setMenuOpen, toggleButtonRef])
-
-  function handleAnchorClick(hash: string) {
-    setMenuOpen(false)
-    if (!isHome) return
-    setActiveHash(hash)
-    const target = document.getElementById(hash.slice(1))
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }
-  }
 
   const capsuleSurface = isDark
     ? `border-white/12 text-white shadow-[0_8px_30px_rgba(0,0,0,0.45)] ring-1 ring-white/[0.06] ${
@@ -145,10 +99,7 @@ export function Header({
               className={`inline-flex min-h-10 items-center gap-2.5 rounded-full pr-1 focus-visible:outline-2 focus-visible:outline-offset-2 ${
                 isDark ? 'focus-visible:outline-white' : 'focus-visible:outline-[#0B0D12]'
               }`}
-              onClick={() => {
-                setMenuOpen(false)
-                setActiveHash('')
-              }}
+              onClick={() => setMenuOpen(false)}
             >
               <img
                 src={resolveMediaUrl('/media/team/mahesa-avatar.webp')}
@@ -183,7 +134,7 @@ export function Header({
             </span>
           </div>
 
-          {/* Center / Right — 3 Menus + Theme Switch + CTA */}
+          {/* Center / Right — Page Routes + Theme Switch + Contact CTA */}
           <nav
             id="main-navigation"
             aria-label="Main navigation"
@@ -193,44 +144,28 @@ export function Header({
                 : 'pointer-events-none invisible -translate-y-2 opacity-0 lg:pointer-events-auto lg:visible lg:translate-y-0 lg:opacity-100'
             }`}
           >
-            {ANCHOR_NAV.map((item) => {
-              const active = isHome && activeHash === item.hash
-              const navItemClass = isDark
-                ? `inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 font-sans text-xs transition-all sm:text-[13px] ${
-                    active
-                      ? 'bg-white/12 font-semibold text-white'
-                      : 'font-normal text-zinc-300 hover:bg-white/[0.07] hover:text-white'
-                  }`
-                : `inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 font-sans text-xs transition-all sm:text-[13px] ${
-                    active
-                      ? 'bg-white/65 font-semibold text-[#0B0D12] shadow-2xs'
-                      : 'font-medium text-zinc-600 hover:bg-white/45 hover:text-[#0B0D12]'
-                  }`
-
-              return isHome ? (
-                <a
-                  key={item.hash}
-                  href={item.hash}
-                  aria-current={active ? 'location' : undefined}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    handleAnchorClick(item.hash)
-                  }}
-                  className={navItemClass}
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <Link
-                  key={item.hash}
-                  to={`/${item.hash}`}
-                  onClick={() => setMenuOpen(false)}
-                  className={navItemClass}
-                >
-                  {item.label}
-                </Link>
-              )
-            })}
+            {PAGE_NAV.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                onClick={() => setMenuOpen(false)}
+                className={({ isActive }) =>
+                  isDark
+                    ? `inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 font-sans text-xs transition-all sm:text-[13px] ${
+                        isActive
+                          ? 'bg-white/12 font-semibold text-white'
+                          : 'font-normal text-zinc-300 hover:bg-white/[0.07] hover:text-white'
+                      }`
+                    : `inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 font-sans text-xs transition-all sm:text-[13px] ${
+                        isActive
+                          ? 'bg-white/65 font-semibold text-[#0B0D12] shadow-2xs'
+                          : 'font-medium text-zinc-600 hover:bg-white/45 hover:text-[#0B0D12]'
+                      }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
 
             <div
               className={`mt-2 flex flex-col gap-2 border-t pt-3 lg:mt-0 lg:ml-2 lg:flex-row lg:items-center lg:border-t-0 lg:pt-0 ${
@@ -249,20 +184,22 @@ export function Header({
                 </button>
               )}
 
-              <a
-                href={contactHref}
-                target={isExternalContact ? '_blank' : undefined}
-                rel={isExternalContact ? 'noopener noreferrer' : undefined}
+              <Link
+                to="/contact"
                 onClick={() => setMenuOpen(false)}
                 className={`inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-full px-4 py-2 font-sans text-xs font-semibold tracking-wide transition-colors lg:w-auto ${
                   isDark
-                    ? 'bg-white text-[#0A0B0E] hover:bg-[#93C5FD]'
-                    : 'bg-[#0B0D12] text-white hover:bg-[#245bdb]'
+                    ? isContactActive
+                      ? 'bg-[#3B82F6] text-white'
+                      : 'bg-white text-[#0A0B0E] hover:bg-[#93C5FD]'
+                    : isContactActive
+                      ? 'bg-[#245bdb] text-white'
+                      : 'bg-[#0B0D12] text-white hover:bg-[#245bdb]'
                 }`}
               >
                 <span>Let&apos;s Talk</span>
                 <ArrowIcon />
-              </a>
+              </Link>
             </div>
           </nav>
 
