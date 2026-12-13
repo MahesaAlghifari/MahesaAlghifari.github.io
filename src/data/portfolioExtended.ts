@@ -7,7 +7,8 @@ export interface DisciplineVisualPillar {
   title: string
   shortTag: string
   metric: string
-  stackKeys: ProjectStackKey[]
+  focusNote: string
+  deliverables: string[]
 }
 
 export interface CameraGearItem {
@@ -18,14 +19,15 @@ export interface CameraGearItem {
 }
 
 export interface AboutHighlight {
-  iconKey: 'clock' | 'layers' | 'map' | 'aperture'
   value: string
   label: string
+  note: string
 }
 
 export interface AboutSnapshot {
   headline: string
   tagline: string
+  studioNote: string
   portraitUrl: string
   portraitCaption: string
   highlights: AboutHighlight[]
@@ -33,10 +35,12 @@ export interface AboutSnapshot {
 
 export interface ExperienceRow {
   period: string
+  durationLabel: string
+  spanPercent: number
   role: string
   place: string
   discipline: ProjectDiscipline
-  stackKeys: ProjectStackKey[]
+  outcome: string
 }
 
 export interface HighlightLine {
@@ -53,44 +57,54 @@ export interface HighlightStatements {
 export const ABOUT_SNAPSHOT: AboutSnapshot = {
   headline: 'Design. Code. Capture.',
   tagline: 'Bogor-based creative blending interfaces, code, and photography.',
+  studioNote:
+    'Working across interface systems, strict TypeScript frontends, and natural-light studio framing — without handoff gaps.',
   portraitUrl: '/media/team/mahesa-alghifari.webp',
   portraitCaption: 'Mahesa Alghifari — Bogor, ID',
   highlights: [
-    { iconKey: 'clock', value: '4+ Yrs', label: 'Experience' },
-    { iconKey: 'layers', value: '24+', label: 'Projects' },
-    { iconKey: 'map', value: 'Bogor, ID', label: 'Base' },
-    { iconKey: 'aperture', value: '35mm', label: 'Prime' },
+    { value: '4+ Yrs', label: 'Practice', note: 'Product & Visual Craft' },
+    { value: '24+', label: 'Launches', note: 'Shipped End-to-End' },
+    { value: '6.59°S', label: 'Bogor, ID', note: 'GMT+7 · Remote Ready' },
+    { value: '35mm', label: 'Prime', note: 'Natural Light Framing' },
   ],
 }
 
 export const EXPERIENCE_ROWS: ExperienceRow[] = [
   {
-    period: '2025 — Present',
+    period: '2025 — NOW',
+    durationLabel: 'Current',
+    spanPercent: 100,
     role: 'Lead Designer & Web Dev',
-    place: 'Independent Studio',
+    place: 'Independent Studio · Bogor',
     discipline: 'Design',
-    stackKeys: ['figma', 'react', 'typescript'],
+    outcome: 'Architecture, Figma systems & production React delivery',
   },
   {
     period: '2024 — 2025',
+    durationLabel: '1.5 Yrs',
+    spanPercent: 82,
     role: 'Frontend & Design Systems',
     place: 'Dexs Digital',
     discipline: 'Web Development',
-    stackKeys: ['react', 'tailwindcss', 'supabase'],
+    outcome: 'Modular UI libraries, CMS workflows & WebP optimization',
   },
   {
     period: '2023 — 2024',
+    durationLabel: '1 Yr',
+    spanPercent: 64,
     role: 'Editorial & Portrait Photo',
     place: 'Jabodetabek Commissions',
     discipline: 'Photography',
-    stackKeys: ['photoshop', 'illustrator'],
+    outcome: 'Founder portraits, spatial studies & filmic color grading',
   },
   {
     period: '2022 — 2023',
+    durationLabel: '1 Yr',
+    spanPercent: 48,
     role: 'UI/UX & Interactive Web',
     place: 'Creative Practice',
     discipline: 'Design',
-    stackKeys: ['figma', 'nextjs', 'framer'],
+    outcome: 'Swiss editorial grids & responsive landing systems',
   },
 ]
 
@@ -123,7 +137,8 @@ export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
     title: 'UI/UX & Brand',
     shortTag: 'Tokens & Swiss Grids',
     metric: '48+ UI Kits',
-    stackKeys: ['figma', 'framer', 'illustrator', 'photoshop'],
+    focusNote: 'Strict typographic rhythm, modular spacing scales & crisp visual systems.',
+    deliverables: ['Design Tokens', 'Editorial UI', 'Figma Systems', 'Art Direction'],
   },
   {
     code: '02',
@@ -131,7 +146,8 @@ export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
     title: 'Web Engineering',
     shortTag: 'React & TypeScript',
     metric: '99 Perf Score',
-    stackKeys: ['react', 'typescript', 'tailwindcss', 'nextjs', 'supabase', 'nodejs'],
+    focusNote: 'Zero-bloat React interfaces wired cleanly to Supabase, auth & edge deploys.',
+    deliverables: ['TypeScript SPA', 'Tailwind Systems', 'Supabase RLS', 'Performance QA'],
   },
   {
     code: '03',
@@ -139,7 +155,8 @@ export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
     title: 'Editorial Photo',
     shortTag: 'Portraits & Space',
     metric: '35mm / 85mm',
-    stackKeys: ['photoshop', 'illustrator'],
+    focusNote: 'Unforced human expression shaped by natural window light & prime lenses.',
+    deliverables: ['Founder Portraits', 'Studio Studies', 'Light Direction', 'Tonal Grading'],
   },
 ]
 

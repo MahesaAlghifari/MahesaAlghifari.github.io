@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
 
-export type PrototypeVariant = '1' | '2' | '3' | '4' | '5' | '6'
+export type PrototypeVariant = '1' | '2' | '3' | '4' | '5'
 
 export const PROTOTYPE_STORAGE_KEY = 'mahesa_proto_variant'
 export const PROTOTYPE_CHANGE_EVENT = 'mahesa:prototype-variant-change'
@@ -12,8 +12,7 @@ export function isPrototypeVariant(value: string | null | undefined): value is P
     value === '2' ||
     value === '3' ||
     value === '4' ||
-    value === '5' ||
-    value === '6'
+    value === '5'
   )
 }
 
@@ -40,7 +39,7 @@ export function persistPrototypeVariant(variant: PrototypeVariant): void {
 export function resolvePrototypeVariant(searchParams: URLSearchParams): PrototypeVariant {
   const param = searchParams.get('variant')
   if (isPrototypeVariant(param)) return param
-  return getStoredPrototypeVariant() ?? '1'
+  return getStoredPrototypeVariant() ?? '4'
 }
 
 export function usePrototypeVariant(): [PrototypeVariant, (next: PrototypeVariant) => void] {

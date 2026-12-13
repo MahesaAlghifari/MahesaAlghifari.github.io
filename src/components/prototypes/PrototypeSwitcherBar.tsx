@@ -12,7 +12,6 @@ const OPTIONS: Array<{ id: PrototypeVariant; label: string }> = [
   { id: '3', label: '03 · Darkroom' },
   { id: '4', label: '04 · Flow v2' },
   { id: '5', label: '05 · Darkroom v2' },
-  { id: '6', label: '06 · Flow × Darkroom' },
 ]
 
 export function PrototypeSwitcherBar({ activeVariant, onSelect }: PrototypeSwitcherBarProps) {
@@ -36,7 +35,7 @@ export function PrototypeSwitcherBar({ activeVariant, onSelect }: PrototypeSwitc
             aria-hidden="true"
             className={`h-2 w-2 rounded-full ${isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'}`}
           />
-          <span>Prototype {OPTIONS.find((item) => item.id === activeVariant)?.label ?? '01'}</span>
+          <span>Prototype {OPTIONS.find((item) => item.id === activeVariant)?.label ?? '04'}</span>
           <span aria-hidden="true" className="text-[10px] opacity-65">
             +
           </span>
@@ -51,7 +50,7 @@ export function PrototypeSwitcherBar({ activeVariant, onSelect }: PrototypeSwitc
       className="fixed bottom-4 left-1/2 z-40 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 sm:bottom-5"
     >
       <div
-        className={`flex flex-wrap items-center justify-center gap-1 rounded-2xl border p-1.5 backdrop-blur-md lg:flex-nowrap lg:rounded-full ${surfaceClass}`}
+        className={`flex flex-wrap items-center justify-center gap-1 rounded-2xl border p-1.5 backdrop-blur-md md:flex-nowrap md:rounded-full ${surfaceClass}`}
       >
         {OPTIONS.map((option) => {
           const active = activeVariant === option.id

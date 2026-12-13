@@ -14,7 +14,6 @@ import type { Project, ProjectDiscipline, SiteSettings } from '@/types'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
 import { getStackItem, StackLogoIcon } from '@/components/work/StackLogoRegistry'
 import {
-  AboutHighlightIcon,
   DisciplineIcon,
   GearKindIcon,
   IconArrowUpRight,
@@ -45,6 +44,10 @@ function getBogorTime(): string {
 export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwissFlowExtendedProps) {
   const [workFilter, setWorkFilter] = useState<'All' | ProjectDiscipline>('All')
   const [wibTime, setWibTime] = useState(getBogorTime)
+  const [portraitMono, setPortraitMono] = useState(false)
+  const [aboutTab, setAboutTab] = useState<'profile' | 'coords'>('profile')
+  const [activeDisciplineIdx, setActiveDisciplineIdx] = useState(0)
+  const [activeExpIdx, setActiveExpIdx] = useState(0)
 
   useEffect(() => {
     const id = window.setInterval(() => setWibTime(getBogorTime()), 30000)
@@ -56,9 +59,14 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
     [projects, workFilter],
   )
 
+  function handleDisciplineJump(discipline: ProjectDiscipline) {
+    setWorkFilter(discipline)
+    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
     <div className="bg-white text-[#0B0D12]">
-      {/* 1. Hero Section (Full-Screen Typographic Neo-Swiss Poster, 0 Images) */}
+      {/* 1. Hero Section (Preserved Flow v2 Full-Screen Typographic Poster, 0 Images) */}
       <section className="relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-between overflow-hidden border-b border-zinc-200/80 bg-gradient-to-b from-[#EEF4FA] via-[#F7FAFD] to-white py-8 sm:py-10">
         <div
           aria-hidden="true"
@@ -76,7 +84,6 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
           <path d="M60 300H540M300 60V540" stroke="currentColor" strokeWidth="0.5" opacity="0.55" />
         </svg>
 
-        {/* Giant Watermark */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 overflow-hidden text-center select-none"
@@ -86,7 +93,6 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
           </p>
         </div>
 
-        {/* Top Icon Role Pills */}
         <div className="shell relative z-10 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-[#0B0D12] backdrop-blur-sm">
@@ -108,7 +114,6 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
           </span>
         </div>
 
-        {/* Center Monumental Typography */}
         <div className="shell relative z-10 my-auto py-8">
           <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-8">
@@ -152,7 +157,6 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
           </div>
         </div>
 
-        {/* Bottom Scroll & Clock Row */}
         <div className="shell relative z-10 flex items-center justify-between text-[11px] font-semibold tracking-[0.18em] text-zinc-500 uppercase">
           <span className="font-mono text-[#0B0D12]">BOGOR · {wibTime} WIB</span>
           <button
@@ -165,86 +169,221 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 2. About (#about — Mahesa Portrait Placed Here) */}
-      <section id="about" className="scroll-mt-24 border-b border-zinc-200 bg-white py-14 sm:py-20">
-        <div className="shell grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="mx-auto max-w-sm overflow-hidden rounded-[28px] bg-zinc-100">
-              <img
-                src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
-                alt={ABOUT_SNAPSHOT.portraitCaption}
-                className="aspect-[4/5] w-full object-cover object-top"
-              />
-            </div>
-            <p className="mt-3 text-center font-mono text-[11px] text-zinc-500">
-              {ABOUT_SNAPSHOT.portraitCaption}
-            </p>
-          </div>
+      {/* 2. About (#about — Anti-Mainstream Editorial Offset + Live Tone Switcher) */}
+      <section id="about" className="scroll-mt-24 overflow-hidden border-b border-zinc-200 bg-white py-16 sm:py-24">
+        <div className="shell">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+            {/* Offset Architectural Portrait Column */}
+            <div className="flex items-stretch gap-4 lg:col-span-5">
+              <div className="hidden shrink-0 flex-col justify-between border-r border-zinc-200 pr-3 font-mono text-[10px] tracking-[0.25em] text-zinc-400 uppercase sm:flex">
+                <span className="[writing-mode:vertical-rl] rotate-180">6.5971° S / 106.8060° E</span>
+                <span className="font-bold text-[#245bdb]">02</span>
+              </div>
 
-          <div className="space-y-6 lg:col-span-7">
-            <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#245bdb] uppercase">
-              02 / ABOUT MAHESA
-            </span>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#0B0D12] sm:text-4xl">
-              {ABOUT_SNAPSHOT.headline}
-            </h2>
-            <p className="text-sm font-medium text-zinc-600 sm:text-base">{ABOUT_SNAPSHOT.tagline}</p>
-
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {ABOUT_SNAPSHOT.highlights.map((item) => (
-                <div
-                  key={item.label}
-                  className="flex flex-col gap-2 rounded-2xl border border-zinc-200 bg-[#F7FAFD] p-4"
-                >
-                  <AboutHighlightIcon iconKey={item.iconKey} className="h-5 w-5 text-[#245bdb]" />
-                  <p className="font-display text-lg font-extrabold text-[#0B0D12]">{item.value}</p>
-                  <p className="text-[11px] font-medium text-zinc-500 uppercase">{item.label}</p>
+              <div className="relative flex-1">
+                <div className="group relative overflow-hidden bg-zinc-100">
+                  <img
+                    src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
+                    alt={ABOUT_SNAPSHOT.portraitCaption}
+                    className={`aspect-[4/5] w-full object-cover object-top transition-all duration-500 ${
+                      portraitMono ? 'grayscale contrast-125' : ''
+                    }`}
+                  />
+                  {/* Floating Year Stamp */}
+                  <span className="pointer-events-none absolute top-4 left-4 bg-[#0B0D12] px-3 py-1 font-mono text-[10px] font-semibold tracking-widest text-white">
+                    &apos;22 — &apos;26
+                  </span>
                 </div>
-              ))}
+
+                {/* Live Tone Switcher Strip */}
+                <div className="mt-3 flex items-center justify-between border-b border-zinc-200 pb-2">
+                  <span className="font-mono text-[11px] text-zinc-500">
+                    {ABOUT_SNAPSHOT.portraitCaption}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setPortraitMono((prev) => !prev)}
+                    className="font-mono text-[11px] font-bold tracking-wider text-[#245bdb] uppercase hover:underline"
+                  >
+                    [{portraitMono ? 'COLOR' : 'B&W MONO'}]
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Asymmetric Editorial Narrative + Switchable Spec Ledger */}
+            <div className="space-y-8 lg:col-span-7 lg:pt-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-4">
+                <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#245bdb] uppercase">
+                  02 / SUBJECT DOSSIER
+                </span>
+
+                <div className="flex gap-4" role="tablist" aria-label="About profile mode">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={aboutTab === 'profile'}
+                    onClick={() => setAboutTab('profile')}
+                    className={`border-b-2 pb-1 font-mono text-xs font-semibold transition-colors ${
+                      aboutTab === 'profile'
+                        ? 'border-[#0B0D12] text-[#0B0D12]'
+                        : 'border-transparent text-zinc-400 hover:text-zinc-700'
+                    }`}
+                  >
+                    01 · PROFILE
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={aboutTab === 'coords'}
+                    onClick={() => setAboutTab('coords')}
+                    className={`border-b-2 pb-1 font-mono text-xs font-semibold transition-colors ${
+                      aboutTab === 'coords'
+                        ? 'border-[#0B0D12] text-[#0B0D12]'
+                        : 'border-transparent text-zinc-400 hover:text-zinc-700'
+                    }`}
+                  >
+                    02 · TELEMETRY
+                  </button>
+                </div>
+              </div>
+
+              {aboutTab === 'profile' ? (
+                <div className="space-y-6">
+                  <h2 className="font-display text-[clamp(32px,4.2vw,52px)] font-extrabold tracking-[-0.04em] leading-[1.02] text-[#0B0D12]">
+                    {ABOUT_SNAPSHOT.headline}
+                  </h2>
+                  <p className="max-w-xl text-base leading-relaxed font-medium text-zinc-700 sm:text-lg">
+                    {ABOUT_SNAPSHOT.studioNote}
+                  </p>
+                  <div className="grid grid-cols-2 divide-x divide-zinc-200 border-y border-zinc-200 py-5">
+                    <div className="pr-5">
+                      <p className="font-display text-3xl font-extrabold text-[#0B0D12]">
+                        {ABOUT_SNAPSHOT.highlights[0]?.value}
+                      </p>
+                      <p className="mt-1 font-mono text-[11px] text-zinc-500 uppercase">
+                        {ABOUT_SNAPSHOT.highlights[0]?.note}
+                      </p>
+                    </div>
+                    <div className="pl-5">
+                      <p className="font-display text-3xl font-extrabold text-[#245bdb]">
+                        {ABOUT_SNAPSHOT.highlights[1]?.value}
+                      </p>
+                      <p className="mt-1 font-mono text-[11px] text-zinc-500 uppercase">
+                        {ABOUT_SNAPSHOT.highlights[1]?.note}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="divide-y divide-zinc-200 border-b border-zinc-200">
+                  {ABOUT_SNAPSHOT.highlights.map((item, i) => (
+                    <div
+                      key={item.label}
+                      className="flex flex-wrap items-baseline justify-between gap-4 py-4"
+                    >
+                      <div className="flex items-baseline gap-4">
+                        <span className="font-mono text-xs text-zinc-400">0{i + 1}</span>
+                        <span className="font-mono text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                          {item.label}
+                        </span>
+                      </div>
+                      <div className="text-right">
+                        <span className="font-display text-xl font-extrabold text-[#0B0D12]">
+                          {item.value}
+                        </span>
+                        <span className="ml-3 font-mono text-xs text-[#245bdb]">{item.note}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Discipline (#disciplines — Icon-Only Horizontal Hairline Index Rows) */}
-      <section id="disciplines" className="scroll-mt-24 border-b border-zinc-200 bg-[#F7FAFD] py-14 sm:py-20">
+      {/* 3. Discipline (#disciplines — Anti-Mainstream Kinetic Typographic Bands, ZERO Logos) */}
+      <section id="disciplines" className="scroll-mt-24 border-b border-zinc-200 bg-[#F7FAFD] py-16 sm:py-24">
         <div className="shell">
-          <div className="mb-8 flex items-end justify-between gap-4">
-            <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#0B0D12] sm:text-3xl">
-              Discipline
-            </h2>
-            <span className="font-mono text-xs text-[#245bdb]">01 — 03</span>
+          <div className="mb-10 flex items-end justify-between">
+            <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#245bdb] uppercase">
+              03 / DISCIPLINES (INTERACTIVE)
+            </span>
+            <span className="font-mono text-xs text-zinc-500">HOVER OR SELECT</span>
           </div>
 
-          <div className="divide-y divide-zinc-200 border-y border-zinc-200">
-            {DISCIPLINE_PILLARS.map((pillar) => (
-              <div
-                key={pillar.code}
-                className="flex flex-col gap-5 py-7 md:flex-row md:items-center md:justify-between md:py-8"
-              >
-                <div className="flex items-center gap-5">
-                  <span className="font-mono text-sm font-bold text-zinc-400">{pillar.code}</span>
-                  <DisciplineIcon discipline={pillar.discipline} className="h-9 w-9 shrink-0 text-[#245bdb]" />
-                  <div>
-                    <h3 className="font-display text-2xl font-extrabold tracking-tight text-[#0B0D12] uppercase sm:text-3xl">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-xs font-medium tracking-wider text-zinc-500 uppercase">{pillar.shortTag}</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-4 md:justify-end">
-                  <div className="flex items-center gap-3">
-                    {pillar.stackKeys.map((key) => (
-                      <span key={key} title={getStackItem(key)?.label ?? key}>
-                        <StackLogoIcon stackKey={key} className="h-6 w-6" />
+          <div className="divide-y divide-zinc-300/80 border-y border-zinc-300/80">
+            {DISCIPLINE_PILLARS.map((pillar, idx) => {
+              const isActive = activeDisciplineIdx === idx
+              return (
+                <div
+                  key={pillar.code}
+                  onMouseEnter={() => setActiveDisciplineIdx(idx)}
+                  onClick={() => setActiveDisciplineIdx(idx)}
+                  className="cursor-pointer py-7 transition-colors sm:py-9"
+                >
+                  <div className="flex flex-col justify-between gap-4 md:flex-row md:items-baseline">
+                    <div
+                      className={`flex items-baseline gap-5 transition-transform duration-300 ${
+                        isActive ? 'translate-x-2 sm:translate-x-4' : ''
+                      }`}
+                    >
+                      <span
+                        className={`font-mono text-sm font-bold ${
+                          isActive ? 'text-[#245bdb]' : 'text-zinc-400'
+                        }`}
+                      >
+                        {pillar.code}
                       </span>
-                    ))}
+                      <h3
+                        className={`font-display text-[clamp(30px,5vw,64px)] font-extrabold tracking-[-0.04em] leading-none uppercase transition-colors ${
+                          isActive ? 'text-[#0B0D12]' : 'text-zinc-400'
+                        }`}
+                      >
+                        {pillar.title}
+                      </h3>
+                    </div>
+
+                    <span
+                      className={`font-mono text-xs font-semibold tracking-wider uppercase ${
+                        isActive ? 'text-[#245bdb]' : 'text-zinc-400'
+                      }`}
+                    >
+                      {pillar.metric}
+                    </span>
                   </div>
-                  <span className="font-mono text-xs font-semibold text-[#245bdb]">{pillar.metric}</span>
+
+                  {isActive && (
+                    <div className="mt-6 grid grid-cols-1 items-center gap-6 border-t border-dashed border-zinc-300 pt-5 md:grid-cols-12">
+                      <p className="text-sm font-medium text-zinc-700 md:col-span-5">
+                        {pillar.focusNote}
+                      </p>
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-zinc-600 md:col-span-5">
+                        {pillar.deliverables.map((item) => (
+                          <span key={item} className="before:mr-1.5 before:text-[#245bdb] before:content-['/']">
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="md:col-span-2 md:text-right">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            handleDisciplineJump(pillar.discipline)
+                          }}
+                          className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#245bdb] uppercase hover:underline"
+                        >
+                          <span>Filter Work</span>
+                          <span>→</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
@@ -380,47 +519,70 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 6. Experience (#experience — Swiss Hairline Ledger, 0 Images) */}
-      <section id="experience" className="scroll-mt-24 border-b border-zinc-200 bg-white py-14 sm:py-20">
+      {/* 6. Experience (#experience — Interactive Proportional Span Ledger, ZERO Logos) */}
+      <section id="experience" className="scroll-mt-24 border-b border-zinc-200 bg-white py-16 sm:py-24">
         <div className="shell">
-          <div className="mb-8 flex items-end justify-between">
-            <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#0B0D12] sm:text-3xl">
-              Experience
-            </h2>
-            <span className="font-mono text-xs text-[#245bdb]">2022 — 2026</span>
+          <div className="mb-10 flex items-end justify-between">
+            <div>
+              <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#245bdb] uppercase">
+                06 / CHRONOLOGY LEDGER
+              </span>
+              <h2 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[#0B0D12]">
+                Experience
+              </h2>
+            </div>
+            <span className="font-mono text-xs text-zinc-500">2022 — NOW</span>
           </div>
 
           <div className="divide-y divide-zinc-200 border-y border-zinc-200">
-            {EXPERIENCE_ROWS.map((row) => (
-              <div
-                key={row.period + row.role}
-                className="grid grid-cols-1 items-center gap-4 py-5 md:grid-cols-12"
-              >
-                <span className="font-mono text-xs font-semibold text-[#245bdb] md:col-span-3">
-                  {row.period}
-                </span>
+            {EXPERIENCE_ROWS.map((row, idx) => {
+              const isSelected = activeExpIdx === idx
+              return (
+                <button
+                  key={row.period + row.role}
+                  type="button"
+                  onMouseEnter={() => setActiveExpIdx(idx)}
+                  onClick={() => setActiveExpIdx(idx)}
+                  className="block w-full py-6 text-left transition-colors hover:bg-[#F7FAFD]/60"
+                >
+                  <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-12">
+                    <div className="flex items-baseline gap-3 md:col-span-3">
+                      <span className={`font-mono text-xs font-bold ${isSelected ? 'text-[#245bdb]' : 'text-zinc-400'}`}>
+                        {row.period}
+                      </span>
+                    </div>
 
-                <div className="flex items-center gap-3 md:col-span-6">
-                  <DisciplineIcon discipline={row.discipline} className="h-5 w-5 shrink-0 text-[#0B0D12]" />
-                  <div>
-                    <p className="font-display text-base font-bold text-[#0B0D12]">{row.role}</p>
-                    <p className="text-xs text-zinc-500">{row.place}</p>
+                    <div className="md:col-span-5">
+                      <p className="font-display text-xl font-bold tracking-tight text-[#0B0D12]">
+                        {row.role}
+                      </p>
+                      <p className="font-mono text-xs text-zinc-500">{row.place}</p>
+                    </div>
+
+                    <div className="space-y-2 md:col-span-4">
+                      <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500 uppercase">
+                        <span>{row.discipline}</span>
+                        <span className={isSelected ? 'font-bold text-[#245bdb]' : ''}>{row.durationLabel}</span>
+                      </div>
+                      <div className="h-0.5 w-full bg-zinc-200">
+                        <div
+                          className={`h-full transition-all duration-500 ${
+                            isSelected ? 'bg-[#245bdb]' : 'bg-zinc-400'
+                          }`}
+                          style={{ width: `${row.spanPercent}%` }}
+                        />
+                      </div>
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex items-center gap-2 md:col-span-3 md:justify-end">
-                  {row.stackKeys.map((key) => (
-                    <span
-                      key={key}
-                      title={getStackItem(key)?.label ?? key}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 bg-[#F7FAFD]"
-                    >
-                      <StackLogoIcon stackKey={key} className="h-4 w-4" />
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
+                  {isSelected && (
+                    <p className="mt-4 font-mono text-xs text-[#245bdb] md:pl-[25%]">
+                      ↳ {row.outcome}
+                    </p>
+                  )}
+                </button>
+              )
+            })}
           </div>
         </div>
       </section>

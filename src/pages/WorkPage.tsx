@@ -5,7 +5,6 @@ import type { Project, SiteSettings } from '@/types'
 import { usePrototypeVariant } from '@/utils/prototypeVariant'
 import { PrototypeDarkroomExtended } from '@/components/prototypes/PrototypeDarkroomExtended'
 import { PrototypeDarkroomGallery } from '@/components/prototypes/PrototypeDarkroomGallery'
-import { PrototypeHybridFlowDarkroom } from '@/components/prototypes/PrototypeHybridFlowDarkroom'
 import { PrototypeSwissFlow } from '@/components/prototypes/PrototypeSwissFlow'
 import { PrototypeSwissFlowExtended } from '@/components/prototypes/PrototypeSwissFlowExtended'
 import { PrototypeSwissIndex } from '@/components/prototypes/PrototypeSwissIndex'
@@ -28,7 +27,6 @@ export default function WorkPage() {
       {variant === '3' && <PrototypeDarkroomGallery projects={projects} settings={settings} />}
       {variant === '4' && <PrototypeSwissFlowExtended projects={projects} settings={settings} />}
       {variant === '5' && <PrototypeDarkroomExtended projects={projects} settings={settings} />}
-      {variant === '6' && <PrototypeHybridFlowDarkroom projects={projects} settings={settings} />}
       <PrototypeSwitcherBar activeVariant={variant} onSelect={setVariant} />
     </>
   )

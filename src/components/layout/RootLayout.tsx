@@ -19,12 +19,8 @@ export function RootLayout() {
   const [activeVariant] = usePrototypeVariant()
 
   const isHome = pathname === '/' || pathname === '/work'
-  const headerTheme: 'light' | 'dark' =
+  const theme: 'light' | 'dark' =
     isHome && (activeVariant === '3' || activeVariant === '5') ? 'dark' : 'light'
-  const footerTheme: 'light' | 'dark' =
-    isHome && (activeVariant === '3' || activeVariant === '5' || activeVariant === '6')
-      ? 'dark'
-      : 'light'
 
   useEffect(() => {
     syncRobotsMeta(!(settings.robotsIndex ?? false))
@@ -33,7 +29,7 @@ export function RootLayout() {
   return (
     <div
       className={
-        headerTheme === 'dark'
+        theme === 'dark'
           ? 'min-h-screen bg-[#0A0B0E] text-white'
           : 'min-h-screen bg-white text-zinc-900'
       }
@@ -45,18 +41,18 @@ export function RootLayout() {
         menuOpen={menuOpen}
         setMenuOpen={setMenuOpen}
         toggleButtonRef={toggleButtonRef}
-        theme={headerTheme}
+        theme={theme}
       />
       <main
         id="main-content"
         tabIndex={-1}
         key={pathname}
-        className={`page-enter ${headerTheme === 'dark' ? 'bg-[#0A0B0E] text-white' : ''}`}
+        className={`page-enter ${theme === 'dark' ? 'bg-[#0A0B0E] text-white' : ''}`}
         inert={menuOpen}
       >
         <Outlet />
       </main>
-      <Footer settings={settings} inert={menuOpen} theme={footerTheme} />
+      <Footer settings={settings} inert={menuOpen} theme={theme} />
       <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-2.5 sm:right-6 sm:bottom-6">
         <ScrollToTopButton hidden={menuOpen} stacked />
         <WhatsAppButton

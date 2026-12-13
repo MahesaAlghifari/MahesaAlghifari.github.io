@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import {
   ABOUT_SNAPSHOT,
@@ -13,13 +13,11 @@ import type { Project, ProjectDiscipline, SiteSettings } from '@/types'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
 import { getStackItem, StackLogoIcon } from '@/components/work/StackLogoRegistry'
 import {
-  AboutHighlightIcon,
   DisciplineIcon,
   GearKindIcon,
-  IconAperture,
   IconArrowUpRight,
+  IconCamera,
   IconCode,
-  IconFocus,
   IconPenTool,
 } from './PortfolioIcons'
 import { PrototypeContactSection } from './PrototypeContactSection'
@@ -29,9 +27,33 @@ interface PrototypeDarkroomExtendedProps {
   settings: SiteSettings
 }
 
+function getBogorTime(): string {
+  try {
+    return new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Jakarta',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(new Date())
+  } catch {
+    return '--:--'
+  }
+}
+
+type ExposureMode = 'natural' | 'monochrome' | 'cobalt'
+
 export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkroomExtendedProps) {
   const [workFilter, setWorkFilter] = useState<'All' | ProjectDiscipline>('All')
   const [activeSlug, setActiveSlug] = useState<string | null>(null)
+  const [wibTime, setWibTime] = useState(getBogorTime)
+  const [exposureMode, setExposureMode] = useState<ExposureMode>('natural')
+  const [activeDialIdx, setActiveDialIdx] = useState(0)
+  const [activeEraIdx, setActiveEraIdx] = useState(0)
+
+  useEffect(() => {
+    const id = window.setInterval(() => setWibTime(getBogorTime()), 30000)
+    return () => window.clearInterval(id)
+  }, [])
 
   const filteredProjects = useMemo(() => {
     if (workFilter === 'All') return projects
@@ -46,92 +68,120 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
     return filteredProjects[0] ?? projects[0]
   }, [activeSlug, filteredProjects, projects])
 
+  const activeDial = DISCIPLINE_PILLARS[activeDialIdx] ?? DISCIPLINE_PILLARS[0]
+
+  function handleDisciplineFilterJump(discipline: ProjectDiscipline) {
+    setWorkFilter(discipline)
+    setActiveSlug(null)
+    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  const portraitFilterClass =
+    exposureMode === 'monochrome'
+      ? 'grayscale contrast-125'
+      : exposureMode === 'cobalt'
+        ? 'saturate-75 contrast-110 brightness-95'
+        : ''
+
   return (
     <div className="bg-[#08090C] text-[#F4F4F5]">
-      {/* 1. Hero Section (Full-Viewport Viewfinder Typographic Hero, 0 Images) */}
-      <section className="relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-between overflow-hidden border-b border-white/10 py-8 sm:py-10">
+      {/* 1. Hero Section — Dark Mode Equivalent of Flow v2 (Full-Viewport, 0 Images) */}
+      <section className="relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-between overflow-hidden border-b border-white/10 bg-gradient-to-b from-[#08090C] via-[#0D121C] to-[#08090C] py-8 sm:py-10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/3 h-[420px] w-[420px] rounded-full bg-[#3B82F6]/12 blur-[130px]"
+          className="pointer-events-none absolute -top-24 left-1/2 h-[440px] w-[440px] -translate-x-1/2 rounded-full bg-[#3B82F6]/14 blur-3xl"
         />
 
-        {/* 4 Corner Viewfinder Reticle Marks */}
-        <span aria-hidden="true" className="pointer-events-none absolute top-6 left-6 h-8 w-8 border-t-2 border-l-2 border-[#93C5FD]/55" />
-        <span aria-hidden="true" className="pointer-events-none absolute top-6 right-6 h-8 w-8 border-t-2 border-r-2 border-[#93C5FD]/55" />
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-6 left-6 h-8 w-8 border-b-2 border-l-2 border-[#93C5FD]/55" />
-        <span aria-hidden="true" className="pointer-events-none absolute right-6 bottom-6 h-8 w-8 border-r-2 border-b-2 border-[#93C5FD]/55" />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 600 600"
+          className="pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 text-[#3B82F6]/18 sm:h-[540px] sm:w-[540px]"
+          fill="none"
+        >
+          <circle cx="300" cy="300" r="240" stroke="currentColor" strokeWidth="1" />
+          <circle cx="300" cy="300" r="175" stroke="currentColor" strokeWidth="0.75" strokeDasharray="6 8" />
+          <path d="M60 300H540M300 60V540" stroke="currentColor" strokeWidth="0.5" opacity="0.55" />
+        </svg>
 
-        {/* Top Status Row */}
+        {/* Giant Watermark */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 overflow-hidden text-center select-none"
+        >
+          <p className="font-display text-[clamp(96px,22vw,290px)] font-extrabold tracking-[-0.06em] leading-[0.84] text-white/[0.04]">
+            MAHESA.
+          </p>
+        </div>
+
+        {/* Top Bar */}
         <div className="shell relative z-10 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#101218] px-3.5 py-1.5 font-mono text-[11px] text-emerald-400">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              <span>LIVE · BOGOR</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#101218]/90 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+              <IconPenTool className="h-3.5 w-3.5 text-[#93C5FD]" />
+              <span>Design</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#101218] px-3.5 py-1.5 font-mono text-[11px] text-[#93C5FD]">
-              <IconFocus className="h-3.5 w-3.5" />
-              <span>VIEWFINDER MODE</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#101218]/90 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+              <IconCode className="h-3.5 w-3.5 text-[#93C5FD]" />
+              <span>Web</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#101218]/90 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+              <IconCamera className="h-3.5 w-3.5 text-[#93C5FD]" />
+              <span>Photo</span>
             </span>
           </div>
 
-          <span className="font-mono text-xs text-zinc-400">AF-C · 2026</span>
+          <span className="rounded-full border border-[#3B82F6]/30 bg-[#101218]/90 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[#93C5FD]">
+            00 / DARKROOM · 2026
+          </span>
         </div>
 
-        {/* Center High-Contrast Display Typo + Telemetry Bar */}
+        {/* Center Monumental Typography */}
         <div className="shell relative z-10 my-auto py-8">
-          <div className="mx-auto max-w-5xl space-y-8">
-            <p className="font-mono text-xs tracking-[0.22em] text-[#93C5FD] uppercase">
-              MAHESA ALGHIFARI — DESIGNER · WEB DEV · PHOTOGRAPHER
-            </p>
-
-            <h1 className="font-display text-[clamp(44px,7.6vw,98px)] font-extrabold tracking-[-0.05em] leading-[0.93] text-white">
-              INTERFACES.
-              <span className="block text-zinc-400">SYSTEMS &amp; FRAMES.</span>
-            </h1>
-
-            {/* Telemetry Bar */}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-[#101218] px-4 py-3.5">
-                <IconAperture className="h-5 w-5 text-[#93C5FD]" />
-                <span className="font-mono text-xs font-semibold text-white">f/1.4</span>
-              </div>
-              <div className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-[#101218] px-4 py-3.5">
-                <IconFocus className="h-5 w-5 text-[#93C5FD]" />
-                <span className="font-mono text-xs font-semibold text-white">35mm</span>
-              </div>
-              <div className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-[#101218] px-4 py-3.5">
-                <IconCode className="h-5 w-5 text-[#93C5FD]" />
-                <span className="font-mono text-xs font-semibold text-white">REACT 19</span>
-              </div>
-              <div className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-[#101218] px-4 py-3.5">
-                <IconPenTool className="h-5 w-5 text-[#93C5FD]" />
-                <span className="font-mono text-xs font-semibold text-white">FIGMA</span>
+          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-8">
+              <p className="font-mono text-xs font-semibold tracking-[0.22em] text-[#93C5FD] uppercase">
+                MULTIDISCIPLINARY PORTFOLIO
+              </p>
+              <h1 className="font-display text-[clamp(44px,7.5vw,96px)] font-extrabold tracking-[-0.05em] leading-[0.92] text-white uppercase">
+                DESIGN.
+                <br />
+                ENGINEERING.
+                <br />
+                LIGHT.
+              </h1>
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#3B82F6] px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB]"
+                >
+                  <span>Our Project</span>
+                  <IconArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 py-3 text-xs font-semibold text-white transition-colors hover:border-white/40"
+                >
+                  <span>About Mahesa</span>
+                </button>
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#3B82F6] px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB]"
-              >
-                <span>Our Project</span>
-                <IconArrowUpRight className="h-3.5 w-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-xs font-semibold text-white transition-colors hover:border-white/35"
-              >
-                <span>About Mahesa</span>
-              </button>
+            <div className="space-y-3 lg:col-span-4 lg:text-right">
+              <p className="font-mono text-xs font-semibold tracking-[0.18em] text-zinc-400 uppercase">
+                DARKROOM CRAFT · PRECISION CODE
+              </p>
+              <p className="font-display text-xl font-bold text-white">
+                4+ Years · 24+ Projects
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Bottom Scroll Guide */}
-        <div className="shell relative z-10 flex items-center justify-between font-mono text-[11px] text-zinc-500">
-          <span>EXP 00 · DARKROOM EDITION</span>
+        {/* Bottom Scroll & Clock Row */}
+        <div className="shell relative z-10 flex items-center justify-between text-[11px] font-semibold tracking-[0.18em] text-zinc-500 uppercase">
+          <span className="font-mono text-zinc-300">BOGOR · {wibTime} WIB</span>
           <button
             type="button"
             onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
@@ -142,86 +192,167 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         </div>
       </section>
 
-      {/* 2. About (#about — Mahesa Portrait in Dark Gallery Frame) */}
-      <section id="about" className="scroll-mt-24 border-b border-white/10 bg-[#0B0D12] py-14 sm:py-20">
-        <div className="shell grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="mx-auto max-w-sm rounded-2xl border border-white/12 bg-[#101218] p-3 shadow-[0_25px_70px_rgba(0,0,0,0.65)]">
-              <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-zinc-500 uppercase">
-                <span>PLATE 00</span>
-                <span className="text-[#93C5FD]">BOGOR, ID</span>
+      {/* 2. About (#about — Anti-Mainstream Darkroom Contact-Sheet Proof + Live Exposure Switch) */}
+      <section id="about" className="scroll-mt-24 border-b border-white/10 bg-[#0B0D12] py-16 sm:py-24">
+        <div className="shell">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            {/* Bio & Asymmetric Hairline Index Left */}
+            <div className="order-2 space-y-8 lg:order-1 lg:col-span-7">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                <span className="font-mono text-xs tracking-[0.2em] text-[#93C5FD] uppercase">
+                  02 / DARKROOM SUBJECT
+                </span>
+                <span className="font-mono text-xs text-emerald-400">● AVAILABLE</span>
               </div>
-              <div className="overflow-hidden rounded-xl border border-white/10 bg-black">
-                <img
-                  src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
-                  alt={ABOUT_SNAPSHOT.portraitCaption}
-                  className="aspect-[4/5] w-full object-cover object-top"
-                />
+
+              <h2 className="font-display text-[clamp(32px,4.4vw,54px)] font-extrabold tracking-[-0.04em] leading-[1.02] text-white">
+                {ABOUT_SNAPSHOT.headline}
+              </h2>
+
+              <p className="max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+                {ABOUT_SNAPSHOT.studioNote}
+              </p>
+
+              {/* Hairline 2x2 Matrix (No detached rounded cards) */}
+              <div className="grid grid-cols-2 divide-x divide-y divide-white/10 border border-white/10">
+                {ABOUT_SNAPSHOT.highlights.map((item) => (
+                  <div key={item.label} className="space-y-1 p-5">
+                    <p className="font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase">
+                      {item.label}
+                    </p>
+                    <p className="font-display text-2xl font-extrabold text-white">{item.value}</p>
+                    <p className="font-mono text-[11px] text-[#93C5FD]">{item.note}</p>
+                  </div>
+                ))}
               </div>
             </div>
-          </div>
 
-          <div className="space-y-6 lg:col-span-7">
-            <span className="font-mono text-xs tracking-[0.18em] text-[#93C5FD] uppercase">
-              02 / ABOUT MAHESA
-            </span>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              {ABOUT_SNAPSHOT.headline}
-            </h2>
-            <p className="font-mono text-xs text-zinc-400 sm:text-sm">{ABOUT_SNAPSHOT.tagline}</p>
-
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {ABOUT_SNAPSHOT.highlights.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-2xl border border-white/10 bg-[#101218] p-4"
-                >
-                  <AboutHighlightIcon iconKey={item.iconKey} className="h-5 w-5 text-[#93C5FD]" />
-                  <p className="mt-3 font-display text-lg font-bold text-white">{item.value}</p>
-                  <p className="font-mono text-[10px] text-zinc-400 uppercase">{item.label}</p>
+            {/* Right Interactive Proof Portrait */}
+            <div className="order-1 lg:order-2 lg:col-span-5">
+              <div className="mx-auto max-w-sm border border-white/15 bg-[#050608] p-4">
+                <div className="mb-3 flex items-center justify-between font-mono text-[10px] text-zinc-400">
+                  <span>FRAME 00A // PROOF</span>
+                  <span className="text-[#93C5FD]">ISO 200</span>
                 </div>
-              ))}
+
+                <div className="relative overflow-hidden bg-black">
+                  <img
+                    src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
+                    alt={ABOUT_SNAPSHOT.portraitCaption}
+                    className={`aspect-[4/5] w-full object-cover object-top transition-all duration-500 ${portraitFilterClass}`}
+                  />
+                  {exposureMode === 'cobalt' && (
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#3B82F6]/15 mix-blend-color" />
+                  )}
+                </div>
+
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3">
+                  <span className="font-mono text-[10px] text-zinc-500">EXPOSURE:</span>
+                  <div className="flex gap-1.5 font-mono text-[10px]">
+                    {(['natural', 'monochrome', 'cobalt'] as const).map((mode) => (
+                      <button
+                        key={mode}
+                        type="button"
+                        onClick={() => setExposureMode(mode)}
+                        className={`px-2 py-1 uppercase transition-colors ${
+                          exposureMode === mode
+                            ? 'bg-[#3B82F6] font-bold text-white'
+                            : 'text-zinc-400 hover:text-white'
+                        }`}
+                      >
+                        {mode === 'monochrome' ? 'B&W' : mode}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Discipline (#disciplines — Icon-Only Vertical Hairline Columns) */}
-      <section id="disciplines" className="scroll-mt-24 border-b border-white/10 bg-[#08090C]">
+      {/* 3. Discipline (#disciplines — Anti-Mainstream Interactive Aperture Dial, ZERO Logos) */}
+      <section id="disciplines" className="scroll-mt-24 border-b border-white/10 bg-[#08090C] py-16 sm:py-24">
         <div className="shell">
-          <div className="grid grid-cols-1 divide-y divide-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
-            {DISCIPLINE_PILLARS.map((pillar) => (
-              <div
-                key={pillar.code}
-                className="flex flex-col justify-between gap-8 py-12 md:px-8 md:first:pl-0 md:last:pr-0"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between font-mono text-xs text-[#93C5FD]">
-                    <span>{pillar.code} //</span>
-                    <span>{pillar.metric}</span>
-                  </div>
-                  <DisciplineIcon discipline={pillar.discipline} className="h-11 w-11 text-[#93C5FD]" />
-                  <div>
-                    <h2 className="font-display text-2xl font-bold tracking-tight text-white">
-                      {pillar.title}
-                    </h2>
-                    <p className="mt-1 font-mono text-xs text-zinc-500 uppercase">{pillar.shortTag}</p>
-                  </div>
-                </div>
+          <div className="mb-10 flex items-end justify-between">
+            <span className="font-mono text-xs tracking-[0.2em] text-[#93C5FD] uppercase">
+              03 / APERTURE DIAL (DISCIPLINES)
+            </span>
+            <span className="font-mono text-xs text-zinc-500">SELECT MODE</span>
+          </div>
 
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  {pillar.stackKeys.map((key) => (
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            {/* Left Vertical Ring Readout */}
+            <div className="divide-y divide-white/10 border-y border-white/10 lg:col-span-5">
+              {DISCIPLINE_PILLARS.map((pillar, idx) => {
+                const isSelected = activeDialIdx === idx
+                return (
+                  <button
+                    key={pillar.code}
+                    type="button"
+                    onMouseEnter={() => setActiveDialIdx(idx)}
+                    onClick={() => setActiveDialIdx(idx)}
+                    className="flex w-full items-center justify-between py-6 text-left transition-colors"
+                  >
+                    <div className="flex items-baseline gap-4">
+                      <span
+                        className={`font-mono text-xs font-bold ${
+                          isSelected ? 'text-[#3B82F6]' : 'text-zinc-600'
+                        }`}
+                      >
+                        {pillar.code}
+                      </span>
+                      <span
+                        className={`font-display text-2xl font-extrabold tracking-tight uppercase transition-all sm:text-3xl ${
+                          isSelected ? 'translate-x-2 text-white' : 'text-zinc-500 hover:text-zinc-300'
+                        }`}
+                      >
+                        {pillar.title}
+                      </span>
+                    </div>
                     <span
-                      key={key}
-                      title={getStackItem(key)?.label ?? key}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90"
-                    >
-                      <StackLogoIcon stackKey={key} className="h-4 w-4" />
-                    </span>
-                  ))}
-                </div>
+                      className={`h-2 w-2 rounded-full transition-colors ${
+                        isSelected ? 'bg-[#3B82F6]' : 'bg-zinc-800'
+                      }`}
+                    />
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Right Open-Canvas Active Focus Readout */}
+            <div className="space-y-6 lg:col-span-7 lg:border-l lg:border-white/10 lg:pl-12">
+              <div className="flex items-center justify-between font-mono text-xs text-[#93C5FD]">
+                <span>MODE {activeDial.code} // {activeDial.shortTag.toUpperCase()}</span>
+                <span className="font-bold text-white">{activeDial.metric}</span>
               </div>
-            ))}
+
+              <h3 className="font-display text-[clamp(32px,4vw,52px)] font-extrabold tracking-tight text-white">
+                {activeDial.title}
+              </h3>
+
+              <p className="max-w-xl text-base leading-relaxed text-zinc-400">
+                {activeDial.focusNote}
+              </p>
+
+              <div className="grid grid-cols-2 gap-3 border-y border-white/10 py-5 font-mono text-xs text-zinc-300">
+                {activeDial.deliverables.map((item, i) => (
+                  <div key={item} className="flex items-center gap-2.5">
+                    <span className="text-[#93C5FD]">[0{i + 1}]</span>
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleDisciplineFilterJump(activeDial.discipline)}
+                className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#93C5FD] uppercase hover:text-white"
+              >
+                <span>Filter Our Project</span>
+                <span>→</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -408,52 +539,60 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         </div>
       </section>
 
-      {/* 6. Experience (#experience — Dark Reticle Timeline, 0 Images) */}
-      <section id="experience" className="scroll-mt-24 border-b border-white/10 bg-[#0A0C10] py-14 sm:py-20">
+      {/* 6. Experience (#experience — Anti-Mainstream Staggered Architectural Chronology, ZERO Logos) */}
+      <section id="experience" className="scroll-mt-24 border-b border-white/10 bg-[#0A0C10] py-16 sm:py-24">
         <div className="shell">
-          <div className="mb-8 flex items-center justify-between">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Experience
-            </h2>
-            <span className="font-mono text-xs text-[#93C5FD]">TIMELINE</span>
+          <div className="mb-12 flex items-end justify-between">
+            <div>
+              <span className="font-mono text-xs tracking-[0.2em] text-[#93C5FD] uppercase">
+                06 / ARCHITECTURAL CHRONOLOGY
+              </span>
+              <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-white">
+                Experience
+              </h2>
+            </div>
+            <span className="font-mono text-xs text-zinc-500">2022 — NOW</span>
           </div>
 
-          <div className="relative space-y-4 border-l border-white/15 pl-6 sm:pl-8">
-            {EXPERIENCE_ROWS.map((row) => (
-              <div
-                key={row.period + row.role}
-                className="relative grid grid-cols-1 items-center gap-4 rounded-2xl border border-white/10 bg-[#101218] p-5 md:grid-cols-12"
-              >
-                <span
-                  aria-hidden="true"
-                  className="absolute top-1/2 -left-[29px] h-2.5 w-2.5 -translate-y-1/2 rounded-full border-2 border-[#3B82F6] bg-[#0A0C10] sm:-left-[37px]"
-                />
-
-                <span className="font-mono text-xs font-semibold text-[#93C5FD] md:col-span-3">
-                  {row.period}
-                </span>
-
-                <div className="flex items-center gap-3 md:col-span-6">
-                  <DisciplineIcon discipline={row.discipline} className="h-5 w-5 shrink-0 text-[#3B82F6]" />
-                  <div>
-                    <p className="font-display text-base font-bold text-white">{row.role}</p>
-                    <p className="font-mono text-xs text-zinc-400">{row.place}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 md:col-span-3 md:justify-end">
-                  {row.stackKeys.map((key) => (
-                    <span
-                      key={key}
-                      title={getStackItem(key)?.label ?? key}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/95"
+          <div className="relative space-y-8 md:before:absolute md:before:inset-y-0 md:before:left-1/2 md:before:w-px md:before:bg-white/12">
+            {EXPERIENCE_ROWS.map((row, idx) => {
+              const isRight = idx % 2 === 1
+              const isSelected = activeEraIdx === idx
+              return (
+                <div key={row.period + row.role} className="grid grid-cols-1 md:grid-cols-2 md:gap-12">
+                  <button
+                    type="button"
+                    onMouseEnter={() => setActiveEraIdx(idx)}
+                    onClick={() => setActiveEraIdx(idx)}
+                    className={`border-t py-5 text-left transition-colors ${
+                      isRight ? 'md:col-start-2' : 'md:col-start-1 md:text-right'
+                    } ${isSelected ? 'border-[#3B82F6]' : 'border-white/12 hover:border-white/30'}`}
+                  >
+                    <div
+                      className={`flex items-center justify-between gap-3 font-mono text-xs ${
+                        isRight ? '' : 'md:flex-row-reverse'
+                      }`}
                     >
-                      <StackLogoIcon stackKey={key} className="h-4 w-4" />
-                    </span>
-                  ))}
+                      <span className={isSelected ? 'font-bold text-[#93C5FD]' : 'text-zinc-500'}>
+                        {row.period}
+                      </span>
+                      <span className="text-zinc-500 uppercase">{row.discipline}</span>
+                    </div>
+
+                    <p className="mt-3 font-display text-xl font-bold text-white sm:text-2xl">
+                      {row.role}
+                    </p>
+                    <p className="mt-1 font-mono text-xs text-zinc-400">{row.place}</p>
+
+                    {isSelected && (
+                      <p className="mt-3 font-mono text-xs text-[#93C5FD]">
+                        {row.outcome}
+                      </p>
+                    )}
+                  </button>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
