@@ -2,35 +2,28 @@ import { useLoaderData, useRouteLoaderData } from 'react-router'
 import { SITE_SETTINGS } from '@/data/site'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import type { Project, SiteSettings } from '@/types'
-import { buildWhatsAppUrl } from '@/utils/whatsapp'
-import { BentoCtaCard } from '@/components/bento/BentoCtaCard'
-import { BentoHeroGrid } from '@/components/bento/BentoHeroGrid'
-import { BentoPhotographySection } from '@/components/bento/BentoPhotographySection'
-import { BentoWorkSection } from '@/components/bento/BentoWorkSection'
+import { usePrototypeVariant } from '@/utils/prototypeVariant'
+import { PrototypeDarkroomGallery } from '@/components/prototypes/PrototypeDarkroomGallery'
+import { PrototypeSwissFlow } from '@/components/prototypes/PrototypeSwissFlow'
+import { PrototypeSwissIndex } from '@/components/prototypes/PrototypeSwissIndex'
+import { PrototypeSwitcherBar } from '@/components/prototypes/PrototypeSwitcherBar'
 
 export default function WorkPage() {
   const projects = useLoaderData() as Project[]
   const settings = (useRouteLoaderData('root') as SiteSettings | undefined) ?? SITE_SETTINGS
+  const [variant, setVariant] = usePrototypeVariant()
 
   usePageMeta(
     'Mahesa Alghifari | Designer, Web Developer & Photographer',
     settings.tagline,
   )
 
-  const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappMessage)
-  const contactHref = whatsappUrl ?? `mailto:${settings.contactEmail}`
-  const isExternalContact = Boolean(whatsappUrl)
-
   return (
-    <div className="bg-[#FAFAFA] text-zinc-900">
-      <BentoHeroGrid settings={settings} />
-      <BentoWorkSection
-        projects={projects}
-        contactHref={contactHref}
-        isExternalContact={isExternalContact}
-      />
-      <BentoPhotographySection />
-      <BentoCtaCard settings={settings} />
-    </div>
+    <>
+      {variant === '1' && <PrototypeSwissFlow projects={projects} settings={settings} />}
+      {variant === '2' && <PrototypeSwissIndex projects={projects} settings={settings} />}
+      {variant === '3' && <PrototypeDarkroomGallery projects={projects} settings={settings} />}
+      <PrototypeSwitcherBar activeVariant={variant} onSelect={setVariant} />
+    </>
   )
 }

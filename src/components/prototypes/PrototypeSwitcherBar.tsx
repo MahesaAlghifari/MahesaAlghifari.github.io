@@ -1,0 +1,90 @@
+import { useState } from 'react'
+import type { PrototypeVariant } from '@/utils/prototypeVariant'
+
+interface PrototypeSwitcherBarProps {
+  activeVariant: PrototypeVariant
+  onSelect: (variant: PrototypeVariant) => void
+}
+
+const OPTIONS: Array<{ id: PrototypeVariant; label: string }> = [
+  { id: '1', label: '01 · Swiss Flow' },
+  { id: '2', label: '02 · Swiss Index' },
+  { id: '3', label: '03 · Darkroom' },
+]
+
+export function PrototypeSwitcherBar({ activeVariant, onSelect }: PrototypeSwitcherBarProps) {
+  const [collapsed, setCollapsed] = useState(false)
+  const isDark = activeVariant === '3'
+
+  const surfaceClass = isDark
+    ? 'border-white/15 bg-[#12141A]/85 text-zinc-100 shadow-[0_14px_40px_rgba(0,0,0,0.65)]'
+    : 'border-zinc-200/90 bg-white/88 text-zinc-900 shadow-[0_12px_36px_rgba(11,13,18,0.14)]'
+
+  if (collapsed) {
+    return (
+      <div className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 sm:bottom-5">
+        <button
+          type="button"
+          onClick={() => setCollapsed(false)}
+          aria-label="Expand prototype switcher"
+          className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold backdrop-blur-md transition-transform hover:-translate-y-0.5 ${surfaceClass}`}
+        >
+          <span
+            aria-hidden="true"
+            className={`h-2 w-2 rounded-full ${isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'}`}
+          />
+          <span>Prototype {OPTIONS.find((item) => item.id === activeVariant)?.label ?? '01'}</span>
+          <span aria-hidden="true" className="text-[10px] opacity-65">
+            +
+          </span>
+        </button>
+      </div>
+    )
+  }
+
+  return (
+    <aside
+      aria-label="Prototype layout switcher"
+      className="fixed bottom-4 left-1/2 z-40 max-w-[calc(100vw-2rem)] -translate-x-1/2 sm:bottom-5"
+    >
+      <div
+        className={`flex items-center gap-1 rounded-full border p-1.5 backdrop-blur-md ${surfaceClass}`}
+      >
+        {OPTIONS.map((option) => {
+          const active = activeVariant === option.id
+          return (
+            <button
+              key={option.id}
+              type="button"
+              onClick={() => onSelect(option.id)}
+              aria-pressed={active}
+              className={`min-h-9 rounded-full px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap transition-colors sm:px-3.5 sm:text-xs ${
+                active
+                  ? isDark
+                    ? 'bg-[#3B82F6] text-white'
+                    : 'bg-[#0B0D12] text-white'
+                  : isDark
+                    ? 'text-zinc-400 hover:bg-white/10 hover:text-white'
+                    : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900'
+              }`}
+            >
+              {option.label}
+            </button>
+          )
+        })}
+
+        <button
+          type="button"
+          onClick={() => setCollapsed(true)}
+          aria-label="Minimize prototype switcher"
+          title="Minimize switcher"
+          className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors ${
+            isDark ? 'text-zinc-400 hover:bg-white/10 hover:text-white' : 'text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900'
+          }`}
+        >
+          –
+        </button>
+      </div>
+    </aside>
+  )
+}

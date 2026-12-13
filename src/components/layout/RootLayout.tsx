@@ -3,6 +3,7 @@ import { Outlet, ScrollRestoration, useLoaderData, useLocation } from 'react-rou
 import { SITE_SETTINGS } from '@/data/site'
 import { syncRobotsMeta } from '@/hooks/usePageMeta'
 import type { SiteSettings } from '@/types'
+import { usePrototypeVariant } from '@/utils/prototypeVariant'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { SkipLink } from './SkipLink'
@@ -15,20 +16,36 @@ export function RootLayout() {
   const [menuOpen, setMenuOpen] = useState(false)
   const toggleButtonRef = useRef<HTMLButtonElement>(null)
   const { pathname } = useLocation()
+  const [activeVariant] = usePrototypeVariant()
+
+  const isHome = pathname === '/' || pathname === '/work'
+  const theme: 'light' | 'dark' = isHome && activeVariant === '3' ? 'dark' : 'light'
 
   useEffect(() => {
     syncRobotsMeta(!(settings.robotsIndex ?? false))
   }, [settings.robotsIndex])
 
   return (
-    <>
+    <div className={theme === 'dark' ? 'min-h-screen bg-[#0A0B0E] text-white' : 'min-h-screen bg-white text-zinc-900'}>
       <CustomCursor />
       <SkipLink />
-      <Header settings={settings} menuOpen={menuOpen} setMenuOpen={setMenuOpen} toggleButtonRef={toggleButtonRef} />
-      <main id="main-content" tabIndex={-1} key={pathname} className="page-enter" inert={menuOpen}>
+      <Header
+        settings={settings}
+        menuOpen={menuOpen}
+        setMenuOpen={setMenuOpen}
+        toggleButtonRef={toggleButtonRef}
+        theme={theme}
+      />
+      <main
+        id="main-content"
+        tabIndex={-1}
+        key={pathname}
+        className={`page-enter ${theme === 'dark' ? 'bg-[#0A0B0E] text-white' : ''}`}
+        inert={menuOpen}
+      >
         <Outlet />
       </main>
-      <Footer settings={settings} inert={menuOpen} />
+      <Footer settings={settings} inert={menuOpen} theme={theme} />
       <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-2.5 sm:right-6 sm:bottom-6">
         <ScrollToTopButton hidden={menuOpen} stacked />
         <WhatsAppButton
@@ -38,6 +55,6 @@ export function RootLayout() {
         />
       </div>
       <ScrollRestoration />
-    </>
+    </div>
   )
 }
