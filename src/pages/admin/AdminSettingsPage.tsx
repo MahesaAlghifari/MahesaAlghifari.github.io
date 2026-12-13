@@ -190,7 +190,7 @@ function LinkArrayCard({
 }
 
 export default function AdminSettingsPage() {
-  usePageMeta('Site Settings | Admin | Dexs Digital', undefined, { noIndex: true })
+  usePageMeta('Site Settings | Admin | Mahesa Alghifari', undefined, { noIndex: true })
 
   const [searchParams, setSearchParams] = useSearchParams()
   const [savedSettings, setSavedSettings] = useState<SiteSettings>(DEFAULT_SETTINGS)

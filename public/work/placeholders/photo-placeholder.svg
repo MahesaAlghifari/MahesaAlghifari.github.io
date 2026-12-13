@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg-photo" x1="0" y1="0" x2="1200" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0D12" />
+      <stop offset="50%" stop-color="#141923" />
+      <stop offset="100%" stop-color="#0B0D12" />
+    </linearGradient>
+    <radialGradient id="glow-photo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 450) scale(480 380)">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.2" />
+      <stop offset="55%" stop-color="#245bdb" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#0B0D12" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg-photo)" />
+  <rect width="1200" height="900" fill="url(#glow-photo)" />
+
+  <!-- Rule-of-thirds composition grid -->
+  <line x1="400" y1="72" x2="400" y2="828" stroke="#F4F8FD" stroke-opacity="0.09" stroke-width="1" />
+  <line x1="800" y1="72" x2="800" y2="828" stroke="#F4F8FD" stroke-opacity="0.09" stroke-width="1" />
+  <line x1="72" y1="324" x2="1128" y2="324" stroke="#F4F8FD" stroke-opacity="0.09" stroke-width="1" />
+  <line x1="72" y1="576" x2="1128" y2="576" stroke="#F4F8FD" stroke-opacity="0.09" stroke-width="1" />
+
+  <!-- Corner viewfinder brackets -->
+  <path d="M72 136 V72 H136" stroke="#F4F8FD" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M1064 72 H1128 V136" stroke="#F4F8FD" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M72 764 V828 H136" stroke="#F4F8FD" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M1064 828 H1128 V764" stroke="#F4F8FD" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- Editorial abstract tonal silhouette blocks inside frame -->
+  <rect x="190" y="170" width="820" height="540" rx="16" fill="#141923" fill-opacity="0.55" stroke="#F4F8FD" stroke-opacity="0.14" stroke-width="1.5" />
+  <path d="M230 650 L445 430 L590 545 L775 350 L970 650 Z" fill="#F4F8FD" fill-opacity="0.05" />
+  <path d="M230 650 L445 430 L590 545" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="2" />
+
+  <!-- Center optical focus reticle & aperture rings -->
+  <circle cx="600" cy="440" r="196" stroke="#F4F8FD" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="8 8" />
+  <circle cx="600" cy="440" r="134" stroke="#3B82F6" stroke-opacity="0.5" stroke-width="1.5" />
+  <circle cx="600" cy="440" r="68" stroke="#F4F8FD" stroke-opacity="0.32" stroke-width="1.5" />
+  <circle cx="600" cy="440" r="6" fill="#3B82F6" />
+
+  <!-- Crosshair ticks -->
+  <line x1="600" y1="216" x2="600" y2="262" stroke="#3B82F6" stroke-opacity="0.7" stroke-width="2" />
+  <line x1="600" y1="618" x2="600" y2="664" stroke="#3B82F6" stroke-opacity="0.7" stroke-width="2" />
+  <line x1="376" y1="440" x2="422" y2="440" stroke="#3B82F6" stroke-opacity="0.7" stroke-width="2" />
+  <line x1="778" y1="440" x2="824" y2="440" stroke="#3B82F6" stroke-opacity="0.7" stroke-width="2" />
+
+  <!-- Bottom optical exposure telemetry bars -->
+  <rect x="260" y="758" width="120" height="10" rx="5" fill="#F4F8FD" fill-opacity="0.28" />
+  <rect x="430" y="758" width="90" height="10" rx="5" fill="#3B82F6" fill-opacity="0.7" />
+  <rect x="570" y="758" width="60" height="10" rx="5" fill="#F4F8FD" fill-opacity="0.55" />
+  <rect x="680" y="758" width="110" height="10" rx="5" fill="#245bdb" />
+  <rect x="840" y="758" width="100" height="10" rx="5" fill="#F4F8FD" fill-opacity="0.22" />
+</svg>

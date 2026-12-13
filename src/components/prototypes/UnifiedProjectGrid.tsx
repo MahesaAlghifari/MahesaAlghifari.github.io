@@ -28,7 +28,7 @@ export function UnifiedProjectGrid({
       {projects.map((project, index) => {
         const discipline = resolveProjectDiscipline(project)
         const imageSrc = resolveMediaUrl(
-          project.coverImageUrl || '/work/dexs-digital/cover-overview.webp',
+          project.coverImageUrl || '/work/placeholders/design-placeholder.svg',
         )
         const isFeaturedHero = isFeatured && index === 0
 

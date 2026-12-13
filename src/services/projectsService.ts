@@ -1,6 +1,6 @@
 import { buildCaseStudySections, PROJECTS } from '@/data/projects'
 import { hasSupabase, supabase } from '@/lib/supabase'
-import type { Project, ProjectCategory, ProjectDetail } from '@/types'
+import type { Project, ProjectCategory, ProjectDetail, ProjectDiscipline } from '@/types'
 import type { Database } from '@/types/database'
 import { sanitizeBackdropMeta, sanitizeBackdropText, sanitizeMockupFit } from '@/utils/homography'
 import { parseDeliverables, parseGalleryImages, parseMetrics, parseStackKeys } from '@/utils/projectParsers'
@@ -18,12 +18,23 @@ function isProjectCategory(value: string): value is ProjectCategory {
 type ProjectRow = Database['public']['Tables']['projects']['Row']
 type SectionRow = Database['public']['Tables']['case_study_sections']['Row']
 
+function resolveDiscipline(
+  discipline: ProjectRow['discipline'],
+  category: ProjectCategory,
+): ProjectDiscipline {
+  if (discipline === 'Design' || discipline === 'Web Development' || discipline === 'Photography') {
+    return discipline
+  }
+  return category === 'Web Development' ? 'Web Development' : 'Design'
+}
+
 function mapProjectRow(row: ProjectRow): Project {
   return {
     slug: row.slug,
     name: row.name,
     industry: row.industry,
     category: row.category,
+    discipline: resolveDiscipline(row.discipline, row.category),
     services: row.services,
     overview: row.overview,
     tone: row.tone,

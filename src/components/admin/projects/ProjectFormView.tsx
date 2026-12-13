@@ -34,6 +34,7 @@ import {
   buildEmptyStage,
   buildMockupFieldProps,
   CATEGORY_FILTER_TABS,
+  DISCIPLINE_OPTIONS,
   getAllowedStackGroups,
   getCategoryBadgeClass,
   getSectionPreset,
@@ -528,6 +529,35 @@ export function ProjectFormView({
                     )
                   })}
                 </div>
+              </div>
+
+              <div className="flex flex-col gap-2">
+                <span className="text-xs font-semibold text-navy">Portfolio Tab (Discipline)</span>
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Select portfolio discipline tab">
+                  {DISCIPLINE_OPTIONS.map((opt) => {
+                    const currentDiscipline =
+                      form.discipline ?? (form.category === 'Web Development' ? 'Web Development' : 'Design')
+                    const active = currentDiscipline === opt.value
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setForm((p) => ({ ...p, discipline: opt.value }))}
+                        className={`inline-flex min-h-11 items-center rounded-full border px-4 text-xs font-semibold transition ${
+                          active
+                            ? 'border-blue bg-soft text-blue'
+                            : 'border-line bg-white text-slate hover:border-navy hover:text-navy'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    )
+                  })}
+                </div>
+                <p className="text-[11px] text-slate">
+                  Controls which tab appears in public /work (Design, Web Development, or Photography).
+                </p>
               </div>
 
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-[1.2fr_1fr_140px]">

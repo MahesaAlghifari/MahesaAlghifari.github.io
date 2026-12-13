@@ -62,12 +62,12 @@ export const HOME_PILLARS_DEFAULT: HomePillarItem[] = [
 
 export const HOME_TESTIMONIALS_DEFAULT: HomeTestimonialItem[] = [
   {
-    eyebrow: 'FOUNDER SAY',
-    heading: 'DEXS DIGITAL',
+    eyebrow: 'DESIGN PERSPECTIVE',
+    heading: 'MAHESA ALGHIFARI',
     quote:
-      '“We build digital systems that unite crisp commercial positioning, fast React engineering, and conversion architecture, so businesses own a growth engine they can scale without agency bottlenecks.”',
-    author: 'AFRIZAR KUMAR',
-    role: 'Founder & CEO Dexs Digital',
+      '“We build digital systems that unite crisp commercial positioning, fast React engineering, and conversion architecture, so businesses own a growth engine they can scale cleanly.”',
+    author: 'MAHESA ALGHIFARI',
+    role: 'Designer & Web Developer',
   },
 ]
 
@@ -78,7 +78,7 @@ export const HOME_BRIEF_DEFAULT: HomeBriefSectionCopy = {
   boxBody:
     'Stay sharp on web performance, conversion UX, and paid growth tactics built for modern businesses.',
   highlightText:
-    'Every issue delivers practical digital strategy, case breakdowns, and tech notes straight from the Dexs team, with zero spam.',
+    'Every issue delivers practical digital strategy, case breakdowns, and tech notes directly from Mahesa Alghifari, with zero spam.',
   emailPlaceholder: 'YOUR EMAIL',
   buttonLabel: 'SUBSCRIBE',
 }
@@ -105,8 +105,8 @@ export const HOME_SELECTED_WORK_DEFAULT = {
 
 export const HOME_DATA: HomeData = {
   hero: {
-    code: 'DEXS / 001',
-    tag: 'DIGITAL MARKETING, WEB & CREATIVE AGENCY',
+    code: 'PORTFOLIO / 001',
+    tag: 'UI/UX DESIGN, BRANDING & WEB ENGINEERING',
     titlePrefix: 'Beyond traffic. We scale',
     titleEmphasis: 'leads & brand growth.',
     description:

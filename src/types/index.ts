@@ -452,6 +452,7 @@ export interface AdminProject {
   name: string
   industry: string
   category: ProjectCategory
+  discipline?: ProjectDiscipline
   services: string
   overview: string
   tone: ProjectTone
@@ -485,6 +486,7 @@ export interface AdminProjectInput {
   name: string
   industry: string
   category: ProjectCategory
+  discipline?: ProjectDiscipline
   services: string
   overview: string
   tone: ProjectTone

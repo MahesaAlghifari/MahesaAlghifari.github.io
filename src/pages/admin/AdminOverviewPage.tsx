@@ -21,7 +21,7 @@ const PIPELINE_META: Array<{ status: LeadStatus; label: string; barClass: string
 ]
 
 export default function AdminOverviewPage() {
-  usePageMeta('Admin Overview | Dexs Digital', undefined, { noIndex: true })
+  usePageMeta('Admin Overview | Mahesa Alghifari', undefined, { noIndex: true })
 
   const [stats, setStats] = useState<AdminOverviewStats | null>(null)
   const [loading, setLoading] = useState(true)
@@ -126,7 +126,7 @@ export default function AdminOverviewPage() {
             Admin Workspace
           </span>
           <h2 className="mt-3 font-display text-xl font-bold text-navy sm:text-2xl">
-            Welcome back to Dexs Digital Admin
+            Welcome back to Mahesa Portfolio Admin
           </h2>
           <p className="mt-1 text-sm text-slate">
             {stats.newLeads > 0

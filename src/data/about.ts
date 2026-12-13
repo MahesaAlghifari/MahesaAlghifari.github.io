@@ -1,31 +1,27 @@
 import type { AboutData, AboutTeamMember } from '@/types'
 
 export const ABOUT_TEAM_DEFAULT: AboutTeamMember[] = [
-  { name: 'AFRIZAR KUMAR', role: 'Founder & CEO Dexs Digital', imageUrl: '/media/team/afrizar-kumar.webp' },
-  { name: 'MAHESA ALGHIFARI', role: 'Web Developer & Designer', imageUrl: '/media/team/mahesa-alghifari.webp' },
-  { name: 'FALVA FIDELLILAH', role: 'Digital Marketing Strategist', imageUrl: '/media/team/falva-fidellilah.webp' },
-  { name: 'ADITYA MAULANA', role: 'Content Writer', imageUrl: '/media/team/aditya-maulana.webp' },
-  { name: 'ABDUL LATIEF', role: 'Customer Service', imageUrl: '/media/team/abdul-latief.webp' },
+  { name: 'MAHESA ALGHIFARI', role: 'Designer & Web Developer', imageUrl: '/media/team/mahesa-alghifari.webp' },
 ]
 
 export const ABOUT_DATA: AboutData = {
   hero: {
-    eyebrow: 'ABOUT DEXS',
+    eyebrow: 'ABOUT PORTFOLIO',
     title: 'Built on strategy. Driven by measurable growth.',
-    text: 'We are a Digital Marketing, Web & Creative Agency helping brands grow through strategy, creative content, and data-driven advertising.',
+    text: 'A multidisciplinary Designer & Web Developer helping brands grow through visual communication, intuitive UI/UX design, and fast web engineering.',
   },
   whoWeAre: {
     eyebrow: 'WHO WE ARE',
     title: 'One integrated system built beyond vanity traffic.',
-    text: 'Backed by specialist teams across performance ads, creative content, copywriting, and web engineering, our focus goes beyond traffic alone, prioritizing high-quality leads, sales, and long-term brand growth.',
+    text: 'End-to-end delivery combining visual design, frontend engineering, API integration, and measurable user outcomes beyond traffic alone, prioritizing clarity, usability, and long-term brand value.',
   },
   mission: {
     eyebrow: 'OUR MISSION',
-    title: 'The right strategy turns ad spend into lasting brand equity.',
-    text: 'Without strategy, advertising grows expensive and inefficient. We unite strategy, tailored creative, and performance marketing into one integrated system to increase leads & sales, reduce ad costs, and strengthen positioning.',
+    title: 'The right strategy turns craft into lasting product equity.',
+    text: 'Every project unites research, tailored creative, and disciplined web engineering into one cohesive system built for usability and growth.',
   },
   philosophy: {
-    eyebrow: 'WHY CHOOSE DEXS',
+    eyebrow: 'DESIGN PHILOSOPHY',
     title: 'Transparent, measurable, and result-oriented.',
     items: [
       {

@@ -467,7 +467,7 @@ function ReadOnlyPageDetail({ slug, data }: { slug: PageContentSlug; data: Recor
               <p className="text-[11px] font-semibold uppercase tracking-wide text-slate">Custom Studio Showcase Image</p>
               <img
                 src={resolveMediaUrl(d.showcaseImageUrl)}
-                alt={d.showcaseImageAlt || 'Dexs Digital creative studio workspace'}
+                alt={d.showcaseImageAlt || 'Mahesa Alghifari creative studio workspace'}
                 className="aspect-[21/9] w-full max-w-2xl rounded-2xl object-cover"
                 loading="lazy"
               />
@@ -847,7 +847,7 @@ function ServicesEditorSection({
 }
 
 export default function AdminPagesPage() {
-  usePageMeta('Page Content | Admin | Dexs Digital', undefined, { noIndex: true })
+  usePageMeta('Page Content | Admin | Mahesa Alghifari', undefined, { noIndex: true })
 
   const [searchParams, setSearchParams] = useSearchParams()
   const [savedPagesMap, setSavedPagesMap] = useState<Record<PageContentSlug, Record<string, unknown>>>(FALLBACK_PAGES)
@@ -1304,11 +1304,11 @@ export default function AdminPagesPage() {
                     </div>
                     {(() => {
                       const founderBlock = testimonials[0] ?? {
-                        eyebrow: 'FOUNDER SAY',
-                        heading: 'DEXS DIGITAL',
+                        eyebrow: 'DESIGN PERSPECTIVE',
+                        heading: 'MAHESA ALGHIFARI',
                         quote: '',
-                        author: 'AFRIZAR KUMAR',
-                        role: 'Founder & CEO Dexs Digital',
+                        author: 'MAHESA ALGHIFARI',
+                        role: 'Designer & Web Developer',
                       }
                       const updateFounder = (patch: Partial<typeof founderBlock>) =>
                         updateDraft({
@@ -1515,7 +1515,7 @@ export default function AdminPagesPage() {
                               {
                                 name: 'NEW TEAM MEMBER',
                                 role: 'Specialist Role',
-                                imageUrl: '/media/studio/team-1.webp',
+                                imageUrl: '/media/team/mahesa-alghifari.webp',
                               },
                             ],
                           })

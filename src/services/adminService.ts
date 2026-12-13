@@ -14,6 +14,8 @@ import type {
   LeadStatus,
   NavItem,
   PageContentSlug,
+  ProjectCategory,
+  ProjectDiscipline,
   PublishStatus,
   SiteSettings,
   SocialLink,
@@ -54,6 +56,16 @@ function mapLead(row: LeadRow): AdminLead {
   }
 }
 
+function resolveProjectDiscipline(
+  discipline: ProjectRow['discipline'],
+  category: ProjectCategory,
+): ProjectDiscipline {
+  if (discipline === 'Design' || discipline === 'Web Development' || discipline === 'Photography') {
+    return discipline
+  }
+  return category === 'Web Development' ? 'Web Development' : 'Design'
+}
+
 function mapProject(row: ProjectRow): AdminProject {
   return {
     id: row.id,
@@ -61,6 +73,7 @@ function mapProject(row: ProjectRow): AdminProject {
     name: row.name,
     industry: row.industry,
     category: row.category,
+    discipline: resolveProjectDiscipline(row.discipline, row.category),
     services: row.services,
     overview: row.overview,
     tone: row.tone,
@@ -98,7 +111,7 @@ function mapInsight(row: InsightRow): AdminInsight {
     title: row.title,
     excerpt: row.excerpt,
     coverImageUrl: row.cover_image_url,
-    authorName: row.author_name || 'Dexs Editorial Team',
+    authorName: row.author_name || 'Mahesa Alghifari',
     authorRole: row.author_role || 'Strategy & Growth Team',
     readTime: row.read_time || '4 min read',
     bodyBlocks: Array.isArray(row.body_blocks) ? (row.body_blocks as unknown as ContentBlock[]) : [],
@@ -293,6 +306,7 @@ export async function saveProject(
     name: input.name.trim(),
     industry: input.industry.trim(),
     category: input.category,
+    discipline: resolveProjectDiscipline(input.discipline, input.category),
     services: input.services.trim(),
     overview: input.overview.trim(),
     tone: input.tone,
@@ -326,12 +340,13 @@ export async function saveProject(
   }
 
   let { data: savedRowData, error: saveError } = await persistProjectRow(payload)
-  if (saveError && /mockup_backdrop_|mockup_fit/i.test(saveError.message)) {
+  if (saveError && /mockup_backdrop_|mockup_fit|discipline/i.test(saveError.message)) {
     const {
       mockup_backdrop_text: _omittedText,
       mockup_backdrop_left: _omittedLeft,
       mockup_backdrop_right: _omittedRight,
       mockup_fit: _omittedFit,
+      discipline: _omittedDiscipline,
       ...fallbackPayload
     } = payload
     const retryResult = await persistProjectRow(fallbackPayload as typeof payload)
@@ -388,6 +403,7 @@ export async function duplicateProject(id: string): Promise<AdminProject> {
       name: `${project.name} (Copy)`,
       industry: project.industry,
       category: project.category,
+      discipline: project.discipline,
       services: project.services,
       overview: project.overview,
       tone: project.tone,
@@ -446,7 +462,7 @@ export async function saveInsight(input: AdminInsightInput): Promise<AdminInsigh
     title: input.title.trim(),
     excerpt: input.excerpt.trim(),
     cover_image_url: input.coverImageUrl?.trim() || null,
-    author_name: input.authorName?.trim() || 'Dexs Editorial Team',
+    author_name: input.authorName?.trim() || 'Mahesa Alghifari',
     author_role: input.authorRole?.trim() || 'Strategy & Growth Team',
     read_time: input.readTime?.trim() || '4 min read',
     body_blocks: input.bodyBlocks as unknown as Json,

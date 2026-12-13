@@ -30,10 +30,10 @@ function LeadsPrintHeader({ subtitle }: { subtitle: string }) {
       <div className="flex items-baseline justify-between gap-4">
         <div>
           <p className="font-display text-lg font-extrabold tracking-[-0.03em] text-navy">
-            DEXS <span className="font-semibold text-blue">DIGITAL</span>
+            MAHESA <span className="font-semibold text-blue">ALGHIFARI</span>
           </p>
           <h2 className="mt-1 font-display text-2xl font-bold text-navy">
-            DEXS DIGITAL — Client Inquiries Report
+            MAHESA ALGHIFARI — Client Inquiries Report
           </h2>
         </div>
         <p className="text-xs text-slate">Printed {new Date().toLocaleString()}</p>
@@ -44,7 +44,7 @@ function LeadsPrintHeader({ subtitle }: { subtitle: string }) {
 }
 
 export default function AdminLeadsPage() {
-  usePageMeta('Leads | Admin | Dexs Digital', undefined, { noIndex: true })
+  usePageMeta('Leads | Admin | Mahesa Alghifari', undefined, { noIndex: true })
   const [searchParams, setSearchParams] = useSearchParams()
   const { copied: emailCopied, copy: copyEmail } = useCopyFeedback()
 
@@ -404,7 +404,7 @@ export default function AdminLeadsPage() {
                   <span>Export PDF</span>
                 </button>
                 <a
-                  href={`mailto:${matchedLead.email}?subject=${encodeURIComponent(`Re: ${matchedLead.company} — Dexs Digital`)}`}
+                  href={`mailto:${matchedLead.email}?subject=${encodeURIComponent(`Re: ${matchedLead.company} · Mahesa Alghifari`)}`}
                   className={ADMIN_PILL_BTN_SECONDARY}
                 >
                   <span>Reply via Email</span>
@@ -432,7 +432,7 @@ export default function AdminLeadsPage() {
                 {(() => {
                   const waUrl = buildWhatsAppUrl(
                     matchedLead.phone,
-                    `Hi ${matchedLead.name}, following up on your ${matchedLead.service} inquiry for ${matchedLead.company} at Dexs Digital.`,
+                    `Hi ${matchedLead.name}, following up on your ${matchedLead.service} inquiry for ${matchedLead.company} with Mahesa Alghifari.`,
                   )
                   return waUrl ? (
                     <a

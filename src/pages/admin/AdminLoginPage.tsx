@@ -141,7 +141,7 @@ export default function AdminLoginPage() {
                 aria-invalid={!!fieldErrors.email || undefined}
                 aria-describedby={fieldErrors.email ? 'admin-email-error' : undefined}
                 className={ADMIN_INPUT_CLASS}
-                placeholder="admin@dexsdigital.com"
+                placeholder="mahesawork.19@gmail.com"
               />
               {fieldErrors.email && (
                 <small id="admin-email-error" role="alert" className="text-xs text-danger">

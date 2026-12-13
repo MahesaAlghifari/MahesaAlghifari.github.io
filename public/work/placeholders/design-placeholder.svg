@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="bg-design" x1="0" y1="0" x2="1200" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0D12" />
+      <stop offset="58%" stop-color="#141923" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <radialGradient id="glow-design" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(880 220) rotate(135) scale(520 420)">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.24" />
+      <stop offset="60%" stop-color="#245bdb" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#0B0D12" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid-design" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" stroke="#F4F8FD" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bg-design)" />
+  <rect width="1200" height="900" fill="url(#grid-design)" />
+  <rect width="1200" height="900" fill="url(#glow-design)" />
+
+  <!-- Outer editorial registration frame -->
+  <rect x="64" y="64" width="1072" height="772" rx="16" stroke="#F4F8FD" stroke-opacity="0.12" stroke-width="1.5" />
+  <path d="M64 112 H1136" stroke="#F4F8FD" stroke-opacity="0.1" stroke-width="1" />
+  <circle cx="92" cy="88" r="5" fill="#245bdb" />
+  <circle cx="110" cy="88" r="5" fill="#3B82F6" fill-opacity="0.55" />
+  <circle cx="128" cy="88" r="5" fill="#F4F8FD" fill-opacity="0.22" />
+  <rect x="960" y="80" width="144" height="16" rx="8" fill="#F4F8FD" fill-opacity="0.1" />
+
+  <!-- Left modular design token & type scale column -->
+  <rect x="104" y="152" width="320" height="644" rx="14" fill="#141923" fill-opacity="0.86" stroke="#F4F8FD" stroke-opacity="0.1" stroke-width="1.5" />
+  <rect x="132" y="184" width="84" height="10" rx="5" fill="#3B82F6" />
+  <rect x="132" y="210" width="210" height="22" rx="6" fill="#F4F8FD" fill-opacity="0.9" />
+  <rect x="132" y="246" width="256" height="12" rx="6" fill="#F4F8FD" fill-opacity="0.22" />
+  <rect x="132" y="268" width="196" height="12" rx="6" fill="#F4F8FD" fill-opacity="0.16" />
+
+  <!-- Color swatch modules -->
+  <rect x="132" y="318" width="122" height="96" rx="10" fill="#245bdb" />
+  <rect x="268" y="318" width="128" height="96" rx="10" fill="#3B82F6" fill-opacity="0.85" />
+  <rect x="132" y="428" width="122" height="72" rx="10" fill="#F4F8FD" />
+  <rect x="268" y="428" width="128" height="72" rx="10" fill="#0B0D12" stroke="#F4F8FD" stroke-opacity="0.22" stroke-width="1.5" />
+
+  <!-- Grid spacing guide rows -->
+  <rect x="132" y="532" width="264" height="56" rx="10" fill="#0B0D12" fill-opacity="0.6" stroke="#F4F8FD" stroke-opacity="0.09" />
+  <rect x="150" y="553" width="112" height="12" rx="6" fill="#F4F8FD" fill-opacity="0.48" />
+  <rect x="316" y="550" width="60" height="18" rx="9" fill="#3B82F6" fill-opacity="0.28" />
+
+  <rect x="132" y="604" width="264" height="56" rx="10" fill="#0B0D12" fill-opacity="0.6" stroke="#F4F8FD" stroke-opacity="0.09" />
+  <rect x="150" y="625" width="144" height="12" rx="6" fill="#F4F8FD" fill-opacity="0.48" />
+  <rect x="316" y="622" width="60" height="18" rx="9" fill="#245bdb" fill-opacity="0.4" />
+
+  <rect x="132" y="676" width="264" height="88" rx="10" stroke="#3B82F6" stroke-opacity="0.35" stroke-dasharray="6 6" />
+  <circle cx="264" cy="720" r="16" stroke="#F4F8FD" stroke-opacity="0.35" stroke-width="1.5" />
+
+  <!-- Right artboard wireframe & geometric golden ratio rings -->
+  <rect x="456" y="152" width="640" height="408" rx="14" fill="#141923" fill-opacity="0.92" stroke="#F4F8FD" stroke-opacity="0.14" stroke-width="1.5" />
+  <line x1="456" y1="356" x2="1096" y2="356" stroke="#3B82F6" stroke-opacity="0.16" stroke-dasharray="5 5" />
+  <line x1="776" y1="152" x2="776" y2="560" stroke="#3B82F6" stroke-opacity="0.16" stroke-dasharray="5 5" />
+
+  <circle cx="776" cy="356" r="132" stroke="#3B82F6" stroke-opacity="0.45" stroke-width="1.5" />
+  <circle cx="776" cy="356" r="82" stroke="#F4F8FD" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="4 4" />
+  <rect x="652" y="258" width="248" height="196" rx="14" fill="#0B0D12" fill-opacity="0.72" stroke="#F4F8FD" stroke-opacity="0.22" stroke-width="1.5" />
+  <rect x="684" y="294" width="88" height="10" rx="5" fill="#3B82F6" />
+  <rect x="684" y="320" width="184" height="24" rx="6" fill="#F4F8FD" />
+  <rect x="684" y="360" width="150" height="12" rx="6" fill="#F4F8FD" fill-opacity="0.3" />
+  <rect x="684" y="394" width="96" height="28" rx="14" fill="#245bdb" />
+
+  <!-- Bottom component cards strip -->
+  <rect x="456" y="592" width="200" height="204" rx="14" fill="#141923" fill-opacity="0.88" stroke="#F4F8FD" stroke-opacity="0.1" stroke-width="1.5" />
+  <rect x="484" y="622" width="52" height="52" rx="12" fill="#245bdb" fill-opacity="0.25" stroke="#3B82F6" stroke-opacity="0.45" />
+  <rect x="484" y="698" width="136" height="14" rx="7" fill="#F4F8FD" fill-opacity="0.78" />
+  <rect x="484" y="726" width="104" height="10" rx="5" fill="#F4F8FD" fill-opacity="0.25" />
+  <rect x="484" y="748" width="122" height="10" rx="5" fill="#F4F8FD" fill-opacity="0.18" />
+
+  <rect x="676" y="592" width="200" height="204" rx="14" fill="#141923" fill-opacity="0.88" stroke="#F4F8FD" stroke-opacity="0.1" stroke-width="1.5" />
+  <rect x="704" y="622" width="52" height="52" rx="12" fill="#3B82F6" fill-opacity="0.2" stroke="#F4F8FD" stroke-opacity="0.22" />
+  <rect x="704" y="698" width="128" height="14" rx="7" fill="#F4F8FD" fill-opacity="0.78" />
+  <rect x="704" y="726" width="140" height="10" rx="5" fill="#F4F8FD" fill-opacity="0.25" />
+  <rect x="704" y="748" width="92" height="10" rx="5" fill="#F4F8FD" fill-opacity="0.18" />
+
+  <rect x="896" y="592" width="200" height="204" rx="14" fill="#141923" fill-opacity="0.88" stroke="#F4F8FD" stroke-opacity="0.1" stroke-width="1.5" />
+  <rect x="924" y="622" width="52" height="52" rx="12" fill="#F4F8FD" fill-opacity="0.1" stroke="#F4F8FD" stroke-opacity="0.22" />
+  <rect x="924" y="698" width="144" height="14" rx="7" fill="#F4F8FD" fill-opacity="0.78" />
+  <rect x="924" y="726" width="118" height="10" rx="5" fill="#F4F8FD" fill-opacity="0.25" />
+  <rect x="924" y="748" width="84" height="10" rx="5" fill="#F4F8FD" fill-opacity="0.18" />
+</svg>

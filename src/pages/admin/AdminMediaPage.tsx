@@ -91,7 +91,7 @@ function MediaAssetCard({
 }
 
 export default function AdminMediaPage() {
-  usePageMeta('Media Library | Admin | Dexs Digital', undefined, { noIndex: true })
+  usePageMeta('Media Library | Admin | Mahesa Alghifari', undefined, { noIndex: true })
 
   const [items, setItems] = useState<AdminMediaItem[]>([])
   const [uploadFolder, setUploadFolder] = useState<AdminMediaFolder>('projects')

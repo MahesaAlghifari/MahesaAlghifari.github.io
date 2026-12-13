@@ -4,6 +4,7 @@ import type {
   AdminProjectInput,
   MockupFitMode,
   ProjectCategory,
+  ProjectDiscipline,
   ProjectMetric,
   ProjectMockupStyle,
   ProjectTone,
@@ -38,6 +39,12 @@ export const CATEGORY_FILTER_TABS: Array<{ value: CategoryFilterTab; label: stri
   { value: 'Web Development', label: 'Web Development' },
   { value: 'Performance Marketing', label: 'Performance Marketing' },
   { value: 'Digital Experience', label: 'Digital Experience' },
+]
+
+export const DISCIPLINE_OPTIONS: Array<{ value: ProjectDiscipline; label: string }> = [
+  { value: 'Design', label: 'Design' },
+  { value: 'Web Development', label: 'Web Development' },
+  { value: 'Photography', label: 'Photography' },
 ]
 
 export const STATUS_OPTIONS: Array<{ value: PublishStatus; title: string; subtitle: string }> = [
@@ -316,6 +323,7 @@ export function emptyProjectInput(nextSort: number, category: ProjectCategory = 
     name: '',
     industry: '',
     category,
+    discipline: category === 'Web Development' ? 'Web Development' : 'Design',
     services: '',
     overview: '',
     tone: category === 'Performance Marketing' ? 'visual-navy' : 'visual-blue',
@@ -351,6 +359,7 @@ export function projectToForm(project: AdminProject): AdminProjectInput {
     name: project.name,
     industry: project.industry,
     category: project.category,
+    discipline: project.discipline ?? (project.category === 'Web Development' ? 'Web Development' : 'Design'),
     services: project.services,
     overview: project.overview,
     tone: project.tone,
@@ -473,6 +482,7 @@ export function validateAndBuildProjectSave(
 
   const payload: AdminProjectInput = {
     ...form,
+    discipline: form.discipline ?? (form.category === 'Web Development' ? 'Web Development' : 'Design'),
     slug: resolvedSlug,
     mockupStyle: form.mockupStyle ?? 'none',
     mockupFit: resolvedFit,

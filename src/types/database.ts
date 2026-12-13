@@ -106,6 +106,7 @@ export interface Database {
           name: string
           industry: string
           category: 'Web Development' | 'Performance Marketing' | 'Digital Experience'
+          discipline?: 'Design' | 'Web Development' | 'Photography' | null
           services: string
           overview: string
           tone: 'visual-blue' | 'visual-cream' | 'visual-navy' | 'visual-violet'
@@ -144,6 +145,7 @@ export interface Database {
           name: string
           industry: string
           category: 'Web Development' | 'Performance Marketing' | 'Digital Experience'
+          discipline?: 'Design' | 'Web Development' | 'Photography' | null
           services: string
           overview: string
           tone?: 'visual-blue' | 'visual-cream' | 'visual-navy' | 'visual-violet'
@@ -182,6 +184,7 @@ export interface Database {
           name?: string
           industry?: string
           category?: 'Web Development' | 'Performance Marketing' | 'Digital Experience'
+          discipline?: 'Design' | 'Web Development' | 'Photography' | null
           services?: string
           overview?: string
           tone?: 'visual-blue' | 'visual-cream' | 'visual-navy' | 'visual-violet'

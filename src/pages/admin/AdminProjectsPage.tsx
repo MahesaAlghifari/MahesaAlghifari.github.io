@@ -36,7 +36,7 @@ import { ProjectFormView } from '@/components/admin/projects/ProjectFormView'
 import { ProjectListView } from '@/components/admin/projects/ProjectListView'
 
 export default function AdminProjectsPage() {
-  usePageMeta('Projects | Admin | Dexs Digital', undefined, { noIndex: true })
+  usePageMeta('Projects | Admin | Mahesa Alghifari', undefined, { noIndex: true })
   const [searchParams, setSearchParams] = useSearchParams()
 
   const idParam = searchParams.get('id')

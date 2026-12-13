@@ -314,7 +314,7 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
     summary:
       'Completed an end-to-end UI sprint in Figma, delivering structured wireframes, a scalable mini design system, and interactive high-fidelity mobile UI designs.',
     // TODO: replace with real certificate image
-    imageUrl: '/work/dexs-digital/design-1-home.webp',
+    imageUrl: '/work/placeholders/certificate-placeholder.svg',
   },
   {
     title: 'Full Stack Web Development × MSIB Program',
@@ -324,7 +324,7 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
     summary:
       'Completed the MSIB Certified Independent Study program with hands-on experience across frontend, backend, databases, and API integration.',
     // TODO: replace with real certificate image
-    imageUrl: '/work/dexs-digital/dev-1-interactive-deliver.webp',
+    imageUrl: '/work/placeholders/certificate-placeholder.svg',
   },
   {
     title: 'Junior Web Developer (BNSP)',
@@ -334,7 +334,7 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
     summary:
       'Completed 6 national competency units validating functional expertise as a Junior Web Developer.',
     // TODO: replace with real certificate image
-    imageUrl: '/work/dexs-digital/dev-2-admin-gateway.webp',
+    imageUrl: '/work/placeholders/certificate-placeholder.svg',
   },
 ]
 

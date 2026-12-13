@@ -44,8 +44,8 @@ function emptyInsightInput(nextSort: number): AdminInsightInput {
     title: '',
     excerpt: '',
     coverImageUrl: null,
-    authorName: 'Dexs Editorial Team',
-    authorRole: 'Strategy & Growth Team',
+    authorName: 'Mahesa Alghifari',
+    authorRole: 'Designer & Web Developer',
     readTime: '4 min read',
     bodyBlocks: [{ id: `lead-${Date.now()}`, type: 'lead', text: '' }],
     status: 'draft',
@@ -62,8 +62,8 @@ function toInsightInput(item: AdminInsight): AdminInsightInput {
     title: item.title,
     excerpt: item.excerpt,
     coverImageUrl: item.coverImageUrl,
-    authorName: item.authorName || 'Dexs Editorial Team',
-    authorRole: item.authorRole || 'Strategy & Growth Team',
+    authorName: item.authorName || 'Mahesa Alghifari',
+    authorRole: item.authorRole || 'Designer & Web Developer',
     readTime: item.readTime || '4 min read',
     bodyBlocks: item.bodyBlocks.map((b) => ({ ...b })),
     status: item.status,
@@ -72,7 +72,7 @@ function toInsightInput(item: AdminInsight): AdminInsightInput {
 }
 
 export default function AdminInsightsPage() {
-  usePageMeta('Insights | Admin | Dexs Digital', undefined, { noIndex: true })
+  usePageMeta('Insights | Admin | Mahesa Alghifari', undefined, { noIndex: true })
   const [searchParams, setSearchParams] = useSearchParams()
 
   const idParam = searchParams.get('id')
@@ -609,7 +609,7 @@ export default function AdminInsightsPage() {
                   {form.excerpt || 'Article excerpt preview will appear here.'}
                 </p>
                 <p className="pt-1 text-[11px] text-slate">
-                  {form.authorName || 'Dexs Editorial Team'} · {form.publishedDate || 'Date'}
+                  {form.authorName || 'Mahesa Alghifari'} · {form.publishedDate || 'Date'}
                 </p>
               </div>
             </div>
@@ -712,7 +712,7 @@ export default function AdminInsightsPage() {
                 id="ins-author-name"
                 value={form.authorName ?? ''}
                 onChange={(e) => setForm((p) => ({ ...p, authorName: e.target.value }))}
-                placeholder="Dexs Editorial Team"
+                placeholder="Mahesa Alghifari"
                 className={ADMIN_INPUT_CLASS}
               />
             </div>
