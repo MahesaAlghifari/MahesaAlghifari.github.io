@@ -393,72 +393,92 @@ export interface PartnerLogoItem {
   id: string
   name: string
   shortLabel: string
+  shape: 'square' | 'wide'
   imageUrl: string
+  darkImageUrl?: string
 }
 
 export const PARTNER_LOGOS: PartnerLogoItem[] = [
   {
-    id: 'pertamina-patra-niaga',
-    name: 'Pertamina Patra Niaga',
-    shortLabel: 'Pertamina Patra Niaga',
-    imageUrl: '/media/partners/pertamina-patra-niaga.svg',
-  },
-  {
     id: 'kemdikbud',
     name: 'Kemdikbud RI',
     shortLabel: 'Kemdikbud RI',
+    shape: 'square',
     imageUrl: '/media/partners/kemdikbud.svg',
   },
   {
     id: 'kemnaker',
     name: 'Kemnaker RI',
     shortLabel: 'Kemnaker RI',
+    shape: 'square',
     imageUrl: '/media/partners/kemnaker.svg',
+    darkImageUrl: '/media/partners/kemnaker-dark.svg',
   },
   {
     id: 'pupr',
     name: 'PUPR',
     shortLabel: 'Kementerian PUPR',
+    shape: 'square',
     imageUrl: '/media/partners/pupr.svg',
-  },
-  {
-    id: 'yayasan-kesatuan-bogor',
-    name: 'Yayasan Kesatuan Bogor',
-    shortLabel: 'Yayasan Kesatuan',
-    // TODO: replace placeholder with official logo file if provided
-    imageUrl: '/media/partners/yayasan-kesatuan-bogor.svg',
   },
   {
     id: 'saudagar-property-syariah',
     name: 'PT Saudagar Property Syariah · Bogor',
     shortLabel: 'Saudagar Property',
+    shape: 'square',
     imageUrl: '/media/partners/saudagar-properti.webp',
+    darkImageUrl: '/media/partners/saudagar-properti-dark.webp',
   },
   {
-    id: 'sun89-birojasa',
-    name: 'Sun89 BiroJasa',
-    shortLabel: 'Sun89 BiroJasa',
-    // TODO: replace placeholder with official logo file if provided
-    imageUrl: '/media/partners/sun89-birojasa.svg',
+    id: 'pertamina-patra-niaga',
+    name: 'Pertamina Patra Niaga',
+    shortLabel: 'Pertamina Patra Niaga',
+    shape: 'wide',
+    imageUrl: '/media/partners/pertamina-patra-niaga.svg',
+    darkImageUrl: '/media/partners/pertamina-patra-niaga-dark.svg',
   },
   {
     id: 'klevv-indonesia',
     name: 'Klevv Indonesia',
     shortLabel: 'KLEVV Indonesia',
-    imageUrl: '/media/partners/klevv.webp',
+    shape: 'wide',
+    imageUrl: '/media/partners/klevv.svg',
+    darkImageUrl: '/media/partners/klevv-dark.svg',
+  },
+  {
+    id: 'yayasan-kesatuan-bogor',
+    name: 'Yayasan Kesatuan Bogor',
+    shortLabel: 'Yayasan Kesatuan',
+    shape: 'wide',
+    // TODO: replace placeholder with official logo file if provided
+    imageUrl: '/media/partners/yayasan-kesatuan-bogor.svg',
+    darkImageUrl: '/media/partners/yayasan-kesatuan-bogor-dark.svg',
+  },
+  {
+    id: 'sun89-birojasa',
+    name: 'Sun89 BiroJasa',
+    shortLabel: 'Sun89 BiroJasa',
+    shape: 'wide',
+    // TODO: replace placeholder with official logo file if provided
+    imageUrl: '/media/partners/sun89-birojasa.svg',
+    darkImageUrl: '/media/partners/sun89-birojasa-dark.svg',
   },
   {
     id: 'yayasan-eduprima',
     name: 'Yayasan Eduprima',
     shortLabel: 'Yayasan Eduprima',
+    shape: 'wide',
     // TODO: replace placeholder with official logo file if provided
     imageUrl: '/media/partners/yayasan-eduprima.svg',
+    darkImageUrl: '/media/partners/yayasan-eduprima-dark.svg',
   },
   {
     id: 'second-green-studio',
     name: 'Second Green Studio Bogor',
     shortLabel: 'Second Green Studio',
+    shape: 'wide',
     // TODO: replace placeholder with official logo file if provided
     imageUrl: '/media/partners/second-green-studio.svg',
+    darkImageUrl: '/media/partners/second-green-studio-dark.svg',
   },
 ]
