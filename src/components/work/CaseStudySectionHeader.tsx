@@ -49,7 +49,13 @@ export function CaseStudySectionHeader({
           </p>
         )}
         {noticeText && (
-          <div className="rounded-2xl border border-[#245bdb]/15 bg-[#EEF4FA] p-5 font-sans text-sm font-normal leading-relaxed text-[#0B0D12]">
+          <div
+            className={`rounded-2xl border p-5 font-sans text-sm leading-relaxed font-normal ${
+              dark
+                ? 'border-[#3B82F6]/25 bg-[#0E131D] text-zinc-200'
+                : 'border-[#245bdb]/15 bg-[#EEF4FA] text-[#0B0D12]'
+            }`}
+          >
             {noticeText}
           </div>
         )}

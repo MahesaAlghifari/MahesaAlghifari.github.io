@@ -11,7 +11,7 @@ export function CtaSection({ title = 'Let’s build something sharp & lasting.' 
   const isExternal = Boolean(whatsappUrl)
 
   return (
-    <section className="relative overflow-hidden bg-[#08090C] py-20 text-white sm:py-28">
+    <section className="surface-dark relative overflow-hidden bg-[#08090C] py-20 text-white sm:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-28 left-1/2 h-[420px] w-[620px] -translate-x-1/2 rounded-full bg-[#3B82F6]/12 blur-[120px]"

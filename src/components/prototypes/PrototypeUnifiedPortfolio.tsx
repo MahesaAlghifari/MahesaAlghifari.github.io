@@ -204,7 +204,11 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           </div>
         </div>
 
-        <div className="shell relative z-10 flex items-center justify-between font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+        <div
+          className={`shell relative z-10 flex items-center justify-between font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+            isDark ? 'text-zinc-400' : 'text-zinc-500'
+          }`}
+        >
           <span className={isDark ? 'text-zinc-300' : 'text-[#0B0D12]'}>Bogor · {wibTime} WIB</span>
           <button
             type="button"
@@ -274,7 +278,11 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 {leftHighlights.map((item) => (
                   <div key={item.label} className="space-y-1">
                     <div className="flex items-center gap-3 lg:justify-end">
-                      <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+                      <span
+                        className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                          isDark ? 'text-zinc-400' : 'text-zinc-500'
+                        }`}
+                      >
                         {item.label}
                       </span>
                       <span
@@ -303,7 +311,11 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 />
 
                 <div className="mt-2 flex items-center justify-center gap-3">
-                  <span className="font-sans text-[11px] font-medium tracking-[0.16em] text-zinc-500 uppercase">
+                  <span
+                    className={`font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${
+                      isDark ? 'text-zinc-400' : 'text-zinc-500'
+                    }`}
+                  >
                     Tone
                   </span>
                   <div className="flex gap-1.5 font-sans text-[11px] font-medium tracking-wider uppercase">
@@ -334,7 +346,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
             <div className="order-3 space-y-6 lg:col-span-4">
               <div className="flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] font-medium tracking-[0.2em] uppercase">
                 <span className={accentText}>Core Strengths</span>
-                <span className="text-zinc-500">Open for Full-Time &amp; Contract</span>
+                <span className={isDark ? 'text-zinc-400' : 'text-zinc-500'}>Open for Full-Time &amp; Contract</span>
               </div>
 
               <div className="space-y-4">
@@ -347,7 +359,11 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                           isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'
                         }`}
                       />
-                      <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+                      <span
+                        className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                          isDark ? 'text-zinc-400' : 'text-zinc-500'
+                        }`}
+                      >
                         {item.label}
                       </span>
                     </div>
@@ -403,7 +419,11 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 <span className="font-extrabold">Capabilities</span>
               </h2>
             </div>
-            <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+            <span
+              className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                isDark ? 'text-zinc-400' : 'text-zinc-500'
+              }`}
+            >
               Hover or select discipline
             </span>
           </div>
@@ -421,7 +441,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                   className="group space-y-3 text-left transition-all duration-300"
                 >
                   <div className="font-sans text-[11px] font-medium tracking-[0.2em] uppercase">
-                    <span className={isSelected ? accentText : isDark ? 'text-zinc-600' : 'text-zinc-400'}>
+                    <span className={isSelected ? accentText : isDark ? 'text-zinc-400' : 'text-zinc-400'}>
                       {pillar.code} · {pillar.shortTag}
                     </span>
                   </div>
@@ -433,7 +453,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                           ? 'font-extrabold text-white drop-shadow-[0_0_20px_rgba(147,197,253,0.22)]'
                           : 'font-extrabold text-[#0B0D12]'
                         : isDark
-                          ? 'font-light text-zinc-500 group-hover:text-zinc-300'
+                          ? 'font-light text-zinc-400 group-hover:text-zinc-200'
                           : 'font-light text-zinc-400 group-hover:text-zinc-700'
                     }`}
                   >
@@ -620,7 +640,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                       </div>
                       <span
                         className={`font-sans text-[11px] font-medium tracking-[0.16em] ${
-                          isDark ? 'text-zinc-500' : 'text-zinc-400'
+                          isDark ? 'text-zinc-400' : 'text-zinc-500'
                         }`}
                       >
                         {indexLabel}
@@ -663,7 +683,11 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
             </div>
 
             <div className="lg:col-span-3 lg:text-right">
-              <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+              <span
+                className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                  isDark ? 'text-zinc-400' : 'text-zinc-500'
+                }`}
+              >
                 Core Philosophy
               </span>
             </div>
@@ -711,7 +735,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
 
                       <span
                         className={`inline-flex items-center gap-2 font-sans text-[11px] font-medium tracking-[0.2em] uppercase transition-colors ${
-                          active ? accentText : isDark ? 'text-zinc-500' : 'text-zinc-400'
+                          active ? accentText : isDark ? 'text-zinc-400' : 'text-zinc-500'
                         }`}
                       >
                         <DisciplineIcon discipline={line.discipline} className="h-4 w-4" />

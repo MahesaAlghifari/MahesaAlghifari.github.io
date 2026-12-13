@@ -12,6 +12,7 @@ import { ProjectMockupFrame } from '@/components/work/ProjectMockupFrame'
 import { ProjectVisual } from '@/components/work/ProjectVisual'
 import { StackLogoBadge } from '@/components/work/StackLogoRegistry'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
+import { useUnifiedThemeMode } from '@/utils/prototypeVariant'
 import NotFoundPage from './NotFoundPage'
 
 const LEGACY_SECTION_KEYS = new Set(['overview', 'challenge', 'strategy', 'execution', 'results', 'learnings'])
@@ -45,12 +46,14 @@ function StageImageGrid({
   sectionTitle,
   sectionLabel,
   projectName,
+  dark = false,
   onSelect,
 }: {
   images: ProjectGalleryImage[]
   sectionTitle: string
   sectionLabel: string
   projectName: string
+  dark?: boolean
   onSelect: (imageId: string) => void
 }) {
   const count = Math.min(4, images.length)
@@ -76,7 +79,11 @@ function StageImageGrid({
             type="button"
             onClick={() => onSelect(frameId)}
             aria-label={`Enlarge ${sectionTitle} image ${idx + 1}${img.caption ? `: ${img.caption}` : ''}`}
-            className={`group flex w-full flex-col overflow-hidden rounded-2xl border border-zinc-200/80 bg-white text-left shadow-2xs transition hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md ${
+            className={`group flex w-full flex-col overflow-hidden rounded-2xl border text-left shadow-2xs transition hover:-translate-y-0.5 hover:shadow-md ${
+              dark
+                ? 'border-white/10 bg-[#0E131D] hover:border-[#3B82F6]/40'
+                : 'border-zinc-200/80 bg-white hover:border-zinc-300'
+            } ${
               isWide
                 ? `min-h-[230px] sm:aspect-[16/9] sm:min-h-0 ${count === 3 ? 'md:col-span-2' : ''}`
                 : 'min-h-[220px] sm:aspect-[4/3] sm:min-h-0'
@@ -124,6 +131,9 @@ function StageImageGrid({
 
 export default function CaseStudyPage() {
   const project = useLoaderData() as ProjectDetail | null
+  const [theme] = useUnifiedThemeMode()
+  const isDark = theme === 'dark'
+
   usePageMeta(
     project ? `${project.name} | Mahesa Alghifari` : 'Page Not Found | Mahesa Alghifari',
     project?.overview,
@@ -261,13 +271,18 @@ export default function CaseStudyPage() {
           title={section.heading}
           description={section.isNotice ? undefined : section.text}
           noticeText={section.isNotice ? section.text : undefined}
+          dark={isDark}
           rightSlot={
             deliverables.length > 0 ? (
               <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 lg:justify-end">
                 {deliverables.map((item) => (
                   <span
                     key={item}
-                    className="inline-flex shrink-0 items-center rounded-full border border-zinc-200/80 bg-white px-3.5 py-1.5 font-sans text-xs font-medium whitespace-nowrap text-[#0B0D12]"
+                    className={`inline-flex shrink-0 items-center rounded-full border px-3.5 py-1.5 font-sans text-xs font-medium whitespace-nowrap ${
+                      isDark
+                        ? 'border-white/12 bg-white/[0.06] text-zinc-200'
+                        : 'border-zinc-200/80 bg-white text-[#0B0D12]'
+                    }`}
                   >
                     {item}
                   </span>
@@ -282,6 +297,7 @@ export default function CaseStudyPage() {
           sectionTitle={section.heading}
           sectionLabel={section.sectionLabel}
           projectName={project?.name ?? ''}
+          dark={isDark}
           onSelect={openLightboxById}
         />
       </article>
@@ -290,13 +306,14 @@ export default function CaseStudyPage() {
 
   function renderOutcomesBlock() {
     if (!project || project.metrics.length === 0) return null
+    const useDarkCard = isDark || Boolean(isMarketing)
     return (
       <section
         id="outcomes"
         aria-labelledby="outcomes-heading"
         className={`space-y-8 rounded-3xl p-7 sm:p-10 ${
-          isMarketing
-            ? 'surface-dark bg-[#08090C] text-white'
+          useDarkCard
+            ? 'surface-dark border border-white/10 bg-[#08090C] text-white'
             : 'border border-zinc-200/80 bg-white text-[#0B0D12] shadow-xs'
         }`}
       >
@@ -304,11 +321,11 @@ export default function CaseStudyPage() {
           eyebrow="MEASURED IMPACT"
           title={isMarketing ? 'Campaign & Growth Impact' : 'Key Outcomes'}
           titleId="outcomes-heading"
-          dark={Boolean(isMarketing)}
+          dark={useDarkCard}
           rightSlot={
             <span
               className={`inline-flex items-center rounded-full px-3.5 py-1.5 font-sans text-xs font-medium ${
-                isMarketing ? 'bg-white/10 text-[#93C5FD]' : 'bg-[#245bdb]/10 text-[#245bdb]'
+                useDarkCard ? 'bg-white/10 text-[#93C5FD]' : 'bg-[#245bdb]/10 text-[#245bdb]'
               }`}
             >
               {project.isFictional ? 'Sample Benchmark' : 'Verified Outcomes'}
@@ -321,23 +338,23 @@ export default function CaseStudyPage() {
             <div
               key={`${metric.label}-${idx}`}
               className={`rounded-2xl p-6 text-center sm:p-8 ${
-                isMarketing ? 'bg-white/[0.06] text-white' : 'bg-[#F4F8FD] text-[#0B0D12]'
+                useDarkCard ? 'bg-white/[0.06] text-white' : 'bg-[#F4F8FD] text-[#0B0D12]'
               }`}
             >
               <p
                 className={`font-display text-3xl font-extrabold tracking-[-0.025em] tabular-nums sm:text-4xl ${
-                  isMarketing ? 'text-white' : 'text-[#245bdb]'
+                  useDarkCard ? 'text-white' : 'text-[#245bdb]'
                 }`}
               >
                 {metric.value}
               </p>
-              <p className={`mt-2 font-sans text-sm font-medium ${isMarketing ? 'text-white/90' : 'text-[#0B0D12]'}`}>
+              <p className={`mt-2 font-sans text-sm font-medium ${useDarkCard ? 'text-white/90' : 'text-[#0B0D12]'}`}>
                 {metric.label}
               </p>
               {metric.detail && (
                 <p
                   className={`mt-2 font-sans text-xs leading-relaxed font-light ${
-                    isMarketing ? 'text-zinc-400' : 'text-zinc-600'
+                    useDarkCard ? 'text-zinc-400' : 'text-zinc-600'
                   }`}
                 >
                   {metric.detail}
@@ -348,7 +365,7 @@ export default function CaseStudyPage() {
         </div>
 
         {project.isFictional && (
-          <p className={`text-left font-sans text-xs font-light ${isMarketing ? 'text-zinc-400' : 'text-zinc-500'}`}>
+          <p className={`text-left font-sans text-xs font-light ${useDarkCard ? 'text-zinc-400' : 'text-zinc-500'}`}>
             Concept showcase benchmarks illustrate expected impact targets — no historical client revenue is claimed.
           </p>
         )}
@@ -360,45 +377,73 @@ export default function CaseStudyPage() {
     lightboxIndex !== null && lightboxPhotos[lightboxIndex] ? lightboxPhotos[lightboxIndex] : null
 
   return (
-    <div className="bg-[#F4F8FD] text-[#0B0D12]">
+    <div className={`transition-colors duration-300 ${isDark ? 'bg-[#07090E] text-white' : 'bg-[#F4F8FD] text-[#0B0D12]'}`}>
       <ReadingProgressBar />
 
-      {/* 1. Dark Split Hero */}
-      <section className="surface-dark relative overflow-hidden bg-[#08090C] pt-28 pb-16 text-white sm:pt-32 sm:pb-24">
+      {/* 1. Split Hero (Adapts to Global Light/Dark Theme) */}
+      <section
+        className={`relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-24 ${
+          isDark
+            ? 'surface-dark bg-[#08090C] text-white'
+            : 'bg-gradient-to-b from-[#E5EEF9] via-[#EEF4FA] to-[#F4F8FD] text-[#0B0D12]'
+        }`}
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-1/4 h-96 w-96 rounded-full opacity-25 blur-3xl"
-          style={{ background: 'radial-gradient(circle, #3B82F6 0%, transparent 70%)' }}
+          style={{ background: `radial-gradient(circle, ${isDark ? '#3B82F6' : '#245bdb'} 0%, transparent 70%)` }}
         />
 
         <div className="shell relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
             <Link
               to="/"
-              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 font-sans text-xs font-medium text-white/85 transition-colors hover:border-white/30 hover:text-white"
+              className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-2 font-sans text-xs font-medium transition-colors ${
+                isDark
+                  ? 'border-white/15 bg-white/[0.05] text-white/85 hover:border-white/30 hover:text-white'
+                  : 'border-zinc-300/80 bg-white/80 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
+              }`}
             >
               <span aria-hidden="true">←</span>
               <span>Back to Work</span>
             </Link>
 
             <div>
-              <span className="inline-flex rounded-full border border-white/12 bg-white/[0.06] px-4 py-1.5 font-sans text-[11px] font-medium tracking-[0.16em] text-[#93C5FD] uppercase">
+              <span
+                className={`inline-flex rounded-full border px-4 py-1.5 font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${
+                  isDark
+                    ? 'border-white/12 bg-white/[0.06] text-[#93C5FD]'
+                    : 'border-[#245bdb]/20 bg-white/80 text-[#245bdb]'
+                }`}
+              >
                 {project.isFictional ? `${project.category} · Concept Showcase` : project.category}
               </span>
             </div>
 
             <div className="space-y-3">
-              <h1 className="font-display text-[clamp(36px,5vw,60px)] leading-[1.04] font-extrabold tracking-[-0.035em] text-white">
+              <h1
+                className={`font-display text-[clamp(36px,5vw,60px)] leading-[1.04] font-extrabold tracking-[-0.035em] ${
+                  isDark ? 'text-white' : 'text-[#0B0D12]'
+                }`}
+              >
                 {project.name}
               </h1>
               <div>
-                <span className="inline-flex rounded-full bg-[#3B82F6]/20 px-3.5 py-1 font-sans text-xs font-medium text-[#93C5FD]">
+                <span
+                  className={`inline-flex rounded-full px-3.5 py-1 font-sans text-xs font-medium ${
+                    isDark ? 'bg-[#3B82F6]/20 text-[#93C5FD]' : 'bg-[#245bdb]/10 text-[#245bdb]'
+                  }`}
+                >
                   {scopePill}
                 </span>
               </div>
             </div>
 
-            <p className="font-sans text-base leading-[1.7] font-light text-zinc-300 sm:text-lg">
+            <p
+              className={`font-sans text-base leading-[1.7] font-light sm:text-lg ${
+                isDark ? 'text-zinc-300' : 'text-zinc-600'
+              }`}
+            >
               {project.overview}
             </p>
 
@@ -409,7 +454,9 @@ export default function CaseStudyPage() {
                     href={liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-lift inline-flex min-h-11 items-center gap-2 rounded-full bg-[#3B82F6] px-6 py-3 font-sans text-xs font-semibold text-white transition-colors hover:bg-[#2563EB]"
+                    className={`btn-lift inline-flex min-h-11 items-center gap-2 rounded-full px-6 py-3 font-sans text-xs font-semibold text-white transition-colors ${
+                      isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#0B0D12] hover:bg-[#245bdb]'
+                    }`}
                   >
                     <span>Visit Live Site</span>
                     <ArrowIcon />
@@ -420,7 +467,11 @@ export default function CaseStudyPage() {
                     href={repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 py-3 font-sans text-xs font-medium text-white transition-colors hover:bg-white/[0.12]"
+                    className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-5 py-3 font-sans text-xs font-medium transition-colors ${
+                      isDark
+                        ? 'border-white/15 bg-white/[0.06] text-white hover:bg-white/[0.12]'
+                        : 'border-zinc-300 bg-white text-[#0B0D12] hover:border-[#0B0D12]'
+                    }`}
                   >
                     <span>View Repository</span>
                     <ArrowIcon />
@@ -432,7 +483,9 @@ export default function CaseStudyPage() {
 
           <div className="lg:col-span-7">
             <div
-              className={`w-full overflow-hidden rounded-3xl border border-white/12 text-[#0B0D12] shadow-2xl [&_.project-visual]:!h-full [&_.project-visual]:!w-full ${
+              className={`w-full overflow-hidden rounded-3xl border text-[#0B0D12] shadow-2xl [&_.project-visual]:!h-full [&_.project-visual]:!w-full ${
+                isDark ? 'border-white/12' : 'border-zinc-200/80'
+              } ${
                 project.coverImageUrl ? 'aspect-[16/10]' : 'min-h-[250px] sm:aspect-[16/10] sm:min-h-0'
               }`}
             >
@@ -445,28 +498,44 @@ export default function CaseStudyPage() {
       {/* 2. Project Info Bar */}
       <section className="shell pt-10 sm:pt-14">
         <dl
-          className={`grid w-full grid-cols-1 divide-y divide-zinc-200/70 rounded-2xl border border-zinc-200/80 bg-white shadow-2xs xs:grid-cols-2 xs:divide-y-0 md:divide-x ${
-            hasTimeline ? 'md:grid-cols-4' : 'md:grid-cols-3'
-          }`}
+          className={`grid w-full grid-cols-1 divide-y rounded-2xl border shadow-2xs xs:grid-cols-2 xs:divide-y-0 md:divide-x ${
+            isDark
+              ? 'divide-white/10 border-white/10 bg-[#0E131D]'
+              : 'divide-zinc-200/70 border-zinc-200/80 bg-white'
+          } ${hasTimeline ? 'md:grid-cols-4' : 'md:grid-cols-3'}`}
         >
           <div className="flex flex-col items-center justify-center px-5 py-6 text-center md:px-6 md:py-8">
-            <dt className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">Client</dt>
-            <dd className="mt-1.5 font-display text-sm font-bold text-[#0B0D12] sm:text-base">
+            <dt className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+              Client
+            </dt>
+            <dd className={`mt-1.5 font-display text-sm font-bold sm:text-base ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
               {project.clientName || project.industry}
             </dd>
           </div>
           <div className="flex flex-col items-center justify-center px-5 py-6 text-center md:px-6 md:py-8">
-            <dt className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">Industry</dt>
-            <dd className="mt-1.5 font-display text-sm font-bold text-[#0B0D12] sm:text-base">{project.industry}</dd>
+            <dt className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+              Industry
+            </dt>
+            <dd className={`mt-1.5 font-display text-sm font-bold sm:text-base ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+              {project.industry}
+            </dd>
           </div>
           <div className="flex flex-col items-center justify-center px-5 py-6 text-center md:px-6 md:py-8">
-            <dt className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">Services</dt>
-            <dd className="mt-1.5 font-display text-sm font-bold text-[#0B0D12] sm:text-base">{project.services}</dd>
+            <dt className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+              Services
+            </dt>
+            <dd className={`mt-1.5 font-display text-sm font-bold sm:text-base ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+              {project.services}
+            </dd>
           </div>
           {hasTimeline && (
             <div className="flex flex-col items-center justify-center px-5 py-6 text-center md:px-6 md:py-8">
-              <dt className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">Timeline</dt>
-              <dd className="mt-1.5 font-display text-sm font-bold text-[#0B0D12] sm:text-base">{project.timeline}</dd>
+              <dt className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                Timeline
+              </dt>
+              <dd className={`mt-1.5 font-display text-sm font-bold sm:text-base ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+                {project.timeline}
+              </dd>
             </div>
           )}
         </dl>
@@ -477,8 +546,13 @@ export default function CaseStudyPage() {
         <CaseStudySectionHeader
           eyebrow="01 / OVERVIEW"
           title={overviewHeading}
+          dark={isDark}
           rightSlot={
-            <p className="max-w-md text-left font-sans text-sm leading-[1.65] font-light text-zinc-600 sm:text-base">
+            <p
+              className={`max-w-md text-left font-sans text-sm leading-[1.65] font-light sm:text-base ${
+                isDark ? 'text-zinc-300' : 'text-zinc-600'
+              }`}
+            >
               {overviewRightText}
             </p>
           }
@@ -489,7 +563,9 @@ export default function CaseStudyPage() {
             type="button"
             onClick={() => openLightboxById('overview-hero')}
             aria-label={`Enlarge ${project.name} overview visual`}
-            className="group relative block aspect-[16/9] w-full overflow-hidden rounded-3xl border border-zinc-200/80 bg-white text-left shadow-[0_20px_50px_-24px_rgba(11,13,18,0.16)]"
+            className={`group relative block aspect-[16/9] w-full overflow-hidden rounded-3xl border text-left shadow-[0_20px_50px_-24px_rgba(11,13,18,0.16)] ${
+              isDark ? 'border-white/10 bg-[#0E131D]' : 'border-zinc-200/80 bg-white'
+            }`}
           >
             <ProjectMockupFrame
               imageUrl={overviewVisualUrl}
@@ -510,23 +586,39 @@ export default function CaseStudyPage() {
             </span>
           </button>
         ) : (
-          <div className="min-h-[260px] w-full overflow-hidden rounded-3xl border border-zinc-200/80 text-[#0B0D12] shadow-[0_20px_50px_-24px_rgba(11,13,18,0.16)] sm:aspect-[16/9] sm:min-h-0 [&_.project-visual]:!h-full [&_.project-visual]:!w-full">
+          <div
+            className={`min-h-[260px] w-full overflow-hidden rounded-3xl border text-[#0B0D12] shadow-[0_20px_50px_-24px_rgba(11,13,18,0.16)] sm:aspect-[16/9] sm:min-h-0 [&_.project-visual]:!h-full [&_.project-visual]:!w-full ${
+              isDark ? 'border-white/10' : 'border-zinc-200/80'
+            }`}
+          >
             <ProjectVisual project={project} large />
           </div>
         )}
 
         {project.stackKeys.length > 0 && (
-          <div id="stack" className="space-y-8 border-t border-zinc-200/80 pt-8 sm:pt-10">
+          <div
+            id="stack"
+            className={`space-y-8 border-t pt-8 sm:pt-10 ${isDark ? 'border-white/10' : 'border-zinc-200/80'}`}
+          >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="inline-flex items-center gap-2 font-sans text-[11px] font-medium tracking-[0.2em] text-[#0B0D12] uppercase">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#245bdb]" aria-hidden="true" />
+              <h3
+                className={`inline-flex items-center gap-2 font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                  isDark ? 'text-white' : 'text-[#0B0D12]'
+                }`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'}`}
+                  aria-hidden="true"
+                />
                 <span>{isMarketing ? 'Tools & Platforms' : 'Tech Stack'}</span>
               </h3>
-              <span className="font-sans text-xs font-normal text-zinc-500">{project.stackKeys.length} Core Tools</span>
+              <span className={`font-sans text-xs font-normal ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                {project.stackKeys.length} Core Tools
+              </span>
             </div>
             <div className="mx-auto grid max-w-4xl grid-cols-2 justify-items-center gap-6 xs:grid-cols-3 sm:grid-cols-[repeat(auto-fit,minmax(120px,1fr))]">
               {project.stackKeys.map((key) => (
-                <StackLogoBadge key={key} stackKey={key} variant="minimal" />
+                <StackLogoBadge key={key} stackKey={key} variant="minimal" dark={isDark} />
               ))}
             </div>
           </div>
@@ -535,12 +627,22 @@ export default function CaseStudyPage() {
 
       {/* 4. 02 / PROCESS */}
       {displaySections.length > 0 && (
-        <section id="process" className="shell space-y-10 border-t border-zinc-200/80 py-14 sm:py-20">
+        <section
+          id="process"
+          className={`shell space-y-10 border-t py-14 sm:py-20 ${
+            isDark ? 'border-white/10' : 'border-zinc-200/80'
+          }`}
+        >
           <CaseStudySectionHeader
             eyebrow="02 / PROCESS"
             title={isMarketing ? 'How campaigns scale clearly.' : 'From idea to live launch.'}
+            dark={isDark}
             rightSlot={
-              <p className="max-w-md text-left font-sans text-sm leading-[1.65] font-light text-zinc-600 sm:text-base">
+              <p
+                className={`max-w-md text-left font-sans text-sm leading-[1.65] font-light sm:text-base ${
+                  isDark ? 'text-zinc-300' : 'text-zinc-600'
+                }`}
+              >
                 {isMarketing
                   ? 'Each stage connects audience strategy, matched creatives, and clear monthly reporting.'
                   : 'Structured milestones keep design, development, QA, and team handover completely transparent.'}
@@ -556,16 +658,34 @@ export default function CaseStudyPage() {
                 <a
                   key={section.sectionKey}
                   href={`#step-${section.sectionKey}`}
-                  className="group flex flex-col justify-between rounded-2xl border border-zinc-200/80 bg-white p-6 transition hover:-translate-y-0.5 hover:border-[#245bdb]/35 hover:shadow-sm"
+                  className={`group flex flex-col justify-between rounded-2xl border p-6 transition hover:-translate-y-0.5 hover:shadow-sm ${
+                    isDark
+                      ? 'border-white/10 bg-[#0E131D] hover:border-[#3B82F6]/45'
+                      : 'border-zinc-200/80 bg-white hover:border-[#245bdb]/35'
+                  }`}
                 >
                   <div>
-                    <span className="font-sans text-xs font-semibold tracking-[0.16em] text-[#245bdb] tabular-nums">
+                    <span
+                      className={`font-sans text-xs font-semibold tracking-[0.16em] tabular-nums ${
+                        isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
+                      }`}
+                    >
                       {stepNum}
                     </span>
-                    <h3 className="mt-3 font-display text-lg leading-[1.25] font-bold tracking-[-0.015em] text-[#0B0D12] group-hover:text-[#245bdb]">
+                    <h3
+                      className={`mt-3 font-display text-lg leading-[1.25] font-bold tracking-[-0.015em] transition-colors ${
+                        isDark
+                          ? 'text-white group-hover:text-[#93C5FD]'
+                          : 'text-[#0B0D12] group-hover:text-[#245bdb]'
+                      }`}
+                    >
                       {section.heading}
                     </h3>
-                    <p className="mt-1.5 line-clamp-2 font-sans text-sm leading-[1.6] font-light text-zinc-600">
+                    <p
+                      className={`mt-1.5 line-clamp-2 font-sans text-sm leading-[1.6] font-light ${
+                        isDark ? 'text-zinc-400' : 'text-zinc-600'
+                      }`}
+                    >
                       {section.shortSummary?.trim() || section.text}
                     </p>
                   </div>
@@ -578,7 +698,11 @@ export default function CaseStudyPage() {
 
       {/* 5. Process Stages (Option 2 Deliverables) + Measured Impact */}
       {(displaySections.length > 0 || project.metrics.length > 0) && (
-        <section className="shell space-y-16 border-t border-zinc-200/80 py-14 sm:space-y-20 sm:py-20">
+        <section
+          className={`shell space-y-16 border-t py-14 sm:space-y-20 sm:py-20 ${
+            isDark ? 'border-white/10' : 'border-zinc-200/80'
+          }`}
+        >
           {leadingSections.map(renderStageSection)}
 
           {renderOutcomesBlock()}
@@ -589,10 +713,16 @@ export default function CaseStudyPage() {
 
       {/* 6. Legacy Flat Gallery Fallback (if no per-stage images exist) */}
       {!hasAnyStageImages && project.galleryImages.length > 0 && (
-        <section id="gallery" className="shell space-y-8 border-t border-zinc-200/80 py-14 sm:py-20">
+        <section
+          id="gallery"
+          className={`shell space-y-8 border-t py-14 sm:py-20 ${
+            isDark ? 'border-white/10' : 'border-zinc-200/80'
+          }`}
+        >
           <CaseStudySectionHeader
             eyebrow={isMarketing ? 'CREATIVES & FUNNELS' : 'VISUAL WALKTHROUGH'}
             title={isMarketing ? 'Campaign assets & conversion touchpoints.' : 'Interface & key product screens.'}
+            dark={isDark}
           />
           <ProjectGallery
             images={project.galleryImages}
@@ -606,16 +736,23 @@ export default function CaseStudyPage() {
       {project.related.length > 0 && (
         <section
           aria-labelledby="continue-exploring-heading"
-          className="shell space-y-8 border-t border-zinc-200/80 py-14 sm:py-20"
+          className={`shell space-y-8 border-t py-14 sm:py-20 ${
+            isDark ? 'border-white/10' : 'border-zinc-200/80'
+          }`}
         >
           <CaseStudySectionHeader
             eyebrow="NEXT IN PORTFOLIO"
             title="Continue Exploring"
             titleId="continue-exploring-heading"
+            dark={isDark}
             rightSlot={
               <Link
                 to="/"
-                className="inline-flex min-h-10 items-center gap-2 rounded-full border border-zinc-200 bg-white px-5 font-sans text-xs font-semibold text-[#0B0D12] transition-colors hover:border-[#245bdb] hover:text-[#245bdb]"
+                className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-5 font-sans text-xs font-semibold transition-colors ${
+                  isDark
+                    ? 'border-white/15 bg-white/[0.06] text-white hover:border-[#3B82F6] hover:text-[#93C5FD]'
+                    : 'border-zinc-200 bg-white text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
+                }`}
               >
                 <span>Browse All Work</span>
                 <span aria-hidden="true">→</span>
@@ -624,7 +761,7 @@ export default function CaseStudyPage() {
           />
           <div className="grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2">
             {project.related.map((item) => (
-              <ProjectCard key={item.slug} project={item} />
+              <ProjectCard key={item.slug} project={item} dark={isDark} />
             ))}
           </div>
         </section>

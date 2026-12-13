@@ -37,7 +37,11 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
               <span className="font-extrabold">Experience</span>
             </h2>
           </div>
-          <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+          <span
+            className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+              isDark ? 'text-zinc-400' : 'text-zinc-500'
+            }`}
+          >
             Click node to expand
           </span>
         </div>
@@ -103,7 +107,9 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                               ? isDark
                                 ? 'text-[#93C5FD]'
                                 : 'text-[#245bdb]'
-                              : 'text-zinc-500'
+                              : isDark
+                                ? 'text-zinc-400'
+                                : 'text-zinc-500'
                           }`}
                         >
                           {row.period}
@@ -135,7 +141,13 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                         })()}
                       </h3>
 
-                      <p className="mt-1 font-sans text-xs font-light text-zinc-500">{row.place}</p>
+                      <p
+                        className={`mt-1 font-sans text-xs font-light ${
+                          isDark ? 'text-zinc-400' : 'text-zinc-500'
+                        }`}
+                      >
+                        {row.place}
+                      </p>
                     </button>
 
                     <div

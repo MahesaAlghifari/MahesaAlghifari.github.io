@@ -55,7 +55,7 @@ export const ABOUT_SNAPSHOT: AboutSnapshot = {
   tagline: 'Multidisciplinary Designer & Developer — visual craft, UI/UX & end-to-end web.',
   studioNote:
     'Detail-oriented Designer, Web & AI Engineer crafting visual communication, intuitive UI/UX, and AI-powered web solutions—end-to-end from concept and design to API integration and testing.',
-  portraitUrl: '/media/team/mahesa-alghifari-cutout.png',
+  portraitUrl: '/media/team/mahesa-alghifari-cutout.webp',
   portraitCaption: 'Mahesa Alghifari — Bogor, ID',
   highlights: [
     { value: '4+ Yrs', label: 'Total Experience', note: '2020–2026 Cross-Functional' },

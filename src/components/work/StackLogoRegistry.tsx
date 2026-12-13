@@ -752,10 +752,12 @@ export function StackLogoIcon({
 export function StackLogoBadge({
   stackKey,
   variant = 'pill',
+  dark = false,
   className = '',
 }: {
   stackKey: string
   variant?: 'pill' | 'tile' | 'minimal'
+  dark?: boolean
   className?: string
 }) {
   const item = getStackItem(stackKey)
@@ -764,23 +766,47 @@ export function StackLogoBadge({
   if (variant === 'minimal') {
     return (
       <div className={`group inline-flex flex-col items-center gap-2.5 border-0 text-center ${className}`}>
-        <div className="flex h-16 w-16 items-center justify-center rounded-none bg-ice transition-transform duration-200 group-hover:-translate-y-0.5 sm:h-20 sm:w-20">
+        <div
+          className={`flex h-16 w-16 items-center justify-center rounded-2xl transition-transform duration-200 group-hover:-translate-y-0.5 sm:h-20 sm:w-20 ${
+            dark
+              ? 'border border-white/10 bg-white/95 shadow-sm'
+              : 'border border-zinc-200/80 bg-white shadow-2xs'
+          }`}
+        >
           <StackLogoIcon stackKey={item.key} className="h-9 w-9 shrink-0 sm:h-11 sm:w-11" />
         </div>
-        <span className="font-display text-sm font-medium text-navy">{item.label}</span>
+        <span
+          className={`font-sans text-xs font-medium sm:text-sm ${
+            dark ? 'text-zinc-200' : 'text-[#0B0D12]'
+          }`}
+        >
+          {item.label}
+        </span>
       </div>
     )
   }
 
   if (variant === 'tile') {
     return (
-      <div className={`flex items-center gap-3.5 border border-line bg-white p-4 ${className}`}>
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-ice">
+      <div
+        className={`flex items-center gap-3.5 rounded-2xl border p-4 ${
+          dark ? 'border-white/10 bg-[#0E131D]' : 'border-zinc-200/80 bg-white'
+        } ${className}`}
+      >
+        <div
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
+            dark ? 'bg-white/95' : 'bg-[#F4F8FD]'
+          }`}
+        >
           <StackLogoIcon stackKey={item.key} className="h-6 w-6 shrink-0" />
         </div>
         <div className="min-w-0">
-          <p className="truncate font-display text-sm font-bold text-navy">{item.label}</p>
-          <p className="truncate text-[11px] text-slate">{STACK_GROUP_LABELS[item.group]}</p>
+          <p className={`truncate font-display text-sm font-bold ${dark ? 'text-white' : 'text-[#0B0D12]'}`}>
+            {item.label}
+          </p>
+          <p className={`truncate text-[11px] ${dark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+            {STACK_GROUP_LABELS[item.group]}
+          </p>
         </div>
       </div>
     )
@@ -788,9 +814,15 @@ export function StackLogoBadge({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-none border border-line bg-white px-3 py-1 text-xs font-medium text-navy ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${
+        dark
+          ? 'border-white/15 bg-white/[0.06] text-zinc-100'
+          : 'border-zinc-200/80 bg-white text-[#0B0D12]'
+      } ${className}`}
     >
-      <StackLogoIcon stackKey={item.key} className="h-4 w-4 shrink-0" />
+      <span className={dark ? 'inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/95 p-0.5' : ''}>
+        <StackLogoIcon stackKey={item.key} className="h-4 w-4 shrink-0" />
+      </span>
       <span>{item.label}</span>
     </span>
   )

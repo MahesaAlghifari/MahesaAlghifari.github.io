@@ -151,8 +151,10 @@ export function Header({
               }}
             >
               <img
-                src={resolveMediaUrl('/media/team/mahesa-alghifari-cutout.png')}
+                src={resolveMediaUrl('/media/team/mahesa-avatar.webp')}
                 alt={settings.siteName || 'Mahesa Alghifari'}
+                width={36}
+                height={36}
                 className={`h-8 w-8 shrink-0 rounded-full border object-cover object-top sm:h-9 sm:w-9 ${
                   isDark ? 'border-white/20 bg-white/10' : 'border-zinc-200/80 bg-[#0B0D12]/10'
                 }`}

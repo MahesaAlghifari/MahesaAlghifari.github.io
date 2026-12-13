@@ -10,6 +10,7 @@ export const SITE_SETTINGS: SiteSettings = {
   whatsappMessage: 'Hello Mahesa, I would like to discuss a project.',
   responseTimeText: 'Within 1x24 hours.',
   copyrightStartYear: 2025,
+  robotsIndex: true,
   navLinks: [{ label: 'Work', to: '/#work' }],
   footerServices: [],
   footerCompany: [],

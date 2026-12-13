@@ -135,7 +135,11 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
         >
           {/* Column 1 — Direct Email */}
           <div className="space-y-2">
-            <p className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+            <p
+              className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                isDark ? 'text-zinc-400' : 'text-zinc-500'
+              }`}
+            >
               Email
             </p>
             <a
@@ -150,7 +154,11 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
 
           {/* Column 2 — Location & Availability */}
           <div className="space-y-2">
-            <p className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+            <p
+              className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                isDark ? 'text-zinc-400' : 'text-zinc-500'
+              }`}
+            >
               Location
             </p>
             <p
@@ -175,7 +183,11 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
 
           {/* Column 3 — Social Profiles (Icon-Only) */}
           <div className="space-y-2.5">
-            <p className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+            <p
+              className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                isDark ? 'text-zinc-400' : 'text-zinc-500'
+              }`}
+            >
               Socials
             </p>
             <div className="flex items-center justify-center gap-2.5">

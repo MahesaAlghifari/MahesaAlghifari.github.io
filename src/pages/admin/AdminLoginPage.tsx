@@ -1,6 +1,5 @@
 import { type FormEvent, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import dexsLogo from '@/assets/logo-dexs.png'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { hasSupabase } from '@/lib/supabase'
 import { getVerifiedAdminSession, signInAdmin } from '@/services/adminAuthService'
@@ -13,7 +12,7 @@ import {
 } from '@/components/admin/AdminUi'
 
 export default function AdminLoginPage() {
-  usePageMeta('Admin Sign In | Dexs Digital', 'Sign in to Dexs Digital Admin.', { noIndex: true })
+  usePageMeta('Admin Sign In | Mahesa Alghifari', 'Sign in to Mahesa Alghifari Admin.', { noIndex: true })
   const navigate = useNavigate()
   const supabaseReady = hasSupabase()
 
@@ -79,10 +78,12 @@ export default function AdminLoginPage() {
       <header className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 sm:gap-4">
         <Link
           to="/"
-          className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap"
-          aria-label="Dexs Digital Website"
+          className="inline-flex min-h-11 items-center gap-2.5 whitespace-nowrap"
+          aria-label="Mahesa Alghifari Portfolio"
         >
-          <img src={dexsLogo} alt="DEXS DIGITAL" className="h-9 w-auto object-contain" />
+          <span className="font-display text-base font-extrabold tracking-tight text-navy sm:text-lg">
+            Mahesa Alghifari
+          </span>
           <span className="rounded-full bg-soft px-2.5 py-0.5 text-[10px] font-bold tracking-[0.08em] text-blue">
             Admin
           </span>
@@ -101,7 +102,7 @@ export default function AdminLoginPage() {
           Sign in to Admin.
         </h1>
         <p className="mt-2.5 text-sm leading-[1.6] text-slate">
-          Authorized Dexs Digital administrators only. Accounts must be verified in{' '}
+          Authorized Mahesa Alghifari administrators only. Accounts must be verified in{' '}
           <code className="rounded-md bg-ice px-1.5 py-0.5 text-xs text-navy">admin_users</code>.
         </p>
 
