@@ -72,7 +72,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
     exposureMode === 'monochrome'
       ? 'grayscale contrast-125'
       : exposureMode === 'cobalt'
-        ? 'saturate-75 contrast-110 brightness-95'
+        ? 'grayscale-[20%] sepia-[30%] hue-rotate-[185deg] saturate-150 contrast-110'
         : ''
 
   const leftHighlights = ABOUT_SNAPSHOT.highlights.slice(0, 2)
@@ -124,7 +124,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
             {[
               { label: 'Design', Icon: IconPenTool },
               { label: 'Web', Icon: IconCode },
-              { label: 'Photo', Icon: IconCamera },
+              { label: 'Photographer', Icon: IconCamera },
             ].map(({ label, Icon }) => (
               <span
                 key={label}
@@ -147,7 +147,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 : 'border-[#245bdb]/25 bg-white/80 text-[#245bdb]'
             }`}
           >
-            00 / Unified · 2026
+            00 / Portfolio · 2026
           </span>
         </div>
 
@@ -292,19 +292,11 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
             {/* Center Cutout Portrait */}
             <div className="order-1 lg:order-2 lg:col-span-4">
               <div className="mx-auto max-w-[340px]">
-                <div className="relative">
-                  <img
-                    src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
-                    alt={ABOUT_SNAPSHOT.portraitCaption}
-                    className={`aspect-[4/5] w-full bg-transparent object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] transition-all duration-500 ${portraitFilterClass}`}
-                  />
-                  {exposureMode === 'cobalt' && (
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-[#3B82F6]/15 mix-blend-color [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]"
-                    />
-                  )}
-                </div>
+                <img
+                  src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
+                  alt={ABOUT_SNAPSHOT.portraitCaption}
+                  className={`aspect-[4/5] w-full bg-transparent object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] transition-all duration-500 ${portraitFilterClass}`}
+                />
 
                 <div className="mt-2 flex items-center justify-center gap-3">
                   <span className="font-sans text-[11px] font-medium tracking-[0.16em] text-zinc-500 uppercase">
@@ -464,8 +456,10 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                     className="group flex flex-col items-center gap-3 text-center transition-transform duration-200 hover:-translate-y-0.5"
                   >
                     <span
-                      className={`inline-flex items-center justify-center rounded-2xl ${
-                        isDark ? 'bg-white/95 p-2.5 shadow-sm sm:p-3' : ''
+                      className={`inline-flex items-center justify-center rounded-2xl border p-2.5 sm:p-3 ${
+                        isDark
+                          ? 'border-white/10 bg-white/95 shadow-sm'
+                          : 'border-zinc-200/70 bg-white/80 shadow-2xs'
                       }`}
                     >
                       <StackLogoIcon stackKey={key} className="h-14 w-14 sm:h-16 sm:w-16" />
@@ -612,11 +606,9 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                           <span
                             key={key}
                             title={getStackItem(key)?.label ?? key}
-                            className={
-                              isDark
-                                ? 'inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/95'
-                                : undefined
-                            }
+                            className={`inline-flex h-6 w-6 items-center justify-center rounded-full ${
+                              isDark ? 'bg-white/95' : 'border border-zinc-200/80 bg-white'
+                            }`}
                           >
                             <StackLogoIcon stackKey={key} className="h-4 w-4" />
                           </span>

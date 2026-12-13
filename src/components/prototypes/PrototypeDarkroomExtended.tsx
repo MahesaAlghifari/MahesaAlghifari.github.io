@@ -80,7 +80,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
     exposureMode === 'monochrome'
       ? 'grayscale contrast-125'
       : exposureMode === 'cobalt'
-        ? 'saturate-75 contrast-110 brightness-95'
+        ? 'grayscale-[20%] sepia-[30%] hue-rotate-[185deg] saturate-150 contrast-110'
         : ''
 
   const leftHighlights = ABOUT_SNAPSHOT.highlights.slice(0, 2)
@@ -243,19 +243,11 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
             {/* Center Cutout Portrait — Pure Alpha PNG, Zero Box Shadow/Background */}
             <div className="order-1 lg:order-2 lg:col-span-4">
               <div className="mx-auto max-w-[340px]">
-                <div className="relative">
-                  <img
-                    src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
-                    alt={ABOUT_SNAPSHOT.portraitCaption}
-                    className={`aspect-[4/5] w-full bg-transparent object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] transition-all duration-500 ${portraitFilterClass}`}
-                  />
-                  {exposureMode === 'cobalt' && (
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-[#3B82F6]/15 mix-blend-color [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]"
-                    />
-                  )}
-                </div>
+                <img
+                  src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
+                  alt={ABOUT_SNAPSHOT.portraitCaption}
+                  className={`aspect-[4/5] w-full bg-transparent object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] transition-all duration-500 ${portraitFilterClass}`}
+                />
 
                 <div className="mt-2 flex items-center justify-center gap-3">
                   <span className="font-sans text-[11px] font-medium tracking-[0.16em] text-zinc-500 uppercase">

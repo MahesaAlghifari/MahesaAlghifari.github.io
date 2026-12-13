@@ -18,11 +18,8 @@ interface HeaderProps {
 
 const ANCHOR_NAV = [
   { label: 'About', hash: '#about' },
-  { label: 'Disciplines', hash: '#disciplines' },
-  { label: 'Projects', hash: '#work' },
-  { label: 'Experience', hash: '#experience' },
-  { label: 'Highlights', hash: '#highlights' },
-  { label: 'Contact', hash: '#contact' },
+  { label: 'Work', hash: '#work' },
+  { label: 'Service', hash: '#disciplines' },
 ] as const
 
 export function Header({
@@ -154,10 +151,10 @@ export function Header({
               }}
             >
               <img
-                src={resolveMediaUrl('/media/team/mahesa-alghifari.webp')}
+                src={resolveMediaUrl('/media/team/mahesa-alghifari-cutout.png')}
                 alt={settings.siteName || 'Mahesa Alghifari'}
                 className={`h-8 w-8 shrink-0 rounded-full border object-cover object-top sm:h-9 sm:w-9 ${
-                  isDark ? 'border-white/20 bg-zinc-900' : 'border-white/80 bg-zinc-100'
+                  isDark ? 'border-white/20 bg-white/10' : 'border-zinc-200/80 bg-[#0B0D12]/10'
                 }`}
               />
               <span
@@ -184,7 +181,7 @@ export function Header({
             </span>
           </div>
 
-          {/* Center / Right — Navigation Links + CTA + Theme Switcher */}
+          {/* Center / Right — 3 Menus + Theme Switch + CTA */}
           <nav
             id="main-navigation"
             aria-label="Main navigation"
@@ -197,12 +194,12 @@ export function Header({
             {ANCHOR_NAV.map((item) => {
               const active = isHome && activeHash === item.hash
               const navItemClass = isDark
-                ? `inline-flex min-h-10 items-center rounded-full px-3 py-1.5 font-sans text-xs transition-all sm:text-[13px] ${
+                ? `inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 font-sans text-xs transition-all sm:text-[13px] ${
                     active
                       ? 'bg-white/12 font-semibold text-white'
                       : 'font-normal text-zinc-300 hover:bg-white/[0.07] hover:text-white'
                   }`
-                : `inline-flex min-h-10 items-center rounded-full px-3 py-1.5 font-sans text-xs transition-all sm:text-[13px] ${
+                : `inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 font-sans text-xs transition-all sm:text-[13px] ${
                     active
                       ? 'bg-white/65 font-semibold text-[#0B0D12] shadow-2xs'
                       : 'font-medium text-zinc-600 hover:bg-white/45 hover:text-[#0B0D12]'
@@ -238,6 +235,18 @@ export function Header({
                 isDark ? 'border-white/10' : 'border-zinc-200/70'
               }`}
             >
+              {showThemeToggle && onToggleTheme && (
+                <button
+                  type="button"
+                  onClick={onToggleTheme}
+                  aria-label={isDark ? 'Switch to Light mode' : 'Switch to Dark mode'}
+                  className={`inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border px-3.5 py-2 font-sans text-xs font-medium transition-colors ${themeToggleSurface}`}
+                >
+                  {isDark ? <IconSun className="h-3.5 w-3.5" /> : <IconMoon className="h-3.5 w-3.5" />}
+                  <span>{isDark ? 'Light' : 'Dark'}</span>
+                </button>
+              )}
+
               <a
                 href={contactHref}
                 target={isExternalContact ? '_blank' : undefined}
@@ -252,18 +261,6 @@ export function Header({
                 <span>Let&apos;s Talk</span>
                 <ArrowIcon />
               </a>
-
-              {showThemeToggle && onToggleTheme && (
-                <button
-                  type="button"
-                  onClick={onToggleTheme}
-                  aria-label={isDark ? 'Switch to Light mode' : 'Switch to Dark mode'}
-                  className={`inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border px-3.5 py-2 font-sans text-xs font-medium transition-colors ${themeToggleSurface}`}
-                >
-                  {isDark ? <IconSun className="h-3.5 w-3.5" /> : <IconMoon className="h-3.5 w-3.5" />}
-                  <span>{isDark ? 'Light' : 'Dark'}</span>
-                </button>
-              )}
             </div>
           </nav>
 

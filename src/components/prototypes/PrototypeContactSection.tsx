@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useCopyFeedback } from '@/hooks/useCopyFeedback'
 import type { ProjectDiscipline, SiteSettings } from '@/types'
 import { buildWhatsAppUrl } from '@/utils/whatsapp'
@@ -18,21 +17,20 @@ interface PrototypeContactSectionProps {
   variantStyle: 'swiss' | 'darkroom' | 'hybrid'
 }
 
-const TOPICS: Array<{ value: ProjectDiscipline; label: string }> = [
+const DISCIPLINE_LABELS: Array<{ value: ProjectDiscipline; label: string }> = [
   { value: 'Design', label: 'Design' },
   { value: 'Web Development', label: 'Web Dev' },
-  { value: 'Photography', label: 'Photography' },
+  { value: 'Photography', label: 'Photographer' },
 ]
 
 export function PrototypeContactSection({ settings, variantStyle }: PrototypeContactSectionProps) {
-  const [selectedTopic, setSelectedTopic] = useState<ProjectDiscipline>('Design')
   const { copied, copy } = useCopyFeedback(2000)
 
   const isDark = variantStyle === 'darkroom' || variantStyle === 'hybrid'
-  const inquiryMessage = `Hello Mahesa, I would like to discuss a ${selectedTopic} project.`
+  const inquiryMessage = settings.whatsappMessage?.trim() || 'Hello Mahesa, I would like to discuss a project.'
   const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, inquiryMessage)
   const emailHref = `mailto:${settings.contactEmail}?subject=${encodeURIComponent(
-    `[Portfolio] ${selectedTopic} Inquiry`,
+    '[Portfolio] Project Inquiry',
   )}&body=${encodeURIComponent(inquiryMessage)}`
 
   const sectionBg =
@@ -42,21 +40,13 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
         ? 'bg-transparent text-white'
         : 'bg-[#0A0B0E] text-white'
 
-  const pillInactive = isDark
-    ? 'border-white/12 bg-transparent text-zinc-400 hover:border-white/35 hover:text-white'
-    : 'border-zinc-300/80 bg-transparent text-zinc-600 hover:border-[#0B0D12] hover:text-[#0B0D12]'
-
-  const pillActive = isDark
-    ? 'border-[#3B82F6] bg-[#3B82F6] text-white'
-    : 'border-[#0B0D12] bg-[#0B0D12] text-white'
-
   const subtleBtnClass = isDark
     ? 'border-white/15 bg-transparent text-zinc-200 hover:border-white/40 hover:text-white'
     : 'border-zinc-300 bg-white/75 text-[#0B0D12] hover:border-[#0B0D12]'
 
-  const socialLinkClass = isDark
-    ? 'inline-flex items-center gap-2 font-sans text-xs font-medium text-zinc-300 transition-colors hover:text-[#93C5FD]'
-    : 'inline-flex items-center gap-2 font-sans text-xs font-medium text-zinc-700 transition-colors hover:text-[#245bdb]'
+  const socialIconClass = isDark
+    ? 'inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-transparent text-zinc-300 transition-colors hover:border-[#93C5FD] hover:text-[#93C5FD]'
+    : 'inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-300/90 bg-white/75 text-zinc-700 transition-colors hover:border-[#245bdb] hover:text-[#245bdb]'
 
   return (
     <section
@@ -83,28 +73,22 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
             <span className="font-extrabold">sharp, functional &amp; lasting.</span>
           </h2>
 
-          <div
-            className="flex flex-wrap items-center justify-center gap-2.5"
-            role="group"
-            aria-label="Select project topic"
-          >
-            {TOPICS.map((topic) => {
-              const active = selectedTopic === topic.value
-              return (
-                <button
-                  key={topic.value}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setSelectedTopic(topic.value)}
-                  className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-4 py-1.5 font-sans text-xs font-medium transition-colors ${
-                    active ? pillActive : pillInactive
-                  }`}
-                >
-                  <DisciplineIcon discipline={topic.value} className="h-3.5 w-3.5" />
-                  <span>{topic.label}</span>
-                </button>
-              )
-            })}
+          {/* Static Non-Clickable Discipline Labels */}
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            {DISCIPLINE_LABELS.map((item) => (
+              <span
+                key={item.value}
+                className={`inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.18em] uppercase ${
+                  isDark ? 'text-zinc-400' : 'text-zinc-500'
+                }`}
+              >
+                <DisciplineIcon
+                  discipline={item.value}
+                  className={`h-3.5 w-3.5 ${isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'}`}
+                />
+                <span>{item.label}</span>
+              </span>
+            ))}
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -169,7 +153,11 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
             <p className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
               Location
             </p>
-            <p className={`font-display text-base font-bold tracking-tight sm:text-lg ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+            <p
+              className={`font-display text-base font-bold tracking-tight sm:text-lg ${
+                isDark ? 'text-white' : 'text-[#0B0D12]'
+              }`}
+            >
               Bogor, Indonesia · GMT+7
             </p>
             <span
@@ -185,38 +173,41 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
             </span>
           </div>
 
-          {/* Column 3 — Social Profiles */}
+          {/* Column 3 — Social Profiles (Icon-Only) */}
           <div className="space-y-2.5">
             <p className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
               Socials
             </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <div className="flex items-center gap-2.5">
               <a
                 href="https://www.instagram.com/mahesaal19"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={socialLinkClass}
+                aria-label="Instagram (@mahesaal19)"
+                title="Instagram (@mahesaal19)"
+                className={socialIconClass}
               >
                 <IconInstagram className="h-4 w-4" />
-                <span>Instagram (@mahesaal19)</span>
               </a>
               <a
                 href="https://www.linkedin.com/in/mahesaalghifari/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={socialLinkClass}
+                aria-label="LinkedIn (Mahesa Alghifari)"
+                title="LinkedIn (Mahesa Alghifari)"
+                className={socialIconClass}
               >
                 <IconLinkedin className="h-4 w-4" />
-                <span>LinkedIn</span>
               </a>
               <a
                 href="https://github.com/MahesaAlghifari"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={socialLinkClass}
+                aria-label="GitHub (MahesaAlghifari)"
+                title="GitHub (MahesaAlghifari)"
+                className={socialIconClass}
               >
                 <IconGithub className="h-4 w-4" />
-                <span>GitHub</span>
               </a>
             </div>
           </div>

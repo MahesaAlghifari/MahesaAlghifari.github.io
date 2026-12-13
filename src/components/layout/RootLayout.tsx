@@ -33,6 +33,7 @@ export function RootLayout() {
 
   return (
     <div
+      data-theme={theme}
       className={
         theme === 'dark'
           ? 'min-h-screen bg-[#07090E] text-white'
@@ -61,11 +62,12 @@ export function RootLayout() {
       </main>
       <Footer settings={settings} inert={menuOpen} theme={theme} />
       <div className="fixed right-4 bottom-4 z-40 flex flex-col items-end gap-2.5 sm:right-6 sm:bottom-6">
-        <ScrollToTopButton hidden={menuOpen} stacked />
+        <ScrollToTopButton hidden={menuOpen} stacked theme={theme} />
         <WhatsAppButton
           whatsappNumber={settings.whatsappNumber}
           whatsappMessage={settings.whatsappMessage}
           hidden={menuOpen}
+          theme={theme}
         />
       </div>
       <ScrollRestoration />

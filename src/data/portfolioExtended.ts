@@ -58,9 +58,9 @@ export const ABOUT_SNAPSHOT: AboutSnapshot = {
   portraitUrl: '/media/team/mahesa-alghifari-cutout.png',
   portraitCaption: 'Mahesa Alghifari — Bogor, ID',
   highlights: [
-    { value: '+1,600%', label: 'Audience Growth', note: '9K → 160K IG at Kemnaker RI' },
-    { value: 'End-to-End', label: 'Delivery', note: 'Concept, UI/UX, API & Testing' },
-    { value: '5 Roles', label: 'Track Record', note: 'Ministry, EdTech, Agency & Teaching' },
+    { value: '4+ Yrs', label: 'Total Experience', note: '2020–2026 Cross-Functional' },
+    { value: '15+', label: 'Total Project', note: 'Web Apps, UI/UX & Brand Systems' },
+    { value: '5 Roles', label: 'Track Record', note: 'Ministry, EdTech, Agency, Property & Teaching' },
     { value: 'Jabodetabek', label: 'Availability', note: 'On-Site, Hybrid & Remote Ready' },
   ],
 }
@@ -180,7 +180,7 @@ export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
   {
     code: '03',
     discipline: 'Photography',
-    title: 'Editorial Photo',
+    title: 'Photographer',
     shortTag: 'Portraits & Space',
     metric: 'Light & Tone',
     focusNote: 'Unforced human expression shaped by natural window light & calibrated grading.',
