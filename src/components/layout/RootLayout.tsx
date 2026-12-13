@@ -3,7 +3,7 @@ import { Outlet, ScrollRestoration, useLoaderData, useLocation } from 'react-rou
 import { SITE_SETTINGS } from '@/data/site'
 import { syncRobotsMeta } from '@/hooks/usePageMeta'
 import type { SiteSettings } from '@/types'
-import { usePrototypeVariant } from '@/utils/prototypeVariant'
+import { usePrototypeVariant, useUnifiedThemeMode } from '@/utils/prototypeVariant'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { SkipLink } from './SkipLink'
@@ -17,10 +17,15 @@ export function RootLayout() {
   const toggleButtonRef = useRef<HTMLButtonElement>(null)
   const { pathname } = useLocation()
   const [activeVariant] = usePrototypeVariant()
+  const [unifiedTheme, toggleUnifiedTheme] = useUnifiedThemeMode()
 
   const isHome = pathname === '/' || pathname === '/work'
-  const theme: 'light' | 'dark' =
-    isHome && (activeVariant === '3' || activeVariant === '5') ? 'dark' : 'light'
+  const showThemeToggle = isHome && activeVariant === '6'
+  const theme: 'light' | 'dark' = showThemeToggle
+    ? unifiedTheme
+    : isHome && (activeVariant === '3' || activeVariant === '5')
+      ? 'dark'
+      : 'light'
 
   useEffect(() => {
     syncRobotsMeta(!(settings.robotsIndex ?? false))
@@ -42,6 +47,8 @@ export function RootLayout() {
         setMenuOpen={setMenuOpen}
         toggleButtonRef={toggleButtonRef}
         theme={theme}
+        showThemeToggle={showThemeToggle}
+        onToggleTheme={toggleUnifiedTheme}
       />
       <main
         id="main-content"

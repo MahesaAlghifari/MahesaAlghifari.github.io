@@ -66,6 +66,8 @@ export type ProjectStackKey =
   | 'adobe-xd'
   | 'photoshop'
   | 'illustrator'
+  | 'lightroom'
+  | 'capture-one'
   | 'canva'
   // Paid Media Channels (7)
   | 'meta-ads'

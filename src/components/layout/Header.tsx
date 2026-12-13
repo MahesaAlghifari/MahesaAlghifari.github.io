@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router'
 import type { SiteSettings } from '@/types'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
 import { buildWhatsAppUrl } from '@/utils/whatsapp'
+import { IconMoon, IconSun } from '@/components/prototypes/PortfolioIcons'
 import { ArrowIcon } from '@/components/ui/ArrowIcon'
 
 interface HeaderProps {
@@ -11,6 +12,8 @@ interface HeaderProps {
   setMenuOpen: (open: boolean | ((prev: boolean) => boolean)) => void
   toggleButtonRef: RefObject<HTMLButtonElement | null>
   theme?: 'light' | 'dark'
+  showThemeToggle?: boolean
+  onToggleTheme?: () => void
 }
 
 const ANCHOR_NAV = [
@@ -22,7 +25,15 @@ const ANCHOR_NAV = [
   { label: 'Contact', hash: '#contact' },
 ] as const
 
-export function Header({ settings, menuOpen, setMenuOpen, toggleButtonRef, theme = 'light' }: HeaderProps) {
+export function Header({
+  settings,
+  menuOpen,
+  setMenuOpen,
+  toggleButtonRef,
+  theme = 'light',
+  showThemeToggle = false,
+  onToggleTheme,
+}: HeaderProps) {
   const { pathname, search } = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [activeHash, setActiveHash] = useState<string>('')
@@ -120,6 +131,10 @@ export function Header({ settings, menuOpen, setMenuOpen, toggleButtonRef, theme
     ? 'border-white/12 bg-[#0C1018]/85 text-white shadow-[0_20px_50px_rgba(0,0,0,0.6)] ring-1 ring-white/[0.06]'
     : 'border-white/60 bg-white/80 text-[#0B0D12] shadow-[0_20px_50px_rgba(11,13,18,0.1)] ring-1 ring-zinc-900/[0.05]'
 
+  const themeToggleSurface = isDark
+    ? 'border-white/15 bg-white/[0.07] text-[#93C5FD] hover:border-white/30 hover:text-white'
+    : 'border-zinc-300/70 bg-white/70 text-[#0B0D12] hover:border-[#0B0D12]'
+
   return (
     <header className="pointer-events-none fixed inset-x-0 top-3 z-50 sm:top-4">
       <div className="shell relative z-2">
@@ -169,7 +184,7 @@ export function Header({ settings, menuOpen, setMenuOpen, toggleButtonRef, theme
             </span>
           </div>
 
-          {/* Center / Right — Navigation Links + CTA */}
+          {/* Center / Right — Navigation Links + CTA + Theme Switcher */}
           <nav
             id="main-navigation"
             aria-label="Main navigation"
@@ -182,12 +197,12 @@ export function Header({ settings, menuOpen, setMenuOpen, toggleButtonRef, theme
             {ANCHOR_NAV.map((item) => {
               const active = isHome && activeHash === item.hash
               const navItemClass = isDark
-                ? `inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 font-sans text-xs transition-all sm:text-[13px] ${
+                ? `inline-flex min-h-10 items-center rounded-full px-3 py-1.5 font-sans text-xs transition-all sm:text-[13px] ${
                     active
                       ? 'bg-white/12 font-semibold text-white'
                       : 'font-normal text-zinc-300 hover:bg-white/[0.07] hover:text-white'
                   }`
-                : `inline-flex min-h-10 items-center rounded-full px-3.5 py-1.5 font-sans text-xs transition-all sm:text-[13px] ${
+                : `inline-flex min-h-10 items-center rounded-full px-3 py-1.5 font-sans text-xs transition-all sm:text-[13px] ${
                     active
                       ? 'bg-white/65 font-semibold text-[#0B0D12] shadow-2xs'
                       : 'font-medium text-zinc-600 hover:bg-white/45 hover:text-[#0B0D12]'
@@ -219,7 +234,7 @@ export function Header({ settings, menuOpen, setMenuOpen, toggleButtonRef, theme
             })}
 
             <div
-              className={`mt-2 border-t pt-3 lg:mt-0 lg:ml-2 lg:border-t-0 lg:pt-0 ${
+              className={`mt-2 flex flex-col gap-2 border-t pt-3 lg:mt-0 lg:ml-2 lg:flex-row lg:items-center lg:border-t-0 lg:pt-0 ${
                 isDark ? 'border-white/10' : 'border-zinc-200/70'
               }`}
             >
@@ -237,26 +252,51 @@ export function Header({ settings, menuOpen, setMenuOpen, toggleButtonRef, theme
                 <span>Let&apos;s Talk</span>
                 <ArrowIcon />
               </a>
+
+              {showThemeToggle && onToggleTheme && (
+                <button
+                  type="button"
+                  onClick={onToggleTheme}
+                  aria-label={isDark ? 'Switch to Light mode' : 'Switch to Dark mode'}
+                  className={`inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border px-3.5 py-2 font-sans text-xs font-medium transition-colors ${themeToggleSurface}`}
+                >
+                  {isDark ? <IconSun className="h-3.5 w-3.5" /> : <IconMoon className="h-3.5 w-3.5" />}
+                  <span>{isDark ? 'Light' : 'Dark'}</span>
+                </button>
+              )}
             </div>
           </nav>
 
-          {/* Mobile Hamburger Toggle */}
-          <button
-            ref={toggleButtonRef}
-            type="button"
-            className={`menu-toggle z-3 rounded-full border backdrop-blur-md lg:hidden ${
-              isDark
-                ? 'border-white/15 bg-white/[0.06] [&>span]:!bg-white'
-                : 'border-white/70 bg-white/55'
-            } ${menuOpen ? 'active' : ''}`}
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-expanded={menuOpen}
-            aria-controls="main-navigation"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          >
-            <span />
-            <span />
-          </button>
+          {/* Mobile Controls */}
+          <div className="z-3 flex items-center gap-2 lg:hidden">
+            {showThemeToggle && onToggleTheme && (
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                aria-label={isDark ? 'Switch to Light mode' : 'Switch to Dark mode'}
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md transition-colors ${themeToggleSurface}`}
+              >
+                {isDark ? <IconSun className="h-4 w-4" /> : <IconMoon className="h-4 w-4" />}
+              </button>
+            )}
+
+            <button
+              ref={toggleButtonRef}
+              type="button"
+              className={`menu-toggle rounded-full border backdrop-blur-md ${
+                isDark
+                  ? 'border-white/15 bg-white/[0.06] [&>span]:!bg-white'
+                  : 'border-white/70 bg-white/55'
+              } ${menuOpen ? 'active' : ''}`}
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-controls="main-navigation"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            >
+              <span />
+              <span />
+            </button>
+          </div>
         </div>
       </div>
 

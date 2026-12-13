@@ -71,6 +71,8 @@ export const STACK_ITEMS: readonly StackItemDefinition[] = [
   { key: 'adobe-xd', label: 'Adobe XD', group: 'design', accent: '#FF61F6' },
   { key: 'photoshop', label: 'Photoshop', group: 'design', accent: '#31A8FF' },
   { key: 'illustrator', label: 'Illustrator', group: 'design', accent: '#FF9A00' },
+  { key: 'lightroom', label: 'Lightroom', group: 'design', accent: '#31A8FF' },
+  { key: 'capture-one', label: 'Capture One', group: 'design', accent: '#3B82F6' },
   { key: 'canva', label: 'Canva', group: 'design', accent: '#00C4CC' },
   // Paid Media Channels (7)
   { key: 'meta-ads', label: 'Meta Ads', group: 'ads', accent: '#0064E0' },
@@ -510,6 +512,21 @@ function renderStackIcon(key: ProjectStackKey, accent: string, className: string
         <svg {...shared}>
           <rect x="3" y="3" width="18" height="18" rx="4" fill="#330000" />
           <path d="M7.4 15 9.6 9l2.2 6m-3.6-1.8h2.8M15.4 11v4m0-6v.4" stroke={accent} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )
+    case 'lightroom':
+      return (
+        <svg {...shared}>
+          <rect x="3" y="3" width="18" height="18" rx="4" fill="#001E36" />
+          <path d="M7.6 9v6h3.4M13.8 15v-4.2m0 1.4c.5-.9 1.4-1.4 2.4-1.3" stroke={accent} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )
+    case 'capture-one':
+      return (
+        <svg {...shared}>
+          <rect x="3" y="3" width="18" height="18" rx="4" fill="#111827" />
+          <circle cx="12" cy="12" r="4.6" stroke={accent} strokeWidth="1.5" />
+          <path d="M12 7.4v2.1M12 14.5v2.1M7.4 12h2.1M14.5 12h2.1" stroke="#fff" strokeWidth="1.3" strokeLinecap="round" />
         </svg>
       )
     case 'canva':

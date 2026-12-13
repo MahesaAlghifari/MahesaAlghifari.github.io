@@ -337,13 +337,13 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 3. Merged Disciplines & Tools (#disciplines — 0 Images, 0 Ornaments, No Heavy Cards) */}
+      {/* 3. Merged Disciplines & Tools (#disciplines — 0 Images, 0 Ornaments, Large Logos Only) */}
       <section
         id="disciplines"
         className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
       >
-        <div className="shell">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+        <div className="shell space-y-12">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-[#245bdb] uppercase">
                 02 / Disciplines &amp; Stack
@@ -358,131 +358,68 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
             </span>
           </div>
 
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
-            {/* Left Column — Interactive Discipline Titles */}
-            <div className="space-y-5 lg:col-span-6">
-              {DISCIPLINE_PILLARS.map((pillar, idx) => {
-                const isActive = activeDisciplineIdx === idx
-                return (
-                  <button
-                    key={pillar.code}
-                    type="button"
-                    onMouseEnter={() => setActiveDisciplineIdx(idx)}
-                    onFocus={() => setActiveDisciplineIdx(idx)}
-                    onClick={() => setActiveDisciplineIdx(idx)}
-                    className="group flex w-full items-center justify-between gap-4 py-2.5 text-left transition-all duration-300"
-                  >
-                    <div
-                      className={`flex items-center gap-4 transition-transform duration-300 ${
-                        isActive ? 'translate-x-2 sm:translate-x-4' : ''
-                      }`}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={`h-2.5 w-2.5 shrink-0 rounded-full transition-all duration-300 ${
-                          isActive ? 'scale-110 bg-[#245bdb]' : 'bg-zinc-300 group-hover:bg-zinc-400'
-                        }`}
-                      />
-                      <span
-                        className={`font-sans text-[11px] font-medium tracking-[0.2em] ${
-                          isActive ? 'text-[#245bdb]' : 'text-zinc-400'
-                        }`}
-                      >
-                        {pillar.code}
-                      </span>
-                      <h3
-                        className={`font-display text-[clamp(26px,3.6vw,44px)] tracking-[-0.03em] leading-none transition-colors ${
-                          isActive
-                            ? 'font-extrabold text-[#0B0D12]'
-                            : 'font-light text-zinc-400 group-hover:text-zinc-700'
-                        }`}
-                      >
-                        {pillar.title}
-                      </h3>
-                    </div>
-
-                    <span
-                      className={`hidden shrink-0 rounded-full px-3 py-1 font-sans text-[11px] font-medium tracking-[0.14em] uppercase transition-colors sm:inline-block ${
-                        isActive ? 'bg-[#245bdb] text-white' : 'text-zinc-400'
-                      }`}
-                    >
-                      {pillar.metric}
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-12">
+            {DISCIPLINE_PILLARS.map((pillar, idx) => {
+              const isActive = activeDisciplineIdx === idx
+              return (
+                <button
+                  key={pillar.code}
+                  type="button"
+                  onMouseEnter={() => setActiveDisciplineIdx(idx)}
+                  onFocus={() => setActiveDisciplineIdx(idx)}
+                  onClick={() => setActiveDisciplineIdx(idx)}
+                  className="group space-y-3 text-left transition-all duration-300"
+                >
+                  <div className="font-sans text-[11px] font-medium tracking-[0.2em] uppercase">
+                    <span className={isActive ? 'text-[#245bdb]' : 'text-zinc-400'}>
+                      {pillar.code} · {pillar.shortTag}
                     </span>
-                  </button>
+                  </div>
+
+                  <h3
+                    className={`font-display text-2xl tracking-tight transition-all sm:text-3xl ${
+                      isActive
+                        ? 'font-extrabold text-[#0B0D12]'
+                        : 'font-light text-zinc-400 group-hover:text-zinc-700'
+                    }`}
+                  >
+                    {pillar.title}
+                  </h3>
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Large Tool Logos Stage */}
+          <div
+            key={activePillar.code}
+            className="flex flex-col justify-between gap-8 border-t border-zinc-200/80 pt-10 transition-all duration-300 lg:flex-row lg:items-end"
+          >
+            <div className="flex flex-wrap items-center gap-6 sm:gap-8">
+              {activePillar.stackKeys.map((key) => {
+                const item = getStackItem(key)
+                return (
+                  <div
+                    key={key}
+                    className="group flex flex-col items-center gap-2.5 text-center transition-transform duration-200 hover:-translate-y-0.5"
+                  >
+                    <StackLogoIcon stackKey={key} className="h-10 w-10 sm:h-12 sm:w-12" />
+                    <span className="font-sans text-xs font-medium text-zinc-600 transition-colors group-hover:text-[#0B0D12]">
+                      {item?.label ?? key}
+                    </span>
+                  </div>
                 )
               })}
             </div>
 
-            {/* Right Column — Dynamic Focus, Deliverables & Discipline-Specific Tools */}
-            <div className="lg:col-span-6">
-              <div
-                key={activePillar.code}
-                className="space-y-6 border-l-2 border-[#245bdb] pl-6 transition-all duration-300"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-[#245bdb] uppercase">
-                    {activePillar.code} · {activePillar.shortTag}
-                  </span>
-                  <span className="font-sans text-[11px] font-medium tracking-[0.16em] text-zinc-500 uppercase">
-                    {activePillar.metric}
-                  </span>
-                </div>
-
-                <p className="font-sans text-base leading-relaxed font-light text-[#0B0D12] sm:text-lg">
-                  {activePillar.focusNote}
-                </p>
-
-                <div className="flex flex-wrap gap-x-5 gap-y-2 font-sans text-xs font-normal text-zinc-600">
-                  {activePillar.deliverables.map((item) => (
-                    <span key={item} className="before:mr-1.5 before:text-[#245bdb] before:content-['/']">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Dynamic Discipline Stack Icons & Workflow Labels */}
-                <div className="space-y-3 pt-1">
-                  <p className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
-                    Core Tools &amp; Stack
-                  </p>
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    {activePillar.stackKeys.map((key) => {
-                      const item = getStackItem(key)
-                      return (
-                        <div
-                          key={key}
-                          className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3.5 py-2 backdrop-blur-xs"
-                        >
-                          <StackLogoIcon stackKey={key} className="h-4 w-4 shrink-0" />
-                          <span className="font-sans text-xs font-medium text-[#0B0D12]">
-                            {item?.label ?? key}
-                          </span>
-                        </div>
-                      )
-                    })}
-                    {activePillar.toolLabels?.map((label) => (
-                      <span
-                        key={label}
-                        className="inline-flex items-center rounded-full bg-white/80 px-3.5 py-2 font-sans text-xs font-medium text-[#0B0D12] backdrop-blur-xs"
-                      >
-                        {label}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-2">
-                  <button
-                    type="button"
-                    onClick={() => handleDisciplineJump(activePillar.discipline)}
-                    className="inline-flex items-center gap-2 font-sans text-xs font-semibold tracking-[0.16em] text-[#245bdb] uppercase transition-colors hover:text-[#0B0D12]"
-                  >
-                    <span>Filter Projects</span>
-                    <span>→</span>
-                  </button>
-                </div>
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={() => handleDisciplineJump(activePillar.discipline)}
+              className="inline-flex shrink-0 items-center gap-2 font-sans text-xs font-semibold tracking-[0.16em] text-[#245bdb] uppercase transition-colors hover:text-[#0B0D12]"
+            >
+              <span>Filter Our Project</span>
+              <span>→</span>
+            </button>
           </div>
         </div>
       </section>

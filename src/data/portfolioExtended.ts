@@ -174,8 +174,7 @@ export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
     metric: 'Light & Tone',
     focusNote: 'Unforced human expression shaped by natural window light & calibrated grading.',
     deliverables: ['Founder Portraits', 'Studio Studies', 'Light Direction', 'Tonal Grading'],
-    stackKeys: ['photoshop', 'illustrator'],
-    toolLabels: ['Lightroom Classic', 'Capture One', 'Color Grading'],
+    stackKeys: ['lightroom', 'capture-one', 'photoshop', 'illustrator'],
   },
 ]
 
