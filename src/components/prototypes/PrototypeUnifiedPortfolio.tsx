@@ -78,7 +78,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
       {/* 1. Hero Section */}
       <section
         id="hero"
-        className="relative z-10 flex min-h-[100svh] flex-col justify-between bg-transparent pt-20 pb-6 lg:pt-28 lg:pb-10"
+        className="relative z-10 flex min-h-[100svh] flex-col justify-between bg-transparent pt-24 pb-6 lg:pt-28 lg:pb-10"
       >
         <svg
           aria-hidden="true"
@@ -106,7 +106,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           </p>
         </div>
 
-        <div className="shell relative z-10 flex flex-wrap items-center justify-between gap-3">
+        <div className="shell relative z-10 hidden flex-wrap items-center justify-between gap-3 lg:flex">
           <div className="flex flex-wrap items-center gap-2">
             {[
               { label: 'Design', Icon: IconPenTool },
@@ -139,12 +139,12 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
 
         <div className="shell relative z-10 my-auto py-6 lg:py-8">
           <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:gap-8">
-            <div className="space-y-5 lg:col-span-8 lg:space-y-6">
+            <div className="space-y-5 text-center lg:col-span-8 lg:space-y-6 lg:text-left">
               <p className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
                 Multidisciplinary Portfolio
               </p>
               <h1
-                className={`font-display text-[clamp(34px,7.5vw,96px)] tracking-[-0.04em] leading-[0.94] uppercase ${
+                className={`font-display text-[clamp(38px,9.2vw,54px)] tracking-[-0.04em] leading-[0.94] uppercase lg:text-[clamp(44px,7.5vw,96px)] ${
                   isDark ? 'text-white' : 'text-[#0B0D12]'
                 }`}
               >
@@ -157,7 +157,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
 
               {/* Mobile-only compact bio + portrait merged into Hero */}
               <p
-                className={`max-w-md font-sans text-sm leading-relaxed font-light lg:hidden ${
+                className={`mx-auto max-w-md font-sans text-sm leading-relaxed font-light lg:mx-0 lg:hidden ${
                   isDark ? 'text-zinc-300' : 'text-zinc-700'
                 }`}
               >
@@ -225,7 +225,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
         </div>
 
         <div
-          className={`shell relative z-10 flex items-center justify-between font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+          className={`shell relative z-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center font-sans text-[11px] font-medium tracking-[0.2em] uppercase lg:justify-between lg:text-left ${
             isDark ? 'text-zinc-400' : 'text-zinc-500'
           }`}
         >
