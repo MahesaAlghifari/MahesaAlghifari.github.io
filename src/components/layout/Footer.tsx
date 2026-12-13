@@ -96,6 +96,8 @@ export function Footer({ settings, inert = false }: { settings: SiteSettings; in
   const activeSocial = settings.socialLinks.filter((item) => item.href)
   const activeLegal = settings.legalLinks.filter((item) => item.href)
   const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappMessage)
+  const contactHref = whatsappUrl ?? `mailto:${settings.contactEmail}`
+  const isExternalContact = Boolean(whatsappUrl)
   const whatsappLabel = formatWhatsAppDisplay(settings.whatsappNumber) || settings.whatsappNumber
   const addressLines = (settings.officeAddress || SITE_SETTINGS.officeAddress || '')
     .split(/\r?\n/)
@@ -120,8 +122,10 @@ export function Footer({ settings, inert = false }: { settings: SiteSettings; in
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr] lg:items-start lg:gap-10">
             {/* Col 1: Reference Display Lockup */}
             <div>
-              <Link
-                to="/contact"
+              <a
+                href={contactHref}
+                target={isExternalContact ? '_blank' : undefined}
+                rel={isExternalContact ? 'noopener noreferrer' : undefined}
                 className="group inline-flex w-fit flex-col items-start rounded-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 <span className="inline-block w-fit rounded-none bg-blue px-3 py-1 font-display text-lg leading-tight font-extrabold tracking-[0.04em] text-white uppercase transition-colors group-hover:bg-white group-hover:text-navy sm:text-xl">
@@ -130,23 +134,23 @@ export function Footer({ settings, inert = false }: { settings: SiteSettings; in
                 <span className="mt-2 inline-block w-fit rounded-none bg-blue px-4 py-1.5 font-display text-4xl leading-none font-extrabold tracking-[-0.04em] text-white uppercase transition-colors group-hover:bg-white group-hover:text-navy sm:text-5xl lg:text-[54px]">
                   HELLO
                 </span>
-              </Link>
+              </a>
             </div>
 
-            {/* Col 2: About DEXS */}
+            {/* Col 2: About Mahesa */}
             <div className="flex flex-col items-start">
               <h2 className="font-display text-base font-extrabold tracking-[-0.01em] text-white uppercase sm:text-lg">
-                ABOUT DEXS
+                ABOUT MAHESA
               </h2>
               <p className="mt-3 max-w-[260px] text-sm leading-relaxed text-white/80">
                 {settings.tagline}
               </p>
             </div>
 
-            {/* Col 3: Studio Office Address */}
+            {/* Col 3: Location */}
             <div className="flex flex-col items-start">
               <h2 className="font-display text-base font-extrabold tracking-[-0.01em] text-white uppercase sm:text-lg">
-                STUDIO OFFICE
+                BASED IN
               </h2>
               <address className="mt-3 text-sm leading-relaxed text-white/80 not-italic">
                 {addressLines.map((line) => (
@@ -222,7 +226,7 @@ export function Footer({ settings, inert = false }: { settings: SiteSettings; in
       <div className="w-full rounded-none bg-blue pt-4 pb-24 text-xs font-medium tracking-[0.04em] text-white/95 sm:py-4">
         <div className="shell flex flex-col items-start justify-between gap-3 pr-14 sm:flex-row sm:items-center sm:pr-20 lg:pr-24">
           <p className="leading-relaxed">
-            © {new Date().getFullYear()} {settings.siteName} — Digital Growth Partner.
+            © {new Date().getFullYear()} {settings.siteName} — Personal Portfolio.
           </p>
 
           {activeLegal.length > 0 && (

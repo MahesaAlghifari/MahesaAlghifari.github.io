@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useLoaderData, useNavigation, useSearchParams } from 'react-router'
+import { Link, useLoaderData, useNavigation, useRouteLoaderData, useSearchParams } from 'react-router'
 import { WORK_FILTERS } from '@/data/projects'
+import { SITE_SETTINGS } from '@/data/site'
 import { useAutoIntroScroll } from '@/hooks/useAutoIntroScroll'
 import { usePageMeta } from '@/hooks/usePageMeta'
-import type { Project } from '@/types'
+import type { Project, SiteSettings } from '@/types'
+import { buildWhatsAppUrl } from '@/utils/whatsapp'
 import { MarqueeTicker } from '@/components/home/MarqueeTicker'
 import { CtaSection } from '@/components/ui/CtaSection'
 import { SubpageHero } from '@/components/ui/SubpageHero'
@@ -12,9 +14,13 @@ import { ProjectVisual } from '@/components/work/ProjectVisual'
 import { StackLogoBadge } from '@/components/work/StackLogoRegistry'
 
 export default function WorkPage() {
-  usePageMeta('Work | Dexs Digital')
+  usePageMeta('Work | Mahesa Alghifari')
   useAutoIntroScroll('work-mvp')
   const projects = useLoaderData() as Project[]
+  const settings = (useRouteLoaderData('root') as SiteSettings | undefined) ?? SITE_SETTINGS
+  const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappMessage)
+  const contactHref = whatsappUrl ?? `mailto:${settings.contactEmail}`
+  const isExternalContact = Boolean(whatsappUrl)
   const [searchParams, setSearchParams] = useSearchParams()
   const rawCategory = searchParams.get('category') ?? 'All Projects'
   const visibleFilters = WORK_FILTERS.filter(
@@ -57,9 +63,9 @@ export default function WorkPage() {
     <>
       <SubpageHero
         pattern="work"
-        eyebrow="OUR WORK"
-        title="All our project work. Built for real results."
-        text="Focused websites and performance campaigns engineered for measurable results."
+        eyebrow="SELECTED WORK"
+        title="Selected projects by Mahesa Alghifari."
+        text="Web development, digital products, and performance-driven experiences built for measurable results."
         showBottomNotch={false}
       />
 
@@ -68,7 +74,7 @@ export default function WorkPage() {
         ref={resultsRef}
         className="scroll-mt-20 lg:flex lg:min-h-[calc(100svh-80px)] lg:flex-col"
       >
-        <MarqueeTicker leadText="SELECTED" accentText="OUR WORK" accentStyle="pill" />
+        <MarqueeTicker leadText="PORTFOLIO" accentText="SELECTED WORK" accentStyle="pill" />
 
         <div className="bg-white pt-10 pb-16 lg:flex lg:flex-1 lg:flex-col lg:justify-center lg:py-16">
           <div className="shell">
@@ -79,21 +85,17 @@ export default function WorkPage() {
                 New case studies are on the way.
               </h2>
               <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-slate">
-                We are curating our latest web development and performance marketing engagements. Explore our services or reach out to discuss your next project.
+                Currently curating my latest web development and digital product case studies. Reach out directly to discuss your next project.
               </p>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-                <Link
-                  to="/contact"
+                <a
+                  href={contactHref}
+                  target={isExternalContact ? '_blank' : undefined}
+                  rel={isExternalContact ? 'noopener noreferrer' : undefined}
                   className="inline-flex min-h-11 items-center rounded-none bg-blue px-6 font-display text-xs font-bold tracking-[0.14em] text-white uppercase transition-colors hover:bg-navy"
                 >
                   Start a Project
-                </Link>
-                <Link
-                  to="/services"
-                  className="inline-flex min-h-11 items-center rounded-none border-2 border-navy bg-white px-6 font-display text-xs font-bold tracking-[0.14em] text-navy uppercase transition-colors hover:bg-navy hover:text-white"
-                >
-                  Explore Services
-                </Link>
+                </a>
               </div>
             </div>
           ) : (

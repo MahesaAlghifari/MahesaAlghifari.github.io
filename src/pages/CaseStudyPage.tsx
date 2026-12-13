@@ -120,7 +120,7 @@ function StageImageGrid({
 export default function CaseStudyPage() {
   const project = useLoaderData() as ProjectDetail | null
   usePageMeta(
-    project ? `${project.name} | Dexs Digital` : 'Page Not Found | Dexs Digital',
+    project ? `${project.name} | Mahesa Alghifari` : 'Page Not Found | Mahesa Alghifari',
     project?.overview,
     { ogImage: project?.coverImageUrl || project?.overviewImageUrl },
   )
@@ -363,7 +363,7 @@ export default function CaseStudyPage() {
         <div className="shell relative z-10 grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-5">
             <Link
-              to="/work"
+              to="/"
               className="inline-flex min-h-11 items-center gap-2 text-xs font-semibold text-white/75 transition-colors hover:text-white"
             >
               <span aria-hidden="true">←</span>
@@ -600,7 +600,7 @@ export default function CaseStudyPage() {
             titleId="continue-exploring-heading"
             rightSlot={
               <Link
-                to="/work"
+                to="/"
                 className="inline-flex min-h-11 items-center gap-2 rounded-none bg-ice px-5 text-xs font-semibold text-navy hover:bg-soft/70 hover:text-blue"
               >
                 <span>Browse All Work</span>

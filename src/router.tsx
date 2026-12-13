@@ -3,26 +3,11 @@ import { createBrowserRouter, Navigate } from 'react-router'
 import { RootLayout } from '@/components/layout/RootLayout'
 import { RouteErrorBoundary } from '@/components/ui/RouteErrorBoundary'
 import { RouteFallback } from '@/components/ui/RouteFallback'
-import { getInsightBySlug, getInsights } from '@/services/insightsService'
-import { getProjectBySlug, getProjects, getPublishedProjectsWithSections } from '@/services/projectsService'
-import {
-  getAboutData,
-  getContactData,
-  getHomeData,
-  getServicesOverview,
-  getSiteSettings,
-} from '@/services/siteService'
+import { getProjectBySlug, getProjects } from '@/services/projectsService'
+import { getSiteSettings } from '@/services/siteService'
 
-const HomePage = lazy(() => import('@/pages/HomePage'))
-const ServicesPage = lazy(() => import('@/pages/ServicesPage'))
 const WorkPage = lazy(() => import('@/pages/WorkPage'))
 const CaseStudyPage = lazy(() => import('@/pages/CaseStudyPage'))
-const AboutPage = lazy(() => import('@/pages/AboutPage'))
-const InsightsPage = lazy(() => import('@/pages/InsightsPage'))
-const InsightDetailPage = lazy(() => import('@/pages/InsightDetailPage'))
-const ContactPage = lazy(() => import('@/pages/ContactPage'))
-const PrivacyPolicyPage = lazy(() => import('@/pages/PrivacyPolicyPage'))
-const TermsPage = lazy(() => import('@/pages/TermsPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
 // Isolated lazy admin bundle — never included in public route chunks
@@ -52,70 +37,18 @@ export const router = createBrowserRouter(
       children: [
         {
           index: true,
-          loader: async () => {
-            const [home, projects] = await Promise.all([getHomeData(), getProjects()])
-            return { home, projects }
-          },
-          element: withSuspense(<HomePage />),
-        },
-        {
-          path: 'services',
-          loader: async () => {
-            const [services, projects] = await Promise.all([
-              getServicesOverview(),
-              getPublishedProjectsWithSections(),
-            ])
-            return { services, projects }
-          },
-          element: withSuspense(<ServicesPage />),
-        },
-        {
-          path: 'web-development',
-          element: <Navigate to="/services#web-development" replace />,
-        },
-        {
-          path: 'performance-marketing',
-          element: <Navigate to="/services#performance-marketing" replace />,
-        },
-        {
-          path: 'work',
           loader: () => getProjects(),
           shouldRevalidate: ({ currentUrl, nextUrl }) => currentUrl.pathname !== nextUrl.pathname,
           element: withSuspense(<WorkPage />),
         },
         {
+          path: 'work',
+          element: <Navigate to="/" replace />,
+        },
+        {
           path: 'work/:slug',
           loader: ({ params }) => getProjectBySlug(params.slug ?? ''),
           element: withSuspense(<CaseStudyPage />),
-        },
-        {
-          path: 'about',
-          loader: () => getAboutData(),
-          element: withSuspense(<AboutPage />),
-        },
-        {
-          path: 'insights',
-          loader: () => getInsights(),
-          shouldRevalidate: ({ currentUrl, nextUrl }) => currentUrl.pathname !== nextUrl.pathname,
-          element: withSuspense(<InsightsPage />),
-        },
-        {
-          path: 'insights/:slug',
-          loader: ({ params }) => getInsightBySlug(params.slug ?? ''),
-          element: withSuspense(<InsightDetailPage />),
-        },
-        {
-          path: 'contact',
-          loader: () => getContactData(),
-          element: withSuspense(<ContactPage />),
-        },
-        {
-          path: 'privacy-policy',
-          element: withSuspense(<PrivacyPolicyPage />),
-        },
-        {
-          path: 'terms',
-          element: withSuspense(<TermsPage />),
         },
         {
           path: '*',

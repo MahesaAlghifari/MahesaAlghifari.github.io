@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
 const DEFAULT_DESCRIPTION =
-  'Dexs Digital combines digital strategy, web development, and performance marketing to help businesses grow.'
+  'Personal portfolio and selected web development & digital product case studies by Mahesa Alghifari.'
 
 export interface PageMetaOptions {
   noIndex?: boolean
