@@ -55,43 +55,37 @@ export default function WorkPortfolioPage() {
 
       <section className="relative z-10 min-h-[100svh] bg-transparent pt-32 pb-24 sm:pt-36 sm:pb-32">
         <div className="shell relative z-10 space-y-14 sm:space-y-16">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-2xl space-y-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                  01 / Project Archive
-                </span>
-                <span
-                  className={`rounded-full border px-3 py-0.5 font-sans text-[11px] font-medium tracking-[0.14em] uppercase ${
-                    isDark
-                      ? 'border-white/12 bg-white/[0.05] text-zinc-300'
-                      : 'border-zinc-300/80 bg-white/80 text-zinc-700'
-                  }`}
-                >
-                  {filteredProjects.length} {workFilter}
-                </span>
-              </div>
+          {/* Centered Editorial Header */}
+          <div className="mx-auto max-w-3xl space-y-5 text-center">
+            <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
+              01 / Project Archive
+            </span>
 
-              <h1
-                className={`font-display text-[clamp(34px,5.2vw,60px)] tracking-[-0.035em] leading-[1.04] ${
-                  isDark ? 'text-white' : 'text-[#0B0D12]'
-                }`}
-              >
-                <span className="font-light">Selected </span>
-                <span className="font-extrabold">Work &amp; Case Studies</span>
-              </h1>
+            <h1
+              className={`font-display text-[clamp(34px,5.2vw,60px)] tracking-[-0.035em] leading-[1.04] ${
+                isDark ? 'text-white' : 'text-[#0B0D12]'
+              }`}
+            >
+              <span className="font-light">Selected </span>
+              <span className="font-extrabold">Work &amp; Case Studies</span>
+            </h1>
 
-              <p
-                className={`font-sans text-sm leading-relaxed font-light sm:text-base ${
-                  isDark ? 'text-zinc-300' : 'text-zinc-600'
-                }`}
-              >
-                Explore curated case studies tailored by craft—from UI/UX systems and web platforms to visual
-                photography series.
-              </p>
-            </div>
+            <p
+              className={`mx-auto max-w-2xl font-sans text-sm leading-relaxed font-light sm:text-base ${
+                isDark ? 'text-zinc-300' : 'text-zinc-600'
+              }`}
+            >
+              Curated case studies across UI/UX systems, full-stack web engineering, and visual photography series.
+              <span className={`block pt-1 font-sans text-xs font-medium tracking-[0.14em] uppercase ${accentText}`}>
+                {filteredProjects.length} {workFilter} Projects
+              </span>
+            </p>
 
-            <div className="flex flex-wrap gap-2.5" role="tablist" aria-label="Filter projects by discipline">
+            <div
+              className="flex flex-wrap items-center justify-center gap-2.5 pt-2"
+              role="tablist"
+              aria-label="Filter projects by discipline"
+            >
               {WORK_DISCIPLINES.map((filter) => {
                 const active = workFilter === filter
                 return (
@@ -119,7 +113,7 @@ export default function WorkPortfolioPage() {
             </div>
           </div>
 
-          <UnifiedProjectGrid projects={filteredProjects} isDark={isDark} />
+          <UnifiedProjectGrid projects={filteredProjects} isDark={isDark} align="center" />
         </div>
       </section>
     </div>
