@@ -5,9 +5,9 @@ import {
   CAMERA_GEAR_ITEMS,
   DISCIPLINE_PILLARS,
   EXPERIENCE_ROWS,
+  HERO_PORTRAIT_URL,
   PHOTOGRAPHY_EXHIBITION_FRAMES,
   STACK_VISUAL_KEYS,
-  VISUAL_COLLAGE_ASSETS,
 } from '@/data/portfolioExtended'
 import { DISCIPLINE_FILTERS, resolveProjectDiscipline } from '@/data/projects'
 import type { Project, ProjectDiscipline, SiteSettings } from '@/types'
@@ -34,6 +34,7 @@ interface PrototypeDarkroomExtendedProps {
 
 export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkroomExtendedProps) {
   const [workFilter, setWorkFilter] = useState<'All' | ProjectDiscipline>('All')
+  const [activeSlug, setActiveSlug] = useState<string | null>(null)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
   const filteredProjects = useMemo(() => {
@@ -41,9 +42,17 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
     return projects.filter((p) => resolveProjectDiscipline(p) === workFilter)
   }, [projects, workFilter])
 
+  const spotlightProject = useMemo(() => {
+    if (activeSlug) {
+      const match = filteredProjects.find((p) => p.slug === activeSlug)
+      if (match) return match
+    }
+    return filteredProjects[0] ?? projects[0]
+  }, [activeSlug, filteredProjects, projects])
+
   return (
     <div className="bg-[#08090C] text-[#F4F4F5]">
-      {/* 1. Full-Viewport Cinematic Viewfinder Hero */}
+      {/* 1. Full-Viewport Cinematic Viewfinder Hero (1 Image Only) */}
       <section className="relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-between overflow-hidden border-b border-white/10 py-8 sm:py-10">
         <div
           aria-hidden="true"
@@ -52,7 +61,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
 
         <div className="shell relative z-10 my-auto py-4">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            {/* Left Floating Work Preview + Headline */}
+            {/* Left High-Contrast Typography & Telemetry Bar */}
             <div className="space-y-6 lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#101218] px-3.5 py-1.5 font-mono text-[11px] text-emerald-400">
@@ -90,23 +99,6 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                   <span className="font-mono text-xs font-semibold text-white">Figma</span>
                 </div>
               </div>
-
-              <div className="grid grid-cols-2 gap-4 pt-1">
-                <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#101218] p-2">
-                  <img
-                    src={resolveMediaUrl(VISUAL_COLLAGE_ASSETS.devDashboard)}
-                    alt="Engineering Interface"
-                    className="aspect-[16/10] w-full rounded-xl object-cover"
-                  />
-                </div>
-                <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#101218] p-2">
-                  <img
-                    src={resolveMediaUrl(VISUAL_COLLAGE_ASSETS.studioBw)}
-                    alt="Darkroom Studio"
-                    className="aspect-[16/10] w-full rounded-xl object-cover grayscale contrast-125"
-                  />
-                </div>
-              </div>
             </div>
 
             {/* Right Viewfinder Reticle Portrait */}
@@ -119,7 +111,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
 
                 <div className="relative overflow-hidden rounded-xl border border-white/10 bg-black">
                   <img
-                    src={resolveMediaUrl(VISUAL_COLLAGE_ASSETS.portrait)}
+                    src={resolveMediaUrl(HERO_PORTRAIT_URL)}
                     alt="Mahesa Alghifari Viewfinder"
                     className="aspect-[4/5] w-full object-cover object-top"
                   />
@@ -154,7 +146,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         </div>
       </section>
 
-      {/* 2. Three Disciplines — Icon-Only Vertical Hairline Columns (Open Canvas, No Cards, No Images) */}
+      {/* 2. Three Disciplines — Icon-Only Vertical Hairline Columns */}
       <section id="disciplines" className="scroll-mt-24 border-b border-white/10 bg-[#08090C]">
         <div className="shell">
           <div className="grid grid-cols-1 divide-y divide-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
@@ -194,10 +186,10 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         </div>
       </section>
 
-      {/* 3. About (#about) — Darkroom Profile Duo */}
+      {/* 3. About (#about) — Zero Images, Icon & Typo Focus */}
       <section id="about" className="scroll-mt-24 border-b border-white/10 bg-[#0B0D12] py-14 sm:py-20">
         <div className="shell grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-6">
+          <div className="space-y-4 lg:col-span-5">
             <span className="font-mono text-xs tracking-[0.18em] text-[#93C5FD] uppercase">
               ABOUT // SUBJECT 01
             </span>
@@ -205,43 +197,35 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
               {ABOUT_SNAPSHOT.headline}
             </h2>
             <p className="font-mono text-xs text-zinc-400 sm:text-sm">{ABOUT_SNAPSHOT.tagline}</p>
-
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {ABOUT_SNAPSHOT.highlights.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-2xl border border-white/10 bg-[#101218] p-4"
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              {(['figma', 'react', 'typescript', 'photoshop'] as const).map((key) => (
+                <span
+                  key={key}
+                  title={getStackItem(key)?.label ?? key}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/95"
                 >
-                  <AboutHighlightIcon iconKey={item.iconKey} className="h-5 w-5 text-[#93C5FD]" />
-                  <p className="mt-3 font-display text-lg font-bold text-white">{item.value}</p>
-                  <p className="font-mono text-[10px] text-zinc-400 uppercase">{item.label}</p>
-                </div>
+                  <StackLogoIcon stackKey={key} className="h-5 w-5" />
+                </span>
               ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 lg:col-span-6">
-            <div className="rounded-2xl border border-white/10 bg-[#101218] p-2">
-              <img
-                src={resolveMediaUrl(ABOUT_SNAPSHOT.images[0])}
-                alt="Mahesa Alghifari portrait"
-                loading="lazy"
-                className="aspect-[4/5] w-full rounded-xl object-cover object-top"
-              />
-            </div>
-            <div className="mt-6 rounded-2xl border border-white/10 bg-[#101218] p-2">
-              <img
-                src={resolveMediaUrl(ABOUT_SNAPSHOT.images[1])}
-                alt="Editorial portrait"
-                loading="lazy"
-                className="aspect-[4/5] w-full rounded-xl object-cover"
-              />
-            </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-7">
+            {ABOUT_SNAPSHOT.highlights.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-2xl border border-white/10 bg-[#101218] p-5"
+              >
+                <AboutHighlightIcon iconKey={item.iconKey} className="h-5 w-5 text-[#93C5FD]" />
+                <p className="mt-3 font-display text-xl font-bold text-white">{item.value}</p>
+                <p className="font-mono text-[10px] text-zinc-400 uppercase">{item.label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 4. Image-First Archive Grid (#work) */}
+      {/* 4. Featured Spotlight (1 Image) + Thumbnail-less Index List (#work) */}
       <section id="work" className="scroll-mt-24 border-b border-white/10 py-14 sm:py-20">
         <div className="shell">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
@@ -256,7 +240,10 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    onClick={() => setWorkFilter(filter)}
+                    onClick={() => {
+                      setWorkFilter(filter)
+                      setActiveSlug(null)
+                    }}
                     className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                       active
                         ? 'bg-[#3B82F6] text-white'
@@ -271,45 +258,98 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project, idx) => {
-              const discipline = resolveProjectDiscipline(project)
-              return (
-                <Link
-                  key={project.slug}
-                  to={`/work/${project.slug}`}
-                  className="group overflow-hidden rounded-3xl border border-white/10 bg-[#101218] p-3 transition-colors hover:border-[#3B82F6]/60"
-                >
-                  <div className="relative overflow-hidden rounded-2xl bg-black">
-                    <img
-                      src={resolveMediaUrl(project.coverImageUrl || VISUAL_COLLAGE_ASSETS.devDashboard)}
-                      alt={project.name}
-                      loading="lazy"
-                      className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1 font-mono text-[10px] text-[#93C5FD] backdrop-blur-sm">
-                      <DisciplineIcon discipline={discipline} className="h-3 w-3" />
-                      <span>{String(idx + 1).padStart(2, '0')}</span>
+          {/* 1 Featured Spotlight Image */}
+          {spotlightProject && (
+            <Link
+              to={`/work/${spotlightProject.slug}`}
+              className="group grid grid-cols-1 overflow-hidden rounded-3xl border border-white/12 bg-[#101218] transition-colors hover:border-[#3B82F6]/60 lg:grid-cols-12"
+            >
+              <div className="overflow-hidden bg-black lg:col-span-7">
+                <img
+                  src={resolveMediaUrl(spotlightProject.coverImageUrl || '/work/dexs-digital/cover-overview.webp')}
+                  alt={spotlightProject.name}
+                  className="aspect-[16/9] h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+
+              <div className="flex flex-col justify-between gap-6 p-6 sm:p-8 lg:col-span-5">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between font-mono text-[11px] text-[#93C5FD]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <DisciplineIcon discipline={resolveProjectDiscipline(spotlightProject)} className="h-3.5 w-3.5" />
+                      <span>{resolveProjectDiscipline(spotlightProject)}</span>
                     </span>
+                    <span>{spotlightProject.year || '2026'}</span>
                   </div>
+                  <h3 className="font-display text-2xl font-bold text-white group-hover:text-[#93C5FD]">
+                    {spotlightProject.name}
+                  </h3>
+                  <p className="font-mono text-xs text-zinc-400">{spotlightProject.scopeLabel}</p>
+                </div>
 
-                  <div className="mt-4 flex items-center justify-between gap-2 px-1">
-                    <h3 className="truncate font-display text-lg font-bold text-white group-hover:text-[#93C5FD]">
-                      {project.name}
-                    </h3>
-                    <IconArrowUpRight className="h-4 w-4 shrink-0 text-zinc-500 group-hover:text-[#93C5FD]" />
-                  </div>
-
-                  <div className="mt-3 flex items-center gap-2 px-1 pb-1">
-                    {project.stackKeys.slice(0, 5).map((key) => (
+                <div className="flex items-center justify-between border-t border-white/10 pt-4">
+                  <div className="flex items-center gap-2">
+                    {spotlightProject.stackKeys.slice(0, 5).map((key) => (
                       <span
                         key={key}
-                        title={getStackItem(key)?.label ?? key}
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/95"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/95"
                       >
                         <StackLogoIcon stackKey={key} className="h-4 w-4" />
                       </span>
                     ))}
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#93C5FD]">
+                    <span>Open</span>
+                    <IconArrowUpRight className="h-3.5 w-3.5" />
+                  </span>
+                </div>
+              </div>
+            </Link>
+          )}
+
+          {/* Thumbnail-less Index Rows */}
+          <div className="mt-8 divide-y divide-white/10 border-y border-white/10">
+            {filteredProjects.map((project, idx) => {
+              const discipline = resolveProjectDiscipline(project)
+              const isSpotlight = spotlightProject?.slug === project.slug
+              return (
+                <Link
+                  key={project.slug}
+                  to={`/work/${project.slug}`}
+                  onMouseEnter={() => setActiveSlug(project.slug)}
+                  onFocus={() => setActiveSlug(project.slug)}
+                  className={`group grid grid-cols-12 items-center gap-3 px-2 py-4 transition-colors ${
+                    isSpotlight ? 'bg-white/[0.04]' : 'hover:bg-white/[0.03]'
+                  }`}
+                >
+                  <span className={`col-span-2 font-mono text-xs font-semibold sm:col-span-1 ${isSpotlight ? 'text-[#93C5FD]' : 'text-zinc-500'}`}>
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+
+                  <div className="col-span-8 flex items-center gap-3 sm:col-span-5">
+                    <DisciplineIcon discipline={discipline} className="h-4 w-4 shrink-0 text-[#93C5FD]" />
+                    <span className="truncate font-display text-base font-bold text-white group-hover:text-[#93C5FD]">
+                      {project.name}
+                    </span>
+                  </div>
+
+                  <span className="hidden font-mono text-xs text-zinc-400 sm:col-span-2 sm:block">
+                    {project.year || '2026'}
+                  </span>
+
+                  <div className="hidden items-center gap-1.5 md:col-span-3 md:flex">
+                    {project.stackKeys.slice(0, 4).map((key) => (
+                      <span
+                        key={key}
+                        className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/95"
+                      >
+                        <StackLogoIcon stackKey={key} className="h-3.5 w-3.5" />
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="col-span-2 flex justify-end sm:col-span-1">
+                    <IconArrowUpRight className="h-4 w-4 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#93C5FD]" />
                   </div>
                 </Link>
               )
@@ -368,7 +408,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         </div>
       </section>
 
-      {/* 6. 35mm Filmstrip Wall (#photography) + Dark Lightbox */}
+      {/* 6. Curated 3-Frame 35mm Strip (#photography) + Dark Lightbox */}
       <section id="photography" className="scroll-mt-24 border-b border-white/10 bg-[#050608] py-14 sm:py-20">
         <div className="shell">
           <div className="mb-8 flex items-center justify-between gap-4">
@@ -378,10 +418,10 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                 35mm Contact Sheet
               </h2>
             </div>
-            <span className="font-mono text-xs text-zinc-500">EXP 01 — 08</span>
+            <span className="font-mono text-xs text-zinc-500">EXP 01 — 03</span>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {PHOTOGRAPHY_EXHIBITION_FRAMES.map((frame, idx) => (
               <button
                 key={frame.id}
@@ -396,10 +436,10 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                     loading="lazy"
                     className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute top-2.5 left-2.5 rounded-full bg-black/75 px-2.5 py-1 font-mono text-[10px] text-amber-300 backdrop-blur-sm">
+                  <span className="absolute top-3 left-3 rounded-full bg-black/75 px-2.5 py-1 font-mono text-[10px] text-amber-300 backdrop-blur-sm">
                     {frame.frameCode}
                   </span>
-                  <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 font-mono text-[10px] text-[#93C5FD] backdrop-blur-sm">
+                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 font-mono text-[10px] text-[#93C5FD] backdrop-blur-sm">
                     <IconCamera className="h-3 w-3" />
                     <span>{frame.exif}</span>
                   </span>

@@ -1,4 +1,5 @@
-import type { ProjectDiscipline, ProjectStackKey } from '@/types'
+import { resolveProjectDiscipline } from '@/data/projects'
+import type { Project, ProjectDiscipline, ProjectStackKey } from '@/types'
 
 export interface DisciplineVisualPillar {
   code: string
@@ -14,7 +15,6 @@ export interface ProcessVisualStep {
   title: string
   microLabel: string
   iconKey: 'compass' | 'layers' | 'terminal' | 'aperture'
-  image: string
 }
 
 export interface CameraGearItem {
@@ -42,7 +42,6 @@ export interface AboutHighlight {
 export interface AboutSnapshot {
   headline: string
   tagline: string
-  images: readonly [string, string]
   highlights: AboutHighlight[]
 }
 
@@ -54,10 +53,11 @@ export interface ExperienceRow {
   stackKeys: ProjectStackKey[]
 }
 
+export const HERO_PORTRAIT_URL = '/media/team/mahesa-alghifari.webp'
+
 export const ABOUT_SNAPSHOT: AboutSnapshot = {
   headline: 'Design. Code. Capture.',
   tagline: 'Bogor-based creative blending interfaces, code, and photography.',
-  images: ['/media/team/mahesa-alghifari.webp', '/media/studio/partner-portrait.webp'],
   highlights: [
     { iconKey: 'clock', value: '4+ Yrs', label: 'Experience' },
     { iconKey: 'layers', value: '24+', label: 'Projects' },
@@ -125,34 +125,10 @@ export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
 ]
 
 export const CREATIVE_PROCESS: ProcessVisualStep[] = [
-  {
-    step: '01',
-    title: 'Discover',
-    microLabel: 'Brief & Audit',
-    iconKey: 'compass',
-    image: '/work/dexs-digital/design-2-services.webp',
-  },
-  {
-    step: '02',
-    title: 'Design',
-    microLabel: 'Grid & Tokens',
-    iconKey: 'layers',
-    image: '/work/dexs-digital/design-3-work.webp',
-  },
-  {
-    step: '03',
-    title: 'Build',
-    microLabel: 'React & DB',
-    iconKey: 'terminal',
-    image: '/work/dexs-digital/dev-1-interactive-deliver.webp',
-  },
-  {
-    step: '04',
-    title: 'Capture',
-    microLabel: 'RAW & Grade',
-    iconKey: 'aperture',
-    image: '/media/studio/studio-workspace.webp',
-  },
+  { step: '01', title: 'Discover', microLabel: 'Brief & Audit', iconKey: 'compass' },
+  { step: '02', title: 'Design', microLabel: 'Grid & Tokens', iconKey: 'layers' },
+  { step: '03', title: 'Build', microLabel: 'React & DB', iconKey: 'terminal' },
+  { step: '04', title: 'Capture', microLabel: 'RAW & Grade', iconKey: 'aperture' },
 ]
 
 export const STACK_VISUAL_KEYS: ProjectStackKey[] = [
@@ -202,57 +178,25 @@ export const PHOTOGRAPHY_EXHIBITION_FRAMES: ExhibitionFrame[] = [
     id: 'frame-03',
     frameCode: 'EXP 03',
     src: '/media/studio/team-1.webp',
-    title: 'Studio Frame I',
-    exif: '85mm · f/2.0',
-    location: 'Bogor, ID',
-  },
-  {
-    id: 'frame-04',
-    frameCode: 'EXP 04',
-    src: '/media/studio/team-2.webp',
-    title: 'Studio Frame II',
-    exif: '35mm · f/1.8',
-    location: 'Window Light',
-  },
-  {
-    id: 'frame-05',
-    frameCode: 'EXP 05',
-    src: '/media/studio/team-3.webp',
-    title: 'Space Geometry',
-    exif: '24mm · f/2.8',
-    location: 'Studio',
-  },
-  {
-    id: 'frame-06',
-    frameCode: 'EXP 06',
-    src: '/media/studio/team-4.webp',
-    title: 'Environmental Study',
-    exif: '35mm · f/2.2',
-    location: 'Bogor Studio',
-  },
-  {
-    id: 'frame-07',
-    frameCode: 'EXP 07',
-    src: '/media/studio/team-5.webp',
-    title: 'Session Notes',
-    exif: '50mm · f/1.8',
-    location: 'Jakarta',
-  },
-  {
-    id: 'frame-08',
-    frameCode: 'EXP 08',
-    src: '/media/team/mahesa-alghifari.webp',
-    title: 'Self Monolith',
-    exif: '85mm · f/2.2',
+    title: 'Studio Frame',
+    exif: '50mm · f/1.4',
     location: 'Bogor, ID',
   },
 ]
 
-export const VISUAL_COLLAGE_ASSETS = {
-  portrait: '/media/team/mahesa-alghifari.webp',
-  studioBw: '/media/studio/studio-workspace.webp',
-  uiShowcase: '/work/dexs-digital/design-1-home.webp',
-  devDashboard: '/work/dexs-digital/dev-2-admin-gateway.webp',
-  responsiveGrid: '/work/dexs-digital/dev-3-responsive-system.webp',
-  launchView: '/work/dexs-digital/launch-1-contact-seo.webp',
-} as const
+const CURATED_ORDER: ProjectDiscipline[] = ['Design', 'Web Development', 'Photography']
+
+export function getVisibleWorkProjects(
+  projects: Project[],
+  filter: 'All' | ProjectDiscipline,
+): Project[] {
+  if (filter !== 'All') {
+    return projects.filter((project) => resolveProjectDiscipline(project) === filter)
+  }
+  const picked: Project[] = []
+  for (const discipline of CURATED_ORDER) {
+    const match = projects.find((project) => resolveProjectDiscipline(project) === discipline)
+    if (match) picked.push(match)
+  }
+  return picked.length > 0 ? picked : projects.slice(0, 3)
+}

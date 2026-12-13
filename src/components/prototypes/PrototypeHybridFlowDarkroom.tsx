@@ -6,9 +6,10 @@ import {
   CREATIVE_PROCESS,
   DISCIPLINE_PILLARS,
   EXPERIENCE_ROWS,
+  getVisibleWorkProjects,
+  HERO_PORTRAIT_URL,
   PHOTOGRAPHY_EXHIBITION_FRAMES,
   STACK_VISUAL_KEYS,
-  VISUAL_COLLAGE_ASSETS,
 } from '@/data/portfolioExtended'
 import { DISCIPLINE_FILTERS, resolveProjectDiscipline } from '@/data/projects'
 import type { Project, ProjectDiscipline, SiteSettings } from '@/types'
@@ -47,17 +48,17 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
 
   const activePillar = DISCIPLINE_PILLARS[activeDisciplineIndex] ?? DISCIPLINE_PILLARS[0]
 
-  const filteredProjects = useMemo(() => {
-    if (workFilter === 'All') return projects
-    return projects.filter((p) => resolveProjectDiscipline(p) === workFilter)
-  }, [projects, workFilter])
+  const filteredProjects = useMemo(
+    () => getVisibleWorkProjects(projects, workFilter),
+    [projects, workFilter],
+  )
 
   const recentExperience = EXPERIENCE_ROWS.slice(0, 2)
   const earlierExperience = EXPERIENCE_ROWS.slice(2, 4)
 
   return (
     <div>
-      {/* 1. Full-Viewport Light Neo-Swiss Hero (Visual Collage) */}
+      {/* 1. Full-Viewport Light Neo-Swiss Hero Poster (1 Image Only) */}
       <section className="relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-between overflow-hidden border-b border-zinc-200 bg-gradient-to-b from-[#EEF4FA] via-[#F7FAFD] to-white py-8 text-[#0B0D12] sm:py-10">
         <div
           aria-hidden="true"
@@ -100,37 +101,45 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
         </div>
 
         <div className="shell relative z-10 my-auto py-6">
-          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-            <div className="order-2 lg:order-1 lg:col-span-4">
-              <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-white/90 p-2 shadow-sm">
-                <img
-                  src={resolveMediaUrl(VISUAL_COLLAGE_ASSETS.uiShowcase)}
-                  alt="UI Showcase"
-                  className="aspect-[16/10] w-full rounded-2xl object-cover"
-                />
-              </div>
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="order-2 space-y-4 lg:order-1 lg:col-span-4">
+              <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#245bdb] uppercase">
+                HYBRID EDITION
+              </span>
+              <h1 className="font-display text-[clamp(36px,4.2vw,54px)] font-extrabold tracking-[-0.045em] leading-[0.96] text-[#0B0D12] uppercase">
+                MAHESA
+                <br />
+                ALGHIFARI
+              </h1>
             </div>
 
-            <div className="order-1 flex flex-col items-center lg:order-2 lg:col-span-4">
-              <div className="w-full max-w-[320px] overflow-hidden rounded-[30px] border-4 border-white bg-zinc-100 shadow-[0_24px_70px_rgba(36,91,219,0.16)]">
+            <div className="order-1 flex justify-center lg:order-2 lg:col-span-4">
+              <div className="w-full max-w-[330px] overflow-hidden rounded-[30px] border-4 border-white bg-zinc-100 shadow-[0_24px_70px_rgba(36,91,219,0.16)]">
                 <img
-                  src={resolveMediaUrl(VISUAL_COLLAGE_ASSETS.portrait)}
+                  src={resolveMediaUrl(HERO_PORTRAIT_URL)}
                   alt="Mahesa Alghifari"
                   className="aspect-[4/5] w-full object-cover object-top"
                 />
               </div>
-              <h1 className="mt-4 font-display text-2xl font-extrabold tracking-tight text-[#0B0D12]">
-                Mahesa Alghifari
-              </h1>
             </div>
 
-            <div className="order-3 lg:col-span-4">
-              <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-white/90 p-2 shadow-sm">
-                <img
-                  src={resolveMediaUrl(VISUAL_COLLAGE_ASSETS.studioBw)}
-                  alt="Studio B&W"
-                  className="aspect-[16/10] w-full rounded-2xl object-cover grayscale contrast-125"
-                />
+            <div className="order-3 flex flex-col gap-3 lg:col-span-4 lg:items-end lg:text-right">
+              <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#245bdb]">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none">
+                  <circle cx="12" cy="12" r="7" stroke="currentColor" strokeWidth="1.2" />
+                  <path d="M12 2V22M2 12H22" stroke="currentColor" strokeWidth="1.2" />
+                </svg>
+                <span>BOGOR · GMT+7</span>
+              </div>
+              <div className="flex flex-wrap gap-2 lg:justify-end">
+                {(['figma', 'react', 'typescript', 'supabase'] as const).map((key) => (
+                  <span
+                    key={key}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white shadow-2xs"
+                  >
+                    <StackLogoIcon stackKey={key} className="h-5 w-5" />
+                  </span>
+                ))}
               </div>
             </div>
           </div>
@@ -148,7 +157,7 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
         </div>
       </section>
 
-      {/* 2. Three Disciplines — Interactive Icon Tab Rail (Dynamic Focus, Icon-Only, No Cards, No Images) */}
+      {/* 2. Three Disciplines — Interactive Icon Tab Rail */}
       <section id="disciplines" className="scroll-mt-24 border-b border-zinc-200 bg-white py-14 text-[#0B0D12] sm:py-20">
         <div className="shell">
           <div
@@ -203,7 +212,7 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
 
             <div className="flex flex-wrap items-center gap-4">
               {activePillar.stackKeys.map((key) => (
-                <span key={key} title={getStackItem(key)?.label ?? key} className="inline-flex items-center gap-2">
+                <span key={key} title={getStackItem(key)?.label ?? key}>
                   <StackLogoIcon stackKey={key} className="h-8 w-8" />
                 </span>
               ))}
@@ -218,29 +227,10 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
         </div>
       </section>
 
-      {/* 3. About (#about) — Light Neo-Swiss Duo */}
+      {/* 3. About (#about) — Zero Images, Icon & Typo Focus */}
       <section id="about" className="scroll-mt-24 border-b border-zinc-200 bg-[#F7FAFD] py-14 text-[#0B0D12] sm:py-20">
         <div className="shell grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div className="grid grid-cols-2 gap-4 lg:col-span-5">
-            <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-white p-2 shadow-xs">
-              <img
-                src={resolveMediaUrl(ABOUT_SNAPSHOT.images[0])}
-                alt="Mahesa Alghifari portrait"
-                loading="lazy"
-                className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
-              />
-            </div>
-            <div className="mt-6 overflow-hidden rounded-3xl border border-zinc-200 bg-white p-2 shadow-xs">
-              <img
-                src={resolveMediaUrl(ABOUT_SNAPSHOT.images[1])}
-                alt="Studio partner portrait"
-                loading="lazy"
-                className="aspect-[4/5] w-full rounded-2xl object-cover"
-              />
-            </div>
-          </div>
-
-          <div className="space-y-6 lg:col-span-7">
+          <div className="space-y-4 lg:col-span-5">
             <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#245bdb] uppercase">
               ABOUT
             </span>
@@ -248,24 +238,35 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
               {ABOUT_SNAPSHOT.headline}
             </h2>
             <p className="text-sm font-medium text-zinc-600 sm:text-base">{ABOUT_SNAPSHOT.tagline}</p>
-
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {ABOUT_SNAPSHOT.highlights.map((item) => (
-                <div
-                  key={item.label}
-                  className="flex flex-col gap-2 rounded-2xl border border-zinc-200 bg-white p-4"
+            <div className="flex flex-wrap items-center gap-2.5 pt-2">
+              {(['figma', 'react', 'typescript', 'photoshop'] as const).map((key) => (
+                <span
+                  key={key}
+                  title={getStackItem(key)?.label ?? key}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white"
                 >
-                  <AboutHighlightIcon iconKey={item.iconKey} className="h-5 w-5 text-[#245bdb]" />
-                  <p className="font-display text-lg font-extrabold text-[#0B0D12]">{item.value}</p>
-                  <p className="text-[11px] font-medium text-zinc-500 uppercase">{item.label}</p>
-                </div>
+                  <StackLogoIcon stackKey={key} className="h-5 w-5" />
+                </span>
               ))}
             </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-7">
+            {ABOUT_SNAPSHOT.highlights.map((item) => (
+              <div
+                key={item.label}
+                className="flex flex-col gap-2 rounded-2xl border border-zinc-200 bg-white p-5"
+              >
+                <AboutHighlightIcon iconKey={item.iconKey} className="h-5 w-5 text-[#245bdb]" />
+                <p className="font-display text-xl font-extrabold text-[#0B0D12]">{item.value}</p>
+                <p className="text-[11px] font-medium text-zinc-500 uppercase">{item.label}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 4. Light Icon & Image Process Strip (4 Visual Cards) */}
+      {/* 4. Light Icon Process Strip (Zero Images — Icon & Title Only) */}
       <section className="bg-white py-14 text-[#0B0D12] sm:py-18">
         <div className="shell">
           <div className="mb-8 flex items-end justify-between">
@@ -277,23 +278,17 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
             {CREATIVE_PROCESS.map((item) => (
               <div
                 key={item.step}
-                className="group overflow-hidden rounded-3xl border border-zinc-200 bg-[#F7FAFD] p-3 transition-all hover:border-[#245bdb]/50 hover:bg-white"
+                className="flex flex-col gap-4 rounded-3xl border border-zinc-200 bg-[#F7FAFD] p-5 transition-colors hover:border-[#245bdb]/50 hover:bg-white"
               >
-                <div className="relative overflow-hidden rounded-2xl bg-zinc-200">
-                  <img
-                    src={resolveMediaUrl(item.image)}
-                    alt={item.title}
-                    loading="lazy"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute top-2.5 left-2.5 inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/92 text-[#245bdb] shadow-xs">
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#245bdb] shadow-2xs">
                     <ProcessStepIcon iconKey={item.iconKey} className="h-5 w-5" />
                   </span>
+                  <span className="font-mono text-xs font-bold text-[#245bdb]">{item.step}</span>
                 </div>
-                <div className="mt-3 flex items-baseline justify-between px-1">
-                  <h3 className="font-display text-base font-bold text-[#0B0D12]">
-                    {item.step} {item.title}
-                  </h3>
+                <div>
+                  <h3 className="font-display text-lg font-bold text-[#0B0D12]">{item.title}</h3>
+                  <p className="font-mono text-[11px] text-zinc-500 uppercase">{item.microLabel}</p>
                 </div>
               </div>
             ))}
@@ -301,7 +296,7 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
         </div>
       </section>
 
-      {/* 5. Darkroom Work Exhibition (#work) */}
+      {/* 5. Darkroom Work Exhibition (#work) — 3 Curated Cards on All */}
       <section id="work" className="scroll-mt-24 border-y border-white/10 bg-[#0A0B0E] py-16 text-white sm:py-22">
         <div className="shell">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
@@ -334,7 +329,7 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {filteredProjects.map((project, idx) => {
               const discipline = resolveProjectDiscipline(project)
               return (
@@ -345,7 +340,7 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
                 >
                   <div className="relative overflow-hidden rounded-2xl bg-black">
                     <img
-                      src={resolveMediaUrl(project.coverImageUrl || VISUAL_COLLAGE_ASSETS.devDashboard)}
+                      src={resolveMediaUrl(project.coverImageUrl || '/work/dexs-digital/cover-overview.webp')}
                       alt={project.name}
                       loading="lazy"
                       className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -445,7 +440,7 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
         </div>
       </section>
 
-      {/* 7. Darkroom Photo Gallery Mosaic (#photography) + Lightbox */}
+      {/* 7. Curated 3-Frame Darkroom Gallery (#photography) + Lightbox */}
       <section id="photography" className="scroll-mt-24 border-b border-white/10 bg-[#07080B] py-14 text-white sm:py-20">
         <div className="shell">
           <div className="mb-8 flex items-center justify-between">
@@ -453,16 +448,16 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
               <IconAperture className="h-6 w-6 text-[#93C5FD]" />
               <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Photo Gallery</h2>
             </div>
-            <span className="font-mono text-xs text-zinc-500">08 PLATES</span>
+            <span className="font-mono text-xs text-zinc-500">03 PLATES</span>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {PHOTOGRAPHY_EXHIBITION_FRAMES.map((frame, idx) => (
               <button
                 key={frame.id}
                 type="button"
                 onClick={() => setLightboxIndex(idx)}
-                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#111318] p-1.5 text-left"
+                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#111318] p-2 text-left"
               >
                 <div className="relative overflow-hidden rounded-xl bg-black">
                   <img
@@ -471,7 +466,7 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
                     loading="lazy"
                     className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-full bg-black/80 px-2.5 py-1 font-mono text-[10px] text-[#93C5FD] opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-black/80 px-2.5 py-1 font-mono text-[10px] text-[#93C5FD] backdrop-blur-sm">
                     <IconAperture className="h-3 w-3" />
                     <span>{frame.exif}</span>
                   </span>
@@ -482,7 +477,7 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
         </div>
       </section>
 
-      {/* 8. Dual-Contrast Icon Split (Stack Terang vs Camera Kit Gelap) */}
+      {/* 8. Dual-Contrast Icon Split (Zero Images — Stack Terang vs Camera Kit Gelap) */}
       <section className="grid grid-cols-1 lg:grid-cols-2">
         <div className="bg-white px-6 py-14 text-[#0B0D12] sm:px-10 lg:py-20 lg:pr-12 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))]">
           <div className="mb-6 flex items-center gap-2.5">
@@ -512,23 +507,14 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
             <h2 className="font-display text-2xl font-bold tracking-tight">Camera &amp; Optics</h2>
           </div>
 
-          <div className="mb-5 overflow-hidden rounded-2xl border border-white/10 bg-black p-1.5">
-            <img
-              src={resolveMediaUrl(VISUAL_COLLAGE_ASSETS.studioBw)}
-              alt="Studio Gear Environment"
-              loading="lazy"
-              className="aspect-[21/9] w-full rounded-xl object-cover"
-            />
-          </div>
-
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {CAMERA_GEAR_ITEMS.map((gear) => (
               <div
                 key={gear.id}
-                className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-[#0A0B0E] p-3"
+                className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-[#0A0B0E] p-3.5"
               >
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#3B82F6]/15 text-[#93C5FD]">
-                  <GearKindIcon kind={gear.kind} className="h-4 w-4" />
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#3B82F6]/15 text-[#93C5FD]">
+                  <GearKindIcon kind={gear.kind} className="h-5 w-5" />
                 </span>
                 <div className="min-w-0">
                   <p className="truncate text-xs font-bold text-white">{gear.name}</p>
