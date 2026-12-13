@@ -8,7 +8,6 @@ import {
 } from '@/data/portfolioExtended'
 import type { Project, SiteSettings } from '@/types'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
-import { getStackItem, StackLogoIcon } from '@/components/work/StackLogoRegistry'
 import { PageBackdrop } from './PageBackdrop'
 import { PartnerLogosStrip } from './PartnerLogosStrip'
 import {
@@ -48,7 +47,6 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
   const isDark = theme === 'dark'
   const [wibTime, setWibTime] = useState(getBogorTime)
   const [exposureMode, setExposureMode] = useState<ExposureMode>('natural')
-  const [activeDisciplineIdx, setActiveDisciplineIdx] = useState(0)
   const [activeHighlightIdx, setActiveHighlightIdx] = useState(0)
 
   useEffect(() => {
@@ -60,8 +58,6 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
     () => getVisibleWorkProjects(projects, 'All', 3),
     [projects],
   )
-
-  const activePillar = DISCIPLINE_PILLARS[activeDisciplineIdx] ?? DISCIPLINE_PILLARS[0]
 
   const portraitFilterClass = exposureMode === 'monochrome' ? 'grayscale contrast-125' : ''
 
@@ -217,126 +213,77 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
         </div>
       </section>
 
-      {/* 1. Craft & Capabilities (#disciplines — Darkroom v2 3-Col Clean Selector + Large Tool Logos Only) */}
+      {/* 1. Craft & Capabilities (#disciplines — Full-Width Centered 3-Column Editorial Disciplines) */}
       <section
         id="disciplines"
         className="relative z-10 scroll-mt-24 bg-transparent py-12 sm:py-16"
       >
-        <div className="shell space-y-8 sm:space-y-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                01 / Disciplines &amp; Stack
-              </span>
-              <h2 className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                <span className="font-light">Craft &amp; </span>
-                <span className="font-extrabold">Capabilities</span>
-              </h2>
-            </div>
-            <span
-              className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
-                isDark ? 'text-zinc-400' : 'text-zinc-500'
+        <div className="shell space-y-10 sm:space-y-12">
+          <div className="mx-auto max-w-2xl space-y-2 text-center">
+            <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
+              01 / Disciplines
+            </span>
+            <h2 className={`font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+              <span className="font-light">Craft &amp; </span>
+              <span className="font-extrabold">Capabilities</span>
+            </h2>
+          </div>
+
+          <div className="grid w-full grid-cols-1 gap-8 md:grid-cols-3 lg:gap-10">
+            {DISCIPLINE_PILLARS.map((pillar) => (
+              <div
+                key={pillar.code}
+                className="flex flex-col items-center space-y-3 text-center"
+              >
+                <DisciplineIcon discipline={pillar.discipline} className={`h-5 w-5 ${accentText}`} />
+
+                <p
+                  className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                    isDark ? 'text-zinc-400' : 'text-zinc-500'
+                  }`}
+                >
+                  {pillar.code} · {pillar.shortTag}
+                </p>
+
+                <h3
+                  className={`font-display text-2xl font-extrabold tracking-tight sm:text-3xl ${
+                    isDark ? 'text-white' : 'text-[#0B0D12]'
+                  }`}
+                >
+                  {pillar.title}
+                </h3>
+
+                <p
+                  className={`mx-auto max-w-xs font-sans text-sm leading-relaxed font-light ${
+                    isDark ? 'text-zinc-300' : 'text-zinc-600'
+                  }`}
+                >
+                  {pillar.focusNote}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <button
+              type="button"
+              onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
+              className={`inline-flex items-center gap-2 font-sans text-xs font-semibold tracking-[0.16em] uppercase transition-colors ${
+                isDark ? 'text-[#93C5FD] hover:text-white' : 'text-[#245bdb] hover:text-[#0B0D12]'
               }`}
             >
-              Hover or select discipline
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-12">
-            {DISCIPLINE_PILLARS.map((pillar, idx) => {
-              const isSelected = activeDisciplineIdx === idx
-              return (
-                <button
-                  key={pillar.code}
-                  type="button"
-                  onMouseEnter={() => setActiveDisciplineIdx(idx)}
-                  onFocus={() => setActiveDisciplineIdx(idx)}
-                  onClick={() => setActiveDisciplineIdx(idx)}
-                  className="group space-y-3 text-left transition-all duration-300"
-                >
-                  <div className="font-sans text-[11px] font-medium tracking-[0.2em] uppercase">
-                    <span className={isSelected ? accentText : isDark ? 'text-zinc-400' : 'text-zinc-400'}>
-                      {pillar.code} · {pillar.shortTag}
-                    </span>
-                  </div>
-
-                  <h3
-                    className={`font-display text-2xl tracking-tight transition-all sm:text-3xl ${
-                      isSelected
-                        ? isDark
-                          ? 'font-extrabold text-white drop-shadow-[0_0_20px_rgba(147,197,253,0.22)]'
-                          : 'font-extrabold text-[#0B0D12]'
-                        : isDark
-                          ? 'font-light text-zinc-400 group-hover:text-zinc-200'
-                          : 'font-light text-zinc-400 group-hover:text-zinc-700'
-                    }`}
-                  >
-                    {pillar.title}
-                  </h3>
-                </button>
-              )
-            })}
-          </div>
-
-          {/* Large Tool Logos Stage — Zero Metric / FocusNote / Deliverables */}
-          <div
-            key={activePillar.code}
-            className={`flex flex-col justify-between gap-8 border-t pt-8 transition-all duration-300 lg:flex-row lg:items-end ${
-              isDark ? 'border-white/10' : 'border-zinc-200/80'
-            }`}
-          >
-            <div className="flex flex-1 flex-wrap items-center gap-4 sm:gap-6">
-              {activePillar.stackKeys.map((key) => {
-                const item = getStackItem(key)
-                return (
-                  <div
-                    key={key}
-                    className="group flex flex-col items-center gap-2.5 text-center transition-transform duration-200 hover:-translate-y-0.5"
-                  >
-                    <span
-                      className={`inline-flex items-center justify-center rounded-2xl border p-2 sm:p-2.5 ${
-                        isDark
-                          ? 'border-white/10 bg-white/95 shadow-sm'
-                          : 'border-zinc-200/70 bg-white/85 shadow-2xs'
-                      }`}
-                    >
-                      <StackLogoIcon stackKey={key} className="h-12 w-12 sm:h-14 sm:w-14" />
-                    </span>
-                    <span
-                      className={`font-sans text-xs font-medium transition-colors ${
-                        isDark
-                          ? 'text-zinc-400 group-hover:text-white'
-                          : 'text-zinc-600 group-hover:text-[#0B0D12]'
-                      }`}
-                    >
-                      {item?.label ?? key}
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
-
-            <div className="flex shrink-0 flex-wrap items-center gap-5">
-              <button
-                type="button"
-                onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
-                className={`inline-flex items-center gap-2 font-sans text-xs font-semibold tracking-[0.16em] uppercase transition-colors ${
-                  isDark ? 'text-[#93C5FD] hover:text-white' : 'text-[#245bdb] hover:text-[#0B0D12]'
-                }`}
-              >
-                <span>View Selected Work →</span>
-              </button>
-              <Link
-                to="/service"
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-sans text-xs font-semibold transition-colors ${
-                  isDark
-                    ? 'border-white/15 bg-white/[0.04] text-white hover:border-[#3B82F6] hover:text-[#93C5FD]'
-                    : 'border-zinc-300/80 bg-white/80 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
-                }`}
-              >
-                <span>Explore Services →</span>
-              </Link>
-            </div>
+              <span>View Selected Work →</span>
+            </button>
+            <Link
+              to="/service"
+              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-sans text-xs font-semibold transition-colors ${
+                isDark
+                  ? 'border-white/15 bg-white/[0.04] text-white hover:border-[#3B82F6] hover:text-[#93C5FD]'
+                  : 'border-zinc-300/80 bg-white/80 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
+              }`}
+            >
+              <span>Explore Services &amp; Stack →</span>
+            </Link>
           </div>
         </div>
       </section>

@@ -13,13 +13,25 @@ const SERVICE_PILLARS = DISCIPLINE_PILLARS.filter((pillar) =>
   SERVICE_DISCIPLINES.has(pillar.discipline),
 )
 
-const TOTAL_SERVICE_TOOLS = SERVICE_PILLARS.reduce(
-  (sum, pillar) => sum + pillar.stackKeys.length,
+const STACK_GROUP_TITLES: Record<ProjectDiscipline, string> = {
+  Design: 'Design / UI/UX',
+  'Web Development': 'Web Engineering',
+  Photography: 'Camera & Visual Gear',
+}
+
+const STACK_ECOSYSTEM_GROUPS = DISCIPLINE_PILLARS.map((pillar) => ({
+  code: pillar.code,
+  title: STACK_GROUP_TITLES[pillar.discipline],
+  stackKeys: pillar.stackKeys,
+}))
+
+const TOTAL_SERVICE_TOOLS = STACK_ECOSYSTEM_GROUPS.reduce(
+  (sum, group) => sum + group.stackKeys.length,
   0,
 )
 
 const SERVICE_STATS = [
-  { value: '2 Disciplines', label: 'Core Craft' },
+  { value: '2 Disciplines', label: 'Core Service' },
   { value: `${TOTAL_SERVICE_TOOLS} Tools`, label: 'Production Stack' },
   { value: '4 Phases', label: 'Delivery Workflow' },
   { value: 'End-to-End', label: 'Concept to Launch' },
@@ -299,56 +311,53 @@ export default function ServicePortfolioPage() {
               <span className="font-extrabold">Stack &amp; Tools</span>
             </h2>
             <p className={`font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-              Calibrated design tools, full-stack web frameworks, databases, and developer workflow tools powering every
-              deliverable.
+              Calibrated design tools, full-stack web frameworks, databases, developer workflow tools, and camera gear
+              powering every deliverable.
             </p>
           </div>
 
           <div className={`mx-auto max-w-5xl divide-y border-y ${divideSection}`}>
-            {SERVICE_PILLARS.map((pillar) => {
-              const title = DISCIPLINE_DISPLAY_TITLES[pillar.discipline] ?? pillar.title
-              return (
-                <div key={pillar.code} className="space-y-6 py-8 text-center">
-                  <div className="space-y-1">
-                    <h3 className={`font-display text-lg font-bold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                      {title}
-                    </h3>
-                    <p className={`font-sans text-[11px] font-medium tracking-[0.18em] uppercase ${mutedText}`}>
-                      {pillar.stackKeys.length} Tools
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-7">
-                    {pillar.stackKeys.map((key) => {
-                      const item = getStackItem(key)
-                      return (
-                        <div
-                          key={key}
-                          className="group flex flex-col items-center gap-2 text-center transition-transform duration-200 hover:-translate-y-0.5"
-                        >
-                          <span
-                            className={`inline-flex items-center justify-center rounded-xl p-2 ${
-                              isDark ? 'bg-white/95' : 'bg-white/85 ring-1 ring-zinc-200/60'
-                            }`}
-                          >
-                            <StackLogoIcon stackKey={key} className="h-10 w-10 sm:h-11 sm:w-11" />
-                          </span>
-                          <span
-                            className={`font-sans text-xs font-medium transition-colors ${
-                              isDark
-                                ? 'text-zinc-400 group-hover:text-white'
-                                : 'text-zinc-600 group-hover:text-[#0B0D12]'
-                            }`}
-                          >
-                            {item?.label ?? key}
-                          </span>
-                        </div>
-                      )
-                    })}
-                  </div>
+            {STACK_ECOSYSTEM_GROUPS.map((group) => (
+              <div key={group.code} className="space-y-6 py-8 text-center">
+                <div className="space-y-1">
+                  <h3 className={`font-display text-lg font-bold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+                    {group.title}
+                  </h3>
+                  <p className={`font-sans text-[11px] font-medium tracking-[0.18em] uppercase ${mutedText}`}>
+                    {group.stackKeys.length} Tools
+                  </p>
                 </div>
-              )
-            })}
+
+                <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-7">
+                  {group.stackKeys.map((key) => {
+                    const item = getStackItem(key)
+                    return (
+                      <div
+                        key={key}
+                        className="group flex flex-col items-center gap-2 text-center transition-transform duration-200 hover:-translate-y-0.5"
+                      >
+                        <span
+                          className={`inline-flex items-center justify-center rounded-xl p-2 ${
+                            isDark ? 'bg-white/95' : 'bg-white/85 ring-1 ring-zinc-200/60'
+                          }`}
+                        >
+                          <StackLogoIcon stackKey={key} className="h-10 w-10 sm:h-11 sm:w-11" />
+                        </span>
+                        <span
+                          className={`font-sans text-xs font-medium transition-colors ${
+                            isDark
+                              ? 'text-zinc-400 group-hover:text-white'
+                              : 'text-zinc-600 group-hover:text-[#0B0D12]'
+                          }`}
+                        >
+                          {item?.label ?? key}
+                        </span>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
 
           {/* Section 5 — Closing Strip Minimalis */}
