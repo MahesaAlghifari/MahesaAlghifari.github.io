@@ -54,7 +54,7 @@ export default function WorkPortfolioPage() {
       <PageBackdrop theme={theme} />
 
       <section className="relative z-10 min-h-[100svh] bg-transparent pt-32 pb-24 sm:pt-36 sm:pb-32">
-        <div className="shell relative z-10 space-y-14 sm:space-y-16">
+        <div className="shell relative z-10 space-y-10 sm:space-y-12">
           {/* Centered Editorial Header */}
           <div className="mx-auto max-w-3xl space-y-5 text-center">
             <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
