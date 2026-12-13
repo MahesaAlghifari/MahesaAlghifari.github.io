@@ -6,8 +6,7 @@ import {
   getVisibleWorkProjects,
   HIGHLIGHT_STATEMENTS,
 } from '@/data/portfolioExtended'
-import { DISCIPLINE_FILTERS } from '@/data/projects'
-import type { Project, ProjectDiscipline, SiteSettings } from '@/types'
+import type { Project, SiteSettings } from '@/types'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
 import { getStackItem, StackLogoIcon } from '@/components/work/StackLogoRegistry'
 import { PageBackdrop } from './PageBackdrop'
@@ -47,7 +46,6 @@ function getBogorTime(): string {
 
 export function PrototypeUnifiedPortfolio({ projects, settings, theme }: PrototypeUnifiedPortfolioProps) {
   const isDark = theme === 'dark'
-  const [workFilter, setWorkFilter] = useState<'All' | ProjectDiscipline>('All')
   const [wibTime, setWibTime] = useState(getBogorTime)
   const [exposureMode, setExposureMode] = useState<ExposureMode>('natural')
   const [activeDisciplineIdx, setActiveDisciplineIdx] = useState(0)
@@ -58,17 +56,12 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
     return () => window.clearInterval(id)
   }, [])
 
-  const filteredProjects = useMemo(
-    () => getVisibleWorkProjects(projects, workFilter, 4),
-    [projects, workFilter],
+  const featuredProjects = useMemo(
+    () => getVisibleWorkProjects(projects, 'All', 3),
+    [projects],
   )
 
   const activePillar = DISCIPLINE_PILLARS[activeDisciplineIdx] ?? DISCIPLINE_PILLARS[0]
-
-  function handleDisciplineJump(discipline: ProjectDiscipline) {
-    setWorkFilter(discipline)
-    document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
-  }
 
   const portraitFilterClass = exposureMode === 'monochrome' ? 'grayscale contrast-125' : ''
 
@@ -214,7 +207,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           <span className={isDark ? 'text-zinc-300' : 'text-[#0B0D12]'}>Bogor · {wibTime} WIB</span>
           <button
             type="button"
-            onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => document.getElementById('disciplines')?.scrollIntoView({ behavior: 'smooth' })}
             className={`transition-colors ${
               isDark ? 'text-[#93C5FD] hover:text-white' : 'text-[#245bdb] hover:text-[#0B0D12]'
             }`}
@@ -224,8 +217,129 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
         </div>
       </section>
 
-      {/* Partner & Institution Logos Strip */}
-      <PartnerLogosStrip theme={theme} />
+      {/* 1. Craft & Capabilities (#disciplines — Darkroom v2 3-Col Clean Selector + Large Tool Logos Only) */}
+      <section
+        id="disciplines"
+        className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
+      >
+        <div className="shell space-y-12">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
+                01 / Disciplines &amp; Stack
+              </span>
+              <h2 className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+                <span className="font-light">Craft &amp; </span>
+                <span className="font-extrabold">Capabilities</span>
+              </h2>
+            </div>
+            <span
+              className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                isDark ? 'text-zinc-400' : 'text-zinc-500'
+              }`}
+            >
+              Hover or select discipline
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-12">
+            {DISCIPLINE_PILLARS.map((pillar, idx) => {
+              const isSelected = activeDisciplineIdx === idx
+              return (
+                <button
+                  key={pillar.code}
+                  type="button"
+                  onMouseEnter={() => setActiveDisciplineIdx(idx)}
+                  onFocus={() => setActiveDisciplineIdx(idx)}
+                  onClick={() => setActiveDisciplineIdx(idx)}
+                  className="group space-y-3 text-left transition-all duration-300"
+                >
+                  <div className="font-sans text-[11px] font-medium tracking-[0.2em] uppercase">
+                    <span className={isSelected ? accentText : isDark ? 'text-zinc-400' : 'text-zinc-400'}>
+                      {pillar.code} · {pillar.shortTag}
+                    </span>
+                  </div>
+
+                  <h3
+                    className={`font-display text-2xl tracking-tight transition-all sm:text-3xl ${
+                      isSelected
+                        ? isDark
+                          ? 'font-extrabold text-white drop-shadow-[0_0_20px_rgba(147,197,253,0.22)]'
+                          : 'font-extrabold text-[#0B0D12]'
+                        : isDark
+                          ? 'font-light text-zinc-400 group-hover:text-zinc-200'
+                          : 'font-light text-zinc-400 group-hover:text-zinc-700'
+                    }`}
+                  >
+                    {pillar.title}
+                  </h3>
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Large Tool Logos Stage — Zero Metric / FocusNote / Deliverables */}
+          <div
+            key={activePillar.code}
+            className={`flex flex-col justify-between gap-8 border-t pt-10 transition-all duration-300 lg:flex-row lg:items-end ${
+              isDark ? 'border-white/10' : 'border-zinc-200/80'
+            }`}
+          >
+            <div className="flex flex-1 flex-wrap items-center gap-4 sm:gap-6">
+              {activePillar.stackKeys.map((key) => {
+                const item = getStackItem(key)
+                return (
+                  <div
+                    key={key}
+                    className="group flex flex-col items-center gap-2.5 text-center transition-transform duration-200 hover:-translate-y-0.5"
+                  >
+                    <span
+                      className={`inline-flex items-center justify-center rounded-2xl border p-2 sm:p-2.5 ${
+                        isDark
+                          ? 'border-white/10 bg-white/95 shadow-sm'
+                          : 'border-zinc-200/70 bg-white/85 shadow-2xs'
+                      }`}
+                    >
+                      <StackLogoIcon stackKey={key} className="h-12 w-12 sm:h-14 sm:w-14" />
+                    </span>
+                    <span
+                      className={`font-sans text-xs font-medium transition-colors ${
+                        isDark
+                          ? 'text-zinc-400 group-hover:text-white'
+                          : 'text-zinc-600 group-hover:text-[#0B0D12]'
+                      }`}
+                    >
+                      {item?.label ?? key}
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
+
+            <div className="flex shrink-0 flex-wrap items-center gap-5">
+              <button
+                type="button"
+                onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
+                className={`inline-flex items-center gap-2 font-sans text-xs font-semibold tracking-[0.16em] uppercase transition-colors ${
+                  isDark ? 'text-[#93C5FD] hover:text-white' : 'text-[#245bdb] hover:text-[#0B0D12]'
+                }`}
+              >
+                <span>View Selected Work →</span>
+              </button>
+              <Link
+                to="/service"
+                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-sans text-xs font-semibold transition-colors ${
+                  isDark
+                    ? 'border-white/15 bg-white/[0.04] text-white hover:border-[#3B82F6] hover:text-[#93C5FD]'
+                    : 'border-zinc-300/80 bg-white/80 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
+                }`}
+              >
+                <span>Explore Services →</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* 2. About (#about — True Alpha Cutout Portrait Centered + Targeted Head Reticle) */}
       <section
@@ -236,7 +350,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           <div className="mx-auto mb-10 max-w-2xl space-y-3 text-center">
             <div className="flex flex-wrap items-center justify-center gap-3">
               <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                01 / About Mahesa
+                02 / About Mahesa
               </span>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${
@@ -417,132 +531,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
         </div>
       </section>
 
-      {/* 3. Craft & Capabilities (#disciplines — Darkroom v2 3-Col Clean Selector + Large Tool Logos Only) */}
-      <section
-        id="disciplines"
-        className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
-      >
-        <div className="shell space-y-12">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                02 / Disciplines &amp; Stack
-              </span>
-              <h2 className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                <span className="font-light">Craft &amp; </span>
-                <span className="font-extrabold">Capabilities</span>
-              </h2>
-            </div>
-            <span
-              className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
-                isDark ? 'text-zinc-400' : 'text-zinc-500'
-              }`}
-            >
-              Hover or select discipline
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-12">
-            {DISCIPLINE_PILLARS.map((pillar, idx) => {
-              const isSelected = activeDisciplineIdx === idx
-              return (
-                <button
-                  key={pillar.code}
-                  type="button"
-                  onMouseEnter={() => setActiveDisciplineIdx(idx)}
-                  onFocus={() => setActiveDisciplineIdx(idx)}
-                  onClick={() => setActiveDisciplineIdx(idx)}
-                  className="group space-y-3 text-left transition-all duration-300"
-                >
-                  <div className="font-sans text-[11px] font-medium tracking-[0.2em] uppercase">
-                    <span className={isSelected ? accentText : isDark ? 'text-zinc-400' : 'text-zinc-400'}>
-                      {pillar.code} · {pillar.shortTag}
-                    </span>
-                  </div>
-
-                  <h3
-                    className={`font-display text-2xl tracking-tight transition-all sm:text-3xl ${
-                      isSelected
-                        ? isDark
-                          ? 'font-extrabold text-white drop-shadow-[0_0_20px_rgba(147,197,253,0.22)]'
-                          : 'font-extrabold text-[#0B0D12]'
-                        : isDark
-                          ? 'font-light text-zinc-400 group-hover:text-zinc-200'
-                          : 'font-light text-zinc-400 group-hover:text-zinc-700'
-                    }`}
-                  >
-                    {pillar.title}
-                  </h3>
-                </button>
-              )
-            })}
-          </div>
-
-          {/* Large Tool Logos Stage — Zero Metric / FocusNote / Deliverables */}
-          <div
-            key={activePillar.code}
-            className={`flex flex-col justify-between gap-8 border-t pt-10 transition-all duration-300 lg:flex-row lg:items-end ${
-              isDark ? 'border-white/10' : 'border-zinc-200/80'
-            }`}
-          >
-            <div className="flex flex-1 flex-wrap items-center gap-4 sm:gap-6">
-              {activePillar.stackKeys.map((key) => {
-                const item = getStackItem(key)
-                return (
-                  <div
-                    key={key}
-                    className="group flex flex-col items-center gap-2.5 text-center transition-transform duration-200 hover:-translate-y-0.5"
-                  >
-                    <span
-                      className={`inline-flex items-center justify-center rounded-2xl border p-2 sm:p-2.5 ${
-                        isDark
-                          ? 'border-white/10 bg-white/95 shadow-sm'
-                          : 'border-zinc-200/70 bg-white/85 shadow-2xs'
-                      }`}
-                    >
-                      <StackLogoIcon stackKey={key} className="h-12 w-12 sm:h-14 sm:w-14" />
-                    </span>
-                    <span
-                      className={`font-sans text-xs font-medium transition-colors ${
-                        isDark
-                          ? 'text-zinc-400 group-hover:text-white'
-                          : 'text-zinc-600 group-hover:text-[#0B0D12]'
-                      }`}
-                    >
-                      {item?.label ?? key}
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
-
-            <div className="flex shrink-0 flex-wrap items-center gap-5">
-              <button
-                type="button"
-                onClick={() => handleDisciplineJump(activePillar.discipline)}
-                className={`inline-flex items-center gap-2 font-sans text-xs font-semibold tracking-[0.16em] uppercase transition-colors ${
-                  isDark ? 'text-[#93C5FD] hover:text-white' : 'text-[#245bdb] hover:text-[#0B0D12]'
-                }`}
-              >
-                <span>Filter Our Project</span>
-                <span>→</span>
-              </button>
-              <Link
-                to="/service"
-                className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-sans text-xs font-semibold transition-colors ${
-                  isDark
-                    ? 'border-white/15 bg-white/[0.04] text-white hover:border-[#3B82F6] hover:text-[#93C5FD]'
-                    : 'border-zinc-300/80 bg-white/80 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
-                }`}
-              >
-                <span>Explore Services →</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Our Project (#work — 04 Flow v2 Behance-Style 2-Column Compact Showcase) */}
+      {/* 3. Selected Showcase (#work — Featured 1+2 Layout without Filter Tabs) */}
       <section
         id="work"
         className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
@@ -565,35 +554,16 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
-              {DISCIPLINE_FILTERS.map((filter) => {
-                const active = workFilter === filter
-                return (
-                  <button
-                    key={filter}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setWorkFilter(filter)}
-                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 py-1.5 font-sans text-xs font-medium transition-colors ${
-                      active
-                        ? isDark
-                          ? 'bg-[#3B82F6] text-white'
-                          : 'bg-[#0B0D12] text-white'
-                        : isDark
-                          ? 'bg-[#101218]/80 text-zinc-400 hover:bg-[#151922] hover:text-white'
-                          : 'bg-white/80 text-zinc-600 hover:bg-white hover:text-[#0B0D12]'
-                    }`}
-                  >
-                    <DisciplineIcon discipline={filter} className="h-3.5 w-3.5" />
-                    <span>{filter}</span>
-                  </button>
-                )
-              })}
-            </div>
+            <span
+              className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                isDark ? 'text-zinc-400' : 'text-zinc-500'
+              }`}
+            >
+              Featured Case Studies
+            </span>
           </div>
 
-          <UnifiedProjectGrid projects={filteredProjects} isDark={isDark} />
+          <UnifiedProjectGrid projects={featuredProjects} isDark={isDark} layout="featured" />
 
           <div className="mt-10 flex justify-center">
             <Link
@@ -609,6 +579,9 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           </div>
         </div>
       </section>
+
+      {/* Partner & Institution Logos Strip */}
+      <PartnerLogosStrip theme={theme} />
 
       {/* 5. Experience (#experience — Center-Line Timeline) */}
       <PrototypeExperienceTimeline theme={theme} />
