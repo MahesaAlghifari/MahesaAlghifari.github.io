@@ -245,12 +245,12 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
       {/* 1. Craft & Capabilities (#disciplines: Full-Width Centered 3-Column Editorial Disciplines) */}
       <section
         id="disciplines"
-        className="relative z-10 scroll-mt-24 bg-transparent py-10 sm:py-16"
+        className="relative z-10 scroll-mt-24 bg-transparent py-8 lg:py-12"
       >
-        <div className="shell space-y-10 sm:space-y-12">
-          <div className="mx-auto max-w-2xl space-y-2 text-center">
+        <div className="shell space-y-8 lg:space-y-0">
+          <div className="mx-auto max-w-2xl space-y-2 text-center lg:hidden">
             <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-              01 / Disciplines
+              Disciplines
             </span>
             <h2 className={`font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
               <span className="font-light">Craft &amp; </span>
@@ -352,7 +352,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           <div className="mx-auto mb-8 max-w-2xl space-y-3 text-center sm:mb-10">
             <div className="flex flex-wrap items-center justify-center gap-3">
               <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                02 / About Mahesa
+                01 / About Mahesa
               </span>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${
@@ -477,7 +477,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
             <div>
               <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                03 / Selected Showcase
+                02 / Selected Showcase
               </span>
               <h2
                 className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${
@@ -523,7 +523,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
       {/* 5. Experience (#experience: Center-Line Timeline) */}
       <PrototypeExperienceTimeline theme={theme} />
 
-      {/* 6. Highlights (#highlights: 05 / Craft Manifesto Editorial Split + Principle Index) */}
+      {/* 6. Highlights (#highlights: 04 / Craft Manifesto Editorial Split + Principle Index) */}
       <section
         id="highlights"
         className="relative z-10 scroll-mt-24 bg-transparent py-10 sm:py-16"
@@ -534,7 +534,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
             <div className="space-y-4 lg:col-span-9">
               <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                05 / Craft Manifesto
+                04 / Craft Manifesto
               </span>
               <p
                 aria-label={HIGHLIGHT_STATEMENTS.manifesto}

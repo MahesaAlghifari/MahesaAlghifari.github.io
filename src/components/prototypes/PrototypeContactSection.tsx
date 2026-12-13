@@ -60,7 +60,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
               isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
             }`}
           >
-            06 / Contact
+            05 / Contact
           </span>
 
           <h2

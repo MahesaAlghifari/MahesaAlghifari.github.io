@@ -26,7 +26,7 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                 isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
               }`}
             >
-              04 / Architectural Chronology
+              03 / Architectural Chronology
             </span>
             <h2
               className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${
