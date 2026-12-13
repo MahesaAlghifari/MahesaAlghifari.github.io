@@ -15,9 +15,10 @@ interface HeaderProps {
 
 const ANCHOR_NAV = [
   { label: 'About', hash: '#about' },
-  { label: 'Work', hash: '#work' },
+  { label: 'Discipline', hash: '#disciplines' },
+  { label: 'Stack', hash: '#stack' },
+  { label: 'Projects', hash: '#work' },
   { label: 'Experience', hash: '#experience' },
-  { label: 'Gallery', hash: '#photography' },
   { label: 'Contact', hash: '#contact' },
 ] as const
 

@@ -10,27 +10,11 @@ export interface DisciplineVisualPillar {
   stackKeys: ProjectStackKey[]
 }
 
-export interface ProcessVisualStep {
-  step: string
-  title: string
-  microLabel: string
-  iconKey: 'compass' | 'layers' | 'terminal' | 'aperture'
-}
-
 export interface CameraGearItem {
   id: string
   name: string
   spec: string
   kind: 'camera' | 'lens' | 'aperture' | 'monitor'
-}
-
-export interface ExhibitionFrame {
-  id: string
-  frameCode: string
-  src: string
-  title: string
-  exif: string
-  location: string
 }
 
 export interface AboutHighlight {
@@ -42,6 +26,8 @@ export interface AboutHighlight {
 export interface AboutSnapshot {
   headline: string
   tagline: string
+  portraitUrl: string
+  portraitCaption: string
   highlights: AboutHighlight[]
 }
 
@@ -53,11 +39,22 @@ export interface ExperienceRow {
   stackKeys: ProjectStackKey[]
 }
 
-export const HERO_PORTRAIT_URL = '/media/team/mahesa-alghifari.webp'
+export interface HighlightLine {
+  tag: string
+  discipline: ProjectDiscipline
+  text: string
+}
+
+export interface HighlightStatements {
+  manifesto: string
+  lines: HighlightLine[]
+}
 
 export const ABOUT_SNAPSHOT: AboutSnapshot = {
   headline: 'Design. Code. Capture.',
   tagline: 'Bogor-based creative blending interfaces, code, and photography.',
+  portraitUrl: '/media/team/mahesa-alghifari.webp',
+  portraitCaption: 'Mahesa Alghifari — Bogor, ID',
   highlights: [
     { iconKey: 'clock', value: '4+ Yrs', label: 'Experience' },
     { iconKey: 'layers', value: '24+', label: 'Projects' },
@@ -97,6 +94,28 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
   },
 ]
 
+export const HIGHLIGHT_STATEMENTS: HighlightStatements = {
+  manifesto:
+    'Design sharpens the message. Code delivers the speed. Photography freezes the truth.',
+  lines: [
+    {
+      tag: '01',
+      discipline: 'Design',
+      text: 'Clarity first — every pixel earns its place.',
+    },
+    {
+      tag: '02',
+      discipline: 'Web Development',
+      text: 'Fast by default — built for real-world performance.',
+    },
+    {
+      tag: '03',
+      discipline: 'Photography',
+      text: 'Honest framing — light, contrast, and human presence.',
+    },
+  ],
+}
+
 export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
   {
     code: '01',
@@ -124,13 +143,6 @@ export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
   },
 ]
 
-export const CREATIVE_PROCESS: ProcessVisualStep[] = [
-  { step: '01', title: 'Discover', microLabel: 'Brief & Audit', iconKey: 'compass' },
-  { step: '02', title: 'Design', microLabel: 'Grid & Tokens', iconKey: 'layers' },
-  { step: '03', title: 'Build', microLabel: 'React & DB', iconKey: 'terminal' },
-  { step: '04', title: 'Capture', microLabel: 'RAW & Grade', iconKey: 'aperture' },
-]
-
 export const STACK_VISUAL_KEYS: ProjectStackKey[] = [
   'figma',
   'photoshop',
@@ -155,33 +167,6 @@ export const CAMERA_GEAR_ITEMS: CameraGearItem[] = [
   { id: 'gear-04', name: '50mm f/1.4', spec: 'Natural Light', kind: 'lens' },
   { id: 'gear-05', name: 'Lightroom', spec: 'Color Grade', kind: 'monitor' },
   { id: 'gear-06', name: 'Capture One', spec: 'Tethered RAW', kind: 'monitor' },
-]
-
-export const PHOTOGRAPHY_EXHIBITION_FRAMES: ExhibitionFrame[] = [
-  {
-    id: 'frame-01',
-    frameCode: 'EXP 01',
-    src: '/media/studio/studio-workspace.webp',
-    title: 'Workspace Light',
-    exif: '35mm · f/2.0',
-    location: 'Bogor Studio',
-  },
-  {
-    id: 'frame-02',
-    frameCode: 'EXP 02',
-    src: '/media/studio/partner-portrait.webp',
-    title: 'Founder Portrait',
-    exif: '85mm · f/1.8',
-    location: 'Natural Light',
-  },
-  {
-    id: 'frame-03',
-    frameCode: 'EXP 03',
-    src: '/media/studio/team-1.webp',
-    title: 'Studio Frame',
-    exif: '50mm · f/1.4',
-    location: 'Bogor, ID',
-  },
 ]
 
 const CURATED_ORDER: ProjectDiscipline[] = ['Design', 'Web Development', 'Photography']

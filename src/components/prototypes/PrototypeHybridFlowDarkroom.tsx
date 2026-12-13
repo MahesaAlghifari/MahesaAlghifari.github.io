@@ -3,12 +3,10 @@ import { Link } from 'react-router'
 import {
   ABOUT_SNAPSHOT,
   CAMERA_GEAR_ITEMS,
-  CREATIVE_PROCESS,
   DISCIPLINE_PILLARS,
   EXPERIENCE_ROWS,
   getVisibleWorkProjects,
-  HERO_PORTRAIT_URL,
-  PHOTOGRAPHY_EXHIBITION_FRAMES,
+  HIGHLIGHT_STATEMENTS,
   STACK_VISUAL_KEYS,
 } from '@/data/portfolioExtended'
 import { DISCIPLINE_FILTERS, resolveProjectDiscipline } from '@/data/projects'
@@ -19,15 +17,12 @@ import {
   AboutHighlightIcon,
   DisciplineIcon,
   GearKindIcon,
-  IconAperture,
   IconArrowUpRight,
   IconCamera,
   IconCode,
   IconPenTool,
-  ProcessStepIcon,
 } from './PortfolioIcons'
 import { PrototypeContactSection } from './PrototypeContactSection'
-import { PrototypePhotoLightbox } from './PrototypePhotoLightbox'
 
 interface PrototypeHybridFlowDarkroomProps {
   projects: Project[]
@@ -44,7 +39,6 @@ const HYBRID_FILTERS: Array<{ value: 'All' | ProjectDiscipline; label: string }>
 export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHybridFlowDarkroomProps) {
   const [activeDisciplineIndex, setActiveDisciplineIndex] = useState(0)
   const [workFilter, setWorkFilter] = useState<'All' | ProjectDiscipline>('All')
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
 
   const activePillar = DISCIPLINE_PILLARS[activeDisciplineIndex] ?? DISCIPLINE_PILLARS[0]
 
@@ -58,7 +52,7 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
 
   return (
     <div>
-      {/* 1. Full-Viewport Light Neo-Swiss Hero Poster (1 Image Only) */}
+      {/* 1. Hero Section (Full-Viewport Dual-Polarity Typographic Hero, 0 Images) */}
       <section className="relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-between overflow-hidden border-b border-zinc-200 bg-gradient-to-b from-[#EEF4FA] via-[#F7FAFD] to-white py-8 text-[#0B0D12] sm:py-10">
         <div
           aria-hidden="true"
@@ -69,77 +63,85 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 overflow-hidden text-center select-none"
         >
-          <p className="font-display text-[clamp(68px,15vw,210px)] font-extrabold tracking-[-0.06em] leading-[0.84] text-[#0B0D12]/[0.06]">
+          <p className="font-display text-[clamp(68px,15vw,210px)] font-extrabold tracking-[-0.06em] leading-[0.84] text-[#0B0D12]/[0.05]">
             FLOW × FRAME
           </p>
         </div>
 
         <div className="shell relative z-10 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white/85 px-3.5 py-1.5 text-xs font-semibold">
-              <IconPenTool className="h-3.5 w-3.5 text-[#245bdb]" />
-              <span>Design</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white/85 px-3.5 py-1.5 text-xs font-semibold">
-              <IconCode className="h-3.5 w-3.5 text-[#245bdb]" />
-              <span>Web Dev</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white/85 px-3.5 py-1.5 text-xs font-semibold">
-              <IconCamera className="h-3.5 w-3.5 text-[#245bdb]" />
-              <span>Photo</span>
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#0B0D12] px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#245bdb]"
-          >
-            <span>Darkroom Archive</span>
-            <IconArrowUpRight className="h-3.5 w-3.5" />
-          </button>
+          <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#245bdb] uppercase">
+            HYBRID EDITION · 06
+          </span>
+          <span className="font-mono text-xs text-zinc-500">BOGOR · GMT+7</span>
         </div>
 
-        <div className="shell relative z-10 my-auto py-6">
+        <div className="shell relative z-10 my-auto py-8">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <div className="order-2 space-y-4 lg:order-1 lg:col-span-4">
-              <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#245bdb] uppercase">
-                HYBRID EDITION
-              </span>
-              <h1 className="font-display text-[clamp(36px,4.2vw,54px)] font-extrabold tracking-[-0.045em] leading-[0.96] text-[#0B0D12] uppercase">
-                MAHESA
+            <div className="space-y-5 lg:col-span-7">
+              <p className="font-mono text-xs font-semibold tracking-[0.22em] text-[#245bdb] uppercase">
+                MAHESA ALGHIFARI
+              </p>
+              <h1 className="font-display text-[clamp(44px,6.8vw,88px)] font-extrabold tracking-[-0.05em] leading-[0.94] text-[#0B0D12] uppercase">
+                DAYLIGHT LOGIC.
                 <br />
-                ALGHIFARI
+                DARKROOM DEPTH.
               </h1>
-            </div>
-
-            <div className="order-1 flex justify-center lg:order-2 lg:col-span-4">
-              <div className="w-full max-w-[330px] overflow-hidden rounded-[30px] border-4 border-white bg-zinc-100 shadow-[0_24px_70px_rgba(36,91,219,0.16)]">
-                <img
-                  src={resolveMediaUrl(HERO_PORTRAIT_URL)}
-                  alt="Mahesa Alghifari"
-                  className="aspect-[4/5] w-full object-cover object-top"
-                />
+              <div className="flex flex-wrap gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0B0D12] px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#245bdb]"
+                >
+                  <span>Our Project</span>
+                  <IconArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-zinc-300 bg-white px-6 py-3 text-xs font-semibold text-[#0B0D12] transition-colors hover:border-[#0B0D12]"
+                >
+                  <span>About Mahesa</span>
+                </button>
               </div>
             </div>
 
-            <div className="order-3 flex flex-col gap-3 lg:col-span-4 lg:items-end lg:text-right">
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#245bdb]">
-                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none">
-                  <circle cx="12" cy="12" r="7" stroke="currentColor" strokeWidth="1.2" />
-                  <path d="M12 2V22M2 12H22" stroke="currentColor" strokeWidth="1.2" />
-                </svg>
-                <span>BOGOR · GMT+7</span>
-              </div>
-              <div className="flex flex-wrap gap-2 lg:justify-end">
-                {(['figma', 'react', 'typescript', 'supabase'] as const).map((key) => (
-                  <span
-                    key={key}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white shadow-2xs"
-                  >
-                    <StackLogoIcon stackKey={key} className="h-5 w-5" />
+            {/* Obsidian Accent Panel */}
+            <div className="lg:col-span-5">
+              <div className="space-y-6 rounded-3xl border border-white/10 bg-[#0A0B0E] p-7 text-white shadow-[0_24px_70px_rgba(11,13,18,0.18)]">
+                <div className="flex flex-wrap gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-xs font-semibold text-[#93C5FD]">
+                    <IconPenTool className="h-3.5 w-3.5" />
+                    <span>Design</span>
                   </span>
-                ))}
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-xs font-semibold text-[#93C5FD]">
+                    <IconCode className="h-3.5 w-3.5" />
+                    <span>Web Dev</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-xs font-semibold text-[#93C5FD]">
+                    <IconCamera className="h-3.5 w-3.5" />
+                    <span>Photo</span>
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-3 divide-x divide-white/10 border-y border-white/10 py-5">
+                  <div className="pr-3">
+                    <p className="font-display text-2xl font-extrabold text-white">4+ YRS</p>
+                    <p className="font-mono text-[10px] text-zinc-400 uppercase">Practice</p>
+                  </div>
+                  <div className="px-3">
+                    <p className="font-display text-2xl font-extrabold text-white">24+ PROJ</p>
+                    <p className="font-mono text-[10px] text-zinc-400 uppercase">Shipped</p>
+                  </div>
+                  <div className="pl-3">
+                    <p className="font-display text-2xl font-extrabold text-[#93C5FD]">3 ROLES</p>
+                    <p className="font-mono text-[10px] text-zinc-400 uppercase">Disciplines</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between font-mono text-xs text-zinc-400">
+                  <span>FLOW × DARKROOM</span>
+                  <span className="text-emerald-400">● AVAILABLE</span>
+                </div>
               </div>
             </div>
           </div>
@@ -149,7 +151,7 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
           <span>DAYLIGHT × DARKROOM</span>
           <button
             type="button"
-            onClick={() => document.getElementById('disciplines')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
             className="text-[#245bdb] transition-colors hover:text-[#0B0D12]"
           >
             SCROLL ↓
@@ -157,8 +159,49 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
         </div>
       </section>
 
-      {/* 2. Three Disciplines — Interactive Icon Tab Rail */}
-      <section id="disciplines" className="scroll-mt-24 border-b border-zinc-200 bg-white py-14 text-[#0B0D12] sm:py-20">
+      {/* 2. About (#about — Mahesa Portrait Placed Here) */}
+      <section id="about" className="scroll-mt-24 border-b border-zinc-200 bg-white py-14 text-[#0B0D12] sm:py-20">
+        <div className="shell grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <div className="relative mx-auto max-w-sm">
+              <div aria-hidden="true" className="absolute -inset-2 translate-x-2 translate-y-2 rounded-3xl bg-[#0A0B0E]" />
+              <div className="relative overflow-hidden rounded-3xl border border-zinc-200 bg-white p-2">
+                <img
+                  src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
+                  alt={ABOUT_SNAPSHOT.portraitCaption}
+                  className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-6 lg:col-span-7">
+            <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#245bdb] uppercase">
+              02 / ABOUT MAHESA
+            </span>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#0B0D12] sm:text-4xl">
+              {ABOUT_SNAPSHOT.headline}
+            </h2>
+            <p className="text-sm font-medium text-zinc-600 sm:text-base">{ABOUT_SNAPSHOT.tagline}</p>
+
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {ABOUT_SNAPSHOT.highlights.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex flex-col gap-2 rounded-2xl border border-zinc-200 bg-[#F7FAFD] p-4"
+                >
+                  <AboutHighlightIcon iconKey={item.iconKey} className="h-5 w-5 text-[#245bdb]" />
+                  <p className="font-display text-lg font-extrabold text-[#0B0D12]">{item.value}</p>
+                  <p className="text-[11px] font-medium text-zinc-500 uppercase">{item.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Discipline (#disciplines — Interactive Icon Tab Rail, 0 Images) */}
+      <section id="disciplines" className="scroll-mt-24 border-b border-zinc-200 bg-[#F7FAFD] py-14 text-[#0B0D12] sm:py-20">
         <div className="shell">
           <div
             className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-4"
@@ -227,68 +270,48 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
         </div>
       </section>
 
-      {/* 3. About (#about) — Zero Images, Icon & Typo Focus */}
-      <section id="about" className="scroll-mt-24 border-b border-zinc-200 bg-[#F7FAFD] py-14 text-[#0B0D12] sm:py-20">
-        <div className="shell grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-5">
-            <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#245bdb] uppercase">
-              ABOUT
-            </span>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#0B0D12] sm:text-4xl">
-              {ABOUT_SNAPSHOT.headline}
-            </h2>
-            <p className="text-sm font-medium text-zinc-600 sm:text-base">{ABOUT_SNAPSHOT.tagline}</p>
-            <div className="flex flex-wrap items-center gap-2.5 pt-2">
-              {(['figma', 'react', 'typescript', 'photoshop'] as const).map((key) => (
-                <span
+      {/* 4. Tools & Stack (#stack — Dual-Contrast Icon Split, 0 Images) */}
+      <section id="stack" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-2">
+        <div className="bg-white px-6 py-14 text-[#0B0D12] sm:px-10 lg:py-20 lg:pr-12 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))]">
+          <div className="mb-6 flex items-center gap-2.5">
+            <IconCode className="h-5 w-5 text-[#245bdb]" />
+            <h2 className="font-display text-2xl font-extrabold tracking-tight">Tools &amp; Stack</h2>
+          </div>
+
+          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
+            {STACK_VISUAL_KEYS.slice(0, 12).map((key) => {
+              const item = getStackItem(key)
+              return (
+                <div
                   key={key}
-                  title={getStackItem(key)?.label ?? key}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white"
+                  className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-[#F7FAFD] p-3.5 text-center"
                 >
-                  <StackLogoIcon stackKey={key} className="h-5 w-5" />
+                  <StackLogoIcon stackKey={key} className="h-7 w-7" />
+                  <span className="text-[11px] font-semibold text-[#0B0D12]">{item?.label ?? key}</span>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        <div className="bg-[#111319] px-6 py-14 text-white sm:px-10 lg:py-20 lg:pl-12 lg:pr-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))]">
+          <div className="mb-6 flex items-center gap-2.5">
+            <IconCamera className="h-5 w-5 text-[#93C5FD]" />
+            <h2 className="font-display text-2xl font-bold tracking-tight">Camera &amp; Optics</h2>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {CAMERA_GEAR_ITEMS.map((gear) => (
+              <div
+                key={gear.id}
+                className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-[#0A0B0E] p-3.5"
+              >
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#3B82F6]/15 text-[#93C5FD]">
+                  <GearKindIcon kind={gear.kind} className="h-5 w-5" />
                 </span>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-7">
-            {ABOUT_SNAPSHOT.highlights.map((item) => (
-              <div
-                key={item.label}
-                className="flex flex-col gap-2 rounded-2xl border border-zinc-200 bg-white p-5"
-              >
-                <AboutHighlightIcon iconKey={item.iconKey} className="h-5 w-5 text-[#245bdb]" />
-                <p className="font-display text-xl font-extrabold text-[#0B0D12]">{item.value}</p>
-                <p className="text-[11px] font-medium text-zinc-500 uppercase">{item.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Light Icon Process Strip (Zero Images — Icon & Title Only) */}
-      <section className="bg-white py-14 text-[#0B0D12] sm:py-18">
-        <div className="shell">
-          <div className="mb-8 flex items-end justify-between">
-            <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Process</h2>
-            <span className="font-mono text-xs text-[#245bdb]">01 — 04</span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {CREATIVE_PROCESS.map((item) => (
-              <div
-                key={item.step}
-                className="flex flex-col gap-4 rounded-3xl border border-zinc-200 bg-[#F7FAFD] p-5 transition-colors hover:border-[#245bdb]/50 hover:bg-white"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-[#245bdb] shadow-2xs">
-                    <ProcessStepIcon iconKey={item.iconKey} className="h-5 w-5" />
-                  </span>
-                  <span className="font-mono text-xs font-bold text-[#245bdb]">{item.step}</span>
-                </div>
-                <div>
-                  <h3 className="font-display text-lg font-bold text-[#0B0D12]">{item.title}</h3>
-                  <p className="font-mono text-[11px] text-zinc-500 uppercase">{item.microLabel}</p>
+                <div className="min-w-0">
+                  <p className="truncate text-xs font-bold text-white">{gear.name}</p>
+                  <p className="truncate font-mono text-[10px] text-zinc-400">{gear.spec}</p>
                 </div>
               </div>
             ))}
@@ -296,13 +319,16 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
         </div>
       </section>
 
-      {/* 5. Darkroom Work Exhibition (#work) — 3 Curated Cards on All */}
+      {/* 5. Our Project (#work — Darkroom Exhibition Grid) */}
       <section id="work" className="scroll-mt-24 border-y border-white/10 bg-[#0A0B0E] py-16 text-white sm:py-22">
         <div className="shell">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-white">
-              Darkroom Exhibition
-            </h2>
+            <div>
+              <span className="font-mono text-xs tracking-[0.18em] text-[#93C5FD] uppercase">
+                05 / SELECTED PROJECTS
+              </span>
+              <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-white">Our Project</h2>
+            </div>
 
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter exhibition works">
               {DISCIPLINE_FILTERS.map((filter) => {
@@ -376,7 +402,7 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
         </div>
       </section>
 
-      {/* 6. Experience (#experience) — Light/Dark Split Timeline */}
+      {/* 6. Experience (#experience — Light/Dark Split Timeline, 0 Images) */}
       <section id="experience" className="scroll-mt-24 grid grid-cols-1 border-b border-white/10 lg:grid-cols-2">
         <div className="bg-white px-6 py-14 text-[#0B0D12] sm:px-10 lg:py-20 lg:pr-12 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))]">
           <div className="mb-6 flex items-center justify-between">
@@ -440,102 +466,34 @@ export function PrototypeHybridFlowDarkroom({ projects, settings }: PrototypeHyb
         </div>
       </section>
 
-      {/* 7. Curated 3-Frame Darkroom Gallery (#photography) + Lightbox */}
-      <section id="photography" className="scroll-mt-24 border-b border-white/10 bg-[#07080B] py-14 text-white sm:py-20">
-        <div className="shell">
-          <div className="mb-8 flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <IconAperture className="h-6 w-6 text-[#93C5FD]" />
-              <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Photo Gallery</h2>
-            </div>
-            <span className="font-mono text-xs text-zinc-500">03 PLATES</span>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {PHOTOGRAPHY_EXHIBITION_FRAMES.map((frame, idx) => (
-              <button
-                key={frame.id}
-                type="button"
-                onClick={() => setLightboxIndex(idx)}
-                className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#111318] p-2 text-left"
-              >
-                <div className="relative overflow-hidden rounded-xl bg-black">
-                  <img
-                    src={resolveMediaUrl(frame.src)}
-                    alt={frame.title}
-                    loading="lazy"
-                    className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-black/80 px-2.5 py-1 font-mono text-[10px] text-[#93C5FD] backdrop-blur-sm">
-                    <IconAperture className="h-3 w-3" />
-                    <span>{frame.exif}</span>
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Dual-Contrast Icon Split (Zero Images — Stack Terang vs Camera Kit Gelap) */}
-      <section className="grid grid-cols-1 lg:grid-cols-2">
-        <div className="bg-white px-6 py-14 text-[#0B0D12] sm:px-10 lg:py-20 lg:pr-12 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))]">
-          <div className="mb-6 flex items-center gap-2.5">
-            <IconCode className="h-5 w-5 text-[#245bdb]" />
-            <h2 className="font-display text-2xl font-extrabold tracking-tight">Design &amp; Dev Stack</h2>
-          </div>
-
-          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
-            {STACK_VISUAL_KEYS.slice(0, 12).map((key) => {
-              const item = getStackItem(key)
-              return (
-                <div
-                  key={key}
-                  className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-[#F7FAFD] p-3.5 text-center"
-                >
-                  <StackLogoIcon stackKey={key} className="h-7 w-7" />
-                  <span className="text-[11px] font-semibold text-[#0B0D12]">{item?.label ?? key}</span>
-                </div>
-              )
-            })}
-          </div>
+      {/* 7. Highlights (#highlights — High-Contrast Split Editorial, 0 Images) */}
+      <section id="highlights" className="scroll-mt-24 grid grid-cols-1 border-b border-white/10 lg:grid-cols-2">
+        <div className="flex flex-col justify-center bg-white px-6 py-16 text-[#0B0D12] sm:px-10 lg:py-22 lg:pr-12 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))]">
+          <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#245bdb] uppercase">
+            07 / HIGHLIGHTS
+          </span>
+          <p className="mt-4 font-display text-[clamp(26px,3.2vw,40px)] font-extrabold tracking-[-0.035em] leading-[1.1]">
+            &ldquo;{HIGHLIGHT_STATEMENTS.manifesto}&rdquo;
+          </p>
         </div>
 
-        <div className="bg-[#111319] px-6 py-14 text-white sm:px-10 lg:py-20 lg:pl-12 lg:pr-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))]">
-          <div className="mb-6 flex items-center gap-2.5">
-            <IconCamera className="h-5 w-5 text-[#93C5FD]" />
-            <h2 className="font-display text-2xl font-bold tracking-tight">Camera &amp; Optics</h2>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {CAMERA_GEAR_ITEMS.map((gear) => (
-              <div
-                key={gear.id}
-                className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-[#0A0B0E] p-3.5"
-              >
-                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#3B82F6]/15 text-[#93C5FD]">
-                  <GearKindIcon kind={gear.kind} className="h-5 w-5" />
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-white">{gear.name}</p>
-                  <p className="truncate font-mono text-[10px] text-zinc-400">{gear.spec}</p>
+        <div className="bg-[#0A0B0E] px-6 py-14 text-white sm:px-10 lg:py-22 lg:pl-12 lg:pr-[max(2.5rem,calc((100vw-80rem)/2+1.5rem))]">
+          <div className="divide-y divide-white/10 border-y border-white/10">
+            {HIGHLIGHT_STATEMENTS.lines.map((line) => (
+              <div key={line.tag} className="flex items-center justify-between gap-4 py-6">
+                <div className="flex items-center gap-4">
+                  <span className="font-mono text-xs font-bold text-[#93C5FD]">{line.tag}</span>
+                  <p className="font-display text-lg font-bold text-white">{line.text}</p>
                 </div>
+                <DisciplineIcon discipline={line.discipline} className="h-5 w-5 shrink-0 text-[#93C5FD]" />
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 9. Contact (#contact) */}
+      {/* 8. Contact (#contact) */}
       <PrototypeContactSection settings={settings} variantStyle="hybrid" />
-
-      <PrototypePhotoLightbox
-        frames={PHOTOGRAPHY_EXHIBITION_FRAMES}
-        activeIndex={lightboxIndex}
-        onChangeIndex={setLightboxIndex}
-        onClose={() => setLightboxIndex(null)}
-        accent="electric"
-      />
     </div>
   )
 }
