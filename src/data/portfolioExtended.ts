@@ -328,7 +328,7 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
 export const PROJECT_EXPERIENCE_LIST: ProjectExperienceItem[] = [
   {
     name: 'SUN89 Birojasa',
-    mode: 'Remote',
+    mode: 'Designer & Fullstack Developer',
     summary:
       'Developed an integrated digital service system for a vehicle documentation company covering both internal back-office operations and a customer-facing web platform.',
     points: [
@@ -338,13 +338,13 @@ export const PROJECT_EXPERIENCE_LIST: ProjectExperienceItem[] = [
   },
   {
     name: 'Eduprima & IBI Kesatuan Bogor',
-    mode: 'Bogor · UI/UX Designer & Frontend Developer',
+    mode: 'UI/UX Designer & Frontend Developer',
     summary:
       'Designed UI/UX flows and built frontend interfaces for a web-based early childhood school information system in a collaborative team—developing interactive administrative dashboards, user data management views, academic activity tracking, and learning analytics.',
   },
   {
     name: 'SLB Bogor & IBI Kesatuan Bogor',
-    mode: 'Bogor · UI/UX Designer',
+    mode: 'UI/UX Designer',
     summary:
       'Designed the interface and user flow of a web-based Augmentative and Alternative Communication (AAC) therapy application supporting children with Autism Spectrum Disorder (ASD) and ADHD through image- and text-to-speech interaction.',
   },
