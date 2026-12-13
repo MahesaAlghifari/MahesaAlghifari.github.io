@@ -20,6 +20,7 @@ import {
   IconPenTool,
 } from './PortfolioIcons'
 import { PrototypeContactSection } from './PrototypeContactSection'
+import { SectionOrnaments } from './SectionOrnaments'
 
 interface PrototypeSwissFlowExtendedProps {
   projects: Project[]
@@ -39,12 +40,6 @@ function getBogorTime(): string {
   }
 }
 
-const STAGGERED_SPREAD_SPANS = [
-  'md:col-span-8 md:col-start-1',
-  'md:col-span-7 md:col-start-6',
-  'md:col-span-8 md:col-start-2',
-] as const
-
 export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwissFlowExtendedProps) {
   const [workFilter, setWorkFilter] = useState<'All' | ProjectDiscipline>('All')
   const [wibTime, setWibTime] = useState(getBogorTime)
@@ -59,16 +54,17 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
   }, [])
 
   const filteredProjects = useMemo(
-    () => getVisibleWorkProjects(projects, workFilter),
+    () => getVisibleWorkProjects(projects, workFilter, 4),
     [projects, workFilter],
   )
-
-  const activeExp = EXPERIENCE_ROWS[activeExpIdx] ?? EXPERIENCE_ROWS[0]
 
   function handleDisciplineJump(discipline: ProjectDiscipline) {
     setWorkFilter(discipline)
     document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
   }
+
+  const leftHighlights = ABOUT_SNAPSHOT.highlights.slice(0, 2)
+  const rightHighlights = ABOUT_SNAPSHOT.highlights.slice(2, 4)
 
   return (
     <div className="bg-white text-[#0B0D12]">
@@ -175,139 +171,178 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 2. About (#about — Asymmetric Editorial Dossier + Live Tone Switcher) */}
-      <section id="about" className="scroll-mt-24 overflow-hidden border-b border-zinc-200 bg-white py-16 sm:py-24">
-        <div className="shell">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            <div className="flex items-stretch gap-4 lg:col-span-5">
-              <div className="hidden shrink-0 flex-col justify-between border-r border-zinc-200 pr-3 font-mono text-[10px] tracking-[0.25em] text-zinc-400 uppercase sm:flex">
-                <span className="[writing-mode:vertical-rl] rotate-180">6.5971° S / 106.8060° E</span>
-                <span className="font-bold text-[#245bdb]">02</span>
+      {/* 2. About (#about — 3-Column Centered Portrait Composition) */}
+      <section
+        id="about"
+        className="relative scroll-mt-24 overflow-hidden border-b border-zinc-200 bg-gradient-to-b from-white via-[#F7FAFD] to-white py-16 sm:py-24"
+      >
+        <SectionOrnaments variant="about" theme="light" />
+
+        <div className="shell relative z-10">
+          {/* Top Centered Header */}
+          <div className="mx-auto mb-12 max-w-2xl space-y-3 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#245bdb] uppercase">
+                02 / ABOUT MAHESA
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 font-mono text-[10px] font-semibold text-emerald-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                AVAILABLE
+              </span>
+            </div>
+            <h2 className="font-display text-[clamp(32px,4.4vw,52px)] font-extrabold tracking-[-0.04em] leading-[1.02] text-[#0B0D12]">
+              {ABOUT_SNAPSHOT.headline}
+            </h2>
+          </div>
+
+          {/* 3-Column Centered Portrait Grid */}
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            {/* Left Info Flanking Portrait */}
+            <div className="order-2 space-y-6 lg:order-1 lg:col-span-4 lg:text-right">
+              <p className="text-sm leading-relaxed font-medium text-zinc-700 sm:text-base">
+                {ABOUT_SNAPSHOT.studioNote}
+              </p>
+
+              <div className="space-y-4">
+                {leftHighlights.map((item) => (
+                  <div key={item.label} className="space-y-1">
+                    <div className="flex items-center gap-3 lg:justify-end">
+                      <span className="font-mono text-[11px] font-semibold tracking-wider text-zinc-500 uppercase">
+                        {item.label}
+                      </span>
+                      <span aria-hidden="true" className="hidden h-px w-8 bg-[#245bdb] lg:inline-block" />
+                    </div>
+                    <p className="font-display text-2xl font-extrabold text-[#0B0D12]">{item.value}</p>
+                    <p className="font-mono text-[11px] text-[#245bdb]">{item.note}</p>
+                  </div>
+                ))}
               </div>
+            </div>
 
-              <div className="relative flex-1">
-                <div className="group relative overflow-hidden bg-zinc-100">
-                  <img
-                    src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
-                    alt={ABOUT_SNAPSHOT.portraitCaption}
-                    className={`aspect-[4/5] w-full object-cover object-top transition-all duration-500 ${
-                      portraitMono ? 'grayscale contrast-125' : ''
-                    }`}
-                  />
-                  <span className="pointer-events-none absolute top-4 left-4 bg-[#0B0D12] px-3 py-1 font-mono text-[10px] font-semibold tracking-widest text-white">
-                    &apos;22 — &apos;26
-                  </span>
-                </div>
+            {/* Center Anchor Portrait */}
+            <div className="order-1 lg:order-2 lg:col-span-4">
+              <div className="mx-auto max-w-[330px]">
+                <div className="relative overflow-hidden rounded-2xl border border-zinc-200 bg-white p-2 shadow-[0_24px_65px_rgba(36,91,219,0.12)]">
+                  <div className="relative overflow-hidden rounded-xl bg-zinc-100">
+                    <img
+                      src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
+                      alt={ABOUT_SNAPSHOT.portraitCaption}
+                      className={`aspect-[4/5] w-full object-cover object-top transition-all duration-500 ${
+                        portraitMono ? 'grayscale contrast-125' : ''
+                      }`}
+                    />
+                    <span className="pointer-events-none absolute top-3 left-3 bg-[#0B0D12] px-2.5 py-1 font-mono text-[10px] font-semibold tracking-widest text-white">
+                      &apos;22 — &apos;26
+                    </span>
+                  </div>
 
-                <div className="mt-3 flex items-center justify-between border-b border-zinc-200 pb-2">
-                  <span className="font-mono text-[11px] text-zinc-500">
-                    {ABOUT_SNAPSHOT.portraitCaption}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setPortraitMono((prev) => !prev)}
-                    className="font-mono text-[11px] font-bold tracking-wider text-[#245bdb] uppercase hover:underline"
-                  >
-                    [{portraitMono ? 'COLOR' : 'B&W MONO'}]
-                  </button>
+                  <div className="mt-2.5 flex items-center justify-between px-1">
+                    <span className="font-mono text-[10px] text-zinc-500">
+                      {ABOUT_SNAPSHOT.portraitCaption}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setPortraitMono((prev) => !prev)}
+                      className="font-mono text-[10px] font-bold tracking-wider text-[#245bdb] uppercase hover:underline"
+                    >
+                      [{portraitMono ? 'COLOR' : 'B&W MONO'}]
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div className="space-y-8 lg:col-span-7 lg:pt-6">
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-4">
-                <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#245bdb] uppercase">
-                  02 / SUBJECT DOSSIER
-                </span>
-
-                <div className="flex gap-4" role="tablist" aria-label="About profile mode">
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={aboutTab === 'profile'}
-                    onClick={() => setAboutTab('profile')}
-                    className={`border-b-2 pb-1 font-mono text-xs font-semibold transition-colors ${
-                      aboutTab === 'profile'
-                        ? 'border-[#0B0D12] text-[#0B0D12]'
-                        : 'border-transparent text-zinc-400 hover:text-zinc-700'
-                    }`}
-                  >
-                    01 · PROFILE
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={aboutTab === 'coords'}
-                    onClick={() => setAboutTab('coords')}
-                    className={`border-b-2 pb-1 font-mono text-xs font-semibold transition-colors ${
-                      aboutTab === 'coords'
-                        ? 'border-[#0B0D12] text-[#0B0D12]'
-                        : 'border-transparent text-zinc-400 hover:text-zinc-700'
-                    }`}
-                  >
-                    02 · TELEMETRY
-                  </button>
-                </div>
+            {/* Right Info Flanking Portrait */}
+            <div className="order-3 space-y-6 lg:col-span-4">
+              <div className="flex gap-4 border-b border-zinc-200 pb-2" role="tablist" aria-label="About details">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={aboutTab === 'profile'}
+                  onClick={() => setAboutTab('profile')}
+                  className={`border-b-2 pb-1 font-mono text-[11px] font-semibold transition-colors ${
+                    aboutTab === 'profile'
+                      ? 'border-[#0B0D12] text-[#0B0D12]'
+                      : 'border-transparent text-zinc-400 hover:text-zinc-700'
+                  }`}
+                >
+                  01 · PROFILE
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={aboutTab === 'coords'}
+                  onClick={() => setAboutTab('coords')}
+                  className={`border-b-2 pb-1 font-mono text-[11px] font-semibold transition-colors ${
+                    aboutTab === 'coords'
+                      ? 'border-[#0B0D12] text-[#0B0D12]'
+                      : 'border-transparent text-zinc-400 hover:text-zinc-700'
+                  }`}
+                >
+                  02 · TELEMETRY
+                </button>
               </div>
 
               {aboutTab === 'profile' ? (
-                <div className="space-y-6">
-                  <h2 className="font-display text-[clamp(32px,4.2vw,52px)] font-extrabold tracking-[-0.04em] leading-[1.02] text-[#0B0D12]">
-                    {ABOUT_SNAPSHOT.headline}
-                  </h2>
-                  <p className="max-w-xl text-base leading-relaxed font-medium text-zinc-700 sm:text-lg">
-                    {ABOUT_SNAPSHOT.studioNote}
-                  </p>
-                  <div className="grid grid-cols-2 divide-x divide-zinc-200 border-y border-zinc-200 py-5">
-                    <div className="pr-5">
-                      <p className="font-display text-3xl font-extrabold text-[#0B0D12]">
-                        {ABOUT_SNAPSHOT.highlights[0]?.value}
-                      </p>
-                      <p className="mt-1 font-mono text-[11px] text-zinc-500 uppercase">
-                        {ABOUT_SNAPSHOT.highlights[0]?.note}
-                      </p>
-                    </div>
-                    <div className="pl-5">
-                      <p className="font-display text-3xl font-extrabold text-[#245bdb]">
-                        {ABOUT_SNAPSHOT.highlights[1]?.value}
-                      </p>
-                      <p className="mt-1 font-mono text-[11px] text-zinc-500 uppercase">
-                        {ABOUT_SNAPSHOT.highlights[1]?.note}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div className="divide-y divide-zinc-200 border-b border-zinc-200">
-                  {ABOUT_SNAPSHOT.highlights.map((item, i) => (
-                    <div
-                      key={item.label}
-                      className="flex flex-wrap items-baseline justify-between gap-4 py-4"
-                    >
-                      <div className="flex items-baseline gap-4">
-                        <span className="font-mono text-xs text-zinc-400">0{i + 1}</span>
-                        <span className="font-mono text-xs font-semibold tracking-wider text-zinc-500 uppercase">
+                <div className="space-y-4">
+                  {rightHighlights.map((item) => (
+                    <div key={item.label} className="space-y-1">
+                      <div className="flex items-center gap-3">
+                        <span aria-hidden="true" className="hidden h-px w-8 bg-[#245bdb] lg:inline-block" />
+                        <span className="font-mono text-[11px] font-semibold tracking-wider text-zinc-500 uppercase">
                           {item.label}
                         </span>
                       </div>
-                      <div className="text-right">
-                        <span className="font-display text-xl font-extrabold text-[#0B0D12]">
-                          {item.value}
-                        </span>
-                        <span className="ml-3 font-mono text-xs text-[#245bdb]">{item.note}</span>
-                      </div>
+                      <p className="font-display text-2xl font-extrabold text-[#0B0D12]">{item.value}</p>
+                      <p className="font-mono text-[11px] text-[#245bdb]">{item.note}</p>
                     </div>
                   ))}
                 </div>
+              ) : (
+                <div className="divide-y divide-zinc-200 border-b border-zinc-200">
+                  <div className="py-2.5">
+                    <span className="font-mono text-[10px] text-zinc-400 uppercase">TAGLINE</span>
+                    <p className="mt-1 text-sm font-semibold text-[#0B0D12]">{ABOUT_SNAPSHOT.tagline}</p>
+                  </div>
+                  <div className="py-2.5">
+                    <span className="font-mono text-[10px] text-zinc-400 uppercase">FOCUS</span>
+                    <p className="mt-1 font-mono text-xs font-semibold text-[#245bdb]">
+                      Design · Web Engineering · Photography
+                    </p>
+                  </div>
+                </div>
               )}
+
+              <div className="flex flex-wrap gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#0B0D12] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#245bdb]"
+                >
+                  <span>Our Project</span>
+                  <IconArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="inline-flex min-h-10 items-center rounded-full border border-zinc-300 bg-white px-4 py-2 text-xs font-semibold text-[#0B0D12] transition-colors hover:border-[#0B0D12]"
+                >
+                  Contact
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* 3. Discipline (#disciplines — Kinetic Typographic Bands, ZERO Logos) */}
-      <section id="disciplines" className="scroll-mt-24 border-b border-zinc-200 bg-[#F7FAFD] py-16 sm:py-24">
-        <div className="shell">
+      <section
+        id="disciplines"
+        className="relative scroll-mt-24 overflow-hidden border-b border-zinc-200 bg-gradient-to-b from-[#F7FAFD] to-[#EEF4FA]/65 py-16 sm:py-24"
+      >
+        <SectionOrnaments variant="disciplines" theme="light" />
+
+        <div className="shell relative z-10">
           <div className="mb-10 flex items-end justify-between">
             <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#245bdb] uppercase">
               03 / DISCIPLINES (INTERACTIVE)
@@ -390,9 +425,14 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 4. Tools & Stack (#stack — Design & Engineering Stack Only, Zero Camera Gear) */}
-      <section id="stack" className="scroll-mt-24 border-b border-zinc-200 bg-white py-14 sm:py-20">
-        <div className="shell space-y-10">
+      {/* 4. Tools & Stack (#stack — Design & Engineering Stack Only) */}
+      <section
+        id="stack"
+        className="relative scroll-mt-24 overflow-hidden border-b border-zinc-200 bg-gradient-to-b from-white to-[#F7FAFD]/60 py-14 sm:py-20"
+      >
+        <SectionOrnaments variant="stack" theme="light" />
+
+        <div className="shell relative z-10 space-y-10">
           <div className="flex items-end justify-between gap-4">
             <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#0B0D12] sm:text-3xl">
               Tools &amp; Stack
@@ -406,7 +446,7 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
               return (
                 <div
                   key={key}
-                  className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-zinc-200/80 bg-[#F7FAFD] p-4 text-center transition-colors hover:border-[#245bdb]/45 hover:bg-white"
+                  className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-zinc-200/80 bg-white/90 p-4 text-center backdrop-blur-xs transition-colors hover:border-[#245bdb]/45 hover:bg-white"
                 >
                   <StackLogoIcon stackKey={key} className="h-8 w-8" />
                   <span className="text-[11px] font-semibold text-[#0B0D12]">{item?.label ?? key}</span>
@@ -417,13 +457,18 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 5. Our Project (#work — Staggered Asymmetric Overlap Spreads, Anti-Mainstream) */}
-      <section id="work" className="scroll-mt-24 border-b border-zinc-200 bg-[#F7FAFD] py-16 sm:py-24">
-        <div className="shell">
-          <div className="mb-14 flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-6">
+      {/* 5. Our Project (#work — Behance-Style Compact 2-Column Showcase) */}
+      <section
+        id="work"
+        className="relative scroll-mt-24 overflow-hidden border-b border-zinc-200 bg-gradient-to-b from-[#F7FAFD] to-white py-16 sm:py-24"
+      >
+        <SectionOrnaments variant="work" theme="light" />
+
+        <div className="shell relative z-10">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-6">
             <div>
               <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#245bdb] uppercase">
-                05 / EDITORIAL ARCHIVE
+                05 / SELECTED SHOWCASE
               </span>
               <h2 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[#0B0D12] sm:text-4xl">
                 Our Project
@@ -454,78 +499,80 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-y-16 md:grid-cols-12 md:gap-y-20">
+          <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
             {filteredProjects.map((project, idx) => {
               const discipline = resolveProjectDiscipline(project)
-              const spreadSpan = STAGGERED_SPREAD_SPANS[idx % STAGGERED_SPREAD_SPANS.length]
               const indexLabel = String(idx + 1).padStart(2, '0')
-
               return (
-                <article key={project.slug} className={`group relative ${spreadSpan}`}>
-                  <Link to={`/work/${project.slug}`} className="block">
-                    {/* Oversized Index Overlapping Outer Top-Left */}
-                    <div className="mb-2 flex items-baseline justify-between">
-                      <span className="font-display text-5xl font-extrabold tracking-tighter text-[#0B0D12]/18 transition-colors group-hover:text-[#245bdb] sm:text-6xl">
-                        {indexLabel}
-                      </span>
-                      <span className="font-mono text-[11px] font-semibold tracking-widest text-zinc-500 uppercase">
-                        {discipline} · {project.year || '2026'}
-                      </span>
-                    </div>
+                <Link key={project.slug} to={`/work/${project.slug}`} className="group block">
+                  {/* Compact Behance Visual Cover */}
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-zinc-100">
+                    <img
+                      src={resolveMediaUrl(project.coverImageUrl || '/work/dexs-digital/cover-overview.webp')}
+                      alt={project.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
 
-                    {/* Sharp Frameless Image Spread */}
-                    <div className="overflow-hidden rounded-none bg-zinc-200">
-                      <img
-                        src={resolveMediaUrl(project.coverImageUrl || '/work/dexs-digital/cover-overview.webp')}
-                        alt={project.name}
-                        loading="lazy"
-                        className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                      />
-                    </div>
-
-                    {/* Floating Overlapping Info Panel */}
-                    <div className="relative z-10 -mt-10 mr-4 ml-4 border-l-4 border-[#245bdb] bg-white/95 p-5 shadow-[0_18px_40px_rgba(11,13,18,0.08)] backdrop-blur-md transition-transform duration-300 group-hover:translate-x-2 sm:ml-8 md:-mt-14 md:p-6">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-semibold text-[#245bdb] uppercase">
-                          {project.scopeLabel}
+                    {/* Subtle Dark Hover Overlay */}
+                    <div className="pointer-events-none absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-[#0B0D12]/80 via-[#0B0D12]/20 to-[#0B0D12]/35 p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/92 px-3 py-1 text-[11px] font-semibold text-[#0B0D12]">
+                          <DisciplineIcon discipline={discipline} className="h-3.5 w-3.5 text-[#245bdb]" />
+                          <span>{discipline}</span>
                         </span>
-                        <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#0B0D12]">
-                          <span>Case Study</span>
-                          <span>→</span>
+                        <span className="rounded-full bg-black/75 px-2.5 py-1 font-mono text-[10px] font-semibold text-white">
+                          {project.year || '2026'}
                         </span>
                       </div>
 
-                      <h3 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#0B0D12] group-hover:text-[#245bdb]">
+                      <div className="flex justify-end">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#245bdb] px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm">
+                          <span>View Case Study ↗</span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Compact Behance Meta Strip */}
+                  <div className="mt-2.5 flex items-center justify-between gap-3 px-0.5">
+                    <div className="min-w-0">
+                      <h3 className="truncate font-display text-base font-bold text-[#0B0D12] transition-colors group-hover:text-[#245bdb]">
                         {project.name}
                       </h3>
+                      <p className="truncate font-mono text-[11px] text-zinc-500">{project.scopeLabel}</p>
+                    </div>
 
-                      <div className="mt-4 flex items-center gap-2.5">
-                        {project.stackKeys.slice(0, 5).map((key) => (
-                          <span
-                            key={key}
-                            title={getStackItem(key)?.label ?? key}
-                            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-zinc-200 bg-[#F7FAFD]"
-                          >
+                    <div className="flex shrink-0 items-center gap-2">
+                      <div className="flex items-center gap-1.5">
+                        {project.stackKeys.slice(0, 4).map((key) => (
+                          <span key={key} title={getStackItem(key)?.label ?? key}>
                             <StackLogoIcon stackKey={key} className="h-4 w-4" />
                           </span>
                         ))}
                       </div>
+                      <span className="font-mono text-[11px] font-bold text-zinc-400">{indexLabel}</span>
                     </div>
-                  </Link>
-                </article>
+                  </div>
+                </Link>
               )
             })}
           </div>
         </div>
       </section>
 
-      {/* 6. Experience (#experience — Horizontal Architectural Chronology + Active Stage, ZERO Logos) */}
-      <section id="experience" className="scroll-mt-24 border-b border-zinc-200 bg-white py-16 sm:py-24">
-        <div className="shell">
+      {/* 6. Experience (#experience — Staggered Architectural Chronology Matching 05, ZERO Logos) */}
+      <section
+        id="experience"
+        className="relative scroll-mt-24 overflow-hidden border-b border-zinc-200 bg-gradient-to-b from-white via-[#F7FAFD] to-white py-16 sm:py-24"
+      >
+        <SectionOrnaments variant="experience" theme="light" />
+
+        <div className="shell relative z-10">
           <div className="mb-12 flex items-end justify-between">
             <div>
               <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#245bdb] uppercase">
-                06 / HORIZON CHRONOLOGY
+                06 / ARCHITECTURAL CHRONOLOGY
               </span>
               <h2 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[#0B0D12]">
                 Experience
@@ -534,90 +581,53 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
             <span className="font-mono text-xs text-zinc-500">2022 — NOW</span>
           </div>
 
-          {/* Top Interactive Horizon Rail */}
-          <div className="relative pb-10">
-            <div aria-hidden="true" className="hidden h-px w-full bg-zinc-200 md:block">
-              <div
-                className="h-0.5 bg-[#245bdb] transition-all duration-500"
-                style={{ width: `${((activeExpIdx + 1) / EXPERIENCE_ROWS.length) * 100}%` }}
-              />
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 pt-4 md:grid-cols-4 md:gap-6 md:pt-0">
-              {EXPERIENCE_ROWS.map((row, idx) => {
-                const isActive = activeExpIdx === idx
-                return (
+          <div className="relative space-y-8 md:before:absolute md:before:inset-y-0 md:before:left-1/2 md:before:w-px md:before:bg-zinc-200">
+            {EXPERIENCE_ROWS.map((row, idx) => {
+              const isRight = idx % 2 === 1
+              const isSelected = activeExpIdx === idx
+              return (
+                <div key={row.period + row.role} className="grid grid-cols-1 md:grid-cols-2 md:gap-12">
                   <button
-                    key={row.period + row.role}
                     type="button"
                     onMouseEnter={() => setActiveExpIdx(idx)}
                     onClick={() => setActiveExpIdx(idx)}
-                    className="group relative flex flex-col items-start text-left md:pt-6"
+                    className={`border-t py-5 text-left transition-colors ${
+                      isRight ? 'md:col-start-2' : 'md:col-start-1 md:text-right'
+                    } ${isSelected ? 'border-[#245bdb]' : 'border-zinc-200 hover:border-zinc-400'}`}
                   >
-                    <span
-                      aria-hidden="true"
-                      className={`mb-3 inline-block h-3 w-3 rounded-full border-2 transition-colors md:absolute md:-top-[6px] md:left-0 ${
-                        isActive
-                          ? 'border-[#245bdb] bg-[#245bdb]'
-                          : 'border-zinc-300 bg-white group-hover:border-[#245bdb]'
-                      }`}
-                    />
-                    <span
-                      className={`font-mono text-xs font-bold transition-colors ${
-                        isActive ? 'text-[#245bdb]' : 'text-zinc-500'
+                    <div
+                      className={`flex items-center justify-between gap-3 font-mono text-xs ${
+                        isRight ? '' : 'md:flex-row-reverse'
                       }`}
                     >
-                      {row.period}
-                    </span>
-                    <span className="mt-1 font-mono text-[11px] tracking-wider text-zinc-400 uppercase">
-                      {row.discipline}
-                    </span>
+                      <span className={isSelected ? 'font-bold text-[#245bdb]' : 'text-zinc-500'}>
+                        {row.period}
+                      </span>
+                      <span className="text-zinc-400 uppercase">{row.discipline}</span>
+                    </div>
+
+                    <p className="mt-3 font-display text-xl font-bold text-[#0B0D12] sm:text-2xl">
+                      {row.role}
+                    </p>
+                    <p className="mt-1 font-mono text-xs text-zinc-500">{row.place}</p>
+
+                    {isSelected && <p className="mt-3 font-mono text-xs text-[#245bdb]">{row.outcome}</p>}
                   </button>
-                )
-              })}
-            </div>
+                </div>
+              )
+            })}
           </div>
-
-          {/* Bottom Open-Canvas Active Era Stage */}
-          {activeExp && (
-            <div className="grid grid-cols-1 items-center gap-8 border-t border-zinc-200 pt-10 lg:grid-cols-12">
-              <div className="flex items-start gap-6 lg:col-span-6">
-                <span className="font-display text-5xl font-extrabold tracking-tighter text-[#245bdb]/25 sm:text-6xl">
-                  {String(activeExpIdx + 1).padStart(2, '0')}
-                </span>
-                <div className="space-y-1.5">
-                  <h3 className="font-display text-2xl font-extrabold tracking-tight text-[#0B0D12] sm:text-3xl">
-                    {activeExp.role}
-                  </h3>
-                  <p className="font-mono text-xs font-semibold text-zinc-500">
-                    {activeExp.place} · {activeExp.durationLabel}
-                  </p>
-                </div>
-              </div>
-
-              <div className="space-y-4 border-l-2 border-[#245bdb] pl-5 lg:col-span-6">
-                <p className="text-base font-medium text-zinc-700 sm:text-lg">{activeExp.outcome}</p>
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between font-mono text-[10px] text-zinc-500 uppercase">
-                    <span>TIMELINE SPAN</span>
-                    <span className="font-bold text-[#245bdb]">{activeExp.spanPercent}%</span>
-                  </div>
-                  <div className="h-1 w-full bg-zinc-200">
-                    <div
-                      className="h-full bg-[#245bdb] transition-all duration-500"
-                      style={{ width: `${activeExp.spanPercent}%` }}
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       </section>
 
       {/* 7. Highlights (#highlights — Swiss Hairline Manifesto Spread, 0 Images) */}
-      <section id="highlights" className="scroll-mt-24 border-b border-zinc-200 bg-[#EEF4FA]/65 py-16 sm:py-22">
-        <div className="shell space-y-12">
+      <section
+        id="highlights"
+        className="relative scroll-mt-24 overflow-hidden border-b border-zinc-200 bg-gradient-to-b from-[#EEF4FA]/70 to-white py-16 sm:py-22"
+      >
+        <SectionOrnaments variant="highlights" theme="light" />
+
+        <div className="shell relative z-10 space-y-12">
           <div className="space-y-4">
             <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#245bdb] uppercase">
               07 / HIGHLIGHTS &amp; PRINCIPLES

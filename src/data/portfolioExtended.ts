@@ -175,6 +175,7 @@ const CURATED_ORDER: ProjectDiscipline[] = ['Design', 'Web Development', 'Photog
 export function getVisibleWorkProjects(
   projects: Project[],
   filter: 'All' | ProjectDiscipline,
+  curatedCount = 4,
 ): Project[] {
   if (filter !== 'All') {
     return projects.filter((project) => resolveProjectDiscipline(project) === filter)
@@ -184,5 +185,11 @@ export function getVisibleWorkProjects(
     const match = projects.find((project) => resolveProjectDiscipline(project) === discipline)
     if (match) picked.push(match)
   }
-  return picked.length > 0 ? picked : projects.slice(0, 3)
+  for (const project of projects) {
+    if (picked.length >= curatedCount) break
+    if (!picked.some((item) => item.slug === project.slug)) {
+      picked.push(project)
+    }
+  }
+  return picked.length > 0 ? picked.slice(0, curatedCount) : projects.slice(0, curatedCount)
 }

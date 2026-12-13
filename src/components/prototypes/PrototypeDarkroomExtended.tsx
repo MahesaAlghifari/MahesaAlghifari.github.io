@@ -19,6 +19,7 @@ import {
   IconPenTool,
 } from './PortfolioIcons'
 import { PrototypeContactSection } from './PrototypeContactSection'
+import { SectionOrnaments } from './SectionOrnaments'
 
 interface PrototypeDarkroomExtendedProps {
   projects: Project[]
@@ -81,6 +82,9 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
       : exposureMode === 'cobalt'
         ? 'saturate-75 contrast-110 brightness-95'
         : ''
+
+  const leftHighlights = ABOUT_SNAPSHOT.highlights.slice(0, 2)
+  const rightHighlights = ABOUT_SNAPSHOT.highlights.slice(2, 4)
 
   return (
     <div className="bg-[#08090C] text-[#F4F4F5]">
@@ -187,32 +191,47 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         </div>
       </section>
 
-      {/* 2. About (#about — Darkroom Contact-Sheet Proof + Live Exposure Switch) */}
-      <section id="about" className="scroll-mt-24 border-b border-white/10 bg-[#0B0D12] py-16 sm:py-24">
-        <div className="shell">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="order-2 space-y-8 lg:order-1 lg:col-span-7">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <span className="font-mono text-xs tracking-[0.2em] text-[#93C5FD] uppercase">
-                  02 / DARKROOM SUBJECT
-                </span>
-                <span className="font-mono text-xs text-emerald-400">● AVAILABLE</span>
-              </div>
+      {/* 2. About (#about — 3-Column Centered Portrait Composition) */}
+      <section
+        id="about"
+        className="relative scroll-mt-24 overflow-hidden border-b border-white/10 bg-gradient-to-b from-[#08090C] via-[#0B0D14] to-[#08090C] py-16 sm:py-24"
+      >
+        <SectionOrnaments variant="about" theme="dark" />
 
-              <h2 className="font-display text-[clamp(32px,4.4vw,54px)] font-extrabold tracking-[-0.04em] leading-[1.02] text-white">
-                {ABOUT_SNAPSHOT.headline}
-              </h2>
+        <div className="shell relative z-10">
+          {/* Top Centered Header */}
+          <div className="mx-auto mb-12 max-w-2xl space-y-3 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <span className="font-mono text-xs tracking-[0.2em] text-[#93C5FD] uppercase">
+                02 / ABOUT MAHESA
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-0.5 font-mono text-[10px] text-emerald-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                AVAILABLE
+              </span>
+            </div>
+            <h2 className="font-display text-[clamp(32px,4.4vw,52px)] font-extrabold tracking-[-0.04em] leading-[1.02] text-white">
+              {ABOUT_SNAPSHOT.headline}
+            </h2>
+          </div>
 
-              <p className="max-w-xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+          {/* 3-Column Centered Portrait Grid */}
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            {/* Left Info Flanking Portrait */}
+            <div className="order-2 space-y-6 lg:order-1 lg:col-span-4 lg:text-right">
+              <p className="text-sm leading-relaxed text-zinc-300 sm:text-base">
                 {ABOUT_SNAPSHOT.studioNote}
               </p>
 
-              <div className="grid grid-cols-2 divide-x divide-y divide-white/10 border border-white/10">
-                {ABOUT_SNAPSHOT.highlights.map((item) => (
-                  <div key={item.label} className="space-y-1 p-5">
-                    <p className="font-mono text-[10px] tracking-[0.18em] text-zinc-500 uppercase">
-                      {item.label}
-                    </p>
+              <div className="space-y-4">
+                {leftHighlights.map((item) => (
+                  <div key={item.label} className="space-y-1">
+                    <div className="flex items-center gap-3 lg:justify-end">
+                      <span className="font-mono text-[11px] tracking-wider text-zinc-500 uppercase">
+                        {item.label}
+                      </span>
+                      <span aria-hidden="true" className="hidden h-px w-8 bg-[#3B82F6] lg:inline-block" />
+                    </div>
                     <p className="font-display text-2xl font-extrabold text-white">{item.value}</p>
                     <p className="font-mono text-[11px] text-[#93C5FD]">{item.note}</p>
                   </div>
@@ -220,9 +239,10 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
               </div>
             </div>
 
-            <div className="order-1 lg:order-2 lg:col-span-5">
-              <div className="mx-auto max-w-sm border border-white/15 bg-[#050608] p-4">
-                <div className="mb-3 flex items-center justify-between font-mono text-[10px] text-zinc-400">
+            {/* Center Anchor Darkroom Proof Frame */}
+            <div className="order-1 lg:order-2 lg:col-span-4">
+              <div className="mx-auto max-w-[330px] border border-white/15 bg-[#050608] p-3.5 shadow-[0_24px_70px_rgba(0,0,0,0.75)]">
+                <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] text-zinc-400">
                   <span>FRAME 00A // PROOF</span>
                   <span className="text-[#93C5FD]">ISO 200</span>
                 </div>
@@ -238,15 +258,15 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                   )}
                 </div>
 
-                <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3">
+                <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/10 pt-2.5">
                   <span className="font-mono text-[10px] text-zinc-500">EXPOSURE:</span>
-                  <div className="flex gap-1.5 font-mono text-[10px]">
+                  <div className="flex gap-1 font-mono text-[10px]">
                     {(['natural', 'monochrome', 'cobalt'] as const).map((mode) => (
                       <button
                         key={mode}
                         type="button"
                         onClick={() => setExposureMode(mode)}
-                        className={`px-2 py-1 uppercase transition-colors ${
+                        className={`px-2 py-0.5 uppercase transition-colors ${
                           exposureMode === mode
                             ? 'bg-[#3B82F6] font-bold text-white'
                             : 'text-zinc-400 hover:text-white'
@@ -259,13 +279,59 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                 </div>
               </div>
             </div>
+
+            {/* Right Info Flanking Portrait */}
+            <div className="order-3 space-y-6 lg:col-span-4">
+              <div className="flex items-center justify-between border-b border-white/10 pb-2 font-mono text-[11px]">
+                <span className="text-[#93C5FD]">TELEMETRY</span>
+                <span className="text-zinc-500">BOGOR · GMT+7</span>
+              </div>
+
+              <div className="space-y-4">
+                {rightHighlights.map((item) => (
+                  <div key={item.label} className="space-y-1">
+                    <div className="flex items-center gap-3">
+                      <span aria-hidden="true" className="hidden h-px w-8 bg-[#3B82F6] lg:inline-block" />
+                      <span className="font-mono text-[11px] tracking-wider text-zinc-500 uppercase">
+                        {item.label}
+                      </span>
+                    </div>
+                    <p className="font-display text-2xl font-extrabold text-white">{item.value}</p>
+                    <p className="font-mono text-[11px] text-[#93C5FD]">{item.note}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB]"
+                >
+                  <span>Our Project</span>
+                  <IconArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="inline-flex min-h-10 items-center rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-white/35"
+                >
+                  Contact
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       {/* 3. Discipline (#disciplines — Interactive Aperture Dial, ZERO Logos) */}
-      <section id="disciplines" className="scroll-mt-24 border-b border-white/10 bg-[#08090C] py-16 sm:py-24">
-        <div className="shell">
+      <section
+        id="disciplines"
+        className="relative scroll-mt-24 overflow-hidden border-b border-white/10 bg-gradient-to-b from-[#08090C] to-[#0C1018] py-16 sm:py-24"
+      >
+        <SectionOrnaments variant="disciplines" theme="dark" />
+
+        <div className="shell relative z-10">
           <div className="mb-10 flex items-end justify-between">
             <span className="font-mono text-xs tracking-[0.2em] text-[#93C5FD] uppercase">
               03 / APERTURE DIAL (DISCIPLINES)
@@ -347,9 +413,14 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         </div>
       </section>
 
-      {/* 4. Tools & Stack (#stack — Darkroom Icon Matrix, Design & Code Stack Only, Zero Camera Gear) */}
-      <section id="stack" className="scroll-mt-24 border-b border-white/10 py-14 sm:py-20">
-        <div className="shell space-y-10">
+      {/* 4. Tools & Stack (#stack — Darkroom Icon Matrix, Design & Code Stack Only) */}
+      <section
+        id="stack"
+        className="relative scroll-mt-24 overflow-hidden border-b border-white/10 bg-gradient-to-b from-[#08090C] to-[#0B0D12] py-14 sm:py-20"
+      >
+        <SectionOrnaments variant="stack" theme="dark" />
+
+        <div className="shell relative z-10 space-y-10">
           <div className="flex items-center justify-between gap-4">
             <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
               Tools &amp; Stack
@@ -363,7 +434,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
               return (
                 <div
                   key={key}
-                  className="flex flex-col items-center justify-center gap-2.5 rounded-2xl border border-white/10 bg-[#101218] p-4 text-center transition-colors hover:border-[#3B82F6]/50"
+                  className="flex flex-col items-center justify-center gap-2.5 rounded-2xl border border-white/10 bg-[#101218]/90 p-4 text-center backdrop-blur-xs transition-colors hover:border-[#3B82F6]/50"
                 >
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/95">
                     <StackLogoIcon stackKey={key} className="h-6 w-6" />
@@ -377,8 +448,13 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
       </section>
 
       {/* 5. Our Project (#work — Frameless Exposure Crop-Mark Plate + Kinetic Index) */}
-      <section id="work" className="scroll-mt-24 border-b border-white/10 py-16 sm:py-24">
-        <div className="shell">
+      <section
+        id="work"
+        className="relative scroll-mt-24 overflow-hidden border-b border-white/10 bg-gradient-to-b from-[#0B0D12] to-[#08090C] py-16 sm:py-24"
+      >
+        <SectionOrnaments variant="work" theme="dark" />
+
+        <div className="shell relative z-10">
           <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
             <div>
               <span className="font-mono text-xs tracking-[0.18em] text-[#93C5FD] uppercase">
@@ -414,20 +490,17 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
             </div>
           </div>
 
-          {/* Frameless Darkroom Exposure Plate with 4 Corner L Crop Marks */}
           {spotlightProject && (
             <Link
               to={`/work/${spotlightProject.slug}`}
               className="group relative grid grid-cols-1 items-end lg:grid-cols-12"
             >
               <div className="relative overflow-hidden bg-black lg:col-span-8">
-                {/* 4 L-Bracket Crop Marks */}
                 <span aria-hidden="true" className="pointer-events-none absolute top-3 left-3 z-20 h-5 w-5 border-t-2 border-l-2 border-[#93C5FD]" />
                 <span aria-hidden="true" className="pointer-events-none absolute top-3 right-3 z-20 h-5 w-5 border-t-2 border-r-2 border-[#93C5FD]" />
                 <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 z-20 h-5 w-5 border-b-2 border-l-2 border-[#93C5FD]" />
                 <span aria-hidden="true" className="pointer-events-none absolute right-3 bottom-3 z-20 h-5 w-5 border-r-2 border-b-2 border-[#93C5FD]" />
 
-                {/* Transparent Index Overlay + Discipline/Year Badge */}
                 <span className="pointer-events-none absolute top-6 left-7 z-20 font-display text-6xl font-extrabold tracking-tighter text-white/30 select-none sm:text-7xl">
                   {String(spotlightIndex + 1).padStart(2, '0')}
                 </span>
@@ -445,7 +518,6 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                 />
               </div>
 
-              {/* Offset Overlapping Typography Panel */}
               <div className="relative z-10 mt-4 border border-white/15 bg-[#08090C]/92 p-6 backdrop-blur-md transition-transform duration-300 group-hover:translate-x-1 lg:col-span-5 lg:mt-0 lg:mb-6 lg:-ml-16">
                 <div className="space-y-3">
                   <p className="font-mono text-[11px] tracking-[0.16em] text-[#93C5FD] uppercase">
@@ -476,7 +548,6 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
             </Link>
           )}
 
-          {/* Kinetic Index Rows Below Plate */}
           <div className="mt-12 divide-y divide-white/10 border-y border-white/10">
             {filteredProjects.map((project, idx) => {
               const discipline = resolveProjectDiscipline(project)
@@ -534,8 +605,13 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
       </section>
 
       {/* 6. Experience (#experience — Staggered Architectural Chronology, ZERO Logos) */}
-      <section id="experience" className="scroll-mt-24 border-b border-white/10 bg-[#0A0C10] py-16 sm:py-24">
-        <div className="shell">
+      <section
+        id="experience"
+        className="relative scroll-mt-24 overflow-hidden border-b border-white/10 bg-gradient-to-b from-[#0A0C10] to-[#08090C] py-16 sm:py-24"
+      >
+        <SectionOrnaments variant="experience" theme="dark" />
+
+        <div className="shell relative z-10">
           <div className="mb-12 flex items-end justify-between">
             <div>
               <span className="font-mono text-xs tracking-[0.2em] text-[#93C5FD] uppercase">
@@ -588,8 +664,13 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
       </section>
 
       {/* 7. Highlights (#highlights — Monochrome Darkroom Manifesto, 0 Images) */}
-      <section id="highlights" className="scroll-mt-24 border-b border-white/10 bg-[#050608] py-16 sm:py-22">
-        <div className="shell space-y-12">
+      <section
+        id="highlights"
+        className="relative scroll-mt-24 overflow-hidden border-b border-white/10 bg-gradient-to-b from-[#050608] to-[#0B0D14] py-16 sm:py-22"
+      >
+        <SectionOrnaments variant="highlights" theme="dark" />
+
+        <div className="shell relative z-10 space-y-12">
           <div className="space-y-4">
             <span className="font-mono text-xs tracking-[0.2em] text-[#93C5FD] uppercase">
               07 / DARKROOM MANIFESTO
