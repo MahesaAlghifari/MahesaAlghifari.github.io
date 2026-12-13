@@ -70,23 +70,12 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     period: 'Nov 2025 – Aug 2026',
     durationLabel: '10 Months',
     spanPercent: 95,
-    role: 'Designer & Web Developer',
+    role: 'Designer & Frontend Developer',
     place: 'Kementerian Ketenagakerjaan RI · South Jakarta',
     discipline: 'Design',
     summary:
-      'Designed social branding and ministry-level digital and print campaign assets, growing Instagram from 9,000 to 160,000 followers (+1,600%), and contributed to UI/UX design and web development for a nationwide apprenticeship alumni Learning Management System (LMS).',
+      'Designed social branding and ministry-level digital and print campaign assets, growing Instagram from 9,000 to 160,000 followers (+1,600%), while designing UI/UX flows and developing the frontend for a nationwide apprenticeship alumni Learning Management System (LMS).',
     outcome: '9K → 160K Instagram Followers (+1,600%) & Alumni LMS Design + Web',
-  },
-  {
-    period: 'Feb 2025 – May 2025',
-    durationLabel: '4 Months',
-    spanPercent: 75,
-    role: 'Graphic Designer',
-    place: 'Bestari Property · Bogor',
-    discipline: 'Design',
-    summary:
-      'Developed monthly content calendars and visual strategies, designing digital and print-ready marketing content for housing promotions.',
-    outcome: '+163.5% Instagram Impressions (9.7K) & +190% Content Engagement',
   },
   {
     period: 'Aug 2024 – Aug 2025',
@@ -96,29 +85,40 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     place: 'Yayasan Kesatuan · Bogor',
     discipline: 'Web Development',
     summary:
-      'Mentored practicum sessions and evaluated student projects across multimedia & UI/UX slicing, responsive Bootstrap and Tailwind CSS layouts, Laravel CRUD applications, and MERN Stack fundamentals.',
-    outcome: 'Multimedia, UI/UX Slicing, Tailwind, Laravel CRUD & MERN Mentoring',
+      'Mentored practicum sessions and evaluated student assignments covering multimedia production, OBS Studio multiplatform live streaming workflows across Instagram, YouTube, and Facebook, UI/UX slicing, responsive Bootstrap and Tailwind CSS layouts, Laravel CRUD applications, and MERN Stack fundamentals.',
+    outcome: 'OBS Multiplatform Live Streaming (IG/YT/FB), UI/UX Slicing, Tailwind, Laravel & MERN Mentoring',
   },
   {
-    period: 'Oct 2021 – May 2022',
-    durationLabel: '8 Months',
+    period: 'Oct 2021 – Jul 2022',
+    durationLabel: '10 Months',
     spanPercent: 70,
-    role: 'Graphic & Social Media Designer',
+    role: 'Graphic Designer',
     place: 'PT Saudagar Property Syariah · Bogor',
     discipline: 'Design',
     summary:
-      'Formulated monthly content calendars and visual strategies, designing marketing materials for social media and print platforms to maintain consistent housing listing and project promotions and support sales targets.',
+      'Developed monthly content calendars and visual strategies, designing digital and print marketing materials to keep housing listings consistent and support property sales targets.',
     outcome: 'Consistent Brand Promotion & Sales Campaign Support',
   },
   {
-    period: 'Feb 2020 – May 2021',
-    durationLabel: '1 Year 4 Months',
+    period: 'Mar 2021 – Aug 2021',
+    durationLabel: '6 Months',
+    spanPercent: 72,
+    role: 'Graphic Designer',
+    place: 'CV Baretta Cemerlang',
+    discipline: 'Design',
+    summary:
+      'Planned monthly content calendars, designed promotional graphics, shot product photography, assisted with video content production, and scheduled social media posts to keep brand publishing consistent.',
+    outcome: 'Content Calendars, Product Photography, Video Support & Scheduled Publishing',
+  },
+  {
+    period: 'Feb 2020 – Mar 2021',
+    durationLabel: '1 Year 2 Months',
     spanPercent: 80,
-    role: 'Graphic & Social Media Designer',
+    role: 'Graphic Designer',
     place: 'Second Green Studio Agency · Bogor',
     discipline: 'Design',
     summary:
-      'Formulated monthly content calendars, designed visual assets, and wrote brand-aligned copywriting, systematically scheduling and publishing content to maintain brand consistency and improve client digital communications.',
+      'Formulated monthly content calendars, designed visual assets, and wrote brand-aligned copywriting, systematically scheduling and publishing content to strengthen client digital communications.',
     outcome: 'Brand Consistency, Content Calendars & Client Digital Growth',
   },
   {
@@ -126,11 +126,11 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     durationLabel: '3 Months',
     spanPercent: 60,
     role: 'Graphic Designer',
-    place: 'Bureau of Communication and Public Services (BKLM), Ministry of Education and Culture RI · Central Jakarta',
+    place: 'Kementerian Pendidikan dan Kebudayaan RI · Central Jakarta',
     discipline: 'Design',
     summary:
-      'Collaborated on visual content creation projects for the Bureau of Communication and Public Services (BKLM) at the Ministry of Education and Culture RI, supporting public communication initiatives and bureau publications.',
-    outcome: 'Public Communication Visual Assets & Bureau Content Support',
+      'Collaborated on visual content creation projects at Kementerian Pendidikan dan Kebudayaan RI, producing graphic assets to support public communication initiatives.',
+    outcome: 'Public Communication Visual Assets & Editorial Content Support',
   },
 ]
 
@@ -389,6 +389,12 @@ export const PROJECT_EXPERIENCE_LIST: ProjectExperienceItem[] = [
     mode: 'UI/UX Designer & Frontend Developer',
     summary:
       'Designed UI/UX flows and built frontend interfaces for a web-based early childhood school information system in a collaborative team, developing interactive administrative dashboards, user data management views, academic activity tracking, and learning analytics.',
+  },
+  {
+    name: 'Bestari Property',
+    mode: 'Graphic Designer',
+    summary:
+      'Developed monthly content calendars and visual strategies, designing digital and print-ready marketing content for housing promotions that grew Instagram impressions by 163.5% (9.7K) and overall content engagement by 190%.',
   },
   {
     name: 'SLB Bogor & IBI Kesatuan Bogor',
