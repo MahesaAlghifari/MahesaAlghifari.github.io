@@ -140,6 +140,33 @@ export function IconMoon({ className, ...rest }: IconProps) {
   )
 }
 
+export function IconAward({ className, ...rest }: IconProps) {
+  return (
+    <svg {...base(className)} {...rest}>
+      <circle cx="12" cy="8" r="6" />
+      <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
+    </svg>
+  )
+}
+
+export function IconGraduationCap({ className, ...rest }: IconProps) {
+  return (
+    <svg {...base(className)} {...rest}>
+      <path d="M22 10L12 5 2 10l10 5 10-5z" />
+      <path d="M6 12v5c3 3 9 3 12 0v-5" />
+    </svg>
+  )
+}
+
+export function IconBriefcase({ className, ...rest }: IconProps) {
+  return (
+    <svg {...base(className)} {...rest}>
+      <rect x="2" y="7" width="20" height="14" rx="2" />
+      <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
+    </svg>
+  )
+}
+
 export function DisciplineIcon({
   discipline,
   className = 'h-4 w-4',

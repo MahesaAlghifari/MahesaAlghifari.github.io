@@ -196,6 +196,165 @@ export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
   },
 ]
 
+export interface EducationInfo {
+  degree: string
+  institution: string
+  period: string
+  location: string
+  gpa: string
+  highlights: string[]
+}
+
+export interface OrganizationalInfo {
+  organization: string
+  role: string
+  period: string
+  location: string
+  summary: string
+}
+
+export interface AwardItem {
+  rank: string
+  title: string
+  organizer: string
+  period: string
+  mode: string
+  project: string
+  summary: string
+}
+
+export interface CertificationItem {
+  title: string
+  issuer: string
+  period: string
+  location: string
+  summary: string
+}
+
+export interface ProjectExperienceItem {
+  name: string
+  period: string
+  mode: string
+  summary: string
+  points?: string[]
+}
+
+export interface CoreSkillGroup {
+  category: string
+  items: string[]
+}
+
+export const ABOUT_FULL_BIO =
+  'A multidisciplinary, detail-oriented Designer and Developer with experience in visual communication, UI/UX design, and web development. Skilled in creating engaging visual content, developing intuitive user interfaces, and building functional digital solutions—managing end-to-end projects from concept and design to programming, API integration, and testing.'
+
+export const EDUCATION_INFO: EducationInfo = {
+  degree: 'Bachelor of Information Technology',
+  institution: 'Institut Bisnis dan Informatika Kesatuan',
+  period: 'Sep 2021 – Nov 2025',
+  location: 'Bogor',
+  gpa: '3.63 / 4.00',
+  highlights: [
+    'Outstanding Achievement Scholarship Recipient (selected 1 of 30 from 1,400+ applicants)',
+    'Ranked 3rd among high school graduates (SMA/SMK/equivalent)',
+    'Active participant in PKM (Student Creativity Program) research activities',
+  ],
+}
+
+export const ORGANIZATIONAL_INFO: OrganizationalInfo = {
+  organization: 'Information Technology Student Association',
+  role: 'Head of Creative Communication Division',
+  period: 'Feb 2022 – Feb 2024',
+  location: 'Bogor',
+  summary:
+    'Developed visual content strategies to strengthen brand awareness and led the creative communication team in producing consistent, targeted social media assets across divisions.',
+}
+
+export const AWARDS_LIST: AwardItem[] = [
+  {
+    rank: '3rd Place',
+    title: 'UI/UX Design Competition — Smart IT Fest 2024',
+    organizer: 'Universitas Sebelas Maret',
+    period: 'Sep 2024',
+    mode: 'Online',
+    project: 'Smart Farm Mobile App',
+    summary:
+      'Conceptualized and designed a user-centric UI/UX for the Smart Farm mobile application empowering farmers to monitor and manage agricultural land operations in real time.',
+  },
+  {
+    rank: 'Top 5 Nominee',
+    title: 'Web Design Competition — CROWD IT Competition 2023',
+    organizer: 'Institut Bisnis dan Informatika Kesatuan',
+    period: 'Nov 2023',
+    mode: 'Bogor',
+    project: 'Fit Lifestyle Platform',
+    summary:
+      'Designed the UI/UX for the Fit Lifestyle interactive health and physical activity tracking web platform.',
+  },
+]
+
+export const CERTIFICATIONS_LIST: CertificationItem[] = [
+  {
+    title: 'UI/UX Designer (Project-Based Internship)',
+    issuer: 'FundEx.id',
+    period: 'Dec 2024',
+    location: 'Online',
+    summary:
+      'Completed an end-to-end UI sprint in Figma, delivering structured wireframes, a scalable mini design system, and interactive high-fidelity mobile UI designs.',
+  },
+  {
+    title: 'Full Stack Web Development × MSIB Program',
+    issuer: 'Rakamin Academy (Certified Independent Study)',
+    period: 'Aug 2024 – Dec 2024',
+    location: 'Online',
+    summary:
+      'Completed the MSIB Certified Independent Study program with hands-on experience across frontend, backend, databases, and API integration.',
+  },
+  {
+    title: 'Junior Web Developer (BNSP)',
+    issuer: 'BPPTIK Cikarang — National Professional Certification Institution',
+    period: 'Aug 2023',
+    location: 'Bekasi',
+    summary:
+      'Completed 6 national competency units validating functional expertise as a Junior Web Developer.',
+  },
+]
+
+export const PROJECT_EXPERIENCE_LIST: ProjectExperienceItem[] = [
+  {
+    name: 'SUN89 Birojasa',
+    period: 'Jan 2025 – Nov 2026',
+    mode: 'Remote',
+    summary:
+      'Developed an integrated digital service system for a vehicle documentation company covering both internal back-office operations and a customer-facing web platform.',
+    points: [
+      'System Planning & Design: Analyzed business requirements, defined workflows, designed UI/UX, and authored technical documentation for both platforms.',
+      'Development, Integration & Testing: Built the back-office and customer-facing web platforms, wrote user manuals, integrated APIs between systems, and executed manual testing & debugging.',
+    ],
+  },
+  {
+    name: 'Yayasan EduSphere',
+    period: 'Aug 2025 – Sep 2026',
+    mode: 'Remote',
+    summary:
+      'Designed intuitive UI/UX interfaces and implemented them into responsive frontend applications with backend API integration and manual validation testing.',
+  },
+]
+
+export const CORE_SKILL_GROUPS: CoreSkillGroup[] = [
+  {
+    category: 'Design Skills',
+    items: ['UX Research', 'Design System', 'Layouting', 'Typography', 'Wireframing & Prototyping'],
+  },
+  {
+    category: 'Development Skills',
+    items: ['Frontend Development', 'Software Testing', 'API Integration', 'Responsive Web'],
+  },
+  {
+    category: 'Additional Stack & Workflow',
+    items: ['Postman', 'XAMPP', 'SQLite', 'Trello', 'Microsoft Office'],
+  },
+]
+
 const CURATED_ORDER: ProjectDiscipline[] = ['Design', 'Web Development', 'Photography']
 
 export function getVisibleWorkProjects(
