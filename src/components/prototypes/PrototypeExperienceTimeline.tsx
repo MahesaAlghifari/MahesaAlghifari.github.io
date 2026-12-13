@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { EXPERIENCE_ROWS } from '@/data/portfolioExtended'
+import { EXPERIENCE_ROWS, splitRoleSubtitle } from '@/data/portfolioExtended'
 
 interface PrototypeExperienceTimelineProps {
   theme: 'light' | 'dark'
@@ -130,12 +130,12 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                         }`}
                       >
                         {(() => {
-                          const match = isOpen ? row.role.match(/^(.+?)\s*(\(.+\))$/) : null
-                          if (!match) return row.role
+                          const [mainRole, subRole] = splitRoleSubtitle(row.role)
+                          if (!isOpen || !subRole) return row.role
                           return (
                             <>
-                              {match[1]}
-                              <span className="block">{match[2]}</span>
+                              {mainRole}
+                              <span className="block">{subRole}</span>
                             </>
                           )
                         })()}

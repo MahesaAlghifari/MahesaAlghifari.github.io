@@ -9,6 +9,7 @@ import {
   EXPERIENCE_ROWS,
   ORGANIZATIONAL_INFO,
   PROJECT_EXPERIENCE_LIST,
+  splitRoleSubtitle,
 } from '@/data/portfolioExtended'
 import { getCertifications } from '@/services/portfolioContentService'
 import { usePageMeta } from '@/hooks/usePageMeta'
@@ -290,7 +291,19 @@ export default function AboutPortfolioPage() {
                         {String(idx + 1).padStart(2, '0')} · {row.period}
                       </span>
                       <h3 className={`font-display text-lg font-bold tracking-tight sm:text-xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                        {row.role}
+                        {(() => {
+                          const [mainRole, subRole] = splitRoleSubtitle(row.role)
+                          return (
+                            <>
+                              {mainRole}
+                              {subRole && (
+                                <span className="mt-0.5 block text-sm font-semibold sm:text-base">
+                                  {subRole}
+                                </span>
+                              )}
+                            </>
+                          )
+                        })()}
                       </h3>
                       <p className={`font-sans text-xs font-medium ${accentText}`}>{row.place}</p>
                     </div>

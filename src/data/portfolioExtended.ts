@@ -571,3 +571,9 @@ export const PARTNER_LOGOS: PartnerLogoItem[] = [
     imageUrl: '/media/partners/dexs-digital.webp',
   },
 ]
+
+/** Splits a parenthetical role subtitle (e.g. "(Multimedia & Web Programming)") onto a second line. */
+export function splitRoleSubtitle(role: string): [string, string | null] {
+  const match = role.match(/^(.+?)\s*(\(.+\))$/)
+  return match ? [match[1], match[2]] : [role, null]
+}
