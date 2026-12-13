@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { useRouteLoaderData } from 'react-router'
+import { Link, useRouteLoaderData } from 'react-router'
 import { SITE_SETTINGS } from '@/data/site'
 import { useCopyFeedback } from '@/hooks/useCopyFeedback'
 import { usePageMeta } from '@/hooks/usePageMeta'
@@ -17,51 +16,62 @@ import {
   IconMail,
   IconMessage,
 } from '@/components/prototypes/PortfolioIcons'
-import { SectionOrnaments } from '@/components/prototypes/SectionOrnaments'
 
-const SERVICE_OPTIONS = ['Design / UI/UX', 'Web Development'] as const
-type ServiceOption = (typeof SERVICE_OPTIONS)[number]
+const LINKEDIN_URL = 'https://www.linkedin.com/in/mahesaalghifari/'
+const INSTAGRAM_URL = 'https://www.instagram.com/mahesaal19'
+const GITHUB_URL = 'https://github.com/MahesaAlghifari'
 
+function formatDisplayPhone(rawNumber: string): string {
+  const digits = rawNumber.replace(/\D/g, '')
+  if (digits.startsWith('62') && digits.length >= 11) {
+    const rest = digits.slice(2)
+    return `+62 ${rest.slice(0, 3)}-${rest.slice(3, 7)}-${rest.slice(7)}`
+  }
+  return `+${digits || '6287767279345'}`
+}
+
+/** Renders /contact ("Let's Talk") with direct Swiss-editorial WhatsApp, Email, and LinkedIn channels (no form). */
 export default function ContactPortfolioPage() {
   const settings = (useRouteLoaderData('root') as SiteSettings | undefined) ?? SITE_SETTINGS
   const [theme] = useUnifiedThemeMode()
   const isDark = theme === 'dark'
   const { copied, copy } = useCopyFeedback(2000)
 
-  const [selectedService, setSelectedService] = useState<ServiceOption>('Web Development')
-  const [senderName, setSenderName] = useState('')
-  const [projectBrief, setProjectBrief] = useState('')
-
   usePageMeta(
-    'Contact | Mahesa Alghifari',
-    'Start a design or full-stack web development collaboration with Mahesa Alghifari.',
+    "Let's Talk | Mahesa Alghifari",
+    'Connect directly with Mahesa Alghifari via WhatsApp, Email, or LinkedIn for design and web development.',
   )
 
-  const trimmedName = senderName.trim()
-  const trimmedBrief = projectBrief.trim()
-
-  const structuredMessage = [
-    `Hello Mahesa, I would like to discuss a ${selectedService} project.`,
-    trimmedName ? `Name: ${trimmedName}` : null,
-    trimmedBrief ? `Project Summary: ${trimmedBrief}` : null,
-  ]
-    .filter(Boolean)
-    .join('\n')
-
-  const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, structuredMessage)
+  const inquiryMessage =
+    settings.whatsappMessage?.trim() || 'Hello Mahesa, I would like to discuss a design or web project.'
+  const whatsappUrl =
+    buildWhatsAppUrl(settings.whatsappNumber, inquiryMessage) ||
+    `https://wa.me/6287767279345?text=${encodeURIComponent(inquiryMessage)}`
   const emailHref = `mailto:${settings.contactEmail}?subject=${encodeURIComponent(
-    `[Portfolio · ${selectedService}] Inquiry${trimmedName ? ` from ${trimmedName}` : ''}`,
-  )}&body=${encodeURIComponent(structuredMessage)}`
+    '[Portfolio] Direct Inquiry',
+  )}&body=${encodeURIComponent(inquiryMessage)}`
+  const displayPhone = formatDisplayPhone(settings.whatsappNumber ?? '6287767279345')
 
   const accentText = isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
+  const mutedText = isDark ? 'text-zinc-400' : 'text-zinc-500'
+  const bodyText = isDark ? 'text-zinc-300' : 'text-zinc-700'
+  const divideSection = isDark ? 'divide-white/10 border-white/10' : 'divide-zinc-200/80 border-zinc-200/80'
 
-  const inputClass = isDark
-    ? 'w-full rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3 font-sans text-sm text-white placeholder:text-zinc-500 focus:border-[#3B82F6] focus:outline-none'
-    : 'w-full rounded-2xl border border-zinc-300/90 bg-white/85 px-4 py-3 font-sans text-sm text-[#0B0D12] placeholder:text-zinc-400 focus:border-[#245bdb] focus:outline-none'
+  const primaryBtnClass = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 font-sans text-xs font-semibold text-white transition-colors ${
+    isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#0B0D12] hover:bg-[#245bdb]'
+  }`
 
-  const socialIconClass = isDark
-    ? 'inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-transparent text-zinc-300 transition-colors hover:border-[#93C5FD] hover:text-[#93C5FD]'
-    : 'inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-300/90 bg-white/75 text-zinc-700 transition-colors hover:border-[#245bdb] hover:text-[#245bdb]'
+  const secondaryBtnClass = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full border px-5 py-2.5 font-sans text-xs font-medium transition-colors ${
+    isDark
+      ? 'border-white/15 bg-white/[0.04] text-white hover:border-[#3B82F6] hover:text-[#93C5FD]'
+      : 'border-zinc-300 bg-white/80 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
+  }`
+
+  const socialPillClass = `inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-sans text-xs font-medium transition-colors ${
+    isDark
+      ? 'border-white/12 bg-white/[0.03] text-zinc-300 hover:border-[#93C5FD]/50 hover:text-white'
+      : 'border-zinc-300/80 bg-white/75 text-zinc-700 hover:border-[#245bdb] hover:text-[#245bdb]'
+  }`
 
   return (
     <div
@@ -71,252 +81,202 @@ export default function ContactPortfolioPage() {
     >
       <PageBackdrop theme={theme} />
 
-      <section className="relative z-10 flex min-h-[100svh] flex-col justify-center bg-transparent pt-28 pb-16 sm:pt-32 sm:pb-24">
-        <SectionOrnaments variant="highlights" theme={theme} />
-
-        <div className="shell relative z-10 space-y-12">
-          {/* Header */}
-          <div className="mx-auto max-w-3xl space-y-5 text-center">
+      {/* Section 1 — Header Intro */}
+      <section className="relative z-10 bg-transparent pt-32 pb-12 sm:pt-36 sm:pb-16">
+        <div className="shell max-w-5xl space-y-6">
+          <div className="space-y-4">
             <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-              01 / Direct Collaboration
+              Let&rsquo;s Talk · Direct Collaboration
             </span>
+
             <h1
-              className={`font-display text-[clamp(34px,5.2vw,64px)] tracking-[-0.035em] leading-[1.04] ${
+              className={`font-display text-[clamp(36px,5.4vw,64px)] tracking-[-0.035em] leading-[1.03] ${
                 isDark ? 'text-white' : 'text-[#0B0D12]'
               }`}
             >
               <span className="font-light">Let&rsquo;s build something </span>
               <span className="font-extrabold">sharp, functional &amp; lasting.</span>
             </h1>
-            <p className={`mx-auto max-w-xl font-sans text-sm leading-relaxed font-light sm:text-base ${isDark ? 'text-zinc-300' : 'text-zinc-600'}`}>
-              Compose your project inquiry below and open it directly via WhatsApp or Email—no forms lost in queues.
+
+            <p className={`max-w-2xl font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
+              Direct communication with no forms or middlemen—reach out straight via WhatsApp, Email, or LinkedIn for
+              projects, product roles, or collaborations.
             </p>
           </div>
 
-          {/* Interactive Inquiry Composer */}
-          <div
-            className={`mx-auto max-w-2xl space-y-6 rounded-3xl border p-6 backdrop-blur-md sm:p-8 ${
-              isDark
-                ? 'border-white/12 bg-[#0E131D]/85 shadow-[0_24px_60px_rgba(0,0,0,0.45)]'
-                : 'border-zinc-200/80 bg-white/85 shadow-[0_20px_50px_rgba(11,13,18,0.08)]'
-            }`}
-          >
-            <div className="space-y-2.5 text-center">
-              <p
-                className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
-                  isDark ? 'text-zinc-400' : 'text-zinc-500'
-                }`}
-              >
-                Select Service Focus
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-sans text-xs font-medium">
+            <span
+              className={`inline-flex items-center gap-1.5 ${
+                isDark ? 'text-emerald-400' : 'text-emerald-700'
+              }`}
+            >
+              <span
+                aria-hidden="true"
+                className={`h-2 w-2 rounded-full ${isDark ? 'bg-emerald-400' : 'bg-emerald-500'}`}
+              />
+              <span>Available</span>
+            </span>
+            <span aria-hidden="true" className={mutedText}>
+              ·
+            </span>
+            <span className={bodyText}>Bogor / South Jakarta</span>
+            <span aria-hidden="true" className={mutedText}>
+              ·
+            </span>
+            <span className={mutedText}>Remote &amp; On-Site Ready</span>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 2 — 3 Direct Contact Channels (12-Column Swiss Editorial) */}
+      <section className="relative z-10 bg-transparent">
+        <div className="shell max-w-5xl">
+          <div className={`divide-y border-y ${divideSection}`}>
+            {/* 01 — WhatsApp */}
+            <article className="grid grid-cols-1 gap-5 py-8 lg:grid-cols-12 lg:items-center lg:gap-8">
+              <div className="space-y-1.5 lg:col-span-4">
+                <span className={`block font-sans text-[11px] font-medium tracking-[0.18em] uppercase ${mutedText}`}>
+                  01 / Instant Messaging
+                </span>
+                <div className="flex items-center gap-2.5">
+                  <IconMessage className={`h-5 w-5 shrink-0 ${accentText}`} />
+                  <h2 className={`font-display text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+                    WhatsApp
+                  </h2>
+                </div>
+                <p className={`font-sans text-sm font-medium ${accentText}`}>{displayPhone}</p>
+              </div>
+
+              <p className={`font-sans text-sm leading-relaxed font-light lg:col-span-5 sm:text-base ${bodyText}`}>
+                Fastest response for quick project discussions, scheduling intro calls, and day-to-day coordination.
               </p>
-              <div className="flex flex-wrap items-center justify-center gap-2">
-                {SERVICE_OPTIONS.map((option) => {
-                  const active = selectedService === option
-                  return (
-                    <button
-                      key={option}
-                      type="button"
-                      onClick={() => setSelectedService(option)}
-                      aria-pressed={active}
-                      className={`rounded-full border px-4 py-2 font-sans text-xs font-medium transition-colors ${
-                        active
-                          ? isDark
-                            ? 'border-[#3B82F6] bg-[#3B82F6] font-semibold text-white'
-                            : 'border-[#0B0D12] bg-[#0B0D12] font-semibold text-white'
-                          : isDark
-                            ? 'border-white/15 bg-white/[0.04] text-zinc-300 hover:border-white/35 hover:text-white'
-                            : 'border-zinc-300 bg-white text-zinc-700 hover:border-[#0B0D12] hover:text-[#0B0D12]'
-                      }`}
-                    >
-                      {option}
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
 
-            <div className="space-y-4">
-              <div>
-                <label
-                  htmlFor="contact-name"
-                  className={`mb-1.5 block font-sans text-xs font-medium ${
-                    isDark ? 'text-zinc-300' : 'text-zinc-700'
-                  }`}
-                >
-                  Your Name
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  value={senderName}
-                  onChange={(e) => setSenderName(e.target.value)}
-                  placeholder="e.g. Nadia from Studio"
-                  className={inputClass}
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="contact-brief"
-                  className={`mb-1.5 block font-sans text-xs font-medium ${
-                    isDark ? 'text-zinc-300' : 'text-zinc-700'
-                  }`}
-                >
-                  Short Project Brief
-                </label>
-                <textarea
-                  id="contact-brief"
-                  rows={4}
-                  value={projectBrief}
-                  onChange={(e) => setProjectBrief(e.target.value)}
-                  placeholder="Goals, timeline, or role details..."
-                  className={inputClass}
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-              {whatsappUrl && (
+              <div className="lg:col-span-3 lg:text-right">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex min-h-12 items-center gap-2.5 rounded-full px-7 py-3 font-sans text-sm font-semibold text-white transition-colors ${
-                    isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#0B0D12] hover:bg-[#245bdb]'
-                  }`}
+                  className={primaryBtnClass}
                 >
-                  <IconMessage className="h-4 w-4" />
-                  <span>Send via WhatsApp</span>
-                  <IconArrowUpRight className="h-4 w-4" />
-                </a>
-              )}
-
-              <a
-                href={emailHref}
-                className={`inline-flex min-h-12 items-center gap-2 rounded-full border px-6 py-3 font-sans text-sm font-medium transition-colors ${
-                  isDark
-                    ? 'border-white/15 bg-white/[0.04] text-zinc-200 hover:border-white/40 hover:text-white'
-                    : 'border-zinc-300 bg-white text-[#0B0D12] hover:border-[#0B0D12]'
-                }`}
-              >
-                <IconMail className="h-4 w-4" />
-                <span>Send via Email</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Center-Aligned 3-Column Hairline Strip */}
-          <div
-            className={`mx-auto max-w-4xl grid grid-cols-1 gap-8 border-t pt-8 text-center sm:grid-cols-3 ${
-              isDark ? 'border-white/10' : 'border-zinc-200/80'
-            }`}
-          >
-            {/* Email + Copy */}
-            <div className="space-y-2.5">
-              <p
-                className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
-                  isDark ? 'text-zinc-400' : 'text-zinc-500'
-                }`}
-              >
-                Email
-              </p>
-              <a
-                href={`mailto:${settings.contactEmail}`}
-                className={`block break-all font-display text-base font-bold tracking-tight transition-colors sm:text-lg ${
-                  isDark ? 'text-white hover:text-[#93C5FD]' : 'text-[#0B0D12] hover:text-[#245bdb]'
-                }`}
-              >
-                {settings.contactEmail}
-              </a>
-              <button
-                type="button"
-                onClick={() => void copy(settings.contactEmail)}
-                className={`mx-auto inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 font-sans text-xs font-medium transition-colors ${
-                  isDark
-                    ? 'border-white/15 text-zinc-300 hover:border-white/35 hover:text-white'
-                    : 'border-zinc-300 bg-white/75 text-zinc-700 hover:border-[#0B0D12] hover:text-[#0B0D12]'
-                }`}
-              >
-                {copied ? (
-                  <>
-                    <IconCheck className="h-3.5 w-3.5 text-emerald-500" />
-                    <span>Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <IconCopy className="h-3.5 w-3.5" />
-                    <span>Copy Email</span>
-                  </>
-                )}
-              </button>
-            </div>
-
-            {/* Location & Availability */}
-            <div className="space-y-2">
-              <p
-                className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
-                  isDark ? 'text-zinc-400' : 'text-zinc-500'
-                }`}
-              >
-                Location
-              </p>
-              <p className={`font-display text-base font-bold tracking-tight sm:text-lg ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                Bogor / South Jakarta
-              </p>
-              <span
-                className={`mx-auto inline-flex items-center justify-center gap-1.5 font-sans text-xs font-medium ${
-                  isDark ? 'text-emerald-400' : 'text-emerald-700'
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className={`h-1.5 w-1.5 rounded-full ${isDark ? 'bg-emerald-400' : 'bg-emerald-500'}`}
-                />
-                <span>Available · Remote &amp; On-Site</span>
-              </span>
-            </div>
-
-            {/* Social Icons */}
-            <div className="space-y-2.5">
-              <p
-                className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
-                  isDark ? 'text-zinc-400' : 'text-zinc-500'
-                }`}
-              >
-                Socials
-              </p>
-              <div className="flex items-center justify-center gap-2.5">
-                <a
-                  href="https://www.instagram.com/mahesaal19"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram (@mahesaal19)"
-                  title="Instagram (@mahesaal19)"
-                  className={socialIconClass}
-                >
-                  <IconInstagram className="h-4 w-4" />
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/mahesaalghifari/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn (Mahesa Alghifari)"
-                  title="LinkedIn (Mahesa Alghifari)"
-                  className={socialIconClass}
-                >
-                  <IconLinkedin className="h-4 w-4" />
-                </a>
-                <a
-                  href="https://github.com/MahesaAlghifari"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub (MahesaAlghifari)"
-                  title="GitHub (MahesaAlghifari)"
-                  className={socialIconClass}
-                >
-                  <IconGithub className="h-4 w-4" />
+                  <span>Chat on WhatsApp</span>
+                  <IconArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
+            </article>
+
+            {/* 02 — Email */}
+            <article className="grid grid-cols-1 gap-5 py-8 lg:grid-cols-12 lg:items-center lg:gap-8">
+              <div className="space-y-1.5 lg:col-span-4">
+                <span className={`block font-sans text-[11px] font-medium tracking-[0.18em] uppercase ${mutedText}`}>
+                  02 / Direct Mail
+                </span>
+                <div className="flex items-center gap-2.5">
+                  <IconMail className={`h-5 w-5 shrink-0 ${accentText}`} />
+                  <h2 className={`font-display text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+                    Email
+                  </h2>
+                </div>
+                <p className={`break-all font-sans text-sm font-medium ${accentText}`}>{settings.contactEmail}</p>
+              </div>
+
+              <p className={`font-sans text-sm leading-relaxed font-light lg:col-span-5 sm:text-base ${bodyText}`}>
+                Best for sending design or web engineering briefs, collaboration proposals, and recruitment inquiries.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-2.5 lg:col-span-3 lg:justify-end">
+                <a href={emailHref} className={primaryBtnClass}>
+                  <span>Send Email</span>
+                  <IconArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => void copy(settings.contactEmail)}
+                  className={secondaryBtnClass}
+                >
+                  {copied ? (
+                    <>
+                      <IconCheck className="h-3.5 w-3.5 text-emerald-500" />
+                      <span>Copied!</span>
+                    </>
+                  ) : (
+                    <>
+                      <IconCopy className="h-3.5 w-3.5" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </article>
+
+            {/* 03 — LinkedIn */}
+            <article className="grid grid-cols-1 gap-5 py-8 lg:grid-cols-12 lg:items-center lg:gap-8">
+              <div className="space-y-1.5 lg:col-span-4">
+                <span className={`block font-sans text-[11px] font-medium tracking-[0.18em] uppercase ${mutedText}`}>
+                  03 / Professional Network
+                </span>
+                <div className="flex items-center gap-2.5">
+                  <IconLinkedin className={`h-5 w-5 shrink-0 ${accentText}`} />
+                  <h2 className={`font-display text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+                    LinkedIn
+                  </h2>
+                </div>
+                <p className={`font-sans text-sm font-medium ${accentText}`}>linkedin.com/in/mahesaalghifari</p>
+              </div>
+
+              <p className={`font-sans text-sm leading-relaxed font-light lg:col-span-5 sm:text-base ${bodyText}`}>
+                Open for full-time Designer &amp; Web Developer roles, contract engagements, and professional networking.
+              </p>
+
+              <div className="lg:col-span-3 lg:text-right">
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={secondaryBtnClass}
+                >
+                  <span>Connect on LinkedIn</span>
+                  <IconArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3 — Bottom Minimal Strip */}
+      <section className="relative z-10 bg-transparent pt-10 pb-20 sm:pb-24">
+        <div className="shell max-w-5xl">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className={`font-sans text-sm font-light ${bodyText}`}>Prefer exploring first?</span>
+              <Link to="/work" className={socialPillClass}>
+                <span>Browse Work</span>
+                <IconArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link to="/service" className={socialPillClass}>
+                <span>Services</span>
+              </Link>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={socialPillClass}
+              >
+                <IconInstagram className="h-3.5 w-3.5" />
+                <span>@mahesaal19</span>
+              </a>
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={socialPillClass}
+              >
+                <IconGithub className="h-3.5 w-3.5" />
+                <span>MahesaAlghifari</span>
+              </a>
             </div>
           </div>
         </div>
