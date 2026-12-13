@@ -57,7 +57,6 @@ export function ProjectDetailView({
     return () => window.removeEventListener('beforeprint', onBeforePrint)
   }, [])
 
-  const isDetailMarketing = project.category === 'Performance Marketing'
   const mockupBadge = getMockupBadgeLabel(project.mockupStyle)
   const showOverviewAndStack = activeSection === 'all' || activeSection === 'overview'
   const showStages = activeSection === 'all' || activeSection === 'stages'
@@ -163,7 +162,7 @@ export function ProjectDetailView({
             <p className="mt-2 max-w-3xl text-base leading-[1.65] text-slate">{project.overview}</p>
           </div>
 
-          {!isDetailMarketing && (project.liveUrl || project.repoUrl) && (
+          {(project.liveUrl || project.repoUrl) && (
             <div className="flex flex-wrap gap-3 pt-1">
               {project.liveUrl && (
                 <a
@@ -276,12 +275,10 @@ export function ProjectDetailView({
         <section className={`${ADMIN_CARD_CLASS} space-y-5 p-6 sm:p-8`}>
         <div>
           <span className="inline-flex rounded-full bg-soft px-3 py-1 text-[11px] font-semibold text-blue">
-            {isDetailMarketing ? 'Channels & Analytics' : 'Tools & Architecture'}
+            Tools &amp; Architecture
           </span>
           <h3 className="mt-3 font-display text-lg font-bold text-navy">
-            {isDetailMarketing
-              ? `Advertising & Analytics Platforms (${project.stackKeys.length})`
-              : `Tech / Platform Stack (${project.stackKeys.length})`}
+            Tech / Platform Stack ({project.stackKeys.length})
           </h3>
         </div>
         {project.stackKeys.length === 0 ? (

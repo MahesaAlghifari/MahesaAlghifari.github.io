@@ -1,7 +1,9 @@
 import { SITE_SETTINGS } from '@/data/site'
 import { hasSupabase, supabase } from '@/lib/supabase'
 import type { NavItem, SiteSettings, SocialLink } from '@/types'
-import { OFFICIAL_CONTACT_EMAIL, OFFICIAL_WHATSAPP_NUMBER } from '@/utils/contentNormalization'
+
+const OFFICIAL_CONTACT_EMAIL = SITE_SETTINGS.contactEmail
+const OFFICIAL_WHATSAPP_NUMBER = SITE_SETTINGS.whatsappNumber ?? '6287767279345'
 
 function asArray<T>(value: unknown, fallback: T[]): T[] {
   return Array.isArray(value) ? (value as T[]) : fallback

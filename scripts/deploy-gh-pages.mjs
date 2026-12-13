@@ -38,7 +38,7 @@ try {
 
   fs.writeFileSync(path.join(distDir, '.nojekyll'), '')
 
-  const tmpIndex = path.join(os.tmpdir(), `dexs-gh-pages-index-${process.pid}`)
+  const tmpIndex = path.join(os.tmpdir(), `mahesa-gh-pages-index-${process.pid}`)
   const gitEnv = { GIT_INDEX_FILE: tmpIndex }
 
   try {

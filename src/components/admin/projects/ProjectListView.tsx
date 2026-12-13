@@ -30,12 +30,6 @@ interface ProjectListViewProps {
   onOpenDetail: (id: string) => void
 }
 
-function getNewProjectButtonLabel(category: CategoryFilterTab): string {
-  if (category === 'Performance Marketing') return '+ New Marketing Project'
-  if (category === 'Digital Experience') return '+ New Digital Experience'
-  return '+ New Web Project'
-}
-
 export function ProjectListView({
   categoryTab,
   categoryCounts,
@@ -82,7 +76,7 @@ export function ProjectListView({
 
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={() => onOpenNew(categoryTab)} className={ADMIN_PILL_BTN_PRIMARY}>
-            {getNewProjectButtonLabel(categoryTab)}
+            + New Project
           </button>
         </div>
       </div>
@@ -138,7 +132,7 @@ export function ProjectListView({
         <div className={`${ADMIN_CARD_CLASS} flex flex-col items-center gap-4 p-10 text-center`}>
           <p className="text-sm text-slate">No {categoryTab} projects found.</p>
           <button type="button" onClick={() => onOpenNew(categoryTab)} className={ADMIN_PILL_BTN_PRIMARY}>
-            {getNewProjectButtonLabel(categoryTab)}
+            + New Project
           </button>
         </div>
       ) : (

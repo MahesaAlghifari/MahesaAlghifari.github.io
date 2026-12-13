@@ -20,7 +20,7 @@ import {
 } from '@/utils/homography'
 import { MAX_STACK_SELECTION } from '@/utils/projectParsers'
 
-export type CategoryFilterTab = ProjectCategory
+export type CategoryFilterTab = 'Web Development' | 'Digital Experience'
 export type ViewMode = 'list' | 'detail' | 'edit' | 'create'
 export type NoticeState = { type: 'success' | 'error'; message: string } | null
 export type ProjectFormState = AdminProjectInput
@@ -37,7 +37,6 @@ export const MAX_STAGE_DELIVERABLES = 3
 
 export const CATEGORY_FILTER_TABS: Array<{ value: CategoryFilterTab; label: string }> = [
   { value: 'Web Development', label: 'Web Development' },
-  { value: 'Performance Marketing', label: 'Performance Marketing' },
   { value: 'Digital Experience', label: 'Digital Experience' },
 ]
 
@@ -116,13 +115,7 @@ export const TONE_BG_CLASS: Record<ProjectTone, string> = {
 export const WEB_DEV_METRIC_PRESET: ProjectMetric[] = [
   { label: 'Lighthouse Score', value: '99/100', detail: 'Core Web Vitals green on mobile & desktop' },
   { label: 'Load Time (LCP)', value: '0.8s', detail: 'Edge-cached assets and streamlined JS payload' },
-  { label: 'Conversion Lift', value: '+38%', detail: 'Measured across qualified inquiry flows' },
-]
-
-export const MARKETING_METRIC_PRESET: ProjectMetric[] = [
-  { label: 'ROAS', value: '4.2x', detail: 'Blended return across search & paid social' },
-  { label: 'CPA Reduction', value: '-34%', detail: 'Post creative & landing funnel iteration' },
-  { label: 'Qualified Leads', value: '280+', detail: 'Sales-verified inbound pipeline per quarter' },
+  { label: 'Design Coverage', value: '100%', detail: 'Responsive parity across mobile and desktop' },
 ]
 
 export const WEB_DEV_DEFAULT_SECTIONS: AdminCaseStudySectionInput[] = [
@@ -168,70 +161,22 @@ export const WEB_DEV_DEFAULT_SECTIONS: AdminCaseStudySectionInput[] = [
   },
 ]
 
-export const MARKETING_DEFAULT_SECTIONS: AdminCaseStudySectionInput[] = [
-  {
-    sectionKey: 'research-strategy',
-    sectionLabel: '03 / STRATEGY',
-    heading: 'Research & Funnel Strategy',
-    shortSummary: 'Audience map & buyer journey',
-    text: 'Mapping your ideal buyers, core product hooks, and the clearest path from first ad click to completed inquiry or order.',
-    deliverables: ['Buyer Mapping', 'Funnel Architecture', 'Conversion Tracking'],
-    images: [],
-    isNotice: false,
-  },
-  {
-    sectionKey: 'creatives-landing',
-    sectionLabel: '04 / PRODUCTION',
-    heading: 'Ad Creatives & Landing Pages',
-    shortSummary: 'Matched visuals & offer pages',
-    text: 'Producing aligned ad visuals paired with dedicated landing pages so prospects see one consistent promise before converting.',
-    deliverables: ['Video & Static Ads', 'Offer Landing Page', 'Mobile Checkout'],
-    images: [],
-    isNotice: false,
-  },
-  {
-    sectionKey: 'launch-optimization',
-    sectionLabel: '05 / OPTIMIZATION',
-    heading: 'Campaign Launch & Optimization',
-    shortSummary: 'Live testing & budget protection',
-    text: 'Launching tracked campaigns and rotating creative angles routinely so ad spend concentrates on the best-performing combinations.',
-    deliverables: ['Routine Pacing', 'Audience Testing', 'Budget Protection'],
-    images: [],
-    isNotice: false,
-  },
-  {
-    sectionKey: 'reports-playbook',
-    sectionLabel: '06 / REPORTING',
-    heading: 'Monthly Reports & Playbook',
-    shortSummary: 'Clear reporting & next-step plan',
-    text: 'You receive easy-to-read visual performance reports—never confusing spreadsheets—alongside an actionable playbook for next month.',
-    deliverables: ['Visual Report', 'Clear Insights', 'Next-Month Playbook'],
-    images: [],
-    isNotice: false,
-  },
-]
-
-export function getAllowedStackGroups(category: ProjectCategory): StackGroup[] {
-  return category === 'Performance Marketing'
-    ? ['ads', 'analytics']
-    : ['language', 'framework', 'backend', 'design']
+export function getAllowedStackGroups(): StackGroup[] {
+  return ['design', 'language', 'framework', 'backend']
 }
 
-export function categoryToQueryParam(category: ProjectCategory): 'web' | 'marketing' | 'digital' {
-  if (category === 'Performance Marketing') return 'marketing'
+export function categoryToQueryParam(category: ProjectCategory): 'web' | 'digital' {
   if (category === 'Digital Experience') return 'digital'
   return 'web'
 }
 
-export function queryParamToCategory(param: string | null): ProjectCategory {
-  if (param === 'marketing') return 'Performance Marketing'
+export function queryParamToCategory(param: string | null): CategoryFilterTab {
   if (param === 'digital') return 'Digital Experience'
   return 'Web Development'
 }
 
 export function getCategoryBadgeClass(category: ProjectCategory): string {
   if (category === 'Web Development') return 'bg-soft text-blue'
-  if (category === 'Performance Marketing') return 'bg-[#ece8ff] text-violet'
   if (category === 'Digital Experience') return 'bg-emerald-50 text-emerald-800'
   return 'bg-ice text-navy'
 }
@@ -291,16 +236,12 @@ export function cloneSections(items: AdminCaseStudySectionInput[]): AdminCaseStu
   }))
 }
 
-export function getSectionPreset(preset: 'webdev' | 'marketing'): AdminCaseStudySectionInput[] {
-  return normalizeStageLabels(
-    cloneSections(preset === 'webdev' ? WEB_DEV_DEFAULT_SECTIONS : MARKETING_DEFAULT_SECTIONS),
-  )
+export function getSectionPreset(): AdminCaseStudySectionInput[] {
+  return normalizeStageLabels(cloneSections(WEB_DEV_DEFAULT_SECTIONS))
 }
 
-export function getDefaultSectionsForCategory(category: ProjectCategory): AdminCaseStudySectionInput[] {
-  return cloneSections(
-    category === 'Performance Marketing' ? MARKETING_DEFAULT_SECTIONS : WEB_DEV_DEFAULT_SECTIONS,
-  )
+export function getDefaultSectionsForCategory(_category?: ProjectCategory): AdminCaseStudySectionInput[] {
+  return cloneSections(WEB_DEV_DEFAULT_SECTIONS)
 }
 
 export function buildEmptyStage(index: number): AdminCaseStudySectionInput {
@@ -326,7 +267,7 @@ export function emptyProjectInput(nextSort: number, category: ProjectCategory = 
     discipline: category === 'Web Development' ? 'Web Development' : 'Design',
     services: '',
     overview: '',
-    tone: category === 'Performance Marketing' ? 'visual-navy' : 'visual-blue',
+    tone: 'visual-blue',
     mockupStyle: 'slate-macbook',
     mockupFit: DEFAULT_MOCKUP_FIT,
     backdropText: null,
@@ -390,7 +331,6 @@ export function validateAndBuildProjectSave(
   form: AdminProjectInput,
   sections: AdminCaseStudySectionInput[],
 ): { errors: ProjectFormErrors; summary: string[]; pendingSave?: PendingSaveState } {
-  const isMarketingCategory = form.category === 'Performance Marketing'
   const resolvedSlug = form.slug.trim() || slugifyText(form.name)
 
   const errors: ProjectFormErrors = {}
@@ -409,7 +349,7 @@ export function validateAndBuildProjectSave(
     summary.push('Hero Description is required.')
   }
 
-  if (!isMarketingCategory && !isValidHttpUrl(form.liveUrl)) {
+  if (!isValidHttpUrl(form.liveUrl)) {
     errors.liveUrl = 'Live Website URL must start with https:// or http://.'
     summary.push('Live Website URL must start with https:// or http://.')
   }
@@ -494,8 +434,8 @@ export function validateAndBuildProjectSave(
     overviewImageUrl: form.overviewImageUrl?.trim() || null,
     clientName: form.clientName?.trim() || null,
     timeline: form.timeline?.trim() || null,
-    liveUrl: isMarketingCategory ? null : form.liveUrl?.trim() || null,
-    repoUrl: isMarketingCategory || !isValidHttpUrl(form.repoUrl) ? null : form.repoUrl?.trim() || null,
+    liveUrl: form.liveUrl?.trim() || null,
+    repoUrl: !isValidHttpUrl(form.repoUrl) ? null : form.repoUrl?.trim() || null,
     stackKeys: form.stackKeys.slice(0, MAX_STACK_SELECTION),
     metrics: form.metrics.map((m) => ({
       label: m.label.trim(),

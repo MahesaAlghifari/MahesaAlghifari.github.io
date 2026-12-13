@@ -39,7 +39,6 @@ import {
   getCategoryBadgeClass,
   getSectionPreset,
   getStageCategoryTag,
-  MARKETING_METRIC_PRESET,
   MAX_STACK_SELECTION,
   MAX_STAGE_DELIVERABLES,
   moveArrayItem,
@@ -224,7 +223,7 @@ export function ProjectFormView({
     setExpandedStages((prev) => ({ ...prev, [nextIdx]: true }))
   }
 
-  const onApplyStagePreset = (preset: 'webdev' | 'marketing') => {
+  const onApplyStagePreset = () => {
     const hasContent = sections.some((s) => s.text.trim().length > 0 || (s.images?.length ?? 0) > 0)
     if (
       hasContent &&
@@ -234,7 +233,7 @@ export function ProjectFormView({
       return
     }
     clearErrorPrefix('stage-img-')
-    setSections(getSectionPreset(preset))
+    setSections(getSectionPreset())
     setTagDrafts({})
     setExpandedStages({ 0: true })
   }
@@ -352,8 +351,7 @@ export function ProjectFormView({
     setForm((p) => ({ ...p, galleryImages: p.galleryImages.filter((_, i) => i !== idx) }))
   }
 
-  const isMarketing = form.category === 'Performance Marketing'
-  const visibleStackGroups = getAllowedStackGroups(form.category)
+  const visibleStackGroups = getAllowedStackGroups()
   const tabErrorCounts = getProjectFormTabErrors(fieldErrors)
   const showIdentity = showAllSections || activeTab === 'identity'
   const showVisuals = showAllSections || activeTab === 'visuals'
@@ -488,7 +486,7 @@ export function ProjectFormView({
                 <div>
                   <h3 className="font-display text-base font-bold text-navy">Identity &amp; Publish Status</h3>
                   <p className="mt-0.5 text-xs text-slate">
-                    Assign workspace category: Web Development and Digital Experience support Live &amp; Repo URLs, while Performance Marketing focuses on funnel metrics.
+                    Assign database category (`Web Development` or `Digital Experience`) and Portfolio Tab (`Design`, `Web Development`, or `Photography`).
                   </p>
                 </div>
 
@@ -579,7 +577,7 @@ export function ProjectFormView({
                         ...(viewMode === 'create' && !slugManual ? { slug: slugifyText(nextName) } : {}),
                       }))
                     }}
-                    placeholder={isMarketing ? 'e.g. Q4 Paid Acquisition Funnel' : 'e.g. Northline Operations Portal'}
+                    placeholder="e.g. Northline Operations Portal"
                     className={getFieldInputClass('name')}
                   />
                   {fieldErrors.name && <p className="text-xs font-medium text-danger">{fieldErrors.name}</p>}
@@ -665,30 +663,28 @@ export function ProjectFormView({
                       id="proj-scope-label"
                       value={form.scopeLabel ?? ''}
                       onChange={(e) => setForm((p) => ({ ...p, scopeLabel: e.target.value || null }))}
-                      placeholder={isMarketing ? 'e.g. Paid Ads & Funnel' : 'e.g. Full-Stack Web App'}
+                      placeholder="e.g. Full-Stack Web App"
                       className={ADMIN_INPUT_CLASS}
                     />
                   </div>
-                  {!isMarketing && (
-                    <div className="flex flex-col gap-2">
-                      <label htmlFor="proj-live-url" className="text-xs font-semibold text-navy">
-                        Live Website URL
-                      </label>
-                      <input
-                        id="proj-live-url"
-                        type="url"
-                        aria-invalid={Boolean(fieldErrors.liveUrl)}
-                        value={form.liveUrl ?? ''}
-                        onChange={(e) => {
-                          clearFieldError('liveUrl')
-                          setForm((p) => ({ ...p, liveUrl: e.target.value || null }))
-                        }}
-                        placeholder="https://example.com"
-                        className={getFieldInputClass('liveUrl')}
-                      />
-                      {fieldErrors.liveUrl && <p className="text-xs font-medium text-danger">{fieldErrors.liveUrl}</p>}
-                    </div>
-                  )}
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="proj-live-url" className="text-xs font-semibold text-navy">
+                      Live Website URL
+                    </label>
+                    <input
+                      id="proj-live-url"
+                      type="url"
+                      aria-invalid={Boolean(fieldErrors.liveUrl)}
+                      value={form.liveUrl ?? ''}
+                      onChange={(e) => {
+                        clearFieldError('liveUrl')
+                        setForm((p) => ({ ...p, liveUrl: e.target.value || null }))
+                      }}
+                      placeholder="https://example.com"
+                      className={getFieldInputClass('liveUrl')}
+                    />
+                    {fieldErrors.liveUrl && <p className="text-xs font-medium text-danger">{fieldErrors.liveUrl}</p>}
+                  </div>
                 </div>
 
                 <div className="flex flex-col gap-2">
@@ -705,11 +701,7 @@ export function ProjectFormView({
                       clearFieldError('overview')
                       setForm((p) => ({ ...p, overview: e.target.value }))
                     }}
-                    placeholder={
-                      isMarketing
-                        ? 'Concise summary of the campaign objective and audience funnel...'
-                        : 'Concise summary of the product goal and key problem solved...'
-                    }
+                    placeholder="Concise summary of the product goal and key problem solved..."
                     className={getFieldInputClass('overview', true)}
                   />
                   {fieldErrors.overview && <p className="text-xs font-medium text-danger">{fieldErrors.overview}</p>}
@@ -853,7 +845,7 @@ export function ProjectFormView({
                       clearFieldError('services')
                       setForm((p) => ({ ...p, services: e.target.value }))
                     }}
-                    placeholder={isMarketing ? 'Meta Ads, Google Ads, Funnel CRO' : 'Strategy, UX, Web Development'}
+                    placeholder="Strategy, UX, Web Development"
                     className={getFieldInputClass('services')}
                   />
                   {fieldErrors.services && <p className="text-xs font-medium text-danger">{fieldErrors.services}</p>}
@@ -900,11 +892,7 @@ export function ProjectFormView({
                     id="proj-overview-title"
                     value={form.overviewTitle ?? ''}
                     onChange={(e) => setForm((p) => ({ ...p, overviewTitle: e.target.value || null }))}
-                    placeholder={
-                      isMarketing
-                        ? 'e.g. Scaling qualified pipeline while cutting acquisition costs.'
-                        : 'e.g. Built so teams can work without scattered spreadsheets.'
-                    }
+                    placeholder="e.g. Built so teams can work without scattered spreadsheets."
                     className={ADMIN_INPUT_CLASS}
                   />
                 </div>
@@ -948,13 +936,9 @@ export function ProjectFormView({
                 <div className="space-y-5 border-t border-line/60 pt-5">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <h4 className="font-display text-sm font-bold text-navy">
-                        {isMarketing ? 'Advertising & Analytics Platforms' : 'Tech Stack'}
-                      </h4>
+                      <h4 className="font-display text-sm font-bold text-navy">Tech &amp; Tool Stack</h4>
                       <p className="text-xs text-slate">
-                        {isMarketing
-                          ? `Select up to ${MAX_STACK_SELECTION} paid media channels, tracking tools, and analytics platforms used in this campaign.`
-                          : `Select up to ${MAX_STACK_SELECTION} languages, frameworks, infrastructure, and design tools used to build this project.`}
+                        {`Select up to ${MAX_STACK_SELECTION} languages, frameworks, infrastructure, and design tools used in this project.`}
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -1059,10 +1043,10 @@ export function ProjectFormView({
                       )}
                       <button
                         type="button"
-                        onClick={() => onApplyStagePreset(isMarketing ? 'marketing' : 'webdev')}
+                        onClick={onApplyStagePreset}
                         className={ADMIN_PILL_BTN_SECONDARY}
                       >
-                        {isMarketing ? 'Reset to Marketing Stages' : 'Reset to Web Dev Stages'}
+                        Reset to Default Stages
                       </button>
                       <button type="button" onClick={onAddSection} className={ADMIN_PILL_BTN_SECONDARY}>
                         + Add Stage
@@ -1386,10 +1370,10 @@ export function ProjectFormView({
                   {form.metrics.length === 0 && (
                     <button
                       type="button"
-                      onClick={() => onApplyMetricPreset(isMarketing ? MARKETING_METRIC_PRESET : WEB_DEV_METRIC_PRESET)}
+                      onClick={() => onApplyMetricPreset(WEB_DEV_METRIC_PRESET)}
                       className={ADMIN_PILL_BTN_SECONDARY}
                     >
-                      {isMarketing ? 'Load Marketing Preset' : 'Load Web Dev Preset'}
+                      Load Default Preset
                     </button>
                   )}
                   <button type="button" onClick={onAddMetric} className={ADMIN_PILL_BTN_SECONDARY}>
@@ -1400,9 +1384,7 @@ export function ProjectFormView({
 
               {form.metrics.length === 0 ? (
                 <p className="rounded-2xl border border-dashed border-line bg-white/75 p-5 text-xs text-slate">
-                  {isMarketing
-                    ? 'No metrics added yet. Add custom campaign outcomes or load the Marketing preset above.'
-                    : 'No metrics added yet. Add custom performance outcomes or load the Web Dev preset above.'}
+                  No metrics added yet. Add custom performance outcomes or load the default preset above.
                 </p>
               ) : (
                 <div className="space-y-3">
@@ -1435,7 +1417,7 @@ export function ProjectFormView({
                               clearFieldError(`metric-label-${idx}`)
                               onUpdateMetric(idx, { label: e.target.value })
                             }}
-                            placeholder={isMarketing ? 'Label (e.g. Target ROAS)' : 'Label (e.g. Lighthouse Score)'}
+                            placeholder="Label (e.g. Lighthouse Score)"
                             className={getFieldInputClass(`metric-label-${idx}`)}
                           />
                           {fieldErrors[`metric-label-${idx}`] && (
@@ -1451,7 +1433,7 @@ export function ProjectFormView({
                               clearFieldError(`metric-value-${idx}`)
                               onUpdateMetric(idx, { value: e.target.value })
                             }}
-                            placeholder={isMarketing ? 'Value (e.g. 4.2x)' : 'Value (e.g. 99/100)'}
+                            placeholder="Value (e.g. 99/100)"
                             className={getFieldInputClass(`metric-value-${idx}`)}
                           />
                           {fieldErrors[`metric-value-${idx}`] && (

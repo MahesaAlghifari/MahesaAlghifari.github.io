@@ -354,12 +354,15 @@ export default function AdminProjectsPage() {
 
   const categoryCounts: Record<CategoryFilterTab, number> = {
     'Web Development': projects.filter((p) => p.category === 'Web Development').length,
-    'Performance Marketing': projects.filter((p) => p.category === 'Performance Marketing').length,
-    'Digital Experience': projects.filter((p) => p.category === 'Digital Experience').length,
+    'Digital Experience': projects.filter(
+      (p) => p.category === 'Digital Experience' || p.category === 'Performance Marketing',
+    ).length,
   }
 
   const filteredProjects = projects.filter((project) => {
-    if (project.category !== categoryTab) return false
+    const normalizedCategory: CategoryFilterTab =
+      project.category === 'Web Development' ? 'Web Development' : 'Digital Experience'
+    if (normalizedCategory !== categoryTab) return false
     if (statusFilter !== 'all' && project.status !== statusFilter) return false
     if (!search.trim()) return true
     const q = search.toLowerCase()

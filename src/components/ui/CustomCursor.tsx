@@ -154,7 +154,7 @@ export function CustomCursor() {
   const pressScale = pressed ? 'scale-75' : 'scale-100'
 
   return (
-    <div aria-hidden="true" className="dexs-cursor-layer pointer-events-none fixed inset-0 z-[9999]">
+    <div aria-hidden="true" className="portfolio-cursor-layer pointer-events-none fixed inset-0 z-[9999]">
       <div
         ref={frameRef}
         className={`fixed top-0 left-0 will-change-transform transition-opacity duration-150 ${ringOpacity}`}
