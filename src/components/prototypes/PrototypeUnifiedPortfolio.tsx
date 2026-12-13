@@ -536,8 +536,6 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
         id="work"
         className="relative z-10 scroll-mt-24 bg-transparent py-14 sm:py-20"
       >
-        <SectionOrnaments variant="work" theme={theme} />
-
         <div className="shell relative z-10">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
             <div>
