@@ -1,5 +1,5 @@
 import { type DragEvent, type ReactNode, useEffect, useRef, useState } from 'react'
-import { listMediaFiles, uploadMediaImage } from '@/services/adminMediaService'
+import { listMediaFiles, MEDIA_FOLDERS, uploadMediaImage } from '@/services/adminMediaService'
 import type { AdminMediaFolder, AdminMediaItem, MockupFitMode, ProjectMockupStyle } from '@/types'
 import { ProjectMockupFrame } from '@/components/work/ProjectMockupFrame'
 import {
@@ -13,6 +13,7 @@ import {
 import {
   formatFileSize,
   type ImageAspectPreset,
+  isSvgImageFile,
   type ProcessedImageStats,
   validateRawImageFile,
 } from '@/utils/imageProcessor'
@@ -68,6 +69,8 @@ export function slugifyText(value: string): string {
 export type AdminIconName =
   | 'overview'
   | 'projects'
+  | 'partners'
+  | 'profile'
   | 'media'
   | 'settings'
   | 'logout'
@@ -90,6 +93,8 @@ export function AdminIcon({ name, className = 'h-4 w-4 shrink-0' }: { name: Admi
   const paths: Record<AdminIconName, string> = {
     overview: 'M3 3h7v7H3V3Zm11 0h7v7h-7V3ZM3 14h7v7H3v-7Zm11 0h7v7h-7v-7Z',
     projects: 'M3 7h18v13H3V7Zm6-4h6v4H9V3Z',
+    partners: 'M3 6h18v12H3V6Zm4 4h10M7 14h6',
+    profile: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0',
     media: 'M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm4 4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm12 7-4.5-4.5L11 16l-2.5-2.5L4 18',
     settings:
       'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm9 4-2.1.8a7.4 7.4 0 0 1-.8 1.9l1 2-2.2 2.2-2-1a7.4 7.4 0 0 1-1.9.8L12 21l-1-2.1a7.4 7.4 0 0 1-1.9-.8l-2 1L4.9 16.9l1-2a7.4 7.4 0 0 1-.8-1.9L3 12l2.1-.8a7.4 7.4 0 0 1 .8-1.9l-1-2 2.2-2.2 2 1a7.4 7.4 0 0 1 1.9-.8L12 3l1 2.1a7.4 7.4 0 0 1 1.9.8l2-1 2.2 2.2-1 2a7.4 7.4 0 0 1 .8 1.9L21 12Z',
@@ -646,6 +651,7 @@ export function AdminImageField({
   const [dragging, setDragging] = useState(false)
   const [uploadError, setUploadError] = useState<string | null>(null)
   const [pendingFile, setPendingFile] = useState<File | null>(null)
+  const [svgUploading, setSvgUploading] = useState(false)
   const [lastStats, setLastStats] = useState<ProcessedImageStats | null>(null)
   const [switchedFromNone, setSwitchedFromNone] = useState(false)
   const [libraryOpen, setLibraryOpen] = useState(false)
@@ -699,13 +705,41 @@ export function AdminImageField({
     }
   }, [libraryOpen])
 
-  function handleFilePicked(file: File | undefined, extraError?: string) {
+  async function handleFilePicked(file: File | undefined, extraError?: string) {
     if (!file) return
     setUploadError(extraError ?? null)
     const validationError = validateRawImageFile(file)
     if (validationError) {
       setUploadError(validationError)
       if (fileRef.current) fileRef.current.value = ''
+      return
+    }
+    if (isSvgImageFile(file)) {
+      setSvgUploading(true)
+      try {
+        const stats: ProcessedImageStats = {
+          originalBytes: file.size,
+          compressedBytes: file.size,
+          width: 0,
+          height: 0,
+          mimeType: 'image/svg+xml',
+        }
+        const url = await uploadMediaImage(file, folder)
+        setLastStats(stats)
+        if (!isControlledMockup) {
+          setInternalMockupStyle(defaultMockupStyle)
+        }
+        if (persistPreview) {
+          lastHandledChangeRef.current = { id, value: url }
+          onChange(url)
+        }
+        await onUploadComplete?.(url, file, stats)
+      } catch (err) {
+        setUploadError(err instanceof Error ? err.message : 'Failed to upload SVG file.')
+      } finally {
+        setSvgUploading(false)
+        if (fileRef.current) fileRef.current.value = ''
+      }
       return
     }
     setPendingFile(file)
@@ -818,9 +852,11 @@ export function AdminImageField({
         ref={fileRef}
         id={showUrlInput || (value && persistPreview) ? undefined : id}
         type="file"
-        accept="image/jpeg,image/png,image/webp,image/avif"
+        accept="image/jpeg,image/png,image/webp,image/avif,image/svg+xml,.svg"
         className="sr-only"
-        onChange={(e) => handleFilePicked(e.target.files?.[0])}
+        onChange={(e) => {
+          void handleFilePicked(e.target.files?.[0])
+        }}
       />
 
       {value && persistPreview ? (
@@ -863,7 +899,9 @@ export function AdminImageField({
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-soft px-3 py-1 text-xs font-semibold text-blue">
               {lastStats
-                ? `Uploaded · ${formatFileSize(lastStats.compressedBytes)} (${lastStats.width}×${lastStats.height})`
+                ? lastStats.width > 0
+                  ? `Uploaded · ${formatFileSize(lastStats.compressedBytes)} (${lastStats.width}×${lastStats.height})`
+                  : `Uploaded · ${formatFileSize(lastStats.compressedBytes)} (SVG)`
                 : 'Uploaded · Ready'}
             </span>
             <div className="flex flex-wrap items-center gap-2">
@@ -905,16 +943,17 @@ export function AdminImageField({
                 Drag &amp; drop image into <code className="font-mono text-blue">{folder}/</code>, or choose an asset
               </p>
               <p className="mt-1 text-[11px] text-slate">
-                JPEG, PNG, WebP, AVIF · raw up to 15 MB · Optimized WebP/JPEG
+                JPEG, PNG, WebP, AVIF, SVG · raw up to 15 MB · Optimized WebP / Vector SVG
               </p>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
               <button
                 type="button"
+                disabled={svgUploading}
                 onClick={() => fileRef.current?.click()}
-                className="inline-flex min-h-11 items-center rounded-full bg-navy px-5 text-xs font-semibold text-white transition hover:bg-blue"
+                className="inline-flex min-h-11 items-center rounded-full bg-navy px-5 text-xs font-semibold text-white transition hover:bg-blue disabled:opacity-60"
               >
-                Browse File
+                {svgUploading ? 'Uploading SVG...' : 'Browse File'}
               </button>
               {showLibraryPicker && (
                 <button
@@ -1002,7 +1041,7 @@ export function AdminImageField({
             </div>
 
             <div className="flex flex-wrap gap-2 border-b border-line/60 bg-ice/50 px-4 py-3 sm:px-6">
-              {(['all', 'projects', 'general'] as const).map((tab) => {
+              {(['all', ...MEDIA_FOLDERS] as const).map((tab) => {
                 const active = libraryFilter === tab
                 return (
                   <button

@@ -19,6 +19,8 @@ const AdminGuard = lazy(() => import('@/components/admin/AdminGuard'))
 const AdminLoginPage = lazy(() => import('@/pages/admin/AdminLoginPage'))
 const AdminOverviewPage = lazy(() => import('@/pages/admin/AdminOverviewPage'))
 const AdminProjectsPage = lazy(() => import('@/pages/admin/AdminProjectsPage'))
+const AdminPartnersPage = lazy(() => import('@/pages/admin/AdminPartnersPage'))
+const AdminProfilePage = lazy(() => import('@/pages/admin/AdminProfilePage'))
 const AdminMediaPage = lazy(() => import('@/pages/admin/AdminMediaPage'))
 const AdminSettingsPage = lazy(() => import('@/pages/admin/AdminSettingsPage'))
 
@@ -92,6 +94,14 @@ export const router = createBrowserRouter(
         {
           path: 'projects',
           element: withSuspense(<AdminProjectsPage />),
+        },
+        {
+          path: 'partners',
+          element: withSuspense(<AdminPartnersPage />),
+        },
+        {
+          path: 'profile',
+          element: withSuspense(<AdminProfilePage />),
         },
         {
           path: 'media',

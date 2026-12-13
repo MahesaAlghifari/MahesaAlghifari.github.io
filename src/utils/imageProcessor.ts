@@ -16,15 +16,30 @@ export interface ProcessedImageStats {
   mimeType: string
 }
 
-const RAW_ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
+const RAW_ALLOWED_MIME_TYPES = new Set([
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/avif',
+  'image/svg+xml',
+])
 export const MAX_RAW_FILE_BYTES = 15 * 1024 * 1024
+const MAX_SVG_FILE_BYTES = 5 * 1024 * 1024
 const TARGET_MAX_BYTES = 600 * 1024
 const HARD_MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 const MAX_LONGEST_EDGE_PX = 1920
 
+export function isSvgImageFile(file: File): boolean {
+  return file.type === 'image/svg+xml' || file.name.toLowerCase().endsWith('.svg')
+}
+
 export function validateRawImageFile(file: File): string | null {
-  if (!RAW_ALLOWED_MIME_TYPES.has(file.type)) {
-    return 'Only JPEG, PNG, WebP, or AVIF images are allowed.'
+  const svg = isSvgImageFile(file)
+  if (!svg && !RAW_ALLOWED_MIME_TYPES.has(file.type)) {
+    return 'Only JPEG, PNG, WebP, AVIF, or SVG images are allowed.'
+  }
+  if (svg && file.size > MAX_SVG_FILE_BYTES) {
+    return 'SVG size must not exceed 5 MB.'
   }
   if (file.size > MAX_RAW_FILE_BYTES) {
     return 'Raw image size must not exceed 15 MB before compression.'

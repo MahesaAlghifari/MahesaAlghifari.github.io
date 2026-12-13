@@ -20,6 +20,8 @@ const NAV_GROUPS: NavGroup[] = [
     heading: 'Content',
     items: [
       { to: '/admin/projects', label: 'Projects', icon: 'projects', end: false },
+      { to: '/admin/partners', label: 'Partner Logos', icon: 'partners', end: false },
+      { to: '/admin/profile', label: 'Profile & CV', icon: 'profile', end: false },
       { to: '/admin/media', label: 'Media Library', icon: 'media', end: false },
     ],
   },
@@ -32,6 +34,8 @@ const NAV_GROUPS: NavGroup[] = [
 const PAGE_TITLES: Record<string, string> = {
   '/admin': 'Overview',
   '/admin/projects': 'Projects',
+  '/admin/partners': 'Partner Logos',
+  '/admin/profile': 'Profile & CV',
   '/admin/media': 'Media Library',
   '/admin/settings': 'Site Settings',
 }

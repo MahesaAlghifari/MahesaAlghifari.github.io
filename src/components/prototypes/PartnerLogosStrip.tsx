@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react'
 import { PARTNER_LOGOS, type PartnerLogoItem } from '@/data/portfolioExtended'
+import { getPartnerLogos } from '@/services/portfolioContentService'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
 
 interface PartnerLogosStripProps {
@@ -30,7 +32,19 @@ function buildLogoRows(logos: PartnerLogoItem[]): PartnerLogoItem[][] {
 /** Renders partner logos statically across full container width with grayscale-to-color hover. */
 export function PartnerLogosStrip({ theme }: PartnerLogosStripProps) {
   const isDark = theme === 'dark'
-  const rows = buildLogoRows(PARTNER_LOGOS)
+  const [logos, setLogos] = useState<PartnerLogoItem[]>(PARTNER_LOGOS)
+
+  useEffect(() => {
+    let active = true
+    void getPartnerLogos().then((items) => {
+      if (active) setLogos(items)
+    })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const rows = buildLogoRows(logos)
   const logoFilterClass = isDark
     ? 'grayscale brightness-90 opacity-50 hover:grayscale-0 hover:brightness-100 hover:opacity-100'
     : 'grayscale contrast-75 brightness-110 opacity-50 hover:grayscale-0 hover:contrast-100 hover:brightness-100 hover:opacity-100'

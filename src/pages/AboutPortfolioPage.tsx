@@ -12,6 +12,7 @@ import {
   ORGANIZATIONAL_INFO,
   PROJECT_EXPERIENCE_LIST,
 } from '@/data/portfolioExtended'
+import { getCertifications } from '@/services/portfolioContentService'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
 import { useUnifiedThemeMode } from '@/utils/prototypeVariant'
@@ -37,7 +38,18 @@ export default function AboutPortfolioPage() {
   const [theme] = useUnifiedThemeMode()
   const isDark = theme === 'dark'
   const [exposureMode, setExposureMode] = useState<ExposureMode>('natural')
+  const [certifications, setCertifications] = useState<CertificationItem[]>(CERTIFICATIONS_LIST)
   const [activeCert, setActiveCert] = useState<CertificationItem | null>(null)
+
+  useEffect(() => {
+    let active = true
+    void getCertifications().then((items) => {
+      if (active) setCertifications(items)
+    })
+    return () => {
+      active = false
+    }
+  }, [])
 
   useEffect(() => {
     if (!activeCert) return
@@ -469,9 +481,9 @@ export default function AboutPortfolioPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            {CERTIFICATIONS_LIST.map((cert, idx) => (
+            {certifications.map((cert, idx) => (
               <article
-                key={cert.title}
+                key={`${cert.title}-${idx}`}
                 className={`space-y-4 border-t pt-6 ${dividerBorder}`}
               >
                 <button

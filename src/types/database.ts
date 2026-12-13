@@ -243,6 +243,132 @@ export interface Database {
         }
         Relationships: []
       }
+      partner_logos: {
+        Row: {
+          id: string
+          slug: string
+          name: string
+          short_label: string
+          shape: 'square' | 'wide'
+          image_url: string
+          dark_image_url: string | null
+          sort_order: number
+          is_active: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          slug: string
+          name: string
+          short_label: string
+          shape?: 'square' | 'wide'
+          image_url: string
+          dark_image_url?: string | null
+          sort_order?: number
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          slug?: string
+          name?: string
+          short_label?: string
+          shape?: 'square' | 'wide'
+          image_url?: string
+          dark_image_url?: string | null
+          sort_order?: number
+          is_active?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      certifications: {
+        Row: {
+          id: string
+          title: string
+          issuer: string
+          period: string
+          location: string
+          summary: string
+          image_url: string
+          sort_order: number
+          is_published: boolean
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          title: string
+          issuer: string
+          period: string
+          location: string
+          summary: string
+          image_url: string
+          sort_order?: number
+          is_published?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          title?: string
+          issuer?: string
+          period?: string
+          location?: string
+          summary?: string
+          image_url?: string
+          sort_order?: number
+          is_published?: boolean
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      portfolio_sections: {
+        Row: {
+          section_key:
+            | 'about_snapshot'
+            | 'work_experience'
+            | 'project_experience'
+            | 'awards'
+            | 'education_org'
+            | 'core_skills'
+            | 'disciplines'
+            | 'manifesto'
+          data: Json
+          updated_at: string
+        }
+        Insert: {
+          section_key:
+            | 'about_snapshot'
+            | 'work_experience'
+            | 'project_experience'
+            | 'awards'
+            | 'education_org'
+            | 'core_skills'
+            | 'disciplines'
+            | 'manifesto'
+          data: Json
+          updated_at?: string
+        }
+        Update: {
+          section_key?:
+            | 'about_snapshot'
+            | 'work_experience'
+            | 'project_experience'
+            | 'awards'
+            | 'education_org'
+            | 'core_skills'
+            | 'disciplines'
+            | 'manifesto'
+          data?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: Record<string, never>
     Functions: {

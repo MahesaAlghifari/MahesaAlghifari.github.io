@@ -16,6 +16,8 @@ const STATIC_ENTRIES: PaletteItem[] = [
   { id: 'nav-overview', title: 'Overview', subtitle: 'Portfolio stats, disciplines & drafts', group: 'Navigation', icon: 'overview', to: '/admin' },
   { id: 'nav-projects', title: 'Projects', subtitle: 'Portfolio work & case studies', group: 'Navigation', icon: 'projects', to: '/admin/projects' },
   { id: 'nav-new-project', title: 'Create New Project', subtitle: 'Add a new case study to /work', group: 'Navigation', icon: 'edit', to: '/admin/projects?mode=new' },
+  { id: 'nav-partners', title: 'Partner Logos', subtitle: 'Manage 2-row client & institution logos', group: 'Navigation', icon: 'partners', to: '/admin/partners' },
+  { id: 'nav-profile', title: 'Profile & CV', subtitle: 'Certifications & training records', group: 'Navigation', icon: 'profile', to: '/admin/profile' },
   { id: 'nav-media', title: 'Media Library', subtitle: 'Supabase Storage image assets', group: 'Navigation', icon: 'media', to: '/admin/media' },
   { id: 'nav-settings', title: 'Site Settings', subtitle: 'Brand, contact, social links & SEO', group: 'System', icon: 'settings', to: '/admin/settings' },
 ]

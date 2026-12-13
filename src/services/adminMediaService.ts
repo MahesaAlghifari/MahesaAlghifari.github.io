@@ -1,10 +1,16 @@
 import { hasSupabase, supabase } from '@/lib/supabase'
 import type { AdminMediaFolder, AdminMediaItem } from '@/types'
 
-const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
+const ALLOWED_MIME_TYPES = new Set([
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/avif',
+  'image/svg+xml',
+])
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024
 const PUBLIC_MEDIA_PREFIX = '/storage/v1/object/public/media/'
-export const MEDIA_FOLDERS: AdminMediaFolder[] = ['projects', 'general']
+export const MEDIA_FOLDERS: AdminMediaFolder[] = ['projects', 'partners', 'certificates', 'profile', 'general']
 
 function getMediaClient() {
   if (!hasSupabase() || !supabase) {
@@ -28,8 +34,12 @@ function sanitizeFilename(filename: string): string {
 
 export async function uploadMediaImage(file: File, folder: AdminMediaFolder): Promise<string> {
   const client = getMediaClient()
-  if (!ALLOWED_MIME_TYPES.has(file.type)) {
-    throw new Error('Only JPEG, PNG, WebP, or AVIF images are allowed.')
+  const lowerName = file.name.toLowerCase()
+  const isSvg = file.type === 'image/svg+xml' || lowerName.endsWith('.svg')
+  const resolvedContentType = isSvg ? 'image/svg+xml' : file.type
+
+  if (!ALLOWED_MIME_TYPES.has(resolvedContentType)) {
+    throw new Error('Only JPEG, PNG, WebP, AVIF, or SVG images are allowed.')
   }
   if (file.size > MAX_FILE_SIZE_BYTES) {
     throw new Error('Image size must not exceed 5 MB.')
@@ -39,7 +49,7 @@ export async function uploadMediaImage(file: File, folder: AdminMediaFolder): Pr
   const { error } = await client.storage.from('media').upload(path, file, {
     cacheControl: '3600',
     upsert: false,
-    contentType: file.type,
+    contentType: resolvedContentType,
   })
 
   if (error) {

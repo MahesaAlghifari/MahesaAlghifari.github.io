@@ -1,6 +1,6 @@
 -- Mahesa Alghifari Portfolio — Lean Unified Supabase Schema (Aligned to Active Public Portfolio)
 -- Target project: https://kshntuksiljyfoivucmy.supabase.co
--- Tables: admin_users, site_settings, projects (with discipline), case_study_sections + Storage bucket `media`.
+-- Tables: admin_users, site_settings, projects (with discipline), case_study_sections, partner_logos, certifications, portfolio_sections + Storage bucket `media`.
 
 -- Clean up deprecated tables if upgrading from an earlier agency schema
 DROP TABLE IF EXISTS public.insights CASCADE;
@@ -180,11 +180,84 @@ ALTER TABLE public.case_study_sections
 
 CREATE INDEX IF NOT EXISTS idx_case_study_sections_project_sort ON public.case_study_sections (project_id, sort_order);
 
--- 6. Enable Row Level Security on all 4 active tables
+-- 5b. Partner / Institution Logos
+CREATE TABLE IF NOT EXISTS public.partner_logos (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  slug text UNIQUE NOT NULL,
+  name text NOT NULL,
+  short_label text NOT NULL,
+  shape text NOT NULL DEFAULT 'square' CHECK (shape IN ('square', 'wide')),
+  image_url text NOT NULL,
+  dark_image_url text,
+  sort_order integer NOT NULL DEFAULT 0,
+  is_active boolean NOT NULL DEFAULT true,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_partner_logos_active_sort ON public.partner_logos (is_active, sort_order);
+
+DROP TRIGGER IF EXISTS trg_partner_logos_updated_at ON public.partner_logos;
+CREATE TRIGGER trg_partner_logos_updated_at
+  BEFORE UPDATE ON public.partner_logos
+  FOR EACH ROW
+  EXECUTE FUNCTION public.set_updated_at();
+
+-- 5c. Certifications & Training
+CREATE TABLE IF NOT EXISTS public.certifications (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  title text NOT NULL,
+  issuer text NOT NULL,
+  period text NOT NULL,
+  location text NOT NULL,
+  summary text NOT NULL,
+  image_url text NOT NULL,
+  sort_order integer NOT NULL DEFAULT 0,
+  is_published boolean NOT NULL DEFAULT true,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+CREATE INDEX IF NOT EXISTS idx_certifications_published_sort ON public.certifications (is_published, sort_order);
+
+DROP TRIGGER IF EXISTS trg_certifications_updated_at ON public.certifications;
+CREATE TRIGGER trg_certifications_updated_at
+  BEFORE UPDATE ON public.certifications
+  FOR EACH ROW
+  EXECUTE FUNCTION public.set_updated_at();
+
+-- 5d. Structured Portfolio Sections JSONB (Phase 2 preparation)
+CREATE TABLE IF NOT EXISTS public.portfolio_sections (
+  section_key text PRIMARY KEY CHECK (
+    section_key IN (
+      'about_snapshot',
+      'work_experience',
+      'project_experience',
+      'awards',
+      'education_org',
+      'core_skills',
+      'disciplines',
+      'manifesto'
+    )
+  ),
+  data jsonb NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+DROP TRIGGER IF EXISTS trg_portfolio_sections_updated_at ON public.portfolio_sections;
+CREATE TRIGGER trg_portfolio_sections_updated_at
+  BEFORE UPDATE ON public.portfolio_sections
+  FOR EACH ROW
+  EXECUTE FUNCTION public.set_updated_at();
+
+-- 6. Enable Row Level Security on all 7 active tables
 ALTER TABLE public.admin_users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.case_study_sections ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.partner_logos ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.certifications ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.portfolio_sections ENABLE ROW LEVEL SECURITY;
 
 -- admin_users policies
 DROP POLICY IF EXISTS "admin_users_select_self_or_admin" ON public.admin_users;
@@ -292,6 +365,96 @@ CREATE POLICY "case_study_sections_admin_delete"
   TO authenticated
   USING (public.is_admin());
 
+-- partner_logos policies
+DROP POLICY IF EXISTS "partner_logos_public_read_active" ON public.partner_logos;
+CREATE POLICY "partner_logos_public_read_active"
+  ON public.partner_logos
+  FOR SELECT
+  TO anon, authenticated
+  USING (is_active = true OR public.is_admin());
+
+DROP POLICY IF EXISTS "partner_logos_admin_insert" ON public.partner_logos;
+CREATE POLICY "partner_logos_admin_insert"
+  ON public.partner_logos
+  FOR INSERT
+  TO authenticated
+  WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "partner_logos_admin_update" ON public.partner_logos;
+CREATE POLICY "partner_logos_admin_update"
+  ON public.partner_logos
+  FOR UPDATE
+  TO authenticated
+  USING (public.is_admin())
+  WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "partner_logos_admin_delete" ON public.partner_logos;
+CREATE POLICY "partner_logos_admin_delete"
+  ON public.partner_logos
+  FOR DELETE
+  TO authenticated
+  USING (public.is_admin());
+
+-- certifications policies
+DROP POLICY IF EXISTS "certifications_public_read_published" ON public.certifications;
+CREATE POLICY "certifications_public_read_published"
+  ON public.certifications
+  FOR SELECT
+  TO anon, authenticated
+  USING (is_published = true OR public.is_admin());
+
+DROP POLICY IF EXISTS "certifications_admin_insert" ON public.certifications;
+CREATE POLICY "certifications_admin_insert"
+  ON public.certifications
+  FOR INSERT
+  TO authenticated
+  WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "certifications_admin_update" ON public.certifications;
+CREATE POLICY "certifications_admin_update"
+  ON public.certifications
+  FOR UPDATE
+  TO authenticated
+  USING (public.is_admin())
+  WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "certifications_admin_delete" ON public.certifications;
+CREATE POLICY "certifications_admin_delete"
+  ON public.certifications
+  FOR DELETE
+  TO authenticated
+  USING (public.is_admin());
+
+-- portfolio_sections policies
+DROP POLICY IF EXISTS "portfolio_sections_public_read" ON public.portfolio_sections;
+CREATE POLICY "portfolio_sections_public_read"
+  ON public.portfolio_sections
+  FOR SELECT
+  TO anon, authenticated
+  USING (true);
+
+DROP POLICY IF EXISTS "portfolio_sections_admin_insert" ON public.portfolio_sections;
+CREATE POLICY "portfolio_sections_admin_insert"
+  ON public.portfolio_sections
+  FOR INSERT
+  TO authenticated
+  WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "portfolio_sections_admin_update" ON public.portfolio_sections;
+CREATE POLICY "portfolio_sections_admin_update"
+  ON public.portfolio_sections
+  FOR UPDATE
+  TO authenticated
+  USING (public.is_admin())
+  WITH CHECK (public.is_admin());
+
+DROP POLICY IF EXISTS "portfolio_sections_admin_delete" ON public.portfolio_sections;
+CREATE POLICY "portfolio_sections_admin_delete"
+  ON public.portfolio_sections
+  FOR DELETE
+  TO authenticated
+  USING (public.is_admin());
+
 -- 7. Explicit Schema & Table Privileges (anon + authenticated)
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.is_admin() TO anon, authenticated;
@@ -299,11 +462,17 @@ GRANT EXECUTE ON FUNCTION public.is_admin() TO anon, authenticated;
 GRANT SELECT ON public.site_settings TO anon, authenticated;
 GRANT SELECT ON public.projects TO anon, authenticated;
 GRANT SELECT ON public.case_study_sections TO anon, authenticated;
+GRANT SELECT ON public.partner_logos TO anon, authenticated;
+GRANT SELECT ON public.certifications TO anon, authenticated;
+GRANT SELECT ON public.portfolio_sections TO anon, authenticated;
 
 GRANT SELECT ON public.admin_users TO authenticated;
 GRANT INSERT, UPDATE, DELETE ON public.site_settings TO authenticated;
 GRANT INSERT, UPDATE, DELETE ON public.projects TO authenticated;
 GRANT INSERT, UPDATE, DELETE ON public.case_study_sections TO authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.partner_logos TO authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.certifications TO authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.portfolio_sections TO authenticated;
 
 -- 8. Storage Bucket `media` & RLS Policies
 INSERT INTO storage.buckets (id, name, public)

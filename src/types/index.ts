@@ -279,7 +279,7 @@ export interface AdminProjectInput {
   sortOrder: number
 }
 
-export type AdminMediaFolder = 'projects' | 'general'
+export type AdminMediaFolder = 'projects' | 'partners' | 'certificates' | 'profile' | 'general'
 
 export interface AdminMediaItem {
   name: string
@@ -290,6 +290,70 @@ export interface AdminMediaItem {
   createdAt: string
 }
 
+export type PartnerLogoShape = 'square' | 'wide'
+
+export interface PartnerLogoRecord {
+  id: string
+  slug: string
+  name: string
+  shortLabel: string
+  shape: PartnerLogoShape
+  imageUrl: string
+  darkImageUrl: string | null
+  sortOrder: number
+  isActive: boolean
+  createdAt: string
+  updatedAt: string
+}
+
+export interface PartnerLogoInput {
+  id?: string
+  slug: string
+  name: string
+  shortLabel: string
+  shape: PartnerLogoShape
+  imageUrl: string
+  darkImageUrl?: string | null
+  sortOrder: number
+  isActive: boolean
+}
+
+export interface CertificationRecord {
+  id: string
+  title: string
+  issuer: string
+  period: string
+  location: string
+  summary: string
+  imageUrl: string
+  sortOrder: number
+  isPublished: boolean
+  createdAt: string
+  updatedAt: string
+}
+
+export interface CertificationInput {
+  id?: string
+  title: string
+  issuer: string
+  period: string
+  location: string
+  summary: string
+  imageUrl: string
+  sortOrder: number
+  isPublished: boolean
+}
+
+export type PortfolioSectionKey =
+  | 'about_snapshot'
+  | 'work_experience'
+  | 'project_experience'
+  | 'awards'
+  | 'education_org'
+  | 'core_skills'
+  | 'disciplines'
+  | 'manifesto'
+
 export interface AdminOverviewStats {
   totalProjects: number
   publishedProjects: number
@@ -298,6 +362,8 @@ export interface AdminOverviewStats {
   designCount: number
   webCount: number
   photoCount: number
+  activePartnersCount: number
+  certificationsCount: number
   recentProjects: AdminProject[]
   draftItems: Array<{ type: 'project'; id: string; title: string; updatedAt: string }>
 }

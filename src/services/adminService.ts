@@ -1,3 +1,4 @@
+import { CERTIFICATIONS_LIST, PARTNER_LOGOS } from '@/data/portfolioExtended'
 import { SITE_SETTINGS } from '@/data/site'
 import { hasSupabase, supabase } from '@/lib/supabase'
 import type {
@@ -5,7 +6,11 @@ import type {
   AdminOverviewStats,
   AdminProject,
   AdminProjectInput,
+  CertificationInput,
+  CertificationRecord,
   NavItem,
+  PartnerLogoInput,
+  PartnerLogoRecord,
   ProjectCategory,
   ProjectDiscipline,
   PublishStatus,
@@ -24,6 +29,8 @@ import { normalizeWhatsAppNumber } from '@/utils/whatsapp'
 
 type ProjectRow = Database['public']['Tables']['projects']['Row']
 type SectionRow = Database['public']['Tables']['case_study_sections']['Row']
+type PartnerLogoRow = Database['public']['Tables']['partner_logos']['Row']
+type CertificationRow = Database['public']['Tables']['certifications']['Row']
 
 function getClient() {
   if (!hasSupabase() || !supabase) {
@@ -86,10 +93,11 @@ function asArray<T>(value: unknown, fallback: T[]): T[] {
 export async function getAdminOverviewStats(): Promise<AdminOverviewStats> {
   const client = getClient()
 
-  const { data, error } = await client
-    .from('projects')
-    .select('*')
-    .order('updated_at', { ascending: false })
+  const [{ data, error }, partnersCountRes, certsCountRes] = await Promise.all([
+    client.from('projects').select('*').order('updated_at', { ascending: false }),
+    client.from('partner_logos').select('id', { count: 'exact', head: true }).eq('is_active', true),
+    client.from('certifications').select('id', { count: 'exact', head: true }).eq('is_published', true),
+  ])
 
   if (error) throw new Error(error.message)
 
@@ -107,6 +115,8 @@ export async function getAdminOverviewStats(): Promise<AdminOverviewStats> {
     designCount: projects.filter((p) => p.discipline === 'Design').length,
     webCount: projects.filter((p) => p.discipline === 'Web Development').length,
     photoCount: projects.filter((p) => p.discipline === 'Photography').length,
+    activePartnersCount: partnersCountRes.error ? 0 : (partnersCountRes.count ?? 0),
+    certificationsCount: certsCountRes.error ? 0 : (certsCountRes.count ?? 0),
     recentProjects: projects.slice(0, 6),
     draftItems,
   }
@@ -373,4 +383,198 @@ export async function saveSiteSettings(settings: SiteSettings): Promise<SiteSett
   const { error } = await client.from('site_settings').upsert(payload, { onConflict: 'id' })
   if (error) throw new Error(error.message)
   return getAdminSiteSettings()
+}
+
+// 4. Partner Logos CRUD
+function mapPartnerLogo(row: PartnerLogoRow): PartnerLogoRecord {
+  return {
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    shortLabel: row.short_label,
+    shape: row.shape,
+    imageUrl: row.image_url,
+    darkImageUrl: row.dark_image_url,
+    sortOrder: row.sort_order,
+    isActive: row.is_active,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  }
+}
+
+function slugifyLogo(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+}
+
+export async function listAllPartnerLogos(): Promise<PartnerLogoRecord[]> {
+  const client = getClient()
+  const { data, error } = await client
+    .from('partner_logos')
+    .select('*')
+    .order('sort_order', { ascending: true })
+    .order('created_at', { ascending: true })
+  if (error) throw new Error(error.message)
+  return (data ?? []).map(mapPartnerLogo)
+}
+
+export async function savePartnerLogo(input: PartnerLogoInput): Promise<PartnerLogoRecord> {
+  const client = getClient()
+  const slug = slugifyLogo(input.slug || input.name) || `partner-${Date.now()}`
+  const payload = {
+    slug,
+    name: input.name.trim(),
+    short_label: (input.shortLabel || input.name).trim(),
+    shape: input.shape,
+    image_url: input.imageUrl.trim(),
+    dark_image_url: input.darkImageUrl?.trim() || null,
+    sort_order: input.sortOrder,
+    is_active: input.isActive,
+  }
+
+  if (input.id) {
+    const { data, error } = await client
+      .from('partner_logos')
+      .update(payload)
+      .eq('id', input.id)
+      .select('*')
+      .single()
+    if (error) throw new Error(error.message)
+    return mapPartnerLogo(data)
+  }
+
+  const { data, error } = await client.from('partner_logos').insert(payload).select('*').single()
+  if (error) throw new Error(error.message)
+  return mapPartnerLogo(data)
+}
+
+export async function deletePartnerLogo(id: string): Promise<void> {
+  const client = getClient()
+  const { error } = await client.from('partner_logos').delete().eq('id', id)
+  if (error) throw new Error(error.message)
+}
+
+export async function reorderPartnerLogos(orderedIds: string[]): Promise<void> {
+  const client = getClient()
+  const results = await Promise.all(
+    orderedIds.map((id, idx) =>
+      client
+        .from('partner_logos')
+        .update({ sort_order: idx + 1 })
+        .eq('id', id),
+    ),
+  )
+  const failed = results.find((res) => res.error)
+  if (failed?.error) throw new Error(failed.error.message)
+}
+
+export async function seedDefaultPartnerLogos(): Promise<PartnerLogoRecord[]> {
+  const client = getClient()
+  const rows = PARTNER_LOGOS.map((item, idx) => ({
+    slug: item.id,
+    name: item.name,
+    short_label: item.shortLabel,
+    shape: item.shape,
+    image_url: item.imageUrl,
+    dark_image_url: item.darkImageUrl ?? null,
+    sort_order: idx + 1,
+    is_active: true,
+  }))
+
+  const { error } = await client.from('partner_logos').upsert(rows, { onConflict: 'slug' })
+  if (error) throw new Error(error.message)
+  return listAllPartnerLogos()
+}
+
+// 5. Certifications CRUD
+function mapCertification(row: CertificationRow): CertificationRecord {
+  return {
+    id: row.id,
+    title: row.title,
+    issuer: row.issuer,
+    period: row.period,
+    location: row.location,
+    summary: row.summary,
+    imageUrl: row.image_url,
+    sortOrder: row.sort_order,
+    isPublished: row.is_published,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  }
+}
+
+export async function listAllCertifications(): Promise<CertificationRecord[]> {
+  const client = getClient()
+  const { data, error } = await client
+    .from('certifications')
+    .select('*')
+    .order('sort_order', { ascending: true })
+    .order('created_at', { ascending: true })
+  if (error) throw new Error(error.message)
+  return (data ?? []).map(mapCertification)
+}
+
+export async function saveCertification(input: CertificationInput): Promise<CertificationRecord> {
+  const client = getClient()
+  const payload = {
+    title: input.title.trim(),
+    issuer: input.issuer.trim(),
+    period: input.period.trim(),
+    location: input.location.trim(),
+    summary: input.summary.trim(),
+    image_url: input.imageUrl.trim(),
+    sort_order: input.sortOrder,
+    is_published: input.isPublished,
+  }
+
+  if (input.id) {
+    const { data, error } = await client
+      .from('certifications')
+      .update(payload)
+      .eq('id', input.id)
+      .select('*')
+      .single()
+    if (error) throw new Error(error.message)
+    return mapCertification(data)
+  }
+
+  const { data, error } = await client.from('certifications').insert(payload).select('*').single()
+  if (error) throw new Error(error.message)
+  return mapCertification(data)
+}
+
+export async function deleteCertification(id: string): Promise<void> {
+  const client = getClient()
+  const { error } = await client.from('certifications').delete().eq('id', id)
+  if (error) throw new Error(error.message)
+}
+
+export async function seedDefaultCertifications(): Promise<CertificationRecord[]> {
+  const client = getClient()
+  const { count, error: countErr } = await client
+    .from('certifications')
+    .select('id', { count: 'exact', head: true })
+  if (countErr) throw new Error(countErr.message)
+  if ((count ?? 0) > 0) {
+    return listAllCertifications()
+  }
+
+  const rows = CERTIFICATIONS_LIST.map((item, idx) => ({
+    title: item.title,
+    issuer: item.issuer,
+    period: item.period,
+    location: item.location,
+    summary: item.summary,
+    image_url: item.imageUrl,
+    sort_order: idx + 1,
+    is_published: true,
+  }))
+
+  const { error } = await client.from('certifications').insert(rows)
+  if (error) throw new Error(error.message)
+  return listAllCertifications()
 }

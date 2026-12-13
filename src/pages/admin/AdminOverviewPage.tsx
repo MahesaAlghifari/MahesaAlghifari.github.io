@@ -106,8 +106,10 @@ export default function AdminOverviewPage() {
 
   const modules = [
     { num: '01', title: 'Portfolio Projects', desc: 'Case studies, disciplines, covers & stages.', to: '/admin/projects' },
-    { num: '02', title: 'Media Library', desc: 'Supabase Storage asset manager.', to: '/admin/media' },
-    { num: '03', title: 'Site Settings', desc: 'Identity, contact, socials & SEO toggle.', to: '/admin/settings' },
+    { num: '02', title: 'Partner Logos', desc: `${stats.activePartnersCount} active client & institution logos.`, to: '/admin/partners' },
+    { num: '03', title: 'Profile & CV', desc: `${stats.certificationsCount} published certifications & credentials.`, to: '/admin/profile' },
+    { num: '04', title: 'Media Library', desc: 'Supabase Storage asset manager.', to: '/admin/media' },
+    { num: '05', title: 'Site Settings', desc: 'Identity, contact, socials & SEO toggle.', to: '/admin/settings' },
   ]
 
   return (
