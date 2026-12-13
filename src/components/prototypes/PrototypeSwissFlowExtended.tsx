@@ -192,6 +192,9 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 Available
               </span>
+              <span className="inline-flex items-center rounded-full border border-[#245bdb]/20 bg-[#245bdb]/[0.06] px-3 py-0.5 font-sans text-[11px] font-medium tracking-[0.16em] text-[#245bdb] uppercase">
+                AI Engineering
+              </span>
             </div>
             <h2 className="font-display text-[clamp(32px,4.4vw,52px)] tracking-[-0.035em] leading-[1.04] text-[#0B0D12]">
               <span className="font-light">Design. Code. </span>
@@ -393,15 +396,17 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
             key={activePillar.code}
             className="flex flex-col justify-between gap-8 border-t border-zinc-200/80 pt-10 transition-all duration-300 lg:flex-row lg:items-end"
           >
-            <div className="flex flex-wrap items-center gap-7 sm:gap-10">
+            <div className="flex flex-1 flex-wrap items-center gap-4 sm:gap-6">
               {activePillar.stackKeys.map((key) => {
                 const item = getStackItem(key)
                 return (
                   <div
                     key={key}
-                    className="group flex flex-col items-center gap-3 text-center transition-transform duration-200 hover:-translate-y-0.5"
+                    className="group flex flex-col items-center gap-2.5 text-center transition-transform duration-200 hover:-translate-y-0.5"
                   >
-                    <StackLogoIcon stackKey={key} className="h-14 w-14 sm:h-16 sm:w-16" />
+                    <span className="inline-flex items-center justify-center rounded-2xl border border-zinc-200/70 bg-white/85 p-2 shadow-2xs sm:p-2.5">
+                      <StackLogoIcon stackKey={key} className="h-12 w-12 sm:h-14 sm:w-14" />
+                    </span>
                     <span className="font-sans text-xs font-medium text-zinc-600 transition-colors group-hover:text-[#0B0D12]">
                       {item?.label ?? key}
                     </span>

@@ -38,6 +38,7 @@ export const STACK_ITEMS: readonly StackItemDefinition[] = [
   { key: 'nextjs', label: 'Next.js', group: 'framework', accent: '#111827' },
   { key: 'tailwindcss', label: 'Tailwind CSS', group: 'framework', accent: '#0284C7' },
   { key: 'vite', label: 'Vite', group: 'framework', accent: '#646CFF' },
+  { key: 'bootstrap', label: 'Bootstrap', group: 'framework', accent: '#7952B3' },
   { key: 'laravel', label: 'Laravel', group: 'framework', accent: '#FF2D20' },
   { key: 'wordpress', label: 'WordPress', group: 'framework', accent: '#21759B' },
   { key: 'prisma', label: 'Prisma', group: 'framework', accent: '#2D3748' },
@@ -53,8 +54,12 @@ export const STACK_ITEMS: readonly StackItemDefinition[] = [
   { key: 'nodejs', label: 'Node.js', group: 'backend', accent: '#339933' },
   { key: 'supabase', label: 'Supabase', group: 'backend', accent: '#1F9D68' },
   { key: 'postgresql', label: 'PostgreSQL', group: 'backend', accent: '#336791' },
+  { key: 'phpmyadmin', label: 'phpMyAdmin', group: 'backend', accent: '#6C78AF' },
   { key: 'vercel', label: 'Vercel', group: 'backend', accent: '#111827' },
   { key: 'git', label: 'Git', group: 'backend', accent: '#F05032' },
+  { key: 'github', label: 'GitHub', group: 'backend', accent: '#181717' },
+  { key: 'vscode', label: 'VS Code', group: 'backend', accent: '#007ACC' },
+  { key: 'antigravity', label: 'Antigravity', group: 'backend', accent: '#2563EB' },
   { key: 'mysql', label: 'MySQL', group: 'backend', accent: '#00758F' },
   { key: 'mongodb', label: 'MongoDB', group: 'backend', accent: '#13AA52' },
   { key: 'redis', label: 'Redis', group: 'backend', accent: '#DC382D' },
@@ -67,12 +72,18 @@ export const STACK_ITEMS: readonly StackItemDefinition[] = [
   { key: 'figma', label: 'Figma', group: 'design', accent: '#A259FF' },
   { key: 'framer', label: 'Framer', group: 'design', accent: '#0055FF' },
   { key: 'webflow', label: 'Webflow', group: 'design', accent: '#146EF5' },
+  { key: 'whimsical', label: 'Whimsical', group: 'design', accent: '#7C3AED' },
+  { key: 'notion', label: 'Notion', group: 'design', accent: '#111827' },
   { key: 'sketch', label: 'Sketch', group: 'design', accent: '#F7B500' },
   { key: 'adobe-xd', label: 'Adobe XD', group: 'design', accent: '#FF61F6' },
   { key: 'photoshop', label: 'Photoshop', group: 'design', accent: '#31A8FF' },
   { key: 'illustrator', label: 'Illustrator', group: 'design', accent: '#FF9A00' },
   { key: 'lightroom', label: 'Lightroom', group: 'design', accent: '#31A8FF' },
   { key: 'capture-one', label: 'Capture One', group: 'design', accent: '#3B82F6' },
+  { key: 'capcut', label: 'CapCut', group: 'design', accent: '#111827' },
+  { key: 'sony', label: 'Sony', group: 'design', accent: '#111827' },
+  { key: 'canon', label: 'Canon', group: 'design', accent: '#CC0000' },
+  { key: 'nikon', label: 'Nikon', group: 'design', accent: '#EAB308' },
   { key: 'canva', label: 'Canva', group: 'design', accent: '#00C4CC' },
   // Paid Media Channels (7)
   { key: 'meta-ads', label: 'Meta Ads', group: 'ads', accent: '#0064E0' },
@@ -593,6 +604,91 @@ function renderStackIcon(key: ProjectStackKey, accent: string, className: string
           <circle cx="6.2" cy="12" r="2.6" fill={accent} />
           <circle cx="12.4" cy="12" r="2" fill={accent} fillOpacity=".75" />
           <circle cx="17.8" cy="12" r="1.4" fill={accent} fillOpacity=".5" />
+        </svg>
+      )
+    case 'bootstrap':
+      return (
+        <svg {...shared}>
+          <rect x="3" y="4" width="18" height="16" rx="4" fill={accent} />
+          <path d="M9.2 16.2V7.8h3.4a2 2 0 0 1 0 4H9.2m3.4 0a2.2 2.2 0 0 1 0 4.4H9.2" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )
+    case 'phpmyadmin':
+      return (
+        <svg {...shared}>
+          <path d="M4 16.5V7.5l7.5 4.5-7.5 4.5Z" fill={accent} />
+          <path d="M12.5 16.5V6l7.5 10.5h-7.5Z" fill="#F59E0B" />
+          <path d="M4 18.5h16" stroke={accent} strokeWidth="1.5" strokeLinecap="round" />
+        </svg>
+      )
+    case 'github':
+      return (
+        <svg {...shared}>
+          <circle cx="12" cy="12" r="9.2" fill={accent} />
+          <path
+            d="M9.4 18.8v-2.1c-2.5.5-3-1-3-1-.4-1-1-1.3-1-1.3-.8-.5.1-.5.1-.5.9.1 1.4.9 1.4.9.8 1.3 2.1.9 2.6.7.1-.6.3-1 .6-1.2-2-.2-4-1-4-4.3 0-.9.3-1.7.9-2.3-.1-.2-.4-1.1.1-2.3 0 0 .7-.2 2.4.9a8.3 8.3 0 0 1 4.4 0c1.7-1.1 2.4-.9 2.4-.9.5 1.2.2 2.1.1 2.3.6.6.9 1.4.9 2.3 0 3.3-2 4.1-4 4.3.3.3.6.8.6 1.7v2.5"
+            fill="#fff"
+          />
+        </svg>
+      )
+    case 'vscode':
+      return (
+        <svg {...shared}>
+          <path d="M16.8 3.6 9.6 10.2 5.4 7 3.8 8.1l4.1 3.9-4.1 3.9 1.6 1.1 4.2-3.2 7.2 6.6 3.4-1.6V5.2l-3.4-1.6Z" fill={accent} />
+          <path d="m16.8 7.5-4.9 4.5 4.9 4.5V7.5Z" fill="#fff" />
+        </svg>
+      )
+    case 'antigravity':
+      return (
+        <svg {...shared}>
+          <rect x="3" y="3" width="18" height="18" rx="5" fill={accent} />
+          <path d="m7.2 16.5 4.8-9.8 4.8 9.8" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M8.5 13.8c2.2-1.2 4.8-1.2 7 0" stroke="#93C5FD" strokeWidth="1.5" strokeLinecap="round" />
+          <circle cx="12" cy="5.4" r="1.1" fill="#93C5FD" />
+        </svg>
+      )
+    case 'whimsical':
+      return (
+        <svg {...shared}>
+          <rect x="3" y="3" width="18" height="18" rx="4.5" fill={accent} />
+          <path d="m6.4 8.8 2.4 6.8 3.2-4.6 3.2 4.6 2.4-6.8" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )
+    case 'notion':
+      return (
+        <svg {...shared}>
+          <rect x="4" y="4" width="16" height="16" rx="2.5" fill="#fff" stroke={accent} strokeWidth="1.7" />
+          <path d="M8.6 16.2V8.2l6.8 8V8.2" stroke={accent} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )
+    case 'capcut':
+      return (
+        <svg {...shared}>
+          <rect x="3" y="3" width="18" height="18" rx="4.5" fill={accent} />
+          <path d="M7 8.5h6.5l3.5 3.5-3.5 3.5H7M15.5 7.5l-7 9" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )
+    case 'sony':
+      return (
+        <svg {...shared}>
+          <rect x="2.5" y="5" width="19" height="14" rx="3" fill={accent} />
+          <path d="M14.2 9.6c-1.8-.4-4.2-.2-4.2 1.2 0 1.4 4.4 1 4.4 2.4 0 1.4-2.6 1.6-4.6 1.1" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" />
+          <circle cx="17.2" cy="12" r="1.2" fill="#3B82F6" />
+        </svg>
+      )
+    case 'canon':
+      return (
+        <svg {...shared}>
+          <circle cx="12" cy="12" r="9.2" fill={accent} />
+          <path d="M15.6 9.3a4.6 4.6 0 1 0 0 5.4" stroke="#fff" strokeWidth="2.1" strokeLinecap="round" />
+          <circle cx="15" cy="12" r="1.3" fill="#fff" />
+        </svg>
+      )
+    case 'nikon':
+      return (
+        <svg {...shared}>
+          <rect x="3" y="3" width="18" height="18" rx="4" fill={accent} />
+          <path d="M8 16.2V7.8l8 8.4V7.8" stroke="#111827" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )
   }
