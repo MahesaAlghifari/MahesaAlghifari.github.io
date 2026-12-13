@@ -76,7 +76,7 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
       {/* 1. Hero Section */}
       <section
         id="hero"
-        className="relative z-10 flex min-h-[100svh] flex-col justify-between bg-transparent pt-20 pb-8 sm:pt-24 sm:pb-10"
+        className="relative z-10 flex min-h-[100svh] flex-col justify-between bg-transparent pt-24 pb-8 sm:pt-28 sm:pb-10"
       >
         <svg
           aria-hidden="true"
@@ -98,7 +98,7 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
           </p>
         </div>
 
-        <div className="shell relative z-10 flex flex-wrap items-center justify-between gap-3 pr-28 sm:pr-32">
+        <div className="shell relative z-10 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/85 px-3.5 py-1.5 font-sans text-xs font-medium text-[#0B0D12] backdrop-blur-sm">
               <IconPenTool className="h-3.5 w-3.5 text-[#245bdb]" />

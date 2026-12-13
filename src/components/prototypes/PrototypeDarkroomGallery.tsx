@@ -86,7 +86,7 @@ export function PrototypeDarkroomGallery({ projects, settings }: PrototypeDarkro
   return (
     <div className="bg-[#0A0B0E] text-[#F4F4F5]">
       {/* 1. Cinematic Darkroom Hero */}
-      <section className="relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-center overflow-hidden border-b border-white/10 py-10 sm:py-14">
+      <section className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden border-b border-white/10 pt-24 pb-10 sm:pt-28 sm:pb-14">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-1/4 h-[380px] w-[380px] rounded-full bg-[#3B82F6]/12 blur-[120px]"

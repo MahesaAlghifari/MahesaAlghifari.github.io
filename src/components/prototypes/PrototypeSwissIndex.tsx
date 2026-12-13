@@ -144,7 +144,7 @@ export function PrototypeSwissIndex({ projects, settings }: PrototypeSwissIndexP
   return (
     <div className="bg-[#FAFAFA] text-[#0B0D12]">
       {/* 1. Meta Top Strip */}
-      <div className="border-b border-zinc-200 bg-white">
+      <div className="border-b border-zinc-200 bg-white pt-20 sm:pt-24">
         <div className="shell flex flex-wrap items-center justify-between gap-3 py-3 text-[11px] font-medium tracking-[0.14em] text-zinc-600 uppercase">
           <div className="flex items-center gap-3">
             <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#245bdb]" />

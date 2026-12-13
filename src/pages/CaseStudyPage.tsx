@@ -353,7 +353,7 @@ export default function CaseStudyPage() {
       <ReadingProgressBar />
 
       {/* 1. Dark Split Hero */}
-      <section className="surface-dark relative overflow-hidden bg-navy py-16 text-white sm:py-24">
+      <section className="surface-dark relative overflow-hidden bg-navy pt-28 pb-16 text-white sm:pt-32 sm:pb-24">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 right-1/4 h-96 w-96 rounded-none opacity-20 blur-3xl"

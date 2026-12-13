@@ -4,7 +4,6 @@ import { SITE_SETTINGS } from '@/data/site'
 import { syncRobotsMeta } from '@/hooks/usePageMeta'
 import type { SiteSettings } from '@/types'
 import { usePrototypeVariant } from '@/utils/prototypeVariant'
-import { FloatingEditorialNav } from '@/components/prototypes/FloatingEditorialNav'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { SkipLink } from './SkipLink'
@@ -22,7 +21,6 @@ export function RootLayout() {
   const isHome = pathname === '/' || pathname === '/work'
   const theme: 'light' | 'dark' =
     isHome && (activeVariant === '3' || activeVariant === '5') ? 'dark' : 'light'
-  const useUniqueNav = isHome && (activeVariant === '4' || activeVariant === '5')
 
   useEffect(() => {
     syncRobotsMeta(!(settings.robotsIndex ?? false))
@@ -38,17 +36,13 @@ export function RootLayout() {
     >
       <CustomCursor />
       <SkipLink />
-      {useUniqueNav ? (
-        <FloatingEditorialNav theme={theme} settings={settings} />
-      ) : (
-        <Header
-          settings={settings}
-          menuOpen={menuOpen}
-          setMenuOpen={setMenuOpen}
-          toggleButtonRef={toggleButtonRef}
-          theme={theme}
-        />
-      )}
+      <Header
+        settings={settings}
+        menuOpen={menuOpen}
+        setMenuOpen={setMenuOpen}
+        toggleButtonRef={toggleButtonRef}
+        theme={theme}
+      />
       <main
         id="main-content"
         tabIndex={-1}
