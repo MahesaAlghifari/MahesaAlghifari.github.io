@@ -273,3 +273,42 @@ export function ProcessStepIcon({
   if (iconKey === 'terminal') return <IconTerminal className={className} />
   return <IconAperture className={className} />
 }
+
+export function IconCheck({ className, ...rest }: IconProps) {
+  return (
+    <svg {...base(className)} {...rest}>
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  )
+}
+
+export function IconCopy({ className, ...rest }: IconProps) {
+  return (
+    <svg {...base(className)} {...rest}>
+      <rect x="9" y="9" width="13" height="13" rx="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </svg>
+  )
+}
+
+export function IconMapPin({ className, ...rest }: IconProps) {
+  return (
+    <svg {...base(className)} {...rest}>
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
+  )
+}
+
+export function AboutHighlightIcon({
+  iconKey,
+  className = 'h-5 w-5',
+}: {
+  iconKey: 'clock' | 'layers' | 'map' | 'aperture'
+  className?: string
+}) {
+  if (iconKey === 'clock') return <IconClock className={className} />
+  if (iconKey === 'layers') return <IconLayers className={className} />
+  if (iconKey === 'map') return <IconMapPin className={className} />
+  return <IconAperture className={className} />
+}

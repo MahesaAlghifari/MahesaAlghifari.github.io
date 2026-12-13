@@ -158,8 +158,8 @@ export function PrototypeSwissIndex({ projects, settings }: PrototypeSwissIndexP
       </div>
 
       {/* 2. Hero Split Asimetris */}
-      <section className="border-b border-zinc-200">
-        <div className="shell">
+      <section className="flex min-h-[calc(100svh-4.5rem)] flex-col justify-between border-b border-zinc-200">
+        <div className="shell my-auto">
           <div className="grid grid-cols-1 divide-y divide-zinc-200 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
             {/* Left Monumental Type & Discipline Switcher */}
             <div className="flex flex-col justify-between gap-10 py-12 lg:col-span-7 lg:py-16 lg:pr-10">

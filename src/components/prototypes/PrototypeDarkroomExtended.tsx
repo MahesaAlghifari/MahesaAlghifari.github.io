@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import {
+  ABOUT_SNAPSHOT,
   CAMERA_GEAR_ITEMS,
   DISCIPLINE_PILLARS,
+  EXPERIENCE_ROWS,
   PHOTOGRAPHY_EXHIBITION_FRAMES,
   STACK_VISUAL_KEYS,
   VISUAL_COLLAGE_ASSETS,
@@ -10,9 +12,9 @@ import {
 import { DISCIPLINE_FILTERS, resolveProjectDiscipline } from '@/data/projects'
 import type { Project, ProjectDiscipline, SiteSettings } from '@/types'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
-import { buildWhatsAppUrl } from '@/utils/whatsapp'
 import { getStackItem, StackLogoIcon } from '@/components/work/StackLogoRegistry'
 import {
+  AboutHighlightIcon,
   DisciplineIcon,
   GearKindIcon,
   IconAperture,
@@ -20,13 +22,9 @@ import {
   IconCamera,
   IconCode,
   IconFocus,
-  IconGithub,
-  IconInstagram,
-  IconLinkedin,
-  IconMail,
-  IconMessage,
   IconPenTool,
 } from './PortfolioIcons'
+import { PrototypeContactSection } from './PrototypeContactSection'
 import { PrototypePhotoLightbox } from './PrototypePhotoLightbox'
 
 interface PrototypeDarkroomExtendedProps {
@@ -43,19 +41,16 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
     return projects.filter((p) => resolveProjectDiscipline(p) === workFilter)
   }, [projects, workFilter])
 
-  const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappMessage)
-  const emailHref = `mailto:${settings.contactEmail}`
-
   return (
     <div className="bg-[#08090C] text-[#F4F4F5]">
-      {/* 1. Cinematic Viewfinder Hero */}
-      <section className="relative overflow-hidden border-b border-white/10 py-12 sm:py-18 lg:py-20">
+      {/* 1. Full-Viewport Cinematic Viewfinder Hero */}
+      <section className="relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-between overflow-hidden border-b border-white/10 py-8 sm:py-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 left-1/3 h-[380px] w-[380px] rounded-full bg-[#3B82F6]/12 blur-[130px]"
         />
 
-        <div className="shell relative z-10">
+        <div className="shell relative z-10 my-auto py-4">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Left Floating Work Preview + Headline */}
             <div className="space-y-6 lg:col-span-7">
@@ -77,7 +72,6 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                 Interfaces. Systems. Darkroom Frames.
               </p>
 
-              {/* Icon Telemetry Strip */}
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 <div className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-[#101218] px-3.5 py-3">
                   <IconAperture className="h-5 w-5 text-[#93C5FD]" />
@@ -97,7 +91,6 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                 </div>
               </div>
 
-              {/* Dual Floating Thumbnails */}
               <div className="grid grid-cols-2 gap-4 pt-1">
                 <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#101218] p-2">
                   <img
@@ -147,64 +140,112 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
             </div>
           </div>
         </div>
-      </section>
 
-      {/* 2. Visual Discipline Strips (3 Image Banners) */}
-      <section className="border-b border-white/10 bg-[#0A0C10] py-12 sm:py-16">
-        <div className="shell grid grid-cols-1 gap-5 lg:grid-cols-3">
-          {DISCIPLINE_PILLARS.map((pillar) => (
-            <div
-              key={pillar.code}
-              className="group relative overflow-hidden rounded-3xl border border-white/12 bg-[#101218]"
-            >
-              <img
-                src={resolveMediaUrl(pillar.previewImage)}
-                alt={pillar.title}
-                loading="lazy"
-                className="aspect-[16/11] w-full object-cover opacity-55 transition-all duration-500 group-hover:scale-105 group-hover:opacity-75"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#08090C] via-[#08090C]/55 to-transparent"
-              />
-
-              <div className="absolute inset-0 flex flex-col justify-between p-5">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/15 bg-black/55 text-[#93C5FD] backdrop-blur-md">
-                    <DisciplineIcon discipline={pillar.discipline} className="h-5 w-5" />
-                  </span>
-                  <span className="rounded-full bg-black/60 px-3 py-1 font-mono text-[10px] text-zinc-200 backdrop-blur-md">
-                    {pillar.metric}
-                  </span>
-                </div>
-
-                <div className="space-y-3">
-                  <h2 className="font-display text-xl font-bold text-white">{pillar.title}</h2>
-                  <div className="flex items-center gap-2">
-                    {pillar.stackKeys.slice(0, 4).map((key) => (
-                      <span
-                        key={key}
-                        title={getStackItem(key)?.label ?? key}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/90"
-                      >
-                        <StackLogoIcon stackKey={key} className="h-4 w-4" />
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
+        {/* Bottom Telemetry Scroll Row */}
+        <div className="shell relative z-10 flex items-center justify-between font-mono text-[11px] text-zinc-500">
+          <span>EXP 00 · PORTFOLIO 2026</span>
+          <button
+            type="button"
+            onClick={() => document.getElementById('disciplines')?.scrollIntoView({ behavior: 'smooth' })}
+            className="text-[#93C5FD] transition-colors hover:text-white"
+          >
+            SCROLL ↓
+          </button>
         </div>
       </section>
 
-      {/* 3. Image-First Archive Grid */}
+      {/* 2. Three Disciplines — Icon-Only Vertical Hairline Columns (Open Canvas, No Cards, No Images) */}
+      <section id="disciplines" className="scroll-mt-24 border-b border-white/10 bg-[#08090C]">
+        <div className="shell">
+          <div className="grid grid-cols-1 divide-y divide-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+            {DISCIPLINE_PILLARS.map((pillar) => (
+              <div
+                key={pillar.code}
+                className="flex flex-col justify-between gap-8 py-12 md:px-8 md:first:pl-0 md:last:pr-0"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between font-mono text-xs text-[#93C5FD]">
+                    <span>{pillar.code} //</span>
+                    <span>{pillar.metric}</span>
+                  </div>
+                  <DisciplineIcon discipline={pillar.discipline} className="h-11 w-11 text-[#93C5FD]" />
+                  <div>
+                    <h2 className="font-display text-2xl font-bold tracking-tight text-white">
+                      {pillar.title}
+                    </h2>
+                    <p className="mt-1 font-mono text-xs text-zinc-500 uppercase">{pillar.shortTag}</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  {pillar.stackKeys.map((key) => (
+                    <span
+                      key={key}
+                      title={getStackItem(key)?.label ?? key}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90"
+                    >
+                      <StackLogoIcon stackKey={key} className="h-4 w-4" />
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. About (#about) — Darkroom Profile Duo */}
+      <section id="about" className="scroll-mt-24 border-b border-white/10 bg-[#0B0D12] py-14 sm:py-20">
+        <div className="shell grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-6">
+            <span className="font-mono text-xs tracking-[0.18em] text-[#93C5FD] uppercase">
+              ABOUT // SUBJECT 01
+            </span>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              {ABOUT_SNAPSHOT.headline}
+            </h2>
+            <p className="font-mono text-xs text-zinc-400 sm:text-sm">{ABOUT_SNAPSHOT.tagline}</p>
+
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {ABOUT_SNAPSHOT.highlights.map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-2xl border border-white/10 bg-[#101218] p-4"
+                >
+                  <AboutHighlightIcon iconKey={item.iconKey} className="h-5 w-5 text-[#93C5FD]" />
+                  <p className="mt-3 font-display text-lg font-bold text-white">{item.value}</p>
+                  <p className="font-mono text-[10px] text-zinc-400 uppercase">{item.label}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 lg:col-span-6">
+            <div className="rounded-2xl border border-white/10 bg-[#101218] p-2">
+              <img
+                src={resolveMediaUrl(ABOUT_SNAPSHOT.images[0])}
+                alt="Mahesa Alghifari portrait"
+                loading="lazy"
+                className="aspect-[4/5] w-full rounded-xl object-cover object-top"
+              />
+            </div>
+            <div className="mt-6 rounded-2xl border border-white/10 bg-[#101218] p-2">
+              <img
+                src={resolveMediaUrl(ABOUT_SNAPSHOT.images[1])}
+                alt="Editorial portrait"
+                loading="lazy"
+                className="aspect-[4/5] w-full rounded-xl object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Image-First Archive Grid (#work) */}
       <section id="work" className="scroll-mt-24 border-b border-white/10 py-14 sm:py-20">
         <div className="shell">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-white">
-              Archive
-            </h2>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-white">Archive</h2>
 
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
               {DISCIPLINE_FILTERS.map((filter) => {
@@ -277,7 +318,57 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         </div>
       </section>
 
-      {/* 4. 35mm Filmstrip Wall (8 Foto) + Dark Lightbox */}
+      {/* 5. Experience (#experience) — Dark Reticle Timeline */}
+      <section id="experience" className="scroll-mt-24 border-b border-white/10 bg-[#0A0C10] py-14 sm:py-20">
+        <div className="shell">
+          <div className="mb-8 flex items-center justify-between">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Experience Log
+            </h2>
+            <span className="font-mono text-xs text-[#93C5FD]">TIMELINE</span>
+          </div>
+
+          <div className="relative space-y-4 border-l border-white/15 pl-6 sm:pl-8">
+            {EXPERIENCE_ROWS.map((row) => (
+              <div
+                key={row.period + row.role}
+                className="relative grid grid-cols-1 items-center gap-4 rounded-2xl border border-white/10 bg-[#101218] p-5 md:grid-cols-12"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1/2 -left-[29px] h-2.5 w-2.5 -translate-y-1/2 rounded-full border-2 border-[#3B82F6] bg-[#0A0C10] sm:-left-[37px]"
+                />
+
+                <span className="font-mono text-xs font-semibold text-[#93C5FD] md:col-span-3">
+                  {row.period}
+                </span>
+
+                <div className="flex items-center gap-3 md:col-span-6">
+                  <DisciplineIcon discipline={row.discipline} className="h-5 w-5 shrink-0 text-[#3B82F6]" />
+                  <div>
+                    <p className="font-display text-base font-bold text-white">{row.role}</p>
+                    <p className="font-mono text-xs text-zinc-400">{row.place}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 md:col-span-3 md:justify-end">
+                  {row.stackKeys.map((key) => (
+                    <span
+                      key={key}
+                      title={getStackItem(key)?.label ?? key}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/95"
+                    >
+                      <StackLogoIcon stackKey={key} className="h-4 w-4" />
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. 35mm Filmstrip Wall (#photography) + Dark Lightbox */}
       <section id="photography" className="scroll-mt-24 border-b border-white/10 bg-[#050608] py-14 sm:py-20">
         <div className="shell">
           <div className="mb-8 flex items-center justify-between gap-4">
@@ -319,7 +410,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         </div>
       </section>
 
-      {/* 5. Iconic Gear & Stack Matrix */}
+      {/* 7. Iconic Gear & Stack Matrix */}
       <section className="border-b border-white/10 py-14 sm:py-20">
         <div className="shell space-y-10">
           <div className="flex items-center justify-between gap-4">
@@ -365,60 +456,8 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         </div>
       </section>
 
-      {/* 6. Minimal Dark Booking CTA */}
-      <section className="py-14 sm:py-20">
-        <div className="shell">
-          <div className="flex flex-col items-center justify-between gap-6 rounded-3xl border border-white/12 bg-[#101218] p-8 sm:flex-row sm:p-10">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Book a Build or Shoot.
-            </h2>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              {whatsappUrl && (
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#3B82F6] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB]"
-                >
-                  <IconMessage className="h-4 w-4" />
-                  <span>WhatsApp</span>
-                </a>
-              )}
-              <a
-                href={emailHref}
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-xs font-semibold text-[#08090C] transition-colors hover:bg-[#93C5FD]"
-              >
-                <IconMail className="h-4 w-4" />
-                <span>Email</span>
-              </a>
-              <a
-                href="https://github.com/MahesaAlghifari"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-zinc-200 hover:border-white/35 hover:text-white"
-              >
-                <IconGithub className="h-4 w-4" />
-              </a>
-              <a
-                href="#photography"
-                aria-label="Instagram"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-zinc-200 hover:border-white/35 hover:text-white"
-              >
-                <IconInstagram className="h-4 w-4" />
-              </a>
-              <a
-                href="#work"
-                aria-label="LinkedIn"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-zinc-200 hover:border-white/35 hover:text-white"
-              >
-                <IconLinkedin className="h-4 w-4" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 8. Contact (#contact) */}
+      <PrototypeContactSection settings={settings} variantStyle="darkroom" />
 
       <PrototypePhotoLightbox
         frames={PHOTOGRAPHY_EXHIBITION_FRAMES}

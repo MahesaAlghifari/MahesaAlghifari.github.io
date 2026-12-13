@@ -14,8 +14,11 @@ interface HeaderProps {
 }
 
 const ANCHOR_NAV = [
+  { label: 'About', hash: '#about' },
   { label: 'Work', hash: '#work' },
-  { label: 'Photography', hash: '#photography' },
+  { label: 'Experience', hash: '#experience' },
+  { label: 'Gallery', hash: '#photography' },
+  { label: 'Contact', hash: '#contact' },
 ] as const
 
 export function Header({ settings, menuOpen, setMenuOpen, toggleButtonRef, theme = 'light' }: HeaderProps) {

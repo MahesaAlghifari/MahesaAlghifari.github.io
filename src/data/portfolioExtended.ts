@@ -6,7 +6,6 @@ export interface DisciplineVisualPillar {
   title: string
   shortTag: string
   metric: string
-  previewImage: string
   stackKeys: ProjectStackKey[]
 }
 
@@ -34,6 +33,70 @@ export interface ExhibitionFrame {
   location: string
 }
 
+export interface AboutHighlight {
+  iconKey: 'clock' | 'layers' | 'map' | 'aperture'
+  value: string
+  label: string
+}
+
+export interface AboutSnapshot {
+  headline: string
+  tagline: string
+  images: readonly [string, string]
+  highlights: AboutHighlight[]
+}
+
+export interface ExperienceRow {
+  period: string
+  role: string
+  place: string
+  discipline: ProjectDiscipline
+  stackKeys: ProjectStackKey[]
+}
+
+export const ABOUT_SNAPSHOT: AboutSnapshot = {
+  headline: 'Design. Code. Capture.',
+  tagline: 'Bogor-based creative blending interfaces, code, and photography.',
+  images: ['/media/team/mahesa-alghifari.webp', '/media/studio/partner-portrait.webp'],
+  highlights: [
+    { iconKey: 'clock', value: '4+ Yrs', label: 'Experience' },
+    { iconKey: 'layers', value: '24+', label: 'Projects' },
+    { iconKey: 'map', value: 'Bogor, ID', label: 'Base' },
+    { iconKey: 'aperture', value: '35mm', label: 'Prime' },
+  ],
+}
+
+export const EXPERIENCE_ROWS: ExperienceRow[] = [
+  {
+    period: '2025 — Present',
+    role: 'Lead Designer & Web Dev',
+    place: 'Independent Studio',
+    discipline: 'Design',
+    stackKeys: ['figma', 'react', 'typescript'],
+  },
+  {
+    period: '2024 — 2025',
+    role: 'Frontend & Design Systems',
+    place: 'Dexs Digital',
+    discipline: 'Web Development',
+    stackKeys: ['react', 'tailwindcss', 'supabase'],
+  },
+  {
+    period: '2023 — 2024',
+    role: 'Editorial & Portrait Photo',
+    place: 'Jabodetabek Commissions',
+    discipline: 'Photography',
+    stackKeys: ['photoshop', 'illustrator'],
+  },
+  {
+    period: '2022 — 2023',
+    role: 'UI/UX & Interactive Web',
+    place: 'Creative Practice',
+    discipline: 'Design',
+    stackKeys: ['figma', 'nextjs', 'framer'],
+  },
+]
+
 export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
   {
     code: '01',
@@ -41,7 +104,6 @@ export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
     title: 'UI/UX & Brand',
     shortTag: 'Tokens & Swiss Grids',
     metric: '48+ UI Kits',
-    previewImage: '/work/dexs-digital/design-1-home.webp',
     stackKeys: ['figma', 'framer', 'illustrator', 'photoshop'],
   },
   {
@@ -50,7 +112,6 @@ export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
     title: 'Web Engineering',
     shortTag: 'React & TypeScript',
     metric: '99 Perf Score',
-    previewImage: '/work/dexs-digital/cover-overview.webp',
     stackKeys: ['react', 'typescript', 'tailwindcss', 'nextjs', 'supabase', 'nodejs'],
   },
   {
@@ -59,7 +120,6 @@ export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
     title: 'Editorial Photo',
     shortTag: 'Portraits & Space',
     metric: '35mm / 85mm',
-    previewImage: '/media/studio/partner-portrait.webp',
     stackKeys: ['photoshop', 'illustrator'],
   },
 ]

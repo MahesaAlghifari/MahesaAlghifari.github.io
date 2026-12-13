@@ -112,7 +112,7 @@ export function PrototypeSwissFlow({ projects, settings }: PrototypeSwissFlowPro
   return (
     <div className="bg-gradient-to-b from-[#EEF4FA] via-[#F7FAFD] to-white text-[#0B0D12]">
       {/* 1. Hero Section — Overlapping Z-Axis Depth */}
-      <section className="relative overflow-hidden border-b border-zinc-200/70 pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
+      <section className="relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-center overflow-hidden border-b border-zinc-200/70 py-10 sm:py-12">
         {/* Atmospheric soft cobalt glow & liquid-glass SVG ring */}
         <div
           aria-hidden="true"

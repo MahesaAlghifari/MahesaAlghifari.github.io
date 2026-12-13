@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import {
+  ABOUT_SNAPSHOT,
   CAMERA_GEAR_ITEMS,
   DISCIPLINE_PILLARS,
+  EXPERIENCE_ROWS,
   PHOTOGRAPHY_EXHIBITION_FRAMES,
   STACK_VISUAL_KEYS,
   VISUAL_COLLAGE_ASSETS,
@@ -10,21 +12,17 @@ import {
 import { DISCIPLINE_FILTERS, resolveProjectDiscipline } from '@/data/projects'
 import type { Project, ProjectDiscipline, SiteSettings } from '@/types'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
-import { buildWhatsAppUrl } from '@/utils/whatsapp'
 import { getStackItem, StackLogoIcon } from '@/components/work/StackLogoRegistry'
 import {
+  AboutHighlightIcon,
   DisciplineIcon,
   GearKindIcon,
   IconArrowUpRight,
   IconCamera,
   IconCode,
-  IconGithub,
-  IconInstagram,
-  IconLinkedin,
-  IconMail,
-  IconMessage,
   IconPenTool,
 } from './PortfolioIcons'
+import { PrototypeContactSection } from './PrototypeContactSection'
 import { PrototypePhotoLightbox } from './PrototypePhotoLightbox'
 
 interface PrototypeSwissFlowExtendedProps {
@@ -41,13 +39,10 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
     return projects.filter((p) => resolveProjectDiscipline(p) === workFilter)
   }, [projects, workFilter])
 
-  const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappMessage)
-  const emailHref = `mailto:${settings.contactEmail}`
-
   return (
     <div className="bg-white text-[#0B0D12]">
-      {/* 1. Hero Kolase Berlapis */}
-      <section className="relative overflow-hidden border-b border-zinc-200/80 bg-gradient-to-b from-[#EEF4FA] via-[#F7FAFD] to-white pt-10 pb-16 sm:pt-14 sm:pb-24">
+      {/* 1. Full-Viewport Hero Kolase Berlapis */}
+      <section className="relative flex min-h-[calc(100svh-4.5rem)] flex-col justify-between overflow-hidden border-b border-zinc-200/80 bg-gradient-to-b from-[#EEF4FA] via-[#F7FAFD] to-white py-8 sm:py-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-20 left-1/2 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-[#245bdb]/12 blur-3xl"
@@ -63,32 +58,31 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
           </p>
         </div>
 
-        <div className="shell relative z-10">
-          {/* Top Role Icon Bar */}
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-[#0B0D12] backdrop-blur-sm">
-                <IconPenTool className="h-3.5 w-3.5 text-[#245bdb]" />
-                <span>Design</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-[#0B0D12] backdrop-blur-sm">
-                <IconCode className="h-3.5 w-3.5 text-[#245bdb]" />
-                <span>Web</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-[#0B0D12] backdrop-blur-sm">
-                <IconCamera className="h-3.5 w-3.5 text-[#245bdb]" />
-                <span>Photo</span>
-              </span>
-            </div>
-
-            <span className="rounded-full border border-[#245bdb]/25 bg-white/80 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[#245bdb]">
-              BOGOR · 2026
+        {/* Top Bar */}
+        <div className="shell relative z-10 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-[#0B0D12] backdrop-blur-sm">
+              <IconPenTool className="h-3.5 w-3.5 text-[#245bdb]" />
+              <span>Design</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-[#0B0D12] backdrop-blur-sm">
+              <IconCode className="h-3.5 w-3.5 text-[#245bdb]" />
+              <span>Web</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-[#0B0D12] backdrop-blur-sm">
+              <IconCamera className="h-3.5 w-3.5 text-[#245bdb]" />
+              <span>Photo</span>
             </span>
           </div>
 
-          {/* 3-Layer Visual Collage Stage */}
+          <span className="rounded-full border border-[#245bdb]/25 bg-white/80 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[#245bdb]">
+            BOGOR · 2026
+          </span>
+        </div>
+
+        {/* Center Collage Stage */}
+        <div className="shell relative z-10 my-auto py-6">
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-            {/* Floating UI Card Left */}
             <div className="order-2 lg:order-1 lg:col-span-4">
               <div className="group rounded-3xl border border-zinc-200/90 bg-white/90 p-2.5 shadow-[0_18px_45px_rgba(11,13,18,0.08)] backdrop-blur-md lg:-rotate-2">
                 <div className="overflow-hidden rounded-2xl bg-zinc-100">
@@ -108,9 +102,8 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
               </div>
             </div>
 
-            {/* Center Portrait Cutout */}
             <div className="order-1 flex justify-center lg:order-2 lg:col-span-4">
-              <div className="relative w-full max-w-[340px]">
+              <div className="relative w-full max-w-[330px]">
                 <div className="overflow-hidden rounded-[32px] border-4 border-white bg-zinc-100 shadow-[0_28px_70px_rgba(36,91,219,0.16)]">
                   <img
                     src={resolveMediaUrl(VISUAL_COLLAGE_ASSETS.portrait)}
@@ -134,7 +127,6 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
               </div>
             </div>
 
-            {/* Floating B&W Studio Photo Right */}
             <div className="order-3 lg:col-span-4">
               <div className="group rounded-3xl border border-zinc-200/90 bg-white/90 p-2.5 shadow-[0_18px_45px_rgba(11,13,18,0.08)] backdrop-blur-md lg:rotate-2">
                 <div className="overflow-hidden rounded-2xl bg-zinc-100">
@@ -155,10 +147,22 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
             </div>
           </div>
         </div>
+
+        {/* Bottom Scroll Cue */}
+        <div className="shell relative z-10 flex items-center justify-between text-[11px] font-semibold tracking-[0.18em] text-zinc-500 uppercase">
+          <span>PORTFOLIO ARCHIVE</span>
+          <button
+            type="button"
+            onClick={() => document.getElementById('disciplines')?.scrollIntoView({ behavior: 'smooth' })}
+            className="text-[#245bdb] transition-colors hover:text-[#0B0D12]"
+          >
+            SCROLL ↓
+          </button>
+        </div>
       </section>
 
-      {/* 2. 3-Discipline Visual Triptych */}
-      <section className="border-b border-zinc-200 bg-white py-14 sm:py-20">
+      {/* 2. Three Disciplines — Icon-Only Horizontal Hairline Index Rows (No Images, No Cards) */}
+      <section id="disciplines" className="scroll-mt-24 bg-white py-14 sm:py-20">
         <div className="shell">
           <div className="mb-8 flex items-end justify-between gap-4">
             <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#0B0D12] sm:text-3xl">
@@ -167,44 +171,32 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
             <span className="font-mono text-xs text-[#245bdb]">01 — 03</span>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="divide-y divide-zinc-200 border-y border-zinc-200">
             {DISCIPLINE_PILLARS.map((pillar) => (
               <div
                 key={pillar.code}
-                className="group overflow-hidden rounded-3xl border border-zinc-200/90 bg-[#F7FAFD] p-3 transition-all hover:border-[#245bdb]/45 hover:shadow-sm"
+                className="flex flex-col gap-5 py-7 md:flex-row md:items-center md:justify-between md:py-8"
               >
-                <div className="relative overflow-hidden rounded-2xl bg-zinc-200">
-                  <img
-                    src={resolveMediaUrl(pillar.previewImage)}
-                    alt={pillar.title}
-                    loading="lazy"
-                    className="aspect-[16/11] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute top-3 right-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/92 text-[#245bdb] shadow-sm backdrop-blur-sm">
-                    <DisciplineIcon discipline={pillar.discipline} className="h-5 w-5" />
-                  </span>
-                </div>
-
-                <div className="mt-4 flex items-center justify-between gap-2 px-1">
+                <div className="flex items-center gap-5">
+                  <span className="font-mono text-sm font-bold text-zinc-400">{pillar.code}</span>
+                  <DisciplineIcon discipline={pillar.discipline} className="h-9 w-9 shrink-0 text-[#245bdb]" />
                   <div>
-                    <h3 className="font-display text-lg font-bold text-[#0B0D12]">{pillar.title}</h3>
-                    <p className="text-xs text-zinc-500">{pillar.shortTag}</p>
+                    <h3 className="font-display text-2xl font-extrabold tracking-tight text-[#0B0D12] uppercase sm:text-3xl">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-xs font-medium tracking-wider text-zinc-500 uppercase">{pillar.shortTag}</p>
                   </div>
-                  <span className="rounded-full bg-white px-2.5 py-1 font-mono text-[11px] font-semibold text-[#245bdb] shadow-2xs">
-                    {pillar.metric}
-                  </span>
                 </div>
 
-                <div className="mt-4 flex items-center gap-2 border-t border-zinc-200/80 px-1 pt-3">
-                  {pillar.stackKeys.map((key) => (
-                    <span
-                      key={key}
-                      title={getStackItem(key)?.label ?? key}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 bg-white"
-                    >
-                      <StackLogoIcon stackKey={key} className="h-4 w-4" />
-                    </span>
-                  ))}
+                <div className="flex flex-wrap items-center gap-4 md:justify-end">
+                  <div className="flex items-center gap-3">
+                    {pillar.stackKeys.map((key) => (
+                      <span key={key} title={getStackItem(key)?.label ?? key}>
+                        <StackLogoIcon stackKey={key} className="h-6 w-6" />
+                      </span>
+                    ))}
+                  </div>
+                  <span className="font-mono text-xs font-semibold text-[#245bdb]">{pillar.metric}</span>
                 </div>
               </div>
             ))}
@@ -212,8 +204,67 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 3. Selected Work (Image-First Cards) */}
-      <section id="work" className="scroll-mt-24 border-b border-zinc-200 bg-[#F7FAFD] py-16 sm:py-22">
+      {/* 3. About (#about) */}
+      <section id="about" className="scroll-mt-24 border-y border-zinc-200 bg-[#F7FAFD] py-14 sm:py-20">
+        <div className="shell grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="grid grid-cols-2 gap-4 lg:col-span-5">
+            <div className="overflow-hidden rounded-3xl border border-zinc-200 bg-white p-2 shadow-xs">
+              <img
+                src={resolveMediaUrl(ABOUT_SNAPSHOT.images[0])}
+                alt="Mahesa Alghifari portrait"
+                loading="lazy"
+                className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
+              />
+            </div>
+            <div className="mt-6 overflow-hidden rounded-3xl border border-zinc-200 bg-white p-2 shadow-xs">
+              <img
+                src={resolveMediaUrl(ABOUT_SNAPSHOT.images[1])}
+                alt="Studio collaboration portrait"
+                loading="lazy"
+                className="aspect-[4/5] w-full rounded-2xl object-cover"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-6 lg:col-span-7">
+            <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#245bdb] uppercase">
+              ABOUT
+            </span>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#0B0D12] sm:text-4xl">
+              {ABOUT_SNAPSHOT.headline}
+            </h2>
+            <p className="text-sm font-medium text-zinc-600 sm:text-base">{ABOUT_SNAPSHOT.tagline}</p>
+
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {ABOUT_SNAPSHOT.highlights.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex flex-col gap-2 rounded-2xl border border-zinc-200 bg-white p-4"
+                >
+                  <AboutHighlightIcon iconKey={item.iconKey} className="h-5 w-5 text-[#245bdb]" />
+                  <p className="font-display text-lg font-extrabold text-[#0B0D12]">{item.value}</p>
+                  <p className="text-[11px] font-medium text-zinc-500 uppercase">{item.label}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              {(['figma', 'react', 'typescript', 'photoshop'] as const).map((key) => (
+                <span
+                  key={key}
+                  title={getStackItem(key)?.label ?? key}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-white"
+                >
+                  <StackLogoIcon stackKey={key} className="h-5 w-5" />
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Selected Work (#work) */}
+      <section id="work" className="scroll-mt-24 border-b border-zinc-200 bg-white py-16 sm:py-22">
         <div className="shell">
           <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
             <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#0B0D12]">
@@ -233,7 +284,7 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
                     className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                       active
                         ? 'bg-[#0B0D12] text-white'
-                        : 'border border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400 hover:text-[#0B0D12]'
+                        : 'border border-zinc-200 bg-[#F7FAFD] text-zinc-600 hover:border-zinc-400 hover:text-[#0B0D12]'
                     }`}
                   >
                     <DisciplineIcon discipline={filter} className="h-3.5 w-3.5" />
@@ -251,7 +302,7 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
                 <Link
                   key={project.slug}
                   to={`/work/${project.slug}`}
-                  className="group overflow-hidden rounded-3xl border border-zinc-200/90 bg-white p-3 transition-all hover:border-[#245bdb]/50 hover:shadow-md"
+                  className="group overflow-hidden rounded-3xl border border-zinc-200/90 bg-[#F7FAFD] p-3 transition-all hover:border-[#245bdb]/50 hover:bg-white hover:shadow-md"
                 >
                   <div className="relative overflow-hidden rounded-2xl bg-zinc-100">
                     <img
@@ -281,7 +332,7 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
                       <span
                         key={key}
                         title={getStackItem(key)?.label ?? key}
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-zinc-100 bg-[#F7FAFD]"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-zinc-200 bg-white"
                       >
                         <StackLogoIcon stackKey={key} className="h-4 w-4" />
                       </span>
@@ -294,7 +345,52 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 4. Visual Icon Wall (Tools & Camera Kit) */}
+      {/* 5. Experience (#experience) — Swiss Hairline Ledger */}
+      <section id="experience" className="scroll-mt-24 border-b border-zinc-200 bg-[#F7FAFD] py-14 sm:py-20">
+        <div className="shell">
+          <div className="mb-8 flex items-end justify-between">
+            <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#0B0D12] sm:text-3xl">
+              Experience
+            </h2>
+            <span className="font-mono text-xs text-[#245bdb]">2022 — 2026</span>
+          </div>
+
+          <div className="divide-y divide-zinc-200 border-y border-zinc-200">
+            {EXPERIENCE_ROWS.map((row) => (
+              <div
+                key={row.period + row.role}
+                className="grid grid-cols-1 items-center gap-4 py-5 md:grid-cols-12"
+              >
+                <span className="font-mono text-xs font-semibold text-[#245bdb] md:col-span-3">
+                  {row.period}
+                </span>
+
+                <div className="flex items-center gap-3 md:col-span-6">
+                  <DisciplineIcon discipline={row.discipline} className="h-5 w-5 shrink-0 text-[#0B0D12]" />
+                  <div>
+                    <p className="font-display text-base font-bold text-[#0B0D12]">{row.role}</p>
+                    <p className="text-xs text-zinc-500">{row.place}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 md:col-span-3 md:justify-end">
+                  {row.stackKeys.map((key) => (
+                    <span
+                      key={key}
+                      title={getStackItem(key)?.label ?? key}
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 bg-white"
+                    >
+                      <StackLogoIcon stackKey={key} className="h-4 w-4" />
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Visual Icon Wall (Tools & Camera Kit) */}
       <section className="border-b border-zinc-200 bg-white py-14 sm:py-20">
         <div className="shell space-y-10">
           <div className="flex items-end justify-between gap-4">
@@ -338,7 +434,7 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 5. Panoramic Photography Mosaic + Lightbox */}
+      {/* 7. Panoramic Photography Mosaic (#photography) + Lightbox */}
       <section id="photography" className="scroll-mt-24 border-b border-zinc-200 bg-[#EEF4FA]/65 py-16 sm:py-20">
         <div className="shell">
           <div className="mb-8 flex items-end justify-between gap-4">
@@ -383,61 +479,8 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 6. Compact Footer CTA Bar */}
-      <section className="bg-white py-14 sm:py-16">
-        <div className="shell">
-          <div className="flex flex-col items-center justify-between gap-6 rounded-3xl border border-zinc-200 bg-[#F7FAFD] p-7 sm:flex-row sm:p-9">
-            <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#0B0D12] sm:text-3xl">
-              Let&apos;s Build &amp; Capture.
-            </h2>
-
-            <div className="flex flex-wrap items-center gap-2.5">
-              {whatsappUrl && (
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#0B0D12] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#245bdb]"
-                >
-                  <IconMessage className="h-4 w-4" />
-                  <span>WhatsApp</span>
-                </a>
-              )}
-              <a
-                href={emailHref}
-                aria-label="Email Mahesa"
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-zinc-300 bg-white px-5 text-xs font-semibold text-[#0B0D12] transition-colors hover:border-[#0B0D12]"
-              >
-                <IconMail className="h-4 w-4" />
-                <span>Email</span>
-              </a>
-              <a
-                href="https://github.com/MahesaAlghifari"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-zinc-300 bg-white text-[#0B0D12] transition-colors hover:border-[#0B0D12]"
-              >
-                <IconGithub className="h-4 w-4" />
-              </a>
-              <a
-                href="#photography"
-                aria-label="Instagram"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-zinc-300 bg-white text-[#0B0D12] transition-colors hover:border-[#0B0D12]"
-              >
-                <IconInstagram className="h-4 w-4" />
-              </a>
-              <a
-                href="#work"
-                aria-label="LinkedIn"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-zinc-300 bg-white text-[#0B0D12] transition-colors hover:border-[#0B0D12]"
-              >
-                <IconLinkedin className="h-4 w-4" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 8. Contact (#contact) */}
+      <PrototypeContactSection settings={settings} variantStyle="swiss" />
 
       <PrototypePhotoLightbox
         frames={PHOTOGRAPHY_EXHIBITION_FRAMES}
