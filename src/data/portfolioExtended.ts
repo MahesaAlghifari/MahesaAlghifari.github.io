@@ -9,6 +9,8 @@ export interface DisciplineVisualPillar {
   metric: string
   focusNote: string
   deliverables: string[]
+  stackKeys: ProjectStackKey[]
+  toolLabels?: string[]
 }
 
 export interface AboutHighlight {
@@ -141,6 +143,7 @@ export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
     metric: '48+ UI Kits',
     focusNote: 'Strict typographic rhythm, modular spacing scales & crisp visual systems.',
     deliverables: ['Design Tokens', 'Editorial UI', 'Figma Systems', 'Art Direction'],
+    stackKeys: ['figma', 'framer', 'webflow', 'photoshop', 'illustrator'],
   },
   {
     code: '02',
@@ -150,33 +153,30 @@ export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
     metric: '99 Perf Score',
     focusNote: 'Zero-bloat React interfaces wired cleanly to Supabase, auth & edge deploys.',
     deliverables: ['TypeScript SPA', 'Tailwind Systems', 'Supabase RLS', 'Performance QA'],
+    stackKeys: [
+      'react',
+      'typescript',
+      'nextjs',
+      'tailwindcss',
+      'vite',
+      'nodejs',
+      'supabase',
+      'postgresql',
+      'git',
+      'vercel',
+    ],
   },
   {
     code: '03',
     discipline: 'Photography',
     title: 'Editorial Photo',
     shortTag: 'Portraits & Space',
-    metric: '35mm / 85mm',
-    focusNote: 'Unforced human expression shaped by natural window light & prime lenses.',
+    metric: 'Light & Tone',
+    focusNote: 'Unforced human expression shaped by natural window light & calibrated grading.',
     deliverables: ['Founder Portraits', 'Studio Studies', 'Light Direction', 'Tonal Grading'],
+    stackKeys: ['photoshop', 'illustrator'],
+    toolLabels: ['Lightroom Classic', 'Capture One', 'Color Grading'],
   },
-]
-
-export const STACK_VISUAL_KEYS: ProjectStackKey[] = [
-  'figma',
-  'photoshop',
-  'illustrator',
-  'framer',
-  'react',
-  'typescript',
-  'tailwindcss',
-  'nextjs',
-  'vite',
-  'supabase',
-  'nodejs',
-  'postgresql',
-  'git',
-  'vercel',
 ]
 
 const CURATED_ORDER: ProjectDiscipline[] = ['Design', 'Web Development', 'Photography']

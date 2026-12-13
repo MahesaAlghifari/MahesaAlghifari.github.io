@@ -4,7 +4,6 @@ import {
   ABOUT_SNAPSHOT,
   DISCIPLINE_PILLARS,
   HIGHLIGHT_STATEMENTS,
-  STACK_VISUAL_KEYS,
 } from '@/data/portfolioExtended'
 import { DISCIPLINE_FILTERS, resolveProjectDiscipline } from '@/data/projects'
 import type { Project, ProjectDiscipline, SiteSettings } from '@/types'
@@ -48,6 +47,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
   const [wibTime, setWibTime] = useState(getBogorTime)
   const [exposureMode, setExposureMode] = useState<ExposureMode>('natural')
   const [activeDialIdx, setActiveDialIdx] = useState(0)
+  const [activeHighlightIdx, setActiveHighlightIdx] = useState(0)
 
   useEffect(() => {
     const id = window.setInterval(() => setWibTime(getBogorTime()), 30000)
@@ -116,45 +116,45 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
           </p>
         </div>
 
-        <div className="shell relative z-10 flex flex-wrap items-center justify-between gap-3">
+        <div className="shell relative z-10 flex flex-wrap items-center justify-between gap-3 pr-28 sm:pr-32">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#101218]/90 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#101218]/90 px-3.5 py-1.5 font-sans text-xs font-medium text-white backdrop-blur-sm">
               <IconPenTool className="h-3.5 w-3.5 text-[#93C5FD]" />
               <span>Design</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#101218]/90 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#101218]/90 px-3.5 py-1.5 font-sans text-xs font-medium text-white backdrop-blur-sm">
               <IconCode className="h-3.5 w-3.5 text-[#93C5FD]" />
               <span>Web</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#101218]/90 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#101218]/90 px-3.5 py-1.5 font-sans text-xs font-medium text-white backdrop-blur-sm">
               <IconCamera className="h-3.5 w-3.5 text-[#93C5FD]" />
               <span>Photo</span>
             </span>
           </div>
 
-          <span className="rounded-full border border-[#3B82F6]/30 bg-[#101218]/90 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[#93C5FD]">
-            00 / DARKROOM · 2026
+          <span className="rounded-full border border-[#3B82F6]/30 bg-[#101218]/90 px-3.5 py-1.5 font-sans text-[11px] font-medium tracking-[0.2em] text-[#93C5FD] uppercase">
+            00 / Darkroom · 2026
           </span>
         </div>
 
         <div className="shell relative z-10 my-auto py-8">
           <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-8">
-              <p className="font-mono text-xs font-semibold tracking-[0.22em] text-[#93C5FD] uppercase">
-                MULTIDISCIPLINARY PORTFOLIO
+              <p className="font-sans text-[11px] font-medium tracking-[0.2em] text-[#93C5FD] uppercase">
+                Multidisciplinary Portfolio
               </p>
-              <h1 className="font-display text-[clamp(44px,7.5vw,96px)] font-extrabold tracking-[-0.05em] leading-[0.92] text-white uppercase">
-                DESIGN.
+              <h1 className="font-display text-[clamp(44px,7.5vw,96px)] tracking-[-0.04em] leading-[0.94] text-white uppercase">
+                <span className="font-light">Design.</span>
                 <br />
-                ENGINEERING.
+                <span className="font-extrabold">Engineering.</span>
                 <br />
-                LIGHT.
+                <span className="font-light">Light.</span>
               </h1>
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#3B82F6] px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#3B82F6] px-6 py-3 font-sans text-xs font-semibold text-white transition-colors hover:bg-[#2563EB]"
                 >
                   <span>Our Project</span>
                   <IconArrowUpRight className="h-3.5 w-3.5" />
@@ -162,32 +162,35 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                 <button
                   type="button"
                   onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 py-3 text-xs font-semibold text-white transition-colors hover:border-white/40"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-6 py-3 font-sans text-xs font-medium text-white transition-colors hover:border-white/40"
                 >
                   <span>About Mahesa</span>
                 </button>
               </div>
             </div>
 
-            <div className="space-y-3 lg:col-span-4 lg:text-right">
-              <p className="font-mono text-xs font-semibold tracking-[0.18em] text-zinc-400 uppercase">
-                DARKROOM CRAFT · PRECISION CODE
+            <div className="space-y-2.5 lg:col-span-4 lg:text-right">
+              <p className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                Darkroom Craft · Precision Code
               </p>
-              <p className="font-display text-xl font-bold text-white">
-                4+ Years · 24+ Projects
+              <p className="font-display text-xl tracking-tight text-white">
+                <span className="font-extrabold">4+</span>{' '}
+                <span className="font-light">Years · </span>
+                <span className="font-extrabold">24+</span>{' '}
+                <span className="font-light">Projects</span>
               </p>
             </div>
           </div>
         </div>
 
-        <div className="shell relative z-10 flex items-center justify-between text-[11px] font-semibold tracking-[0.18em] text-zinc-500 uppercase">
-          <span className="font-mono text-zinc-300">BOGOR · {wibTime} WIB</span>
+        <div className="shell relative z-10 flex items-center justify-between font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+          <span className="text-zinc-300">Bogor · {wibTime} WIB</span>
           <button
             type="button"
             onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
             className="text-[#93C5FD] transition-colors hover:text-white"
           >
-            SCROLL ↓
+            Scroll ↓
           </button>
         </div>
       </section>
@@ -202,23 +205,24 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         <div className="shell relative z-10">
           <div className="mx-auto mb-10 max-w-2xl space-y-3 text-center">
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <span className="font-mono text-xs tracking-[0.2em] text-[#93C5FD] uppercase">
-                02 / ABOUT MAHESA
+              <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-[#93C5FD] uppercase">
+                01 / About Mahesa
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-3 py-0.5 font-mono text-[10px] text-emerald-400">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/12 px-3 py-0.5 font-sans text-[11px] font-medium tracking-[0.16em] text-emerald-400 uppercase">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                AVAILABLE
+                Available
               </span>
             </div>
-            <h2 className="font-display text-[clamp(32px,4.4vw,52px)] font-extrabold tracking-[-0.04em] leading-[1.02] text-white">
-              {ABOUT_SNAPSHOT.headline}
+            <h2 className="font-display text-[clamp(32px,4.4vw,52px)] tracking-[-0.035em] leading-[1.04] text-white">
+              <span className="font-light">Design. Code. </span>
+              <span className="font-extrabold">Capture.</span>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Left Info Flanking Cutout */}
             <div className="order-2 space-y-6 lg:order-1 lg:col-span-4 lg:text-right">
-              <p className="text-sm leading-relaxed text-zinc-300 sm:text-base">
+              <p className="font-sans text-sm leading-relaxed font-light text-zinc-300 sm:text-base">
                 {ABOUT_SNAPSHOT.studioNote}
               </p>
 
@@ -226,13 +230,13 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                 {leftHighlights.map((item) => (
                   <div key={item.label} className="space-y-1">
                     <div className="flex items-center gap-3 lg:justify-end">
-                      <span className="font-mono text-[11px] tracking-wider text-zinc-500 uppercase">
+                      <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
                         {item.label}
                       </span>
                       <span aria-hidden="true" className="hidden h-px w-8 bg-[#3B82F6] lg:inline-block" />
                     </div>
                     <p className="font-display text-2xl font-extrabold text-white">{item.value}</p>
-                    <p className="font-mono text-[11px] text-[#93C5FD]">{item.note}</p>
+                    <p className="font-sans text-xs font-normal text-[#93C5FD]">{item.note}</p>
                   </div>
                 ))}
               </div>
@@ -256,16 +260,18 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                 </div>
 
                 <div className="mt-2 flex items-center justify-center gap-3">
-                  <span className="font-mono text-[10px] text-zinc-500">EXPOSURE:</span>
-                  <div className="flex gap-1.5 font-mono text-[10px]">
+                  <span className="font-sans text-[11px] font-medium tracking-[0.16em] text-zinc-500 uppercase">
+                    Tone
+                  </span>
+                  <div className="flex gap-1.5 font-sans text-[11px] font-medium tracking-wider uppercase">
                     {(['natural', 'monochrome', 'cobalt'] as const).map((mode) => (
                       <button
                         key={mode}
                         type="button"
                         onClick={() => setExposureMode(mode)}
-                        className={`rounded-full px-2.5 py-0.5 uppercase transition-colors ${
+                        className={`rounded-full px-2.5 py-0.5 transition-colors ${
                           exposureMode === mode
-                            ? 'bg-[#3B82F6] font-bold text-white'
+                            ? 'bg-[#3B82F6] font-semibold text-white'
                             : 'text-zinc-400 hover:text-white'
                         }`}
                       >
@@ -279,9 +285,9 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
 
             {/* Right Info Flanking Cutout */}
             <div className="order-3 space-y-6 lg:col-span-4">
-              <div className="flex items-center justify-between font-mono text-[11px]">
-                <span className="text-[#93C5FD]">TELEMETRY</span>
-                <span className="text-zinc-500">BOGOR · GMT+7</span>
+              <div className="flex items-center justify-between font-sans text-[11px] font-medium tracking-[0.2em] uppercase">
+                <span className="text-[#93C5FD]">Telemetry</span>
+                <span className="text-zinc-500">Bogor · GMT+7</span>
               </div>
 
               <div className="space-y-4">
@@ -289,12 +295,12 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                   <div key={item.label} className="space-y-1">
                     <div className="flex items-center gap-3">
                       <span aria-hidden="true" className="hidden h-px w-8 bg-[#3B82F6] lg:inline-block" />
-                      <span className="font-mono text-[11px] tracking-wider text-zinc-500 uppercase">
+                      <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
                         {item.label}
                       </span>
                     </div>
                     <p className="font-display text-2xl font-extrabold text-white">{item.value}</p>
-                    <p className="font-mono text-[11px] text-[#93C5FD]">{item.note}</p>
+                    <p className="font-sans text-xs font-normal text-[#93C5FD]">{item.note}</p>
                   </div>
                 ))}
               </div>
@@ -303,7 +309,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                 <button
                   type="button"
                   onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#3B82F6] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2563EB]"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#3B82F6] px-4 py-2 font-sans text-xs font-semibold text-white transition-colors hover:bg-[#2563EB]"
                 >
                   <span>Our Project</span>
                   <IconArrowUpRight className="h-3.5 w-3.5" />
@@ -311,7 +317,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                 <button
                   type="button"
                   onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="inline-flex min-h-10 items-center rounded-full bg-white/[0.06] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-white/[0.12]"
+                  className="inline-flex min-h-10 items-center rounded-full bg-white/[0.06] px-4 py-2 font-sans text-xs font-medium text-white transition-colors hover:bg-white/[0.12]"
                 >
                   Contact
                 </button>
@@ -321,17 +327,25 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         </div>
       </section>
 
-      {/* 3. Discipline (#disciplines — Zero Ornaments, Zero Divider Lines, Zero Logos) */}
+      {/* 3. Merged Disciplines & Tools (#disciplines — 0 Images, 0 Ornaments, No Heavy Cards) */}
       <section
         id="disciplines"
         className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
       >
-        <div className="shell space-y-10">
-          <div className="flex items-end justify-between">
-            <span className="font-mono text-xs tracking-[0.2em] text-[#93C5FD] uppercase">
-              03 / DISCIPLINES
+        <div className="shell space-y-12">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-[#93C5FD] uppercase">
+                02 / Disciplines &amp; Stack
+              </span>
+              <h2 className="mt-2 font-display text-3xl tracking-tight text-white sm:text-4xl">
+                <span className="font-light">Craft &amp; </span>
+                <span className="font-extrabold">Capabilities</span>
+              </h2>
+            </div>
+            <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+              Hover or select discipline
             </span>
-            <span className="font-mono text-xs text-zinc-500">SELECT FOCUS</span>
           </div>
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-12">
@@ -342,18 +356,17 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                   key={pillar.code}
                   type="button"
                   onMouseEnter={() => setActiveDialIdx(idx)}
+                  onFocus={() => setActiveDialIdx(idx)}
                   onClick={() => setActiveDialIdx(idx)}
                   className="group space-y-4 text-left transition-all duration-300"
                 >
-                  <div className="flex items-center justify-between font-mono text-xs">
-                    <span className={isSelected ? 'font-bold text-[#93C5FD]' : 'text-zinc-600'}>
-                      {pillar.code} //
+                  <div className="flex items-center justify-between font-sans text-[11px] font-medium tracking-[0.2em] uppercase">
+                    <span className={isSelected ? 'text-[#93C5FD]' : 'text-zinc-600'}>
+                      {pillar.code} · {pillar.shortTag}
                     </span>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-[10px] transition-colors ${
-                        isSelected
-                          ? 'bg-[#3B82F6]/20 text-[#93C5FD]'
-                          : 'text-zinc-500'
+                      className={`rounded-full px-2.5 py-0.5 transition-colors ${
+                        isSelected ? 'bg-[#3B82F6]/20 text-[#93C5FD]' : 'text-zinc-500'
                       }`}
                     >
                       {pillar.metric}
@@ -361,84 +374,85 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                   </div>
 
                   <h3
-                    className={`font-display text-2xl font-extrabold tracking-tight transition-all sm:text-3xl ${
+                    className={`font-display text-2xl tracking-tight transition-all sm:text-3xl ${
                       isSelected
-                        ? 'text-white drop-shadow-[0_0_20px_rgba(147,197,253,0.22)]'
-                        : 'text-zinc-500 group-hover:text-zinc-300'
+                        ? 'font-extrabold text-white drop-shadow-[0_0_20px_rgba(147,197,253,0.22)]'
+                        : 'font-light text-zinc-500 group-hover:text-zinc-300'
                     }`}
                   >
                     {pillar.title}
                   </h3>
-
-                  <p
-                    className={`text-sm leading-relaxed transition-colors ${
-                      isSelected ? 'text-zinc-300' : 'text-zinc-500'
-                    }`}
-                  >
-                    {pillar.focusNote}
-                  </p>
                 </button>
               )
             })}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <div className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-zinc-400">
-              {activeDial.deliverables.map((item, i) => (
-                <span key={item}>
-                  <span className="mr-1.5 text-[#93C5FD]">[0{i + 1}]</span>
-                  {item}
-                </span>
-              ))}
+          {/* Dynamic Discipline Detail + Stack Panel */}
+          <div
+            key={activeDial.code}
+            className="grid grid-cols-1 items-start gap-8 border-t border-white/10 pt-8 transition-all duration-300 lg:grid-cols-12"
+          >
+            <div className="space-y-4 lg:col-span-5">
+              <p className="font-sans text-base leading-relaxed font-light text-zinc-200 sm:text-lg">
+                {activeDial.focusNote}
+              </p>
+              <div className="flex flex-wrap gap-x-5 gap-y-2 font-sans text-xs font-normal text-zinc-400">
+                {activeDial.deliverables.map((item, i) => (
+                  <span key={item}>
+                    <span className="mr-1.5 font-medium text-[#93C5FD]">0{i + 1}</span>
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => handleDisciplineFilterJump(activeDial.discipline)}
-              className="inline-flex items-center gap-2 font-mono text-xs font-bold text-[#93C5FD] uppercase hover:text-white"
-            >
-              <span>Filter Our Project</span>
-              <span>→</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Tools & Stack (#stack) */}
-      <section
-        id="stack"
-        className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
-      >
-        <SectionOrnaments variant="stack" theme="dark" />
-
-        <div className="shell relative z-10 space-y-10">
-          <div className="flex items-center justify-between gap-4">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Tools &amp; Stack
-            </h2>
-            <span className="font-mono text-xs text-[#93C5FD]">DESIGN · CODE STACK</span>
-          </div>
-
-          <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-7">
-            {STACK_VISUAL_KEYS.map((key) => {
-              const item = getStackItem(key)
-              return (
-                <div
-                  key={key}
-                  className="flex flex-col items-center justify-center gap-2.5 rounded-2xl bg-[#101218]/75 p-4 text-center backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:bg-[#141824]"
-                >
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white/95">
-                    <StackLogoIcon stackKey={key} className="h-6 w-6" />
+            <div className="space-y-3 lg:col-span-5">
+              <p className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+                Core Tools &amp; Stack
+              </p>
+              <div className="flex flex-wrap items-center gap-2.5">
+                {activeDial.stackKeys.map((key) => {
+                  const item = getStackItem(key)
+                  return (
+                    <div
+                      key={key}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2"
+                    >
+                      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/95">
+                        <StackLogoIcon stackKey={key} className="h-3.5 w-3.5" />
+                      </span>
+                      <span className="font-sans text-xs font-medium text-zinc-200">
+                        {item?.label ?? key}
+                      </span>
+                    </div>
+                  )
+                })}
+                {activeDial.toolLabels?.map((label) => (
+                  <span
+                    key={label}
+                    className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 font-sans text-xs font-medium text-zinc-200"
+                  >
+                    {label}
                   </span>
-                  <span className="text-[11px] font-medium text-zinc-300">{item?.label ?? key}</span>
-                </div>
-              )
-            })}
+                ))}
+              </div>
+            </div>
+
+            <div className="flex lg:col-span-2 lg:justify-end">
+              <button
+                type="button"
+                onClick={() => handleDisciplineFilterJump(activeDial.discipline)}
+                className="inline-flex items-center gap-2 font-sans text-xs font-semibold tracking-[0.16em] text-[#93C5FD] uppercase transition-colors hover:text-white"
+              >
+                <span>Filter Projects</span>
+                <span>→</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 5. Our Project (#work) */}
+      {/* 4. Our Project (#work — Exposure Crop-Mark Plate + Kinetic Index) */}
       <section
         id="work"
         className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
@@ -446,12 +460,15 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         <SectionOrnaments variant="work" theme="dark" />
 
         <div className="shell relative z-10">
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="font-mono text-xs tracking-[0.18em] text-[#93C5FD] uppercase">
-                05 / SELECTED PROJECTS
+              <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-[#93C5FD] uppercase">
+                03 / Selected Projects
               </span>
-              <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-white">Our Project</h2>
+              <h2 className="mt-2 font-display text-3xl tracking-tight text-white sm:text-4xl">
+                <span className="font-light">Our </span>
+                <span className="font-extrabold">Project</span>
+              </h2>
             </div>
 
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
@@ -467,7 +484,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                       setWorkFilter(filter)
                       setActiveSlug(null)
                     }}
-                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-4 py-1.5 font-sans text-xs font-medium transition-colors ${
                       active
                         ? 'bg-[#3B82F6] text-white'
                         : 'bg-[#101218]/80 text-zinc-400 hover:bg-[#151922] hover:text-white'
@@ -492,10 +509,10 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                 <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 z-20 h-5 w-5 border-b-2 border-l-2 border-[#93C5FD]" />
                 <span aria-hidden="true" className="pointer-events-none absolute right-3 bottom-3 z-20 h-5 w-5 border-r-2 border-b-2 border-[#93C5FD]" />
 
-                <span className="pointer-events-none absolute top-6 left-7 z-20 font-display text-6xl font-extrabold tracking-tighter text-white/30 select-none sm:text-7xl">
+                <span className="pointer-events-none absolute top-6 left-7 z-20 font-display text-6xl font-light tracking-tighter text-white/35 select-none sm:text-7xl">
                   {String(spotlightIndex + 1).padStart(2, '0')}
                 </span>
-                <div className="pointer-events-none absolute top-6 right-6 z-20 inline-flex items-center gap-2 bg-[#08090C]/85 px-3 py-1 font-mono text-[11px] text-[#93C5FD] backdrop-blur-sm">
+                <div className="pointer-events-none absolute top-6 right-6 z-20 inline-flex items-center gap-2 bg-[#08090C]/85 px-3 py-1 font-sans text-[11px] font-medium tracking-[0.14em] text-[#93C5FD] uppercase backdrop-blur-sm">
                   <DisciplineIcon discipline={resolveProjectDiscipline(spotlightProject)} className="h-3.5 w-3.5" />
                   <span>
                     {resolveProjectDiscipline(spotlightProject)} · {spotlightProject.year || '2026'}
@@ -511,8 +528,8 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
 
               <div className="relative z-10 mt-4 border border-white/15 bg-[#08090C]/92 p-6 backdrop-blur-md transition-transform duration-300 group-hover:translate-x-1 lg:col-span-5 lg:mt-0 lg:mb-6 lg:-ml-16">
                 <div className="space-y-3">
-                  <p className="font-mono text-[11px] tracking-[0.16em] text-[#93C5FD] uppercase">
-                    EXPOSURE PLATE · {spotlightProject.scopeLabel}
+                  <p className="font-sans text-[11px] font-medium tracking-[0.18em] text-[#93C5FD] uppercase">
+                    Exposure Plate · {spotlightProject.scopeLabel}
                   </p>
                   <h3 className="font-display text-2xl font-extrabold text-white group-hover:text-[#93C5FD] sm:text-3xl">
                     {spotlightProject.name}
@@ -530,7 +547,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                       </span>
                     ))}
                   </div>
-                  <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#93C5FD]">
+                  <span className="inline-flex items-center gap-1 font-sans text-xs font-semibold text-[#93C5FD]">
                     <span>Open Plate</span>
                     <IconArrowUpRight className="h-3.5 w-3.5" />
                   </span>
@@ -554,7 +571,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                   }`}
                 >
                   <span
-                    className={`col-span-2 font-mono text-xs font-semibold sm:col-span-1 ${
+                    className={`col-span-2 font-sans text-[11px] font-medium tracking-[0.2em] sm:col-span-1 ${
                       isSpotlight ? 'text-[#93C5FD]' : 'text-zinc-500'
                     }`}
                   >
@@ -564,17 +581,17 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                   <div className="col-span-8 flex items-center gap-3 sm:col-span-5">
                     <DisciplineIcon discipline={discipline} className="h-4 w-4 shrink-0 text-[#93C5FD]" />
                     <span
-                      className={`truncate font-display text-base font-bold transition-transform duration-300 ${
+                      className={`truncate font-display text-base transition-transform duration-300 ${
                         isSpotlight
-                          ? 'translate-x-2 text-[#93C5FD]'
-                          : 'text-white group-hover:translate-x-2 group-hover:text-[#93C5FD]'
+                          ? 'translate-x-2 font-bold text-[#93C5FD]'
+                          : 'font-light text-white group-hover:translate-x-2 group-hover:font-bold group-hover:text-[#93C5FD]'
                       }`}
                     >
                       {project.name}
                     </span>
                   </div>
 
-                  <span className="hidden font-mono text-xs text-zinc-400 sm:col-span-2 sm:block">
+                  <span className="hidden font-sans text-xs font-light text-zinc-400 sm:col-span-2 sm:block">
                     {project.year || '2026'}
                   </span>
 
@@ -599,43 +616,88 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
         </div>
       </section>
 
-      {/* 6. Experience (#experience — Zero Ornaments, Full-Viewport) */}
+      {/* 5. Experience (#experience — Zero Ornaments, Full-Viewport) */}
       <PrototypeExperienceTimeline theme="dark" />
 
-      {/* 7. Highlights (#highlights) */}
+      {/* 6. Highlights (#highlights — Editorial Split + Interactive Principle Index) */}
       <section
         id="highlights"
         className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
       >
         <SectionOrnaments variant="highlights" theme="dark" />
 
-        <div className="shell relative z-10 space-y-12">
-          <div className="space-y-4">
-            <span className="font-mono text-xs tracking-[0.2em] text-[#93C5FD] uppercase">
-              07 / DARKROOM MANIFESTO
-            </span>
-            <p className="max-w-4xl font-display text-[clamp(28px,4vw,48px)] font-extrabold tracking-[-0.035em] leading-[1.08] text-white">
-              &ldquo;{HIGHLIGHT_STATEMENTS.manifesto}&rdquo;
-            </p>
+        <div className="shell relative z-10 space-y-14">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="space-y-4 lg:col-span-9">
+              <span className="inline-block font-sans text-[11px] font-medium tracking-[0.2em] text-[#93C5FD] uppercase">
+                05 / Darkroom Manifesto
+              </span>
+              <p
+                aria-label={HIGHLIGHT_STATEMENTS.manifesto}
+                className="font-display text-[clamp(30px,4.5vw,56px)] font-light tracking-[-0.03em] leading-[1.08] text-white"
+              >
+                &ldquo;Design <strong className="font-extrabold">sharpens</strong> the message. Code{' '}
+                <strong className="font-extrabold">delivers</strong> the speed. Photography{' '}
+                <strong className="font-extrabold">freezes</strong> the truth.&rdquo;
+              </p>
+            </div>
+
+            <div className="lg:col-span-3 lg:text-right">
+              <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+                Core Philosophy
+              </span>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            {HIGHLIGHT_STATEMENTS.lines.map((line) => (
-              <div key={line.tag} className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs text-[#93C5FD]">{line.tag} //</span>
-                  <DisciplineIcon discipline={line.discipline} className="h-4 w-4 text-[#93C5FD]" />
-                </div>
-                <p className="font-display text-lg font-bold tracking-tight text-zinc-100">
-                  {line.text}
-                </p>
-              </div>
-            ))}
+          {/* Interactive Principle Index with Thin Watermark Numbers */}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-10 lg:col-start-3">
+              {HIGHLIGHT_STATEMENTS.lines.map((line, idx) => {
+                const active = activeHighlightIdx === idx
+                return (
+                  <div
+                    key={line.tag}
+                    onMouseEnter={() => setActiveHighlightIdx(idx)}
+                    onClick={() => setActiveHighlightIdx(idx)}
+                    className={`group flex cursor-pointer items-center gap-6 py-3 transition-all duration-300 sm:gap-10 ${
+                      active ? 'translate-x-2' : 'opacity-60 hover:opacity-100'
+                    }`}
+                  >
+                    <span
+                      className={`w-14 shrink-0 font-display text-4xl font-light tracking-tighter transition-colors sm:w-20 sm:text-5xl ${
+                        active ? 'text-[#93C5FD]' : 'text-white/20 group-hover:text-white/45'
+                      }`}
+                    >
+                      {line.tag}
+                    </span>
+
+                    <div className="flex flex-1 flex-wrap items-center justify-between gap-4">
+                      <p
+                        className={`font-display text-xl tracking-tight transition-colors sm:text-2xl ${
+                          active ? 'font-bold text-white' : 'font-light text-zinc-300'
+                        }`}
+                      >
+                        {line.text}
+                      </p>
+
+                      <span
+                        className={`inline-flex items-center gap-2 font-sans text-[11px] font-medium tracking-[0.2em] uppercase transition-colors ${
+                          active ? 'text-[#93C5FD]' : 'text-zinc-500'
+                        }`}
+                      >
+                        <DisciplineIcon discipline={line.discipline} className="h-4 w-4" />
+                        <span>{line.discipline}</span>
+                      </span>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 8. Contact (#contact) */}
+      {/* 7. Contact (#contact) */}
       <PrototypeContactSection settings={settings} variantStyle="darkroom" />
     </div>
   )

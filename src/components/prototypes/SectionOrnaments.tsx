@@ -1,4 +1,4 @@
-export type OrnamentVariant = 'about' | 'stack' | 'work' | 'highlights'
+export type OrnamentVariant = 'about' | 'work' | 'highlights'
 
 interface SectionOrnamentsProps {
   variant: OrnamentVariant
@@ -32,31 +32,6 @@ export function SectionOrnaments({ variant, theme }: SectionOrnamentsProps) {
           <circle cx="600" cy="350" r="420" stroke="currentColor" strokeWidth="0.7" />
           <line x1="80" y1="350" x2="1120" y2="350" stroke="currentColor" strokeWidth="0.8" />
           <line x1="600" y1="40" x2="600" y2="660" stroke="currentColor" strokeWidth="0.8" />
-        </svg>
-      )}
-
-      {variant === 'stack' && (
-        <svg
-          viewBox="0 0 1200 600"
-          className={`h-full w-full ${strokeClass}`}
-          fill="none"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          <path
-            d="M80 120 H420 L480 180 H820 L880 120 H1120"
-            stroke="currentColor"
-            strokeWidth="1"
-          />
-          <path
-            d="M80 480 H320 L380 420 H740 L800 480 H1120"
-            stroke="currentColor"
-            strokeWidth="1"
-          />
-          <circle cx="420" cy="120" r="4" fill="currentColor" />
-          <circle cx="820" cy="180" r="4" fill="currentColor" />
-          <circle cx="380" cy="420" r="4" fill="currentColor" />
-          <circle cx="800" cy="480" r="4" fill="currentColor" />
-          <line x1="600" y1="0" x2="600" y2="600" stroke="currentColor" strokeWidth="0.7" strokeDasharray="4 8" />
         </svg>
       )}
 

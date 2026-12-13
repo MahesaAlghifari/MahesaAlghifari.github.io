@@ -19,24 +19,27 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
       className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
     >
       <div className="shell">
-        <div className="mb-14 flex items-end justify-between">
+        <div className="mb-14 flex flex-wrap items-end justify-between gap-4">
           <div>
             <span
-              className={`font-mono text-xs font-semibold tracking-[0.2em] uppercase ${
+              className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
                 isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
               }`}
             >
-              06 / ARCHITECTURAL CHRONOLOGY
+              04 / Architectural Chronology
             </span>
             <h2
-              className={`mt-1 font-display text-3xl font-extrabold tracking-tight ${
+              className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${
                 isDark ? 'text-white' : 'text-[#0B0D12]'
               }`}
             >
-              Experience
+              <span className="font-light">Selected </span>
+              <span className="font-extrabold">Experience</span>
             </h2>
           </div>
-          <span className="font-mono text-xs text-zinc-500">CLICK NODE TO EXPAND</span>
+          <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+            Click node to expand
+          </span>
         </div>
 
         {/* Center-Line Timeline */}
@@ -64,7 +67,7 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                     aria-expanded={isOpen}
                     aria-label={`${isOpen ? 'Collapse' : 'Expand'} ${row.role}`}
                     onClick={() => handleNodeClick(idx)}
-                    className={`absolute top-0 left-0 z-20 flex h-11 w-11 items-center justify-center rounded-full font-mono text-xs font-bold transition-all duration-300 md:left-1/2 md:-translate-x-1/2 ${
+                    className={`absolute top-0 left-0 z-20 flex h-11 w-11 items-center justify-center rounded-full font-sans text-xs font-semibold tracking-wider transition-all duration-300 md:left-1/2 md:-translate-x-1/2 ${
                       isOpen
                         ? isDark
                           ? 'scale-110 bg-[#3B82F6] text-white shadow-[0_0_24px_rgba(59,130,246,0.55)] ring-4 ring-[#3B82F6]/20'
@@ -90,12 +93,12 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                       className={`group w-full text-left ${isRightSide ? '' : 'md:text-right'}`}
                     >
                       <div
-                        className={`flex items-center gap-3 font-mono text-xs ${
+                        className={`flex items-center gap-3 font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
                           isRightSide ? '' : 'md:justify-end'
                         }`}
                       >
                         <span
-                          className={`font-semibold transition-colors ${
+                          className={`transition-colors ${
                             isOpen
                               ? isDark
                                 ? 'text-[#93C5FD]'
@@ -106,15 +109,17 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                           {row.period}
                         </span>
                         <span className="text-zinc-400">·</span>
-                        <span className="text-zinc-500 uppercase">{row.discipline}</span>
+                        <span className="text-zinc-500">{row.discipline}</span>
                       </div>
 
                       <h3
-                        className={`mt-2 font-display text-xl font-extrabold tracking-tight transition-colors sm:text-2xl ${
+                        className={`mt-2 font-display text-xl tracking-tight transition-colors sm:text-2xl ${
+                          isOpen ? 'font-extrabold' : 'font-light'
+                        } ${
                           isDark
                             ? isOpen
                               ? 'text-white'
-                              : 'text-zinc-200 group-hover:text-[#93C5FD]'
+                              : 'text-zinc-300 group-hover:text-[#93C5FD]'
                             : isOpen
                               ? 'text-[#0B0D12]'
                               : 'text-zinc-700 group-hover:text-[#245bdb]'
@@ -123,7 +128,7 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                         {row.role}
                       </h3>
 
-                      <p className="mt-1 font-mono text-xs text-zinc-500">{row.place}</p>
+                      <p className="mt-1 font-sans text-xs font-light text-zinc-500">{row.place}</p>
                     </button>
 
                     <div
@@ -134,14 +139,14 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                       <div className="overflow-hidden">
                         <div className="space-y-2.5 pt-4">
                           <p
-                            className={`text-sm leading-relaxed sm:text-base ${
+                            className={`font-sans text-sm leading-relaxed font-light sm:text-base ${
                               isDark ? 'text-zinc-300' : 'text-zinc-700'
                             }`}
                           >
                             {row.summary}
                           </p>
                           <p
-                            className={`font-mono text-xs font-semibold ${
+                            className={`font-sans text-xs font-medium tracking-wide ${
                               isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
                             }`}
                           >

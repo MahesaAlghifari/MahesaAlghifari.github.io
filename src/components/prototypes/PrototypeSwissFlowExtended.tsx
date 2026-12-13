@@ -5,7 +5,6 @@ import {
   DISCIPLINE_PILLARS,
   getVisibleWorkProjects,
   HIGHLIGHT_STATEMENTS,
-  STACK_VISUAL_KEYS,
 } from '@/data/portfolioExtended'
 import { DISCIPLINE_FILTERS, resolveProjectDiscipline } from '@/data/projects'
 import type { Project, ProjectDiscipline, SiteSettings } from '@/types'
@@ -47,6 +46,7 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
   const [portraitMono, setPortraitMono] = useState(false)
   const [aboutTab, setAboutTab] = useState<'profile' | 'coords'>('profile')
   const [activeDisciplineIdx, setActiveDisciplineIdx] = useState(0)
+  const [activeHighlightIdx, setActiveHighlightIdx] = useState(0)
 
   useEffect(() => {
     const id = window.setInterval(() => setWibTime(getBogorTime()), 30000)
@@ -57,6 +57,8 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
     () => getVisibleWorkProjects(projects, workFilter, 4),
     [projects, workFilter],
   )
+
+  const activePillar = DISCIPLINE_PILLARS[activeDisciplineIdx] ?? DISCIPLINE_PILLARS[0]
 
   function handleDisciplineJump(discipline: ProjectDiscipline) {
     setWorkFilter(discipline)
@@ -96,45 +98,45 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
           </p>
         </div>
 
-        <div className="shell relative z-10 flex flex-wrap items-center justify-between gap-3">
+        <div className="shell relative z-10 flex flex-wrap items-center justify-between gap-3 pr-28 sm:pr-32">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-[#0B0D12] backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/85 px-3.5 py-1.5 font-sans text-xs font-medium text-[#0B0D12] backdrop-blur-sm">
               <IconPenTool className="h-3.5 w-3.5 text-[#245bdb]" />
               <span>Design</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-[#0B0D12] backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/85 px-3.5 py-1.5 font-sans text-xs font-medium text-[#0B0D12] backdrop-blur-sm">
               <IconCode className="h-3.5 w-3.5 text-[#245bdb]" />
               <span>Web</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-[#0B0D12] backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200/90 bg-white/85 px-3.5 py-1.5 font-sans text-xs font-medium text-[#0B0D12] backdrop-blur-sm">
               <IconCamera className="h-3.5 w-3.5 text-[#245bdb]" />
               <span>Photo</span>
             </span>
           </div>
 
-          <span className="rounded-full border border-[#245bdb]/25 bg-white/80 px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[#245bdb]">
-            00 / PORTFOLIO · 2026
+          <span className="rounded-full border border-[#245bdb]/25 bg-white/80 px-3.5 py-1.5 font-sans text-[11px] font-medium tracking-[0.2em] text-[#245bdb] uppercase">
+            00 / Portfolio · 2026
           </span>
         </div>
 
         <div className="shell relative z-10 my-auto py-8">
           <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-8">
-              <p className="font-mono text-xs font-semibold tracking-[0.22em] text-[#245bdb] uppercase">
-                MULTIDISCIPLINARY PORTFOLIO
+              <p className="font-sans text-[11px] font-medium tracking-[0.2em] text-[#245bdb] uppercase">
+                Multidisciplinary Portfolio
               </p>
-              <h1 className="font-display text-[clamp(44px,7.5vw,96px)] font-extrabold tracking-[-0.05em] leading-[0.92] text-[#0B0D12] uppercase">
-                DESIGN.
+              <h1 className="font-display text-[clamp(44px,7.5vw,96px)] tracking-[-0.04em] leading-[0.94] text-[#0B0D12] uppercase">
+                <span className="font-light">Design.</span>
                 <br />
-                ENGINEERING.
+                <span className="font-extrabold">Engineering.</span>
                 <br />
-                LIGHT.
+                <span className="font-light">Light.</span>
               </h1>
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0B0D12] px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#245bdb]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0B0D12] px-6 py-3 font-sans text-xs font-semibold text-white transition-colors hover:bg-[#245bdb]"
                 >
                   <span>Our Project</span>
                   <IconArrowUpRight className="h-3.5 w-3.5" />
@@ -142,32 +144,35 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
                 <button
                   type="button"
                   onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-zinc-300 bg-white/85 px-6 py-3 text-xs font-semibold text-[#0B0D12] transition-colors hover:border-[#0B0D12]"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-zinc-300 bg-white/85 px-6 py-3 font-sans text-xs font-medium text-[#0B0D12] transition-colors hover:border-[#0B0D12]"
                 >
                   <span>About Mahesa</span>
                 </button>
               </div>
             </div>
 
-            <div className="space-y-3 lg:col-span-4 lg:text-right">
-              <p className="font-mono text-xs font-semibold tracking-[0.18em] text-zinc-500 uppercase">
-                SWISS CLARITY · PRECISION CODE
+            <div className="space-y-2.5 lg:col-span-4 lg:text-right">
+              <p className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+                Swiss Clarity · Precision Code
               </p>
-              <p className="font-display text-xl font-bold text-[#0B0D12]">
-                4+ Years · 24+ Projects
+              <p className="font-display text-xl tracking-tight text-[#0B0D12]">
+                <span className="font-extrabold">4+</span>{' '}
+                <span className="font-light">Years · </span>
+                <span className="font-extrabold">24+</span>{' '}
+                <span className="font-light">Projects</span>
               </p>
             </div>
           </div>
         </div>
 
-        <div className="shell relative z-10 flex items-center justify-between text-[11px] font-semibold tracking-[0.18em] text-zinc-500 uppercase">
-          <span className="font-mono text-[#0B0D12]">BOGOR · {wibTime} WIB</span>
+        <div className="shell relative z-10 flex items-center justify-between font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+          <span className="text-[#0B0D12]">Bogor · {wibTime} WIB</span>
           <button
             type="button"
             onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
             className="text-[#245bdb] transition-colors hover:text-[#0B0D12]"
           >
-            SCROLL ↓
+            Scroll ↓
           </button>
         </div>
       </section>
@@ -182,23 +187,24 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         <div className="shell relative z-10">
           <div className="mx-auto mb-10 max-w-2xl space-y-3 text-center">
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#245bdb] uppercase">
-                02 / ABOUT MAHESA
+              <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-[#245bdb] uppercase">
+                01 / About Mahesa
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-0.5 font-mono text-[10px] font-semibold text-emerald-700">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-0.5 font-sans text-[11px] font-medium tracking-[0.16em] text-emerald-700 uppercase">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                AVAILABLE
+                Available
               </span>
             </div>
-            <h2 className="font-display text-[clamp(32px,4.4vw,52px)] font-extrabold tracking-[-0.04em] leading-[1.02] text-[#0B0D12]">
-              {ABOUT_SNAPSHOT.headline}
+            <h2 className="font-display text-[clamp(32px,4.4vw,52px)] tracking-[-0.035em] leading-[1.04] text-[#0B0D12]">
+              <span className="font-light">Design. Code. </span>
+              <span className="font-extrabold">Capture.</span>
             </h2>
           </div>
 
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Left Info Flanking Cutout */}
             <div className="order-2 space-y-6 lg:order-1 lg:col-span-4 lg:text-right">
-              <p className="text-sm leading-relaxed font-medium text-zinc-700 sm:text-base">
+              <p className="font-sans text-sm leading-relaxed font-light text-zinc-700 sm:text-base">
                 {ABOUT_SNAPSHOT.studioNote}
               </p>
 
@@ -206,13 +212,13 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
                 {leftHighlights.map((item) => (
                   <div key={item.label} className="space-y-1">
                     <div className="flex items-center gap-3 lg:justify-end">
-                      <span className="font-mono text-[11px] font-semibold tracking-wider text-zinc-500 uppercase">
+                      <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
                         {item.label}
                       </span>
                       <span aria-hidden="true" className="hidden h-px w-8 bg-[#245bdb] lg:inline-block" />
                     </div>
                     <p className="font-display text-2xl font-extrabold text-[#0B0D12]">{item.value}</p>
-                    <p className="font-mono text-[11px] text-[#245bdb]">{item.note}</p>
+                    <p className="font-sans text-xs font-normal text-[#245bdb]">{item.note}</p>
                   </div>
                 ))}
               </div>
@@ -230,15 +236,15 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
                 />
 
                 <div className="mt-2 flex items-center justify-center gap-3">
-                  <span className="font-mono text-[10px] text-zinc-500">
+                  <span className="font-sans text-[11px] font-light text-zinc-500">
                     {ABOUT_SNAPSHOT.portraitCaption}
                   </span>
                   <button
                     type="button"
                     onClick={() => setPortraitMono((prev) => !prev)}
-                    className="font-mono text-[10px] font-bold tracking-wider text-[#245bdb] uppercase hover:underline"
+                    className="font-sans text-[11px] font-medium tracking-[0.18em] text-[#245bdb] uppercase hover:underline"
                   >
-                    [{portraitMono ? 'COLOR' : 'B&W MONO'}]
+                    {portraitMono ? 'Color' : 'B&W Mono'}
                   </button>
                 </div>
               </div>
@@ -246,32 +252,32 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
 
             {/* Right Info Flanking Cutout */}
             <div className="order-3 space-y-6 lg:col-span-4">
-              <div className="flex gap-4" role="tablist" aria-label="About details">
+              <div className="flex gap-5" role="tablist" aria-label="About details">
                 <button
                   type="button"
                   role="tab"
                   aria-selected={aboutTab === 'profile'}
                   onClick={() => setAboutTab('profile')}
-                  className={`pb-1 font-mono text-[11px] font-semibold transition-colors ${
+                  className={`pb-1 font-sans text-[11px] font-medium tracking-[0.2em] uppercase transition-colors ${
                     aboutTab === 'profile'
                       ? 'text-[#245bdb]'
                       : 'text-zinc-400 hover:text-zinc-700'
                   }`}
                 >
-                  01 · PROFILE
+                  01 · Profile
                 </button>
                 <button
                   type="button"
                   role="tab"
                   aria-selected={aboutTab === 'coords'}
                   onClick={() => setAboutTab('coords')}
-                  className={`pb-1 font-mono text-[11px] font-semibold transition-colors ${
+                  className={`pb-1 font-sans text-[11px] font-medium tracking-[0.2em] uppercase transition-colors ${
                     aboutTab === 'coords'
                       ? 'text-[#245bdb]'
                       : 'text-zinc-400 hover:text-zinc-700'
                   }`}
                 >
-                  02 · TELEMETRY
+                  02 · Telemetry
                 </button>
               </div>
 
@@ -281,24 +287,28 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
                     <div key={item.label} className="space-y-1">
                       <div className="flex items-center gap-3">
                         <span aria-hidden="true" className="hidden h-px w-8 bg-[#245bdb] lg:inline-block" />
-                        <span className="font-mono text-[11px] font-semibold tracking-wider text-zinc-500 uppercase">
+                        <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
                           {item.label}
                         </span>
                       </div>
                       <p className="font-display text-2xl font-extrabold text-[#0B0D12]">{item.value}</p>
-                      <p className="font-mono text-[11px] text-[#245bdb]">{item.note}</p>
+                      <p className="font-sans text-xs font-normal text-[#245bdb]">{item.note}</p>
                     </div>
                   ))}
                 </div>
               ) : (
                 <div className="space-y-4">
                   <div>
-                    <span className="font-mono text-[10px] text-zinc-400 uppercase">TAGLINE</span>
-                    <p className="mt-1 text-sm font-semibold text-[#0B0D12]">{ABOUT_SNAPSHOT.tagline}</p>
+                    <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                      Tagline
+                    </span>
+                    <p className="mt-1 font-sans text-sm font-normal text-[#0B0D12]">{ABOUT_SNAPSHOT.tagline}</p>
                   </div>
                   <div>
-                    <span className="font-mono text-[10px] text-zinc-400 uppercase">FOCUS</span>
-                    <p className="mt-1 font-mono text-xs font-semibold text-[#245bdb]">
+                    <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                      Focus
+                    </span>
+                    <p className="mt-1 font-sans text-xs font-medium text-[#245bdb]">
                       Design · Web Engineering · Photography
                     </p>
                   </div>
@@ -309,7 +319,7 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
                 <button
                   type="button"
                   onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#0B0D12] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#245bdb]"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#0B0D12] px-4 py-2 font-sans text-xs font-semibold text-white transition-colors hover:bg-[#245bdb]"
                 >
                   <span>Our Project</span>
                   <IconArrowUpRight className="h-3.5 w-3.5" />
@@ -317,7 +327,7 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
                 <button
                   type="button"
                   onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="inline-flex min-h-10 items-center rounded-full bg-white/80 px-4 py-2 text-xs font-semibold text-[#0B0D12] transition-colors hover:bg-white"
+                  className="inline-flex min-h-10 items-center rounded-full bg-white/80 px-4 py-2 font-sans text-xs font-medium text-[#0B0D12] transition-colors hover:bg-white"
                 >
                   Contact
                 </button>
@@ -327,51 +337,64 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 3. Discipline (#disciplines — Zero Ornaments, Zero Divider Lines, Zero Logos) */}
+      {/* 3. Merged Disciplines & Tools (#disciplines — 0 Images, 0 Ornaments, No Heavy Cards) */}
       <section
         id="disciplines"
         className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
       >
         <div className="shell">
-          <div className="mb-10 flex items-end justify-between">
-            <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#245bdb] uppercase">
-              03 / DISCIPLINES (INTERACTIVE)
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-[#245bdb] uppercase">
+                02 / Disciplines &amp; Stack
+              </span>
+              <h2 className="mt-2 font-display text-3xl tracking-tight text-[#0B0D12] sm:text-4xl">
+                <span className="font-light">Craft &amp; </span>
+                <span className="font-extrabold">Capabilities</span>
+              </h2>
+            </div>
+            <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+              Hover or select discipline
             </span>
-            <span className="font-mono text-xs text-zinc-500">HOVER OR SELECT</span>
           </div>
 
-          <div className="space-y-6">
-            {DISCIPLINE_PILLARS.map((pillar, idx) => {
-              const isActive = activeDisciplineIdx === idx
-              return (
-                <div
-                  key={pillar.code}
-                  onMouseEnter={() => setActiveDisciplineIdx(idx)}
-                  onClick={() => setActiveDisciplineIdx(idx)}
-                  className="cursor-pointer py-3 transition-all duration-300"
-                >
-                  <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+            {/* Left Column — Interactive Discipline Titles */}
+            <div className="space-y-5 lg:col-span-6">
+              {DISCIPLINE_PILLARS.map((pillar, idx) => {
+                const isActive = activeDisciplineIdx === idx
+                return (
+                  <button
+                    key={pillar.code}
+                    type="button"
+                    onMouseEnter={() => setActiveDisciplineIdx(idx)}
+                    onFocus={() => setActiveDisciplineIdx(idx)}
+                    onClick={() => setActiveDisciplineIdx(idx)}
+                    className="group flex w-full items-center justify-between gap-4 py-2.5 text-left transition-all duration-300"
+                  >
                     <div
                       className={`flex items-center gap-4 transition-transform duration-300 ${
-                        isActive ? 'translate-x-2 sm:translate-x-5' : ''
+                        isActive ? 'translate-x-2 sm:translate-x-4' : ''
                       }`}
                     >
                       <span
                         aria-hidden="true"
-                        className={`h-2.5 w-2.5 rounded-full transition-all duration-300 ${
-                          isActive ? 'scale-110 bg-[#245bdb]' : 'bg-zinc-300'
+                        className={`h-2.5 w-2.5 shrink-0 rounded-full transition-all duration-300 ${
+                          isActive ? 'scale-110 bg-[#245bdb]' : 'bg-zinc-300 group-hover:bg-zinc-400'
                         }`}
                       />
                       <span
-                        className={`font-mono text-sm font-bold ${
+                        className={`font-sans text-[11px] font-medium tracking-[0.2em] ${
                           isActive ? 'text-[#245bdb]' : 'text-zinc-400'
                         }`}
                       >
                         {pillar.code}
                       </span>
                       <h3
-                        className={`font-display text-[clamp(30px,5vw,64px)] font-extrabold tracking-[-0.04em] leading-none uppercase transition-colors ${
-                          isActive ? 'text-[#0B0D12]' : 'text-zinc-400'
+                        className={`font-display text-[clamp(26px,3.6vw,44px)] tracking-[-0.03em] leading-none transition-colors ${
+                          isActive
+                            ? 'font-extrabold text-[#0B0D12]'
+                            : 'font-light text-zinc-400 group-hover:text-zinc-700'
                         }`}
                       >
                         {pillar.title}
@@ -379,83 +402,92 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
                     </div>
 
                     <span
-                      className={`rounded-full px-3 py-1 font-mono text-xs font-semibold tracking-wider uppercase transition-colors ${
-                        isActive
-                          ? 'bg-[#245bdb] text-white'
-                          : 'bg-white/60 text-zinc-500'
+                      className={`hidden shrink-0 rounded-full px-3 py-1 font-sans text-[11px] font-medium tracking-[0.14em] uppercase transition-colors sm:inline-block ${
+                        isActive ? 'bg-[#245bdb] text-white' : 'text-zinc-400'
                       }`}
                     >
                       {pillar.metric}
                     </span>
-                  </div>
+                  </button>
+                )
+              })}
+            </div>
 
-                  {isActive && (
-                    <div className="mt-4 grid grid-cols-1 items-center gap-4 pl-8 md:grid-cols-12 md:pl-14">
-                      <p className="text-sm font-medium text-zinc-700 md:col-span-5">
-                        {pillar.focusNote}
-                      </p>
-                      <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-zinc-600 md:col-span-5">
-                        {pillar.deliverables.map((item) => (
-                          <span key={item} className="before:mr-1.5 before:text-[#245bdb] before:content-['/']">
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="md:col-span-2 md:text-right">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            handleDisciplineJump(pillar.discipline)
-                          }}
-                          className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#245bdb] uppercase hover:underline"
+            {/* Right Column — Dynamic Focus, Deliverables & Discipline-Specific Tools */}
+            <div className="lg:col-span-6">
+              <div
+                key={activePillar.code}
+                className="space-y-6 border-l-2 border-[#245bdb] pl-6 transition-all duration-300"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-[#245bdb] uppercase">
+                    {activePillar.code} · {activePillar.shortTag}
+                  </span>
+                  <span className="font-sans text-[11px] font-medium tracking-[0.16em] text-zinc-500 uppercase">
+                    {activePillar.metric}
+                  </span>
+                </div>
+
+                <p className="font-sans text-base leading-relaxed font-light text-[#0B0D12] sm:text-lg">
+                  {activePillar.focusNote}
+                </p>
+
+                <div className="flex flex-wrap gap-x-5 gap-y-2 font-sans text-xs font-normal text-zinc-600">
+                  {activePillar.deliverables.map((item) => (
+                    <span key={item} className="before:mr-1.5 before:text-[#245bdb] before:content-['/']">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Dynamic Discipline Stack Icons & Workflow Labels */}
+                <div className="space-y-3 pt-1">
+                  <p className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase">
+                    Core Tools &amp; Stack
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    {activePillar.stackKeys.map((key) => {
+                      const item = getStackItem(key)
+                      return (
+                        <div
+                          key={key}
+                          className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3.5 py-2 backdrop-blur-xs"
                         >
-                          <span>Filter Work</span>
-                          <span>→</span>
-                        </button>
-                      </div>
-                    </div>
-                  )}
+                          <StackLogoIcon stackKey={key} className="h-4 w-4 shrink-0" />
+                          <span className="font-sans text-xs font-medium text-[#0B0D12]">
+                            {item?.label ?? key}
+                          </span>
+                        </div>
+                      )
+                    })}
+                    {activePillar.toolLabels?.map((label) => (
+                      <span
+                        key={label}
+                        className="inline-flex items-center rounded-full bg-white/80 px-3.5 py-2 font-sans text-xs font-medium text-[#0B0D12] backdrop-blur-xs"
+                      >
+                        {label}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              )
-            })}
+
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => handleDisciplineJump(activePillar.discipline)}
+                    className="inline-flex items-center gap-2 font-sans text-xs font-semibold tracking-[0.16em] text-[#245bdb] uppercase transition-colors hover:text-[#0B0D12]"
+                  >
+                    <span>Filter Projects</span>
+                    <span>→</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 4. Tools & Stack (#stack) */}
-      <section
-        id="stack"
-        className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
-      >
-        <SectionOrnaments variant="stack" theme="light" />
-
-        <div className="shell relative z-10 space-y-10">
-          <div className="flex items-end justify-between gap-4">
-            <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#0B0D12] sm:text-3xl">
-              Tools &amp; Stack
-            </h2>
-            <span className="font-mono text-xs text-[#245bdb]">DESIGN · CODE STACK</span>
-          </div>
-
-          <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 md:grid-cols-7">
-            {STACK_VISUAL_KEYS.map((key) => {
-              const item = getStackItem(key)
-              return (
-                <div
-                  key={key}
-                  className="flex flex-col items-center justify-center gap-2 rounded-2xl bg-white/75 p-4 text-center shadow-[0_6px_24px_rgba(11,13,18,0.03)] backdrop-blur-xs transition-all hover:-translate-y-0.5 hover:bg-white"
-                >
-                  <StackLogoIcon stackKey={key} className="h-8 w-8" />
-                  <span className="text-[11px] font-semibold text-[#0B0D12]">{item?.label ?? key}</span>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Our Project (#work — Behance-Style Compact 2-Column Showcase) */}
+      {/* 4. Our Project (#work — Behance-Style Compact 2-Column Showcase) */}
       <section
         id="work"
         className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
@@ -465,11 +497,12 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         <div className="shell relative z-10">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="font-mono text-xs font-semibold tracking-[0.18em] text-[#245bdb] uppercase">
-                05 / SELECTED SHOWCASE
+              <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-[#245bdb] uppercase">
+                03 / Selected Showcase
               </span>
-              <h2 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-[#0B0D12] sm:text-4xl">
-                Our Project
+              <h2 className="mt-2 font-display text-3xl tracking-tight text-[#0B0D12] sm:text-4xl">
+                <span className="font-light">Our </span>
+                <span className="font-extrabold">Project</span>
               </h2>
             </div>
 
@@ -483,7 +516,7 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
                     role="tab"
                     aria-selected={active}
                     onClick={() => setWorkFilter(filter)}
-                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 py-1.5 font-sans text-xs font-medium transition-colors ${
                       active
                         ? 'bg-[#0B0D12] text-white'
                         : 'bg-white/80 text-zinc-600 hover:bg-white hover:text-[#0B0D12]'
@@ -513,17 +546,17 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
 
                     <div className="pointer-events-none absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-[#0B0D12]/80 via-[#0B0D12]/20 to-[#0B0D12]/35 p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/92 px-3 py-1 text-[11px] font-semibold text-[#0B0D12]">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/92 px-3 py-1 font-sans text-[11px] font-medium text-[#0B0D12]">
                           <DisciplineIcon discipline={discipline} className="h-3.5 w-3.5 text-[#245bdb]" />
                           <span>{discipline}</span>
                         </span>
-                        <span className="rounded-full bg-black/75 px-2.5 py-1 font-mono text-[10px] font-semibold text-white">
+                        <span className="rounded-full bg-black/75 px-2.5 py-1 font-sans text-[11px] font-medium tracking-[0.14em] text-white">
                           {project.year || '2026'}
                         </span>
                       </div>
 
                       <div className="flex justify-end">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#245bdb] px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#245bdb] px-3.5 py-1.5 font-sans text-xs font-semibold text-white shadow-sm">
                           <span>View Case Study ↗</span>
                         </span>
                       </div>
@@ -535,7 +568,7 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
                       <h3 className="truncate font-display text-base font-bold text-[#0B0D12] transition-colors group-hover:text-[#245bdb]">
                         {project.name}
                       </h3>
-                      <p className="truncate font-mono text-[11px] text-zinc-500">{project.scopeLabel}</p>
+                      <p className="truncate font-sans text-xs font-light text-zinc-500">{project.scopeLabel}</p>
                     </div>
 
                     <div className="flex shrink-0 items-center gap-2">
@@ -546,7 +579,9 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
                           </span>
                         ))}
                       </div>
-                      <span className="font-mono text-[11px] font-bold text-zinc-400">{indexLabel}</span>
+                      <span className="font-sans text-[11px] font-medium tracking-[0.16em] text-zinc-400">
+                        {indexLabel}
+                      </span>
                     </div>
                   </div>
                 </Link>
@@ -556,43 +591,88 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
         </div>
       </section>
 
-      {/* 6. Experience (#experience — Zero Ornaments, Full-Viewport) */}
+      {/* 5. Experience (#experience — Zero Ornaments, Full-Viewport) */}
       <PrototypeExperienceTimeline theme="light" />
 
-      {/* 7. Highlights (#highlights) */}
+      {/* 6. Highlights (#highlights — Editorial Split + Interactive Principle Index) */}
       <section
         id="highlights"
         className="relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center bg-transparent py-16 sm:py-24"
       >
         <SectionOrnaments variant="highlights" theme="light" />
 
-        <div className="shell relative z-10 space-y-12">
-          <div className="space-y-4">
-            <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#245bdb] uppercase">
-              07 / HIGHLIGHTS &amp; PRINCIPLES
-            </span>
-            <p className="max-w-4xl font-display text-[clamp(28px,4vw,48px)] font-extrabold tracking-[-0.035em] leading-[1.08] text-[#0B0D12]">
-              &ldquo;{HIGHLIGHT_STATEMENTS.manifesto}&rdquo;
-            </p>
+        <div className="shell relative z-10 space-y-14">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+            <div className="space-y-4 lg:col-span-9">
+              <span className="inline-block font-sans text-[11px] font-medium tracking-[0.2em] text-[#245bdb] uppercase">
+                05 / Highlights &amp; Principles
+              </span>
+              <p
+                aria-label={HIGHLIGHT_STATEMENTS.manifesto}
+                className="font-display text-[clamp(30px,4.5vw,56px)] font-light tracking-[-0.03em] leading-[1.08] text-[#0B0D12]"
+              >
+                &ldquo;Design <strong className="font-extrabold">sharpens</strong> the message. Code{' '}
+                <strong className="font-extrabold">delivers</strong> the speed. Photography{' '}
+                <strong className="font-extrabold">freezes</strong> the truth.&rdquo;
+              </p>
+            </div>
+
+            <div className="lg:col-span-3 lg:text-right">
+              <span className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+                Core Philosophy
+              </span>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            {HIGHLIGHT_STATEMENTS.lines.map((line) => (
-              <div key={line.tag} className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs font-bold text-[#245bdb]">{line.tag}</span>
-                  <DisciplineIcon discipline={line.discipline} className="h-4 w-4 text-[#0B0D12]" />
-                </div>
-                <p className="font-display text-lg font-bold tracking-tight text-[#0B0D12]">
-                  {line.text}
-                </p>
-              </div>
-            ))}
+          {/* Interactive Principle Index with Thin Watermark Numbers */}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-10 lg:col-start-3">
+              {HIGHLIGHT_STATEMENTS.lines.map((line, idx) => {
+                const active = activeHighlightIdx === idx
+                return (
+                  <div
+                    key={line.tag}
+                    onMouseEnter={() => setActiveHighlightIdx(idx)}
+                    onClick={() => setActiveHighlightIdx(idx)}
+                    className={`group flex cursor-pointer items-center gap-6 py-3 transition-all duration-300 sm:gap-10 ${
+                      active ? 'translate-x-2' : 'opacity-65 hover:opacity-100'
+                    }`}
+                  >
+                    <span
+                      className={`w-14 shrink-0 font-display text-4xl font-light tracking-tighter transition-colors sm:w-20 sm:text-5xl ${
+                        active ? 'text-[#245bdb]' : 'text-zinc-300 group-hover:text-zinc-500'
+                      }`}
+                    >
+                      {line.tag}
+                    </span>
+
+                    <div className="flex flex-1 flex-wrap items-center justify-between gap-4">
+                      <p
+                        className={`font-display text-xl tracking-tight transition-colors sm:text-2xl ${
+                          active ? 'font-bold text-[#0B0D12]' : 'font-light text-zinc-700'
+                        }`}
+                      >
+                        {line.text}
+                      </p>
+
+                      <span
+                        className={`inline-flex items-center gap-2 font-sans text-[11px] font-medium tracking-[0.2em] uppercase transition-colors ${
+                          active ? 'text-[#245bdb]' : 'text-zinc-400'
+                        }`}
+                      >
+                        <DisciplineIcon discipline={line.discipline} className="h-4 w-4" />
+                        <span>{line.discipline}</span>
+                      </span>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 8. Contact (#contact) */}
+      {/* 7. Contact (#contact) */}
       <PrototypeContactSection settings={settings} variantStyle="swiss" />
     </div>
   )

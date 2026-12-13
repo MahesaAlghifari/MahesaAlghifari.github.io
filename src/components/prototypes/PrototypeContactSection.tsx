@@ -4,13 +4,12 @@ import type { ProjectDiscipline, SiteSettings } from '@/types'
 import { buildWhatsAppUrl } from '@/utils/whatsapp'
 import {
   DisciplineIcon,
+  IconArrowUpRight,
   IconCheck,
   IconCopy,
   IconGithub,
   IconInstagram,
   IconLinkedin,
-  IconMail,
-  IconMessage,
 } from './PortfolioIcons'
 
 interface PrototypeContactSectionProps {
@@ -40,23 +39,19 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
       ? 'bg-transparent text-[#0B0D12]'
       : variantStyle === 'darkroom'
         ? 'bg-transparent text-white'
-        : 'bg-[#0A0B0E] pt-14 pb-8 text-white sm:pt-18 sm:pb-12'
-
-  const panelClass = isDark
-    ? 'border-white/12 bg-[#111318]'
-    : 'border-zinc-200 bg-white shadow-xs'
+        : 'bg-[#0A0B0E] text-white'
 
   const pillInactive = isDark
-    ? 'border-white/12 bg-[#08090C] text-zinc-400 hover:border-white/30 hover:text-white'
-    : 'border-zinc-200 bg-[#F7FAFD] text-zinc-600 hover:border-zinc-400 hover:text-[#0B0D12]'
+    ? 'border-white/12 bg-transparent text-zinc-400 hover:border-white/35 hover:text-white'
+    : 'border-zinc-300/80 bg-transparent text-zinc-600 hover:border-[#0B0D12] hover:text-[#0B0D12]'
 
   const pillActive = isDark
     ? 'border-[#3B82F6] bg-[#3B82F6] text-white'
     : 'border-[#0B0D12] bg-[#0B0D12] text-white'
 
-  const iconBtnClass = isDark
-    ? 'border-white/15 bg-white/[0.03] text-zinc-200 hover:border-white/35 hover:text-white'
-    : 'border-zinc-300 bg-white text-[#0B0D12] hover:border-[#0B0D12]'
+  const subtleBtnClass = isDark
+    ? 'border-white/15 text-zinc-300 hover:border-white/40 hover:text-white'
+    : 'border-zinc-300 text-zinc-700 hover:border-[#0B0D12] hover:text-[#0B0D12]'
 
   return (
     <section
@@ -64,101 +59,126 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
       className={`relative z-10 flex min-h-[100svh] scroll-mt-24 flex-col justify-center py-16 sm:py-24 ${sectionBg}`}
     >
       <div className="shell">
-        <div className={`rounded-3xl border p-6 sm:p-10 ${panelClass}`}>
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Select project topic">
-                {TOPICS.map((topic) => {
-                  const active = selectedTopic === topic.value
-                  return (
-                    <button
-                      key={topic.value}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setSelectedTopic(topic.value)}
-                      className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
-                        active ? pillActive : pillInactive
-                      }`}
-                    >
-                      <DisciplineIcon discipline={topic.value} className="h-3.5 w-3.5" />
-                      <span>{topic.label}</span>
-                    </button>
-                  )
-                })}
-              </div>
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left Column — Open Editorial Headline & Topic Selector */}
+          <div className="space-y-6 lg:col-span-7">
+            <span
+              className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
+              }`}
+            >
+              06 / Contact
+            </span>
 
-              <h2 className="font-display text-2xl font-extrabold tracking-tight sm:text-3xl">
-                {variantStyle === 'darkroom' ? 'Book a Build or Shoot.' : 'Let’s Build & Capture.'}
+            {isDark ? (
+              <h2 className="font-display text-[clamp(34px,4.8vw,60px)] tracking-[-0.03em] leading-[1.06] text-white">
+                <span className="font-light">Book a </span>
+                <span className="font-extrabold">build</span>
+                <span className="font-light"> or visual </span>
+                <span className="font-extrabold">shoot.</span>
               </h2>
+            ) : (
+              <h2 className="font-display text-[clamp(34px,4.8vw,60px)] tracking-[-0.03em] leading-[1.06] text-[#0B0D12]">
+                <span className="font-light">Let&rsquo;s build something </span>
+                <span className="font-extrabold">quiet, sharp &amp; lasting.</span>
+              </h2>
+            )}
+
+            <p className={`font-sans text-sm font-light ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+              Bogor, Indonesia · Available for select commissions
+            </p>
+
+            <div className="flex flex-wrap items-center gap-2 pt-1" role="group" aria-label="Select project topic">
+              {TOPICS.map((topic) => {
+                const active = selectedTopic === topic.value
+                return (
+                  <button
+                    key={topic.value}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setSelectedTopic(topic.value)}
+                    className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-4 py-1.5 font-sans text-xs font-medium transition-colors ${
+                      active ? pillActive : pillInactive
+                    }`}
+                  >
+                    <DisciplineIcon discipline={topic.value} className="h-3.5 w-3.5" />
+                    <span>{topic.label}</span>
+                  </button>
+                )
+              })}
             </div>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
-              {whatsappUrl && (
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex h-11 items-center gap-2 rounded-full px-5 text-xs font-semibold text-white transition-colors ${
-                    isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#0B0D12] hover:bg-[#245bdb]'
-                  }`}
-                >
-                  <IconMessage className="h-4 w-4" />
-                  <span>WhatsApp</span>
-                </a>
-              )}
-
+          {/* Right Column — Clean Vertical Actions */}
+          <div className="space-y-8 lg:col-span-5">
+            <div className="space-y-3">
+              <p className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
+                Direct Email
+              </p>
               <a
                 href={emailHref}
-                className={`inline-flex h-11 items-center gap-2 rounded-full px-5 text-xs font-semibold transition-colors ${
-                  isDark
-                    ? 'bg-white text-[#0A0B0E] hover:bg-[#93C5FD]'
-                    : 'border border-zinc-300 bg-white text-[#0B0D12] hover:border-[#0B0D12]'
+                className={`block break-all font-display text-xl font-bold tracking-tight transition-colors sm:text-2xl ${
+                  isDark ? 'text-white hover:text-[#93C5FD]' : 'text-[#0B0D12] hover:text-[#245bdb]'
                 }`}
               >
-                <IconMail className="h-4 w-4" />
-                <span>Email</span>
+                {settings.contactEmail}
               </a>
-
               <button
                 type="button"
                 onClick={() => void copy(settings.contactEmail)}
-                className={`inline-flex h-11 items-center gap-2 rounded-full border px-4 text-xs font-semibold transition-colors ${iconBtnClass}`}
+                className={`inline-flex h-9 items-center gap-2 rounded-full border px-4 font-sans text-xs font-medium transition-colors ${subtleBtnClass}`}
               >
                 {copied ? (
                   <>
-                    <IconCheck className="h-4 w-4 text-emerald-500" />
+                    <IconCheck className="h-3.5 w-3.5 text-emerald-500" />
                     <span>Copied!</span>
                   </>
                 ) : (
                   <>
-                    <IconCopy className="h-4 w-4" />
+                    <IconCopy className="h-3.5 w-3.5" />
                     <span>Copy Email</span>
                   </>
                 )}
               </button>
+            </div>
 
+            {whatsappUrl && (
+              <div>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex min-h-12 items-center gap-2.5 rounded-full px-7 py-3 font-sans text-sm font-semibold text-white transition-colors ${
+                    isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#0B0D12] hover:bg-[#245bdb]'
+                  }`}
+                >
+                  <span>Start WhatsApp Chat</span>
+                  <IconArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+            )}
+
+            <div className="flex items-center gap-3 pt-1">
               <a
                 href="https://github.com/MahesaAlghifari"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${iconBtnClass}`}
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${subtleBtnClass}`}
               >
                 <IconGithub className="h-4 w-4" />
               </a>
-
               <a
-                href="#photography"
+                href="#work"
                 aria-label="Instagram"
-                className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${iconBtnClass}`}
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${subtleBtnClass}`}
               >
                 <IconInstagram className="h-4 w-4" />
               </a>
-
               <a
                 href="#work"
                 aria-label="LinkedIn"
-                className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${iconBtnClass}`}
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${subtleBtnClass}`}
               >
                 <IconLinkedin className="h-4 w-4" />
               </a>
