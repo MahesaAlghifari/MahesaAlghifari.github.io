@@ -81,12 +81,12 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     period: 'Aug 2025 – Aug 2026',
     durationLabel: '1 Year',
     spanPercent: 95,
-    role: 'Frontend Developer',
+    role: 'UI/UX Designer & Frontend Developer',
     place: 'Eduprima & IBI Kesatuan Bogor · Bogor',
     discipline: 'Web Development',
     summary:
-      'Built frontend interfaces for a web-based early childhood school information system in a collaborative team—developing interactive administrative dashboards, user data management views, academic activity tracking, and learning analytics.',
-    outcome: 'Interactive Admin Dashboards & Learning Analytics Frontend',
+      'Designed UI/UX flows and built frontend interfaces for a web-based early childhood school information system in a collaborative team—developing interactive administrative dashboards, user data management views, academic activity tracking, and learning analytics.',
+    outcome: 'UI/UX Design, Admin Dashboards & Learning Analytics Frontend',
   },
   {
     period: 'Aug 2024 – Aug 2025',
