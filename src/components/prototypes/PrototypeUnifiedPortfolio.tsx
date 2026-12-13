@@ -242,15 +242,6 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 <span className={`h-1.5 w-1.5 rounded-full ${isDark ? 'bg-emerald-400' : 'bg-emerald-500'}`} />
                 Available
               </span>
-              <span
-                className={`inline-flex items-center rounded-full border px-3 py-0.5 font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${
-                  isDark
-                    ? 'border-[#3B82F6]/25 bg-[#3B82F6]/10 text-[#93C5FD]'
-                    : 'border-[#245bdb]/20 bg-[#245bdb]/[0.06] text-[#245bdb]'
-                }`}
-              >
-                AI Engineering
-              </span>
             </div>
             <h2
               className={`font-display text-[clamp(32px,4.4vw,52px)] tracking-[-0.035em] leading-[1.04] ${
@@ -305,24 +296,32 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               <div className="relative mx-auto max-w-[340px]">
                 <svg
                   aria-hidden="true"
-                  viewBox="0 0 320 320"
+                  viewBox="0 0 380 380"
                   fill="none"
-                  className={`pointer-events-none absolute top-[22%] left-1/2 -z-10 h-[250px] w-[250px] -translate-x-1/2 -translate-y-1/2 overflow-visible sm:h-[310px] sm:w-[310px] ${
+                  className={`pointer-events-none absolute top-[22%] left-1/2 -z-10 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 overflow-visible sm:h-[370px] sm:w-[370px] ${
                     isDark ? 'text-[#93C5FD]/18' : 'text-[#245bdb]/18'
                   }`}
                 >
-                  <circle cx="160" cy="160" r="46" stroke="currentColor" strokeWidth="1" />
+                  <circle cx="190" cy="190" r="48" stroke="currentColor" strokeWidth="1" />
                   <circle
-                    cx="160"
-                    cy="160"
+                    cx="190"
+                    cy="190"
                     r="88"
                     stroke="currentColor"
                     strokeWidth="0.9"
                     strokeDasharray="6 8"
                   />
-                  <circle cx="160" cy="160" r="126" stroke="currentColor" strokeWidth="0.75" />
+                  <circle cx="190" cy="190" r="130" stroke="currentColor" strokeWidth="0.85" />
+                  <circle
+                    cx="190"
+                    cy="190"
+                    r="172"
+                    stroke="currentColor"
+                    strokeWidth="0.7"
+                    strokeDasharray="4 10"
+                  />
                   <path
-                    d="M160 12v32M160 276v32M12 160h32M276 160h32"
+                    d="M190 8v34M190 338v34M8 190h34M338 190h34"
                     stroke="currentColor"
                     strokeWidth="1"
                   />
@@ -364,13 +363,11 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                   </div>
                 </div>
 
-                <div className="mt-5 flex justify-center">
+                <div className="mt-4 flex justify-center">
                   <Link
                     to="/about"
-                    className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-5 py-2 font-sans text-xs font-medium transition-colors ${
-                      isDark
-                        ? 'border-white/15 bg-white/[0.04] text-[#93C5FD] hover:border-[#3B82F6] hover:text-white'
-                        : 'border-zinc-300/80 bg-white/70 text-[#245bdb] hover:border-[#245bdb] hover:bg-white'
+                    className={`inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-wide underline-offset-4 transition-all hover:gap-2.5 hover:underline ${
+                      isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
                     }`}
                   >
                     <span>Full Profile &amp; Journey →</span>

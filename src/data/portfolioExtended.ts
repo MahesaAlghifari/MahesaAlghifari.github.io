@@ -229,6 +229,8 @@ export interface CertificationItem {
   period: string
   location: string
   summary: string
+  // TODO: replace with real certificate image
+  imageUrl: string
 }
 
 export interface ProjectExperienceItem {
@@ -300,6 +302,8 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
     location: 'Online',
     summary:
       'Completed an end-to-end UI sprint in Figma, delivering structured wireframes, a scalable mini design system, and interactive high-fidelity mobile UI designs.',
+    // TODO: replace with real certificate image
+    imageUrl: '/work/dexs-digital/design-1-home.webp',
   },
   {
     title: 'Full Stack Web Development × MSIB Program',
@@ -308,6 +312,8 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
     location: 'Online',
     summary:
       'Completed the MSIB Certified Independent Study program with hands-on experience across frontend, backend, databases, and API integration.',
+    // TODO: replace with real certificate image
+    imageUrl: '/work/dexs-digital/dev-1-interactive-deliver.webp',
   },
   {
     title: 'Junior Web Developer (BNSP)',
@@ -316,6 +322,8 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
     location: 'Bekasi',
     summary:
       'Completed 6 national competency units validating functional expertise as a Junior Web Developer.',
+    // TODO: replace with real certificate image
+    imageUrl: '/work/dexs-digital/dev-2-admin-gateway.webp',
   },
 ]
 

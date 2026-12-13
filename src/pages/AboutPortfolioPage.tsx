@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import {
   ABOUT_FULL_BIO,
   ABOUT_SNAPSHOT,
   AWARDS_LIST,
   CERTIFICATIONS_LIST,
+  type CertificationItem,
   CORE_SKILL_GROUPS,
   EDUCATION_INFO,
   EXPERIENCE_ROWS,
@@ -36,6 +37,23 @@ export default function AboutPortfolioPage() {
   const [theme] = useUnifiedThemeMode()
   const isDark = theme === 'dark'
   const [exposureMode, setExposureMode] = useState<ExposureMode>('natural')
+  const [activeCert, setActiveCert] = useState<CertificationItem | null>(null)
+
+  useEffect(() => {
+    if (!activeCert) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setActiveCert(null)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [activeCert])
 
   const portraitFilterClass = exposureMode === 'monochrome' ? 'grayscale contrast-125' : ''
   const accentText = isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
@@ -93,15 +111,6 @@ export default function AboutPortfolioPage() {
                   >
                     <span className={`h-1.5 w-1.5 rounded-full ${isDark ? 'bg-emerald-400' : 'bg-emerald-500'}`} />
                     Available
-                  </span>
-                  <span
-                    className={`inline-flex items-center rounded-full border px-3 py-1 font-sans text-[11px] font-medium tracking-[0.14em] uppercase ${
-                      isDark
-                        ? 'border-[#3B82F6]/30 bg-[#3B82F6]/10 text-[#93C5FD]'
-                        : 'border-[#245bdb]/20 bg-[#245bdb]/[0.06] text-[#245bdb]'
-                    }`}
-                  >
-                    AI Engineering
                   </span>
                 </div>
               </div>
@@ -173,91 +182,12 @@ export default function AboutPortfolioPage() {
         </div>
       </section>
 
-      {/* Section 2 — Awards & Achievements (Monumental Rank Spread) */}
-      <section className="relative z-10 bg-transparent py-14 sm:py-20">
-        <div className="shell space-y-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <IconAward className={`h-5 w-5 ${accentText}`} />
-              <div>
-                <span className={`block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                  01 / Recognition
-                </span>
-                <h2 className={`font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                  <span className="font-light">Awards &amp; </span>
-                  <span className="font-extrabold">Achievements</span>
-                </h2>
-              </div>
-            </div>
-            <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${mutedText}`}>
-              National &amp; Regional Competitions
-            </span>
-          </div>
-
-          <div className={`divide-y border-y ${isDark ? 'divide-white/10 border-white/10' : 'divide-zinc-200/80 border-zinc-200/80'}`}>
-            {AWARDS_LIST.map((award, idx) => {
-              const displayRank = idx === 0 ? '03' : 'TOP 5'
-              return (
-                <article
-                  key={award.title}
-                  className="grid grid-cols-1 items-center gap-6 py-8 md:grid-cols-12 md:gap-8 sm:py-10"
-                >
-                  {/* Monumental Rank Number */}
-                  <div className="md:col-span-3">
-                    <p
-                      className={`font-display text-[clamp(44px,6vw,72px)] font-light leading-none tracking-[-0.04em] ${
-                        isDark ? 'text-white/20' : 'text-[#0B0D12]/15'
-                      }`}
-                    >
-                      {displayRank}
-                    </p>
-                    <p className={`mt-2 font-sans text-xs font-semibold tracking-[0.16em] uppercase ${accentText}`}>
-                      {award.rank}
-                    </p>
-                  </div>
-
-                  {/* Details with Vertical Accent Line */}
-                  <div
-                    className={`space-y-3 border-l-2 pl-5 md:col-span-9 sm:pl-7 ${
-                      isDark ? 'border-[#3B82F6]' : 'border-[#245bdb]'
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <span
-                        className={`inline-flex items-center rounded-full border px-3 py-0.5 font-sans text-[11px] font-medium tracking-[0.12em] uppercase ${
-                          isDark
-                            ? 'border-[#3B82F6]/30 bg-[#3B82F6]/10 text-[#93C5FD]'
-                            : 'border-[#245bdb]/20 bg-[#245bdb]/[0.06] text-[#245bdb]'
-                        }`}
-                      >
-                        {award.project}
-                      </span>
-                      <span className={`font-sans text-xs font-medium ${mutedText}`}>
-                        {award.organizer} · {award.period} · {award.mode}
-                      </span>
-                    </div>
-
-                    <h3 className={`font-display text-xl font-bold tracking-tight sm:text-2xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                      {award.title}
-                    </h3>
-
-                    <p className={`max-w-3xl font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-                      {award.summary}
-                    </p>
-                  </div>
-                </article>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Section 3 — Education & Organizational Leadership (Asymmetric Milestone Split) */}
+      {/* Section 2 — 01 / Education & Organization (Asymmetric Milestone Split) */}
       <section className="relative z-10 bg-transparent py-14 sm:py-20">
         <div className="shell space-y-10">
           <div>
             <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-              02 / Academic &amp; Leadership
+              01 / Academic &amp; Leadership
             </span>
             <h2 className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
               <span className="font-light">Education &amp; </span>
@@ -334,13 +264,13 @@ export default function AboutPortfolioPage() {
         </div>
       </section>
 
-      {/* Section 4 — Work Experience (Standalone Editorial Dossier Rows) */}
+      {/* Section 3 — 02 / Work Experience (12-Column Editorial Rows) */}
       <section className="relative z-10 bg-transparent py-14 sm:py-20">
         <div className="shell space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                03 / Professional Roles
+                02 / Professional Roles
               </span>
               <h2 className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
                 <span className="font-light">Work </span>
@@ -382,84 +312,189 @@ export default function AboutPortfolioPage() {
         </div>
       </section>
 
-      {/* Section 5 — Project Experience (Standalone 2-Column Showcase) */}
+      {/* Section 4 — 03 / Project Experience (12-Column Editorial Rows matching Work Experience) */}
       <section className="relative z-10 bg-transparent py-14 sm:py-20">
         <div className="shell space-y-10">
-          <div>
-            <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-              04 / Client &amp; System Delivery
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
+                03 / Client &amp; System Delivery
+              </span>
+              <h2 className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+                <span className="font-light">Project </span>
+                <span className="font-extrabold">Experience</span>
+              </h2>
+            </div>
+            <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${mutedText}`}>
+              End-to-End Systems
             </span>
-            <h2 className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-              <span className="font-light">Project </span>
-              <span className="font-extrabold">Experience</span>
-            </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div className={`divide-y border-y ${isDark ? 'divide-white/10 border-white/10' : 'divide-zinc-200/80 border-zinc-200/80'}`}>
             {PROJECT_EXPERIENCE_LIST.map((proj, idx) => (
               <article
                 key={proj.name}
-                className={`space-y-4 rounded-3xl border p-6 backdrop-blur-md sm:p-8 ${
-                  isDark
-                    ? 'border-white/10 bg-[#0D1119]/75'
-                    : 'border-zinc-200/80 bg-white/75 shadow-[0_10px_30px_rgba(11,13,18,0.04)]'
-                }`}
+                className="grid grid-cols-1 gap-4 py-7 lg:grid-cols-12 lg:gap-8"
               >
-                <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="space-y-1 lg:col-span-4">
                   <span className={`font-sans text-[11px] font-medium tracking-[0.18em] uppercase ${mutedText}`}>
-                    {String(idx + 1).padStart(2, '0')} · {proj.mode}
+                    {String(idx + 1).padStart(2, '0')} · {proj.period}
                   </span>
-                  <span className={`font-sans text-xs font-semibold ${accentText}`}>{proj.period}</span>
+                  <h3 className={`font-display text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+                    {proj.name}
+                  </h3>
+                  <p className={`font-sans text-xs font-medium ${accentText}`}>{proj.mode}</p>
                 </div>
 
-                <h3 className={`font-display text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                  {proj.name}
-                </h3>
+                <div className="space-y-3 lg:col-span-8">
+                  <p className={`font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
+                    {proj.summary}
+                  </p>
 
-                <p className={`font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-                  {proj.summary}
-                </p>
-
-                {proj.points && proj.points.length > 0 && (
-                  <ul className={`space-y-3 border-t pt-4 ${dividerBorder}`}>
-                    {proj.points.map((pt) => (
-                      <li key={pt} className={`flex items-start gap-2.5 font-sans text-sm leading-relaxed font-light ${bodyText}`}>
-                        <span
-                          aria-hidden="true"
-                          className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${
-                            isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'
-                          }`}
-                        />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                  {proj.points && proj.points.length > 0 && (
+                    <ul className="space-y-2 pt-1">
+                      {proj.points.map((pt) => (
+                        <li key={pt} className={`flex items-start gap-2.5 font-sans text-sm leading-relaxed font-light ${bodyText}`}>
+                          <span
+                            aria-hidden="true"
+                            className={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${
+                              isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'
+                            }`}
+                          />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Section 6 — Certifications & Training (Standalone 3-Column Strip / Timeline) */}
+      {/* Section 5 — 04 / Awards & Achievements (Monumental Rank Spread) */}
       <section className="relative z-10 bg-transparent py-14 sm:py-20">
         <div className="shell space-y-10">
-          <div>
-            <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-              05 / Credentials
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <IconAward className={`h-5 w-5 ${accentText}`} />
+              <div>
+                <span className={`block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
+                  04 / Recognition
+                </span>
+                <h2 className={`font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+                  <span className="font-light">Awards &amp; </span>
+                  <span className="font-extrabold">Achievements</span>
+                </h2>
+              </div>
+            </div>
+            <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${mutedText}`}>
+              National &amp; Regional Competitions
             </span>
-            <h2 className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-              <span className="font-light">Certifications &amp; </span>
-              <span className="font-extrabold">Training</span>
-            </h2>
+          </div>
+
+          <div className={`divide-y border-y ${isDark ? 'divide-white/10 border-white/10' : 'divide-zinc-200/80 border-zinc-200/80'}`}>
+            {AWARDS_LIST.map((award, idx) => {
+              const displayRank = idx === 0 ? '03' : 'TOP 5'
+              return (
+                <article
+                  key={award.title}
+                  className="grid grid-cols-1 items-center gap-6 py-8 md:grid-cols-12 md:gap-8 sm:py-10"
+                >
+                  <div className="md:col-span-3">
+                    <p
+                      className={`font-display text-[clamp(44px,6vw,72px)] font-light leading-none tracking-[-0.04em] ${
+                        isDark ? 'text-white/20' : 'text-[#0B0D12]/15'
+                      }`}
+                    >
+                      {displayRank}
+                    </p>
+                    <p className={`mt-2 font-sans text-xs font-semibold tracking-[0.16em] uppercase ${accentText}`}>
+                      {award.rank}
+                    </p>
+                  </div>
+
+                  <div
+                    className={`space-y-3 border-l-2 pl-5 md:col-span-9 sm:pl-7 ${
+                      isDark ? 'border-[#3B82F6]' : 'border-[#245bdb]'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span
+                        className={`inline-flex items-center rounded-full border px-3 py-0.5 font-sans text-[11px] font-medium tracking-[0.12em] uppercase ${
+                          isDark
+                            ? 'border-[#3B82F6]/30 bg-[#3B82F6]/10 text-[#93C5FD]'
+                            : 'border-[#245bdb]/20 bg-[#245bdb]/[0.06] text-[#245bdb]'
+                        }`}
+                      >
+                        {award.project}
+                      </span>
+                      <span className={`font-sans text-xs font-medium ${mutedText}`}>
+                        {award.organizer} · {award.period} · {award.mode}
+                      </span>
+                    </div>
+
+                    <h3 className={`font-display text-xl font-bold tracking-tight sm:text-2xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+                      {award.title}
+                    </h3>
+
+                    <p className={`max-w-3xl font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
+                      {award.summary}
+                    </p>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 6 — 05 / Certifications & Training (With Clickable Image Preview) */}
+      <section className="relative z-10 bg-transparent py-14 sm:py-20">
+        <div className="shell space-y-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
+                05 / Credentials
+              </span>
+              <h2 className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+                <span className="font-light">Certifications &amp; </span>
+                <span className="font-extrabold">Training</span>
+              </h2>
+            </div>
+            <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${mutedText}`}>
+              Click certificate to inspect
+            </span>
           </div>
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {CERTIFICATIONS_LIST.map((cert, idx) => (
               <article
                 key={cert.title}
-                className={`relative space-y-3 border-t pt-6 ${dividerBorder}`}
+                className={`space-y-4 border-t pt-6 ${dividerBorder}`}
               >
+                <button
+                  type="button"
+                  onClick={() => setActiveCert(cert)}
+                  aria-label={`Inspect ${cert.title} certificate`}
+                  className={`group relative block aspect-[16/10] w-full overflow-hidden rounded-xl ${
+                    isDark ? 'bg-[#0E131D]' : 'bg-zinc-200/70'
+                  }`}
+                >
+                  <img
+                    src={resolveMediaUrl(cert.imageUrl)}
+                    alt={`${cert.title} — ${cert.issuer}`}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                  <div className="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-black/60 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <span className="rounded-full bg-white/95 px-3 py-1 font-sans text-[10px] font-semibold tracking-wide text-[#0B0D12]">
+                      Preview ↗
+                    </span>
+                  </div>
+                </button>
+
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className={`inline-flex h-6 w-6 items-center justify-center rounded-full font-sans text-[10px] font-semibold ${
@@ -486,52 +521,48 @@ export default function AboutPortfolioPage() {
         </div>
       </section>
 
-      {/* Section 7 — Core Skills & Workflow (2-Column Competency Layout + Soft Tint Badges) + Closing Strip */}
+      {/* Section 7 — 06 / Core Skills & Workflow (Vertical Stacked Centered Header + 3-Tier Matrix) + Closing Strip */}
       <section className="relative z-10 bg-transparent pt-14 pb-24 sm:pt-20 sm:pb-32">
         <div className="shell space-y-14">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left Intro */}
-            <div className="space-y-4 lg:col-span-4">
-              <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                06 / Competencies
-              </span>
-              <h2 className={`font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                <span className="font-light">Core </span>
-                <span className="font-extrabold">Skills &amp; Workflow</span>
-              </h2>
-              <p className={`font-sans text-sm leading-relaxed font-light ${bodyText}`}>
-                Practical capabilities bridging user research, visual design systems, API engineering, and manual QA
-                across product teams.
-              </p>
-            </div>
+          <div className="mx-auto max-w-2xl space-y-3 text-center">
+            <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
+              06 / Competencies
+            </span>
+            <h2 className={`font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+              <span className="font-light">Core </span>
+              <span className="font-extrabold">Skills &amp; Workflow</span>
+            </h2>
+            <p className={`font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
+              Practical capabilities bridging user research, visual design systems, API engineering, and manual QA
+              across product teams.
+            </p>
+          </div>
 
-            {/* Right — 3 Competency Groups with Hairline Dividers & Soft Transparent Tint Badges */}
-            <div className={`divide-y border-y lg:col-span-8 ${isDark ? 'divide-white/10 border-white/10' : 'divide-zinc-200/80 border-zinc-200/80'}`}>
-              {CORE_SKILL_GROUPS.map((group) => (
-                <div
-                  key={group.category}
-                  className="flex flex-col gap-4 py-6 sm:flex-row sm:items-start sm:justify-between sm:gap-8"
-                >
-                  <h3 className={`shrink-0 font-display text-base font-bold sm:w-52 ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                    {group.category}
-                  </h3>
-                  <div className="flex flex-1 flex-wrap gap-2">
-                    {group.items.map((skill) => (
-                      <span
-                        key={skill}
-                        className={`inline-flex items-center rounded-full border px-3.5 py-1.5 font-sans text-xs font-medium ${
-                          isDark
-                            ? 'border-white/10 bg-white/[0.03] text-zinc-200'
-                            : 'border-[#245bdb]/15 bg-[#245bdb]/[0.05] text-[#0B0D12]'
-                        }`}
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
+          <div className={`mx-auto max-w-4xl divide-y border-y ${isDark ? 'divide-white/10 border-white/10' : 'divide-zinc-200/80 border-zinc-200/80'}`}>
+            {CORE_SKILL_GROUPS.map((group) => (
+              <div
+                key={group.category}
+                className="space-y-4 py-7 text-center"
+              >
+                <h3 className={`font-display text-base font-bold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+                  {group.category}
+                </h3>
+                <div className="flex flex-wrap items-center justify-center gap-2.5">
+                  {group.items.map((skill) => (
+                    <span
+                      key={skill}
+                      className={`inline-flex items-center rounded-full border px-4 py-1.5 font-sans text-xs font-medium ${
+                        isDark
+                          ? 'border-white/10 bg-white/[0.03] text-zinc-200'
+                          : 'border-[#245bdb]/15 bg-[#245bdb]/[0.05] text-[#0B0D12]'
+                      }`}
+                    >
+                      {skill}
+                    </span>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
 
           {/* Closing Strip */}
@@ -564,6 +595,52 @@ export default function AboutPortfolioPage() {
           </div>
         </div>
       </section>
+
+      {/* Certificate Lightbox Preview */}
+      {activeCert && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cert-lightbox-title"
+          className="surface-dark fixed inset-0 z-50 flex items-center justify-center bg-[#08090C]/90 p-4 backdrop-blur-md sm:p-8"
+          onClick={() => setActiveCert(null)}
+        >
+          <div
+            className="max-h-[90vh] w-full max-w-3xl space-y-5 overflow-y-auto rounded-3xl border border-white/12 bg-[#0E131D] p-5 text-white shadow-2xl sm:p-7"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="rounded-full bg-[#3B82F6]/20 px-3 py-1 font-sans text-xs font-medium text-[#93C5FD]">
+                {activeCert.period} · {activeCert.location}
+              </span>
+              <button
+                type="button"
+                onClick={() => setActiveCert(null)}
+                aria-label="Close certificate preview"
+                className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#3B82F6] px-4 font-sans text-xs font-semibold text-white hover:bg-[#2563EB]"
+              >
+                Close
+              </button>
+            </div>
+
+            <div className="overflow-hidden rounded-2xl bg-[#08090C]">
+              <img
+                src={resolveMediaUrl(activeCert.imageUrl)}
+                alt={`${activeCert.title} — ${activeCert.issuer}`}
+                className="max-h-[64vh] w-full object-contain"
+              />
+            </div>
+
+            <div className="space-y-1">
+              <h3 id="cert-lightbox-title" className="font-display text-lg font-bold text-white sm:text-xl">
+                {activeCert.title}
+              </h3>
+              <p className="font-sans text-xs font-medium text-[#93C5FD]">{activeCert.issuer}</p>
+              <p className="font-sans text-sm font-light text-zinc-300">{activeCert.summary}</p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
