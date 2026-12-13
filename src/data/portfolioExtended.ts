@@ -257,7 +257,6 @@ export const EDUCATION_INFO: EducationInfo = {
   gpa: '3.63 / 4.00',
   highlights: [
     'Outstanding Achievement Scholarship Recipient (selected 1 of 30 from 1,400+ applicants)',
-    'Ranked 3rd among high school graduates (SMA/SMK/equivalent)',
     'Active participant in PKM (Student Creativity Program) research activities',
   ],
 }
@@ -330,7 +329,7 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
 export const PROJECT_EXPERIENCE_LIST: ProjectExperienceItem[] = [
   {
     name: 'SUN89 Birojasa',
-    period: 'Jan 2025 – Nov 2026',
+    period: 'Dec 2025 – Dec 2026',
     mode: 'Remote',
     summary:
       'Developed an integrated digital service system for a vehicle documentation company covering both internal back-office operations and a customer-facing web platform.',
@@ -340,11 +339,18 @@ export const PROJECT_EXPERIENCE_LIST: ProjectExperienceItem[] = [
     ],
   },
   {
-    name: 'Yayasan EduSphere',
-    period: 'Aug 2025 – Sep 2026',
-    mode: 'Remote',
+    name: 'Bestari Property',
+    period: 'Feb 2025 – May 2025',
+    mode: 'Bogor',
     summary:
-      'Designed intuitive UI/UX interfaces and implemented them into responsive frontend applications with backend API integration and manual validation testing.',
+      'Developed monthly content calendars and visual strategies, designing digital and print-ready marketing content to support housing listing promotions—achieving a 163.5% growth in Instagram impressions (9.7K impressions) alongside a 190% increase in overall content engagement.',
+  },
+  {
+    name: 'PT Saudagar Property Syariah',
+    period: 'Oct 2021 – Apr 2022',
+    mode: 'Bogor',
+    summary:
+      'Formulated monthly content calendars and visual strategies, designing marketing materials for social media and print platforms—maintaining consistent housing listing and project promotions to increase brand awareness and support sales targets.',
   },
 ]
 
