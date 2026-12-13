@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
-import dexsLogo from '@/assets/logo-dexs.png'
 import { hasSupabase, supabase } from '@/lib/supabase'
 import { signOutAdmin } from '@/services/adminAuthService'
 import { getAdminHeaderNotifications } from '@/services/adminService'
@@ -185,9 +184,11 @@ export function AdminLayout({ session }: { session: AdminSession }) {
             <Link
               to="/admin"
               className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap"
-              aria-label="Dexs Digital Admin Home"
+              aria-label="Mahesa Alghifari Admin Home"
             >
-              <img src={dexsLogo} alt="DEXS DIGITAL" className="h-9 w-auto object-contain" />
+              <span className="font-display text-sm font-extrabold tracking-tight text-navy">
+                Mahesa Alghifari
+              </span>
               <span className="rounded-full bg-soft px-2.5 py-0.5 text-[10px] font-bold tracking-[0.08em] text-blue">
                 Admin
               </span>

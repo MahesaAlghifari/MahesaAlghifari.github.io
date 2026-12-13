@@ -11,7 +11,7 @@ const env = {
   ...process.env,
   VITE_BASE_PATH: process.env.VITE_BASE_PATH || '/',
   VITE_SITE_URL: process.env.VITE_SITE_URL || 'https://mahesaalghifari.github.io',
-  VITE_ALLOW_INDEXING: process.env.VITE_ALLOW_INDEXING || 'false',
+  VITE_ALLOW_INDEXING: process.env.VITE_ALLOW_INDEXING || 'true',
 }
 
 function run(cmd, args, extraEnv = {}) {

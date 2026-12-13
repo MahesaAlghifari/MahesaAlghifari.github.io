@@ -356,18 +356,11 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                   onMouseEnter={() => setActiveDialIdx(idx)}
                   onFocus={() => setActiveDialIdx(idx)}
                   onClick={() => setActiveDialIdx(idx)}
-                  className="group space-y-4 text-left transition-all duration-300"
+                  className="group space-y-3 text-left transition-all duration-300"
                 >
-                  <div className="flex items-center justify-between font-sans text-[11px] font-medium tracking-[0.2em] uppercase">
+                  <div className="font-sans text-[11px] font-medium tracking-[0.2em] uppercase">
                     <span className={isSelected ? 'text-[#93C5FD]' : 'text-zinc-600'}>
                       {pillar.code} · {pillar.shortTag}
-                    </span>
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 transition-colors ${
-                        isSelected ? 'bg-[#3B82F6]/20 text-[#93C5FD]' : 'text-zinc-500'
-                      }`}
-                    >
-                      {pillar.metric}
                     </span>
                   </div>
 
@@ -385,67 +378,38 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
             })}
           </div>
 
-          {/* Dynamic Discipline Detail + Stack Panel */}
+          {/* Large Tool Logos Stage */}
           <div
             key={activeDial.code}
-            className="grid grid-cols-1 items-start gap-8 border-t border-white/10 pt-8 transition-all duration-300 lg:grid-cols-12"
+            className="flex flex-col justify-between gap-8 border-t border-white/10 pt-10 transition-all duration-300 lg:flex-row lg:items-end"
           >
-            <div className="space-y-4 lg:col-span-5">
-              <p className="font-sans text-base leading-relaxed font-light text-zinc-200 sm:text-lg">
-                {activeDial.focusNote}
-              </p>
-              <div className="flex flex-wrap gap-x-5 gap-y-2 font-sans text-xs font-normal text-zinc-400">
-                {activeDial.deliverables.map((item, i) => (
-                  <span key={item}>
-                    <span className="mr-1.5 font-medium text-[#93C5FD]">0{i + 1}</span>
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-3 lg:col-span-5">
-              <p className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
-                Core Tools &amp; Stack
-              </p>
-              <div className="flex flex-wrap items-center gap-2.5">
-                {activeDial.stackKeys.map((key) => {
-                  const item = getStackItem(key)
-                  return (
-                    <div
-                      key={key}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2"
-                    >
-                      <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white/95">
-                        <StackLogoIcon stackKey={key} className="h-3.5 w-3.5" />
-                      </span>
-                      <span className="font-sans text-xs font-medium text-zinc-200">
-                        {item?.label ?? key}
-                      </span>
-                    </div>
-                  )
-                })}
-                {activeDial.toolLabels?.map((label) => (
-                  <span
-                    key={label}
-                    className="inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-2 font-sans text-xs font-medium text-zinc-200"
+            <div className="flex flex-wrap items-center gap-7 sm:gap-10">
+              {activeDial.stackKeys.map((key) => {
+                const item = getStackItem(key)
+                return (
+                  <div
+                    key={key}
+                    className="group flex flex-col items-center gap-3 text-center transition-transform duration-200 hover:-translate-y-0.5"
                   >
-                    {label}
-                  </span>
-                ))}
-              </div>
+                    <span className="inline-flex items-center justify-center rounded-2xl bg-white/95 p-2.5 shadow-sm sm:p-3">
+                      <StackLogoIcon stackKey={key} className="h-14 w-14 sm:h-16 sm:w-16" />
+                    </span>
+                    <span className="font-sans text-xs font-medium text-zinc-400 transition-colors group-hover:text-white">
+                      {item?.label ?? key}
+                    </span>
+                  </div>
+                )
+              })}
             </div>
 
-            <div className="flex lg:col-span-2 lg:justify-end">
-              <button
-                type="button"
-                onClick={() => handleDisciplineFilterJump(activeDial.discipline)}
-                className="inline-flex items-center gap-2 font-sans text-xs font-semibold tracking-[0.16em] text-[#93C5FD] uppercase transition-colors hover:text-white"
-              >
-                <span>Filter Projects</span>
-                <span>→</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => handleDisciplineFilterJump(activeDial.discipline)}
+              className="inline-flex shrink-0 items-center gap-2 font-sans text-xs font-semibold tracking-[0.16em] text-[#93C5FD] uppercase transition-colors hover:text-white"
+            >
+              <span>Filter Our Project</span>
+              <span>→</span>
+            </button>
           </div>
         </div>
       </section>

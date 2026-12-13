@@ -393,15 +393,15 @@ export function PrototypeSwissFlowExtended({ projects, settings }: PrototypeSwis
             key={activePillar.code}
             className="flex flex-col justify-between gap-8 border-t border-zinc-200/80 pt-10 transition-all duration-300 lg:flex-row lg:items-end"
           >
-            <div className="flex flex-wrap items-center gap-6 sm:gap-8">
+            <div className="flex flex-wrap items-center gap-7 sm:gap-10">
               {activePillar.stackKeys.map((key) => {
                 const item = getStackItem(key)
                 return (
                   <div
                     key={key}
-                    className="group flex flex-col items-center gap-2.5 text-center transition-transform duration-200 hover:-translate-y-0.5"
+                    className="group flex flex-col items-center gap-3 text-center transition-transform duration-200 hover:-translate-y-0.5"
                   >
-                    <StackLogoIcon stackKey={key} className="h-10 w-10 sm:h-12 sm:w-12" />
+                    <StackLogoIcon stackKey={key} className="h-14 w-14 sm:h-16 sm:w-16" />
                     <span className="font-sans text-xs font-medium text-zinc-600 transition-colors group-hover:text-[#0B0D12]">
                       {item?.label ?? key}
                     </span>

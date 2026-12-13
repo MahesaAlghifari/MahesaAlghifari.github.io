@@ -2,7 +2,7 @@ import type { AboutTeamMember, HomePillarItem } from '@/types'
 
 export const OFFICIAL_FOUNDER_ROLE = 'Designer, Web Developer & Photographer'
 export const OFFICIAL_CONTACT_EMAIL = 'mahesawork.19@gmail.com'
-export const OFFICIAL_WHATSAPP_NUMBER = '6285117625951'
+export const OFFICIAL_WHATSAPP_NUMBER = '6287767279345'
 
 const LEGACY_FOUNDER_ROLES = new Set([
   'ceo founder dexs digital',

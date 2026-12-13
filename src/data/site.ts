@@ -6,14 +6,11 @@ export const SITE_SETTINGS: SiteSettings = {
     'Detail-oriented Designer, Web Developer & Photographer crafting visual communication, intuitive UI/UX, and end-to-end web solutions.',
   officeAddress: 'Bogor, Indonesia',
   contactEmail: 'mahesawork.19@gmail.com',
-  whatsappNumber: '6285117625951',
+  whatsappNumber: '6287767279345',
   whatsappMessage: 'Hello Mahesa, I would like to discuss a project.',
   responseTimeText: 'Within 1x24 hours.',
   copyrightStartYear: 2025,
-  navLinks: [
-    { label: 'Work', to: '/#work' },
-    { label: 'Photography', to: '/#photography' },
-  ],
+  navLinks: [{ label: 'Work', to: '/#work' }],
   footerServices: [],
   footerCompany: [],
   socialLinks: [

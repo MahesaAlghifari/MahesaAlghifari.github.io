@@ -61,7 +61,9 @@ export async function getSiteSettings(): Promise<SiteSettings> {
             ? OFFICIAL_CONTACT_EMAIL
             : data.contact_email,
         whatsappNumber:
-          !data.whatsapp_number || data.whatsapp_number.trim() === '6281200000000'
+          !data.whatsapp_number ||
+          data.whatsapp_number.trim() === '6281200000000' ||
+          data.whatsapp_number.trim() === '6285117625951'
             ? OFFICIAL_WHATSAPP_NUMBER
             : data.whatsapp_number,
         whatsappMessage: data.whatsapp_message ?? SITE_SETTINGS.whatsappMessage ?? '',

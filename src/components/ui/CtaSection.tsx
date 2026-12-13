@@ -3,31 +3,47 @@ import { SITE_SETTINGS } from '@/data/site'
 import type { SiteSettings } from '@/types'
 import { buildWhatsAppUrl } from '@/utils/whatsapp'
 import { ArrowIcon } from './ArrowIcon'
-import { EditorialLabelStack } from './EditorialLabelStack'
 
-export function CtaSection({ title = 'Your next digital advantage starts here.' }: { title?: string }) {
+export function CtaSection({ title = 'Let’s build something sharp & lasting.' }: { title?: string }) {
   const settings = (useRouteLoaderData('root') as SiteSettings | undefined) ?? SITE_SETTINGS
   const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, settings.whatsappMessage)
   const contactHref = whatsappUrl ?? `mailto:${settings.contactEmail}`
   const isExternal = Boolean(whatsappUrl)
 
   return (
-    <section className="surface-dark border-t-4 border-blue bg-navy py-16 text-white md:py-20 lg:flex lg:min-h-[calc(100svh-80px)] lg:items-center">
-      <div className="shell flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end lg:gap-[70px]">
-        <div>
-          <EditorialLabelStack kicker="LET'S WORK" headline="TOGETHER" subBadge="NEXT STEP" />
-          <h2 className="mt-5 max-w-[780px] font-display text-[clamp(28px,4.5vw,52px)] leading-[1.06] font-extrabold text-white uppercase">
+    <section className="relative overflow-hidden bg-[#08090C] py-20 text-white sm:py-28">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 left-1/2 h-[420px] w-[620px] -translate-x-1/2 rounded-full bg-[#3B82F6]/12 blur-[120px]"
+      />
+
+      <div className="shell relative z-10 flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end lg:gap-16">
+        <div className="max-w-2xl space-y-5">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.05] px-3.5 py-1 font-sans text-[11px] font-medium tracking-[0.2em] text-[#93C5FD] uppercase">
+            Next Step
+          </span>
+          <h2 className="font-display text-[clamp(30px,4.8vw,54px)] leading-[1.06] font-light tracking-[-0.03em] text-white">
             {title}
           </h2>
-          <p className="mt-5 text-white/80">Have a business challenge or a project in mind? Let's explore what's possible.</p>
+          <p className="font-sans text-sm leading-relaxed font-light text-zinc-400 sm:text-base">
+            Available for full-time roles, freelance product design, and end-to-end web development. Direct email:{' '}
+            <a
+              href={`mailto:${settings.contactEmail}`}
+              className="font-normal text-[#93C5FD] underline-offset-4 hover:underline"
+            >
+              {settings.contactEmail}
+            </a>
+          </p>
         </div>
+
         <a
           href={contactHref}
           target={isExternal ? '_blank' : undefined}
           rel={isExternal ? 'noopener noreferrer' : undefined}
-          className="inline-flex min-h-12 shrink-0 items-center gap-3 rounded-none bg-blue px-8 py-4 font-display text-xs font-bold tracking-[0.14em] text-white uppercase transition-colors hover:bg-white hover:text-navy"
+          className="inline-flex min-h-12 shrink-0 items-center gap-2.5 rounded-full bg-[#3B82F6] px-7 py-3.5 font-sans text-xs font-semibold tracking-wide text-white transition-colors hover:bg-[#2563EB]"
         >
-          START A PROJECT <ArrowIcon />
+          <span>Start a Project</span>
+          <ArrowIcon />
         </a>
       </div>
     </section>

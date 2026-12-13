@@ -455,20 +455,20 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               isDark ? 'border-white/10' : 'border-zinc-200/80'
             }`}
           >
-            <div className="flex flex-wrap items-center gap-6 sm:gap-8">
+            <div className="flex flex-wrap items-center gap-7 sm:gap-10">
               {activePillar.stackKeys.map((key) => {
                 const item = getStackItem(key)
                 return (
                   <div
                     key={key}
-                    className="group flex flex-col items-center gap-2.5 text-center transition-transform duration-200 hover:-translate-y-0.5"
+                    className="group flex flex-col items-center gap-3 text-center transition-transform duration-200 hover:-translate-y-0.5"
                   >
                     <span
-                      className={`inline-flex items-center justify-center rounded-2xl p-1.5 ${
-                        isDark ? 'bg-white/95 shadow-sm' : ''
+                      className={`inline-flex items-center justify-center rounded-2xl ${
+                        isDark ? 'bg-white/95 p-2.5 shadow-sm sm:p-3' : ''
                       }`}
                     >
-                      <StackLogoIcon stackKey={key} className="h-10 w-10 sm:h-12 sm:w-12" />
+                      <StackLogoIcon stackKey={key} className="h-14 w-14 sm:h-16 sm:w-16" />
                     </span>
                     <span
                       className={`font-sans text-xs font-medium transition-colors ${

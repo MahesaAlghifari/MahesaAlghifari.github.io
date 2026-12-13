@@ -20,36 +20,38 @@ export function CaseStudySectionHeader({
   return (
     <div
       className={`flex flex-col gap-4 border-b pb-6 text-left lg:flex-row lg:items-end lg:justify-between ${
-        dark ? 'border-white/15' : 'border-line/60'
+        dark ? 'border-white/12' : 'border-zinc-200/80'
       }`}
     >
       <div className="max-w-xl space-y-2.5 text-left">
         <p
-          className={`inline-flex items-center gap-2 font-sans text-xs font-semibold tracking-[0.16em] uppercase tabular-nums ${
-            dark ? 'text-eyebrow-navy' : 'text-blue'
+          className={`inline-flex items-center gap-2 font-sans text-[11px] font-medium tracking-[0.2em] uppercase tabular-nums ${
+            dark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
           }`}
         >
           <span
-            className={`h-1.5 w-1.5 shrink-0 rounded-none ${dark ? 'bg-eyebrow-navy' : 'bg-blue'}`}
+            className={`h-1.5 w-1.5 shrink-0 rounded-full ${dark ? 'bg-[#93C5FD]' : 'bg-[#245bdb]'}`}
             aria-hidden="true"
           />
           <span>{eyebrow}</span>
         </p>
         <h2
           id={titleId}
-          className={`font-display text-2xl leading-[1.2] font-bold tracking-[-0.025em] sm:text-[32px] ${
-            dark ? 'text-white' : 'text-navy'
+          className={`font-display text-2xl leading-[1.16] font-bold tracking-[-0.025em] sm:text-[32px] ${
+            dark ? 'text-white' : 'text-[#0B0D12]'
           }`}
         >
           {title}
         </h2>
         {description && (
-          <p className={`text-base leading-[1.7] font-normal ${dark ? 'text-white/75' : 'text-slate'}`}>
+          <p className={`font-sans text-base leading-[1.7] font-light ${dark ? 'text-zinc-300' : 'text-zinc-600'}`}>
             {description}
           </p>
         )}
         {noticeText && (
-          <div className="rounded-none bg-soft p-5 text-sm font-medium leading-relaxed text-navy">{noticeText}</div>
+          <div className="rounded-2xl border border-[#245bdb]/15 bg-[#EEF4FA] p-5 font-sans text-sm font-normal leading-relaxed text-[#0B0D12]">
+            {noticeText}
+          </div>
         )}
       </div>
 

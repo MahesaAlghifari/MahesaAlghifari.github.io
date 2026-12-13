@@ -12,7 +12,7 @@ function dexsSeoPagesPlugin(): Plugin {
   const siteUrl = (
     process.env.VITE_SITE_URL || 'https://mahesaalghifari.github.io'
   ).replace(/\/+$/, '')
-  const allowIndexing = process.env.VITE_ALLOW_INDEXING === 'true'
+  const allowIndexing = process.env.VITE_ALLOW_INDEXING !== 'false'
   let outDir = path.resolve(__dirname, 'dist')
 
   return {
