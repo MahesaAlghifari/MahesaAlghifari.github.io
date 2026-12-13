@@ -343,7 +343,7 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
     imageUrl: '/media/certificates/mikrotik-mtcna-2023.webp',
   },
   {
-    title: 'Junior Web Developer (VSGA · Digital Talent Scholarship)',
+    title: 'Junior Web Developer (VSGA)',
     issuer: 'Kominfo (Vocational School Graduate Academy)',
     period: 'May 2023 – Jun 2023',
     location: 'Jakarta',
