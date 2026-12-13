@@ -114,7 +114,7 @@ export default function WorkPortfolioPage() {
             </div>
           </div>
 
-          <UnifiedProjectGrid projects={filteredProjects} isDark={isDark} align="center" />
+          <UnifiedProjectGrid projects={filteredProjects} isDark={isDark} align="center" emptyLabel={workFilter} />
         </div>
       </section>
 

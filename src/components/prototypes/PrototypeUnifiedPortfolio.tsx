@@ -232,11 +232,15 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
             </h2>
           </div>
 
-          <div className="grid w-full grid-cols-1 gap-8 md:grid-cols-3 lg:gap-10">
+          <div
+            className={`grid w-full grid-cols-1 divide-y border-y md:grid-cols-3 md:divide-x md:divide-y-0 ${
+              isDark ? 'divide-white/10 border-white/10' : 'divide-zinc-200/80 border-zinc-200/80'
+            }`}
+          >
             {HOME_DISCIPLINE_PILLARS.map((pillar) => (
               <div
                 key={pillar.code}
-                className="flex flex-col items-center space-y-3 text-center"
+                className="group flex flex-col items-center space-y-3 px-5 py-8 text-center sm:px-6 lg:px-8 lg:py-10"
               >
                 <DisciplineIcon discipline={pillar.discipline} className={`h-5 w-5 ${accentText}`} />
 
@@ -255,6 +259,15 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 >
                   {pillar.title}
                 </h3>
+
+                <span
+                  aria-hidden="true"
+                  className={`h-px w-10 transition-all duration-300 group-hover:w-16 ${
+                    isDark
+                      ? 'bg-[#3B82F6]/65 group-hover:bg-[#3B82F6]'
+                      : 'bg-[#245bdb]/50 group-hover:bg-[#245bdb]'
+                  }`}
+                />
 
                 <p
                   className={`mx-auto max-w-xs font-sans text-sm leading-relaxed font-light ${
@@ -491,18 +504,20 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
 
           <UnifiedProjectGrid projects={featuredProjects} isDark={isDark} layout="featured" />
 
-          <div className="mt-8 flex justify-center sm:mt-10">
-            <Link
-              to="/work"
-              className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-6 py-2.5 font-sans text-xs font-semibold transition-colors ${
-                isDark
-                  ? 'border-white/15 bg-white/[0.04] text-white hover:border-[#3B82F6] hover:text-[#93C5FD]'
-                  : 'border-zinc-300 bg-white/85 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
-              }`}
-            >
-              <span>View All Projects →</span>
-            </Link>
-          </div>
+          {projects.length > 0 && (
+            <div className="mt-8 flex justify-center sm:mt-10">
+              <Link
+                to="/work"
+                className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-6 py-2.5 font-sans text-xs font-semibold transition-colors ${
+                  isDark
+                    ? 'border-white/15 bg-white/[0.04] text-white hover:border-[#3B82F6] hover:text-[#93C5FD]'
+                    : 'border-zinc-300 bg-white/85 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
+                }`}
+              >
+                <span>View All Projects →</span>
+              </Link>
+            </div>
+          )}
         </div>
       </section>
 
