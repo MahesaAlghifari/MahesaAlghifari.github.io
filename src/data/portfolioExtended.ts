@@ -415,6 +415,13 @@ export const PARTNER_LOGOS: PartnerLogoItem[] = [
     darkImageUrl: '/media/partners/kemnaker-dark.svg',
   },
   {
+    id: 'ibi-kesatuan-bogor',
+    name: 'IBI Kesatuan Bogor',
+    shortLabel: 'IBI Kesatuan',
+    shape: 'square',
+    imageUrl: '/media/partners/ibi-kesatuan-bogor.webp',
+  },
+  {
     id: 'saudagar-properti-syariah',
     name: 'Saudagar Properti Syariah',
     shortLabel: 'Saudagar Properti',
@@ -428,6 +435,14 @@ export const PARTNER_LOGOS: PartnerLogoItem[] = [
     shape: 'square',
     imageUrl: '/media/partners/antuisi-studio.webp',
     darkImageUrl: '/media/partners/antuisi-studio-dark.webp',
+  },
+  {
+    id: 'sekolah-ss',
+    name: 'Sekolah SS',
+    shortLabel: 'Sekolah SS',
+    shape: 'square',
+    imageUrl: '/media/partners/sekolah-ss.webp',
+    darkImageUrl: '/media/partners/sekolah-ss-dark.webp',
   },
   {
     id: 'pertamina-patra-niaga',
@@ -452,6 +467,22 @@ export const PARTNER_LOGOS: PartnerLogoItem[] = [
     shape: 'wide',
     imageUrl: '/media/partners/bestari-property.webp',
     darkImageUrl: '/media/partners/bestari-property-dark.webp',
+  },
+  {
+    id: 'sun89-birojasa',
+    name: 'SUN89 BiroJasa',
+    shortLabel: 'SUN89 BiroJasa',
+    shape: 'wide',
+    imageUrl: '/media/partners/sun89-birojasa.webp',
+    darkImageUrl: '/media/partners/sun89-birojasa-dark.webp',
+  },
+  {
+    id: 'greenleaf-property',
+    name: 'Greenleaf Indonesian Property',
+    shortLabel: 'Greenleaf Property',
+    shape: 'wide',
+    imageUrl: '/media/partners/greenleaf-property.webp',
+    darkImageUrl: '/media/partners/greenleaf-property-dark.webp',
   },
   {
     id: 'dexs-digital',
