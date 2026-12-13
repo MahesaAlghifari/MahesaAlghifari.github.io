@@ -51,15 +51,15 @@ export interface HighlightStatements {
 }
 
 export const ABOUT_SNAPSHOT: AboutSnapshot = {
-  headline: 'Design. Code. Capture.',
-  tagline: 'Multidisciplinary Designer, Developer, Photographer & AI Engineer.',
+  headline: 'Design. Code. Deliver.',
+  tagline: 'Multidisciplinary Designer & Developer.',
   studioNote:
-    'Detail-oriented Designer, Developer, Photographer & AI Engineer crafting visual communication, intuitive UI/UX, and AI-powered web solutions—end-to-end from concept and design to API integration and testing.',
+    'Detail-oriented Designer and Developer crafting visual communication, intuitive UI/UX systems, and functional web solutions—end-to-end from concept and design to API integration and testing.',
   portraitUrl: '/media/team/mahesa-alghifari-cutout.webp',
   portraitCaption: 'Mahesa Alghifari — Bogor, ID',
   highlights: [
     { value: '4+ Yrs', label: 'Total Experience', note: '2020–2026 Cross-Functional' },
-    { value: '15+', label: 'Total Project', note: 'Web Apps, AI Workflows & UI/UX' },
+    { value: '15+', label: 'Total Project', note: 'Web Apps, UI/UX & Brand Systems' },
     { value: '5 Roles', label: 'Track Record', note: 'Ministry, EdTech, Agency, Property & Teaching' },
     { value: 'Jabodetabek', label: 'Availability', note: 'On-Site, Hybrid & Remote Ready' },
   ],
@@ -125,7 +125,7 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
 
 export const HIGHLIGHT_STATEMENTS: HighlightStatements = {
   manifesto:
-    'Design sharpens the message. Code delivers the speed. Photography freezes the truth.',
+    'Design sharpens the message. Code delivers the speed. Systems make it scale.',
   lines: [
     {
       tag: '01',
@@ -139,8 +139,8 @@ export const HIGHLIGHT_STATEMENTS: HighlightStatements = {
     },
     {
       tag: '03',
-      discipline: 'Photography',
-      text: 'Honest framing — light, contrast, and human presence.',
+      discipline: 'Web Development',
+      text: 'End-to-end craft — from visual concept to tested production.',
     },
   ],
 }
@@ -374,22 +374,32 @@ export function getVisibleWorkProjects(
   projects: Project[],
   filter: 'All' | ProjectDiscipline,
   curatedCount = 4,
+  allowedDisciplines?: ProjectDiscipline[],
 ): Project[] {
+  const pool =
+    allowedDisciplines && allowedDisciplines.length > 0
+      ? projects.filter((project) => allowedDisciplines.includes(resolveProjectDiscipline(project)))
+      : projects
+
   if (filter !== 'All') {
-    return projects.filter((project) => resolveProjectDiscipline(project) === filter)
+    return pool.filter((project) => resolveProjectDiscipline(project) === filter)
   }
+  const order =
+    allowedDisciplines && allowedDisciplines.length > 0
+      ? CURATED_ORDER.filter((discipline) => allowedDisciplines.includes(discipline))
+      : CURATED_ORDER
   const picked: Project[] = []
-  for (const discipline of CURATED_ORDER) {
-    const match = projects.find((project) => resolveProjectDiscipline(project) === discipline)
+  for (const discipline of order) {
+    const match = pool.find((project) => resolveProjectDiscipline(project) === discipline)
     if (match) picked.push(match)
   }
-  for (const project of projects) {
+  for (const project of pool) {
     if (picked.length >= curatedCount) break
     if (!picked.some((item) => item.slug === project.slug)) {
       picked.push(project)
     }
   }
-  return picked.length > 0 ? picked.slice(0, curatedCount) : projects.slice(0, curatedCount)
+  return picked.length > 0 ? picked.slice(0, curatedCount) : pool.slice(0, curatedCount)
 }
 
 export interface PartnerLogoItem {

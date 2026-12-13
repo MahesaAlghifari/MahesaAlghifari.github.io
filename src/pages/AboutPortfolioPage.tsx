@@ -131,7 +131,7 @@ export default function AboutPortfolioPage() {
                   <span className="font-extrabold">Alghifari</span>
                 </h1>
                 <p className={`font-display text-lg font-medium tracking-tight sm:text-xl ${accentText}`}>
-                  Designer, Developer, Photographer &amp; AI Engineer
+                  Designer &amp; Web Developer
                 </p>
               </div>
 

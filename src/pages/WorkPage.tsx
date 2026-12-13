@@ -13,7 +13,7 @@ export default function WorkPage() {
   const { hash } = useLocation()
 
   usePageMeta(
-    'Mahesa Alghifari | Designer, Web Developer & Photographer',
+    'Mahesa Alghifari | Designer & Web Developer',
     settings.tagline,
   )
 

@@ -6,14 +6,13 @@ import {
   getVisibleWorkProjects,
   HIGHLIGHT_STATEMENTS,
 } from '@/data/portfolioExtended'
-import type { Project, SiteSettings } from '@/types'
+import type { Project, ProjectDiscipline, SiteSettings } from '@/types'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
 import { PageBackdrop } from './PageBackdrop'
 import { PartnerLogosStrip } from './PartnerLogosStrip'
 import {
   DisciplineIcon,
   IconArrowUpRight,
-  IconCamera,
   IconCode,
   IconPenTool,
 } from './PortfolioIcons'
@@ -21,6 +20,11 @@ import { PrototypeContactSection } from './PrototypeContactSection'
 import { PrototypeExperienceTimeline } from './PrototypeExperienceTimeline'
 import { SectionOrnaments } from './SectionOrnaments'
 import { UnifiedProjectGrid } from './UnifiedProjectGrid'
+
+const HOME_ALLOWED_DISCIPLINES: ProjectDiscipline[] = ['Design', 'Web Development']
+const HOME_DISCIPLINE_PILLARS = DISCIPLINE_PILLARS.filter((pillar) =>
+  HOME_ALLOWED_DISCIPLINES.includes(pillar.discipline),
+)
 
 interface PrototypeUnifiedPortfolioProps {
   projects: Project[]
@@ -55,7 +59,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
   }, [])
 
   const featuredProjects = useMemo(
-    () => getVisibleWorkProjects(projects, 'All', 3),
+    () => getVisibleWorkProjects(projects, 'All', 3, HOME_ALLOWED_DISCIPLINES),
     [projects],
   )
 
@@ -109,8 +113,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           <div className="flex flex-wrap items-center gap-2">
             {[
               { label: 'Design', Icon: IconPenTool },
-              { label: 'Web', Icon: IconCode },
-              { label: 'Photographer', Icon: IconCamera },
+              { label: 'Web Developer', Icon: IconCode },
             ].map(({ label, Icon }) => (
               <span
                 key={label}
@@ -152,7 +155,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 <br />
                 <span className="font-extrabold">Engineering.</span>
                 <br />
-                <span className="font-light">Light.</span>
+                <span className="font-light">Craft.</span>
               </h1>
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
@@ -229,8 +232,8 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
             </h2>
           </div>
 
-          <div className="grid w-full grid-cols-1 gap-8 md:grid-cols-3 lg:gap-10">
-            {DISCIPLINE_PILLARS.map((pillar) => (
+          <div className="mx-auto grid w-full max-w-4xl grid-cols-1 gap-10 md:grid-cols-2 lg:gap-14">
+            {HOME_DISCIPLINE_PILLARS.map((pillar) => (
               <div
                 key={pillar.code}
                 className="flex flex-col items-center space-y-3 text-center"
@@ -314,7 +317,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               }`}
             >
               <span className="font-light">Design. Code. </span>
-              <span className="font-extrabold">Capture.</span>
+              <span className="font-extrabold">Deliver.</span>
             </h2>
           </div>
 
@@ -531,7 +534,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
       {/* 5. Experience (#experience — Center-Line Timeline) */}
       <PrototypeExperienceTimeline theme={theme} />
 
-      {/* 6. Highlights (#highlights — 05 / Darkroom Manifesto Editorial Split + Principle Index) */}
+      {/* 6. Highlights (#highlights — 05 / Craft Manifesto Editorial Split + Principle Index) */}
       <section
         id="highlights"
         className="relative z-10 scroll-mt-24 bg-transparent py-12 sm:py-16"
@@ -542,7 +545,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
             <div className="space-y-4 lg:col-span-9">
               <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                05 / Darkroom Manifesto
+                05 / Craft Manifesto
               </span>
               <p
                 aria-label={HIGHLIGHT_STATEMENTS.manifesto}
@@ -551,8 +554,8 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 }`}
               >
                 &ldquo;Design <strong className="font-extrabold">sharpens</strong> the message. Code{' '}
-                <strong className="font-extrabold">delivers</strong> the speed. Photography{' '}
-                <strong className="font-extrabold">freezes</strong> the truth.&rdquo;
+                <strong className="font-extrabold">delivers</strong> the speed. Systems{' '}
+                <strong className="font-extrabold">make</strong> it scale.&rdquo;
               </p>
             </div>
 

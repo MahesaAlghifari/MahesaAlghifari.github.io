@@ -20,7 +20,6 @@ interface PrototypeContactSectionProps {
 const DISCIPLINE_LABELS: Array<{ value: ProjectDiscipline; label: string }> = [
   { value: 'Design', label: 'Design' },
   { value: 'Web Development', label: 'Web Dev' },
-  { value: 'Photography', label: 'Photographer' },
 ]
 
 export function PrototypeContactSection({ settings, variantStyle }: PrototypeContactSectionProps) {

@@ -19,7 +19,7 @@ import {
 } from '@/components/prototypes/PortfolioIcons'
 import { SectionOrnaments } from '@/components/prototypes/SectionOrnaments'
 
-const SERVICE_OPTIONS = ['Design / UI/UX', 'Web & AI Dev', 'Photographer'] as const
+const SERVICE_OPTIONS = ['Design / UI/UX', 'Web Development'] as const
 type ServiceOption = (typeof SERVICE_OPTIONS)[number]
 
 export default function ContactPortfolioPage() {
@@ -28,13 +28,13 @@ export default function ContactPortfolioPage() {
   const isDark = theme === 'dark'
   const { copied, copy } = useCopyFeedback(2000)
 
-  const [selectedService, setSelectedService] = useState<ServiceOption>('Web & AI Dev')
+  const [selectedService, setSelectedService] = useState<ServiceOption>('Web Development')
   const [senderName, setSenderName] = useState('')
   const [projectBrief, setProjectBrief] = useState('')
 
   usePageMeta(
     'Contact | Mahesa Alghifari',
-    'Start a design, web & AI engineering, or photography collaboration with Mahesa Alghifari.',
+    'Start a design or full-stack web development collaboration with Mahesa Alghifari.',
   )
 
   const trimmedName = senderName.trim()
