@@ -308,33 +308,48 @@ export const AWARDS_LIST: AwardItem[] = [
 export const CERTIFICATIONS_LIST: CertificationItem[] = [
   {
     title: 'UI/UX Designer (Project-Based Internship)',
-    issuer: 'FundEx.id',
-    period: 'Dec 2024',
+    issuer: 'FundEx × Rakamin Academy',
+    period: 'Dec 2023 – Jan 2024',
     location: 'Online',
     summary:
-      'Completed an end-to-end UI sprint in Figma, delivering structured wireframes, a scalable mini design system, and interactive high-fidelity mobile UI designs.',
-    // TODO: replace with real certificate image
-    imageUrl: '/work/placeholders/certificate-placeholder.svg',
+      'Completed the FundEx UI/UX Designer Project-Based Internship in Figma covering UI/UX fundamentals, user and product research, and wireframing (Credential: 190199IAPMGIF112024).',
+    imageUrl: '/media/certificates/fundex-uiux-2024.webp',
   },
   {
     title: 'Full Stack Web Development × MSIB Program',
-    issuer: 'Rakamin Academy (Certified Independent Study)',
-    period: 'Aug 2024 – Dec 2024',
-    location: 'Online',
+    issuer: 'Rakamin Academy (PT Rakamin Kolektif Madani)',
+    period: 'Aug 2023 – Dec 2023',
+    location: 'Jakarta',
     summary:
-      'Completed the MSIB Certified Independent Study program with hands-on experience across frontend, backend, databases, and API integration.',
-    // TODO: replace with real certificate image
-    imageUrl: '/work/placeholders/certificate-placeholder.svg',
+      'Completed the Kampus Merdeka MSIB Certified Independent Study intensive bootcamp across HTML/CSS, JavaScript, React/Next.js, Node.js, Express, databases, REST APIs, and CI/CD (ID: 6516910).',
+    imageUrl: '/media/certificates/rakamin-msib-2023.webp',
   },
   {
     title: 'Junior Web Developer (BNSP)',
-    issuer: 'BPPTIK Cikarang (National Professional Certification Institution)',
+    issuer: 'LSP BPPTIK (Indonesian Professional Certification Authority)',
     period: 'Aug 2023',
     location: 'Bekasi',
     summary:
-      'Completed 6 national competency units validating functional expertise as a Junior Web Developer.',
-    // TODO: replace with real certificate image
-    imageUrl: '/work/placeholders/certificate-placeholder.svg',
+      'Certified across 6 SKKNI competency units covering UI implementation, structured programming, resource organization, guidelines adherence, and library integration (Reg. TIK.1389.1992.2023).',
+    imageUrl: '/media/certificates/bnsp-jwd-2023.webp',
+  },
+  {
+    title: 'MikroTik Certified Network Associate (MTCNA)',
+    issuer: 'Mikrotikls SIA',
+    period: 'Aug 2023',
+    location: 'Online',
+    summary:
+      'Recognised as a MikroTik Certified Network Associate after completing RouterOS networking training and official certification requirements (Cert. No. 2308NA0472).',
+    imageUrl: '/media/certificates/mikrotik-mtcna-2023.webp',
+  },
+  {
+    title: 'Intermediate Multimedia Designer (BNSP)',
+    issuer: 'LSP Komputer (Indonesian Professional Certification Authority)',
+    period: 'Aug 2020',
+    location: 'Jakarta',
+    summary:
+      'Certified in IT Multimedia with qualification as Intermediate Multimedia Designer (Desainer Multimedia Madya) under BNSP national standards (Reg. ICT 294 0008505 2020).',
+    imageUrl: '/media/certificates/bnsp-multimedia-2020.webp',
   },
 ]
 

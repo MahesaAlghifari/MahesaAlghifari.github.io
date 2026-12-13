@@ -480,25 +480,25 @@ export default function AboutPortfolioPage() {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+          <div className="flex flex-wrap justify-center gap-8">
             {certifications.map((cert, idx) => (
               <article
                 key={`${cert.title}-${idx}`}
-                className={`space-y-4 border-t pt-6 ${dividerBorder}`}
+                className={`w-full space-y-4 border-t pt-6 md:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)] ${dividerBorder}`}
               >
                 <button
                   type="button"
                   onClick={() => setActiveCert(cert)}
                   aria-label={`Inspect ${cert.title} certificate`}
                   className={`group relative block aspect-[16/10] w-full overflow-hidden rounded-xl ${
-                    isDark ? 'bg-[#0E131D]' : 'bg-zinc-200/70'
+                    isDark ? 'bg-[#121826]' : 'bg-white/90'
                   }`}
                 >
                   <img
                     src={resolveMediaUrl(cert.imageUrl)}
                     alt={`${cert.title} · ${cert.issuer}`}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    className="h-full w-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.04]"
                   />
                   <div className="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-black/60 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                     <span className="rounded-full bg-white/95 px-3 py-1 font-sans text-[10px] font-semibold tracking-wide text-[#0B0D12]">
