@@ -1,42 +1,10 @@
-import { ABOUT_DATA } from '@/data/about'
-import { CONTACT_DATA } from '@/data/contact'
-import { HOME_DATA, HOME_PILLARS_DEFAULT, SERVICES_OVERVIEW } from '@/data/services'
 import { SITE_SETTINGS } from '@/data/site'
 import { hasSupabase, supabase } from '@/lib/supabase'
-import type {
-  AboutData,
-  ContactData,
-  HomeData,
-  NavItem,
-  ServicesOverviewData,
-  SiteSettings,
-  SocialLink,
-} from '@/types'
-import {
-  normalizeAboutCapabilities,
-  normalizeAboutTeamMembers,
-  normalizeHomePillars,
-  OFFICIAL_CONTACT_EMAIL,
-  OFFICIAL_WHATSAPP_NUMBER,
-} from '@/utils/contentNormalization'
+import type { NavItem, SiteSettings, SocialLink } from '@/types'
+import { OFFICIAL_CONTACT_EMAIL, OFFICIAL_WHATSAPP_NUMBER } from '@/utils/contentNormalization'
 
 function asArray<T>(value: unknown, fallback: T[]): T[] {
   return Array.isArray(value) ? (value as T[]) : fallback
-}
-
-async function getPageContent<T>(slug: string, fallback: T): Promise<T> {
-  if (hasSupabase() && supabase) {
-    const { data, error } = await supabase
-      .from('page_contents')
-      .select('data')
-      .eq('slug', slug)
-      .maybeSingle()
-
-    if (!error && data?.data && typeof data.data === 'object') {
-      return data.data as unknown as T
-    }
-  }
-  return fallback
 }
 
 export async function getSiteSettings(): Promise<SiteSettings> {
@@ -80,40 +48,4 @@ export async function getSiteSettings(): Promise<SiteSettings> {
     }
   }
   return SITE_SETTINGS
-}
-
-export async function getHomeData(): Promise<HomeData> {
-  const data = await getPageContent('home', HOME_DATA)
-  return {
-    ...data,
-    pillars: normalizeHomePillars(data.pillars, HOME_PILLARS_DEFAULT),
-  }
-}
-
-export async function getServicesOverview(): Promise<ServicesOverviewData> {
-  return getPageContent('services', SERVICES_OVERVIEW)
-}
-
-export async function getAboutData(): Promise<AboutData> {
-  const data = await getPageContent('about', ABOUT_DATA)
-  return {
-    ...data,
-    capabilities: normalizeAboutCapabilities(data.capabilities, ABOUT_DATA.capabilities),
-    teamMembers: normalizeAboutTeamMembers(data.teamMembers, ABOUT_DATA.teamMembers ?? []),
-  }
-}
-
-export async function getContactData(): Promise<ContactData> {
-  const data = await getPageContent('contact', CONTACT_DATA)
-  const rawEmail = data.side?.email?.trim().toLowerCase()
-  return {
-    ...data,
-    side: {
-      ...data.side,
-      email:
-        !rawEmail || rawEmail === 'hello@dexsdigital.com' || rawEmail === 'dexsinfo@dexsdigital.com'
-          ? OFFICIAL_CONTACT_EMAIL
-          : data.side.email,
-    },
-  }
 }

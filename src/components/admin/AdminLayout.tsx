@@ -1,12 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
-import { hasSupabase, supabase } from '@/lib/supabase'
 import { signOutAdmin } from '@/services/adminAuthService'
-import { getAdminHeaderNotifications } from '@/services/adminService'
-import type { AdminHeaderNotificationData, AdminSession } from '@/types'
+import type { AdminSession } from '@/types'
 import { ScrollToTopButton } from '@/components/ui/ScrollToTopButton'
 import { AdminCommandPalette } from './AdminCommandPalette'
-import { AdminIcon, type AdminIconName, AdminStatusBadge } from './AdminUi'
+import { AdminIcon, type AdminIconName } from './AdminUi'
 
 interface NavGroup {
   heading: string
@@ -16,17 +14,12 @@ interface NavGroup {
 const NAV_GROUPS: NavGroup[] = [
   {
     heading: 'General',
-    items: [
-      { to: '/admin', label: 'Overview', icon: 'overview', end: true },
-      { to: '/admin/leads', label: 'Leads', icon: 'leads', end: false },
-    ],
+    items: [{ to: '/admin', label: 'Overview', icon: 'overview', end: true }],
   },
   {
     heading: 'Content',
     items: [
       { to: '/admin/projects', label: 'Projects', icon: 'projects', end: false },
-      { to: '/admin/insights', label: 'Insights', icon: 'insights', end: false },
-      { to: '/admin/pages', label: 'Page Content', icon: 'pages', end: false },
       { to: '/admin/media', label: 'Media Library', icon: 'media', end: false },
     ],
   },
@@ -38,10 +31,7 @@ const NAV_GROUPS: NavGroup[] = [
 
 const PAGE_TITLES: Record<string, string> = {
   '/admin': 'Overview',
-  '/admin/leads': 'Leads & Inquiries',
   '/admin/projects': 'Projects',
-  '/admin/insights': 'Insights',
-  '/admin/pages': 'Page Content',
   '/admin/media': 'Media Library',
   '/admin/settings': 'Site Settings',
 }
@@ -51,62 +41,15 @@ export function AdminLayout({ session }: { session: AdminSession }) {
   const navigate = useNavigate()
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [signingOut, setSigningOut] = useState(false)
-  const [bellOpen, setBellOpen] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
-  const [notifications, setNotifications] = useState<AdminHeaderNotificationData>({
-    newCount: 0,
-    recentLeads: [],
-  })
   const toggleBtnRef = useRef<HTMLButtonElement>(null)
-  const bellWrapRef = useRef<HTMLDivElement>(null)
 
   const pageTitle = PAGE_TITLES[pathname] ?? 'Overview'
   const avatarLetter = session.email.trim().charAt(0).toUpperCase() || 'A'
 
-  const refreshNotifications = useCallback(async () => {
-    try {
-      const data = await getAdminHeaderNotifications()
-      setNotifications(data)
-    } catch {
-      // Keep previous notification state on transient network failure
-    }
-  }, [])
-
   useEffect(() => {
     setDrawerOpen(false)
-    setBellOpen(false)
-    void refreshNotifications()
-  }, [pathname, refreshNotifications])
-
-  useEffect(() => {
-    const onFocus = () => void refreshNotifications()
-    const onLeadsUpdated = () => void refreshNotifications()
-
-    window.addEventListener('focus', onFocus)
-    window.addEventListener('dexs-admin-leads-updated', onLeadsUpdated)
-
-    let channel: ReturnType<NonNullable<typeof supabase>['channel']> | null = null
-    if (hasSupabase() && supabase) {
-      try {
-        channel = supabase
-          .channel('admin-leads-notifications')
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'leads' }, () => {
-            void refreshNotifications()
-          })
-          .subscribe()
-      } catch {
-        channel = null
-      }
-    }
-
-    return () => {
-      window.removeEventListener('focus', onFocus)
-      window.removeEventListener('dexs-admin-leads-updated', onLeadsUpdated)
-      if (channel && supabase) {
-        void supabase.removeChannel(channel)
-      }
-    }
-  }, [refreshNotifications])
+  }, [pathname])
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 64rem)')
@@ -127,26 +70,6 @@ export function AdminLayout({ session }: { session: AdminSession }) {
     window.addEventListener('keydown', onShortcut)
     return () => window.removeEventListener('keydown', onShortcut)
   }, [])
-
-  useEffect(() => {
-    if (!bellOpen) return
-    const onMouseDown = (event: MouseEvent) => {
-      if (bellWrapRef.current && !bellWrapRef.current.contains(event.target as Node)) {
-        setBellOpen(false)
-      }
-    }
-    const onEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setBellOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', onMouseDown)
-    window.addEventListener('keydown', onEscape)
-    return () => {
-      document.removeEventListener('mousedown', onMouseDown)
-      window.removeEventListener('keydown', onEscape)
-    }
-  }, [bellOpen])
 
   useEffect(() => {
     document.body.classList.toggle('menu-open', drawerOpen)
@@ -230,11 +153,6 @@ export function AdminLayout({ session }: { session: AdminSession }) {
                     >
                       <AdminIcon name={item.icon} />
                       <span>{item.label}</span>
-                      {item.to === '/admin/leads' && notifications.newCount > 0 && (
-                        <span className="ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-blue px-2 py-0.5 text-[11px] font-bold text-white">
-                          {notifications.newCount}
-                        </span>
-                      )}
                     </NavLink>
                   ))}
                 </div>
@@ -318,78 +236,6 @@ export function AdminLayout({ session }: { session: AdminSession }) {
                 </kbd>
               </button>
 
-              <div ref={bellWrapRef} className="relative">
-                <button
-                  type="button"
-                  onClick={() => setBellOpen((prev) => !prev)}
-                  aria-expanded={bellOpen}
-                  aria-label={`Notifications (${notifications.newCount} new inquiries)`}
-                  className="relative inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-line bg-white text-navy shadow-xs transition hover:border-blue hover:text-blue"
-                >
-                  <AdminIcon name="bell" />
-                  {notifications.newCount > 0 && (
-                    <span className="absolute -top-1 -right-1 inline-flex min-h-5 min-w-5 items-center justify-center rounded-full bg-blue px-1.5 text-[10px] font-bold text-white ring-2 ring-white">
-                      {notifications.newCount > 9 ? '9+' : notifications.newCount}
-                    </span>
-                  )}
-                </button>
-
-                {bellOpen && (
-                  <div
-                    role="region"
-                    aria-label="Recent client inquiries"
-                    className="absolute right-0 z-50 mt-2 w-[min(340px,calc(100vw-2rem))] rounded-2xl border border-line/70 bg-white p-4 shadow-xl"
-                  >
-                    <div className="flex items-center justify-between border-b border-line/60 pb-3">
-                      <div>
-                        <p className="font-display text-sm font-bold text-navy">Recent Inquiries</p>
-                        <p className="text-[11px] text-slate">
-                          {notifications.newCount > 0
-                            ? `${notifications.newCount} new awaiting triage`
-                            : '0 new awaiting triage · latest history'}
-                        </p>
-                      </div>
-                      <span className="rounded-full bg-soft px-2.5 py-0.5 text-[11px] font-semibold text-blue">
-                        Inbox
-                      </span>
-                    </div>
-
-                    {notifications.recentLeads.length === 0 ? (
-                      <p className="py-6 text-center text-xs text-slate">No client inquiries yet.</p>
-                    ) : (
-                      <div className="my-2 space-y-1">
-                        {[...notifications.recentLeads]
-                          .sort((a, b) => (a.status === 'new' ? -1 : b.status === 'new' ? 1 : 0))
-                          .map((lead) => (
-                          <Link
-                            key={lead.id}
-                            to={`/admin/leads?id=${lead.id}`}
-                            onClick={() => setBellOpen(false)}
-                            className="flex min-h-11 flex-col gap-1 rounded-xl px-3 py-2.5 transition hover:bg-ice"
-                          >
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="truncate text-xs font-semibold text-navy">{lead.company}</span>
-                              <AdminStatusBadge status={lead.status} />
-                            </div>
-                            <p className="truncate text-[11px] text-slate">
-                              {lead.name} · {lead.service}
-                            </p>
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-
-                    <Link
-                      to="/admin/leads"
-                      onClick={() => setBellOpen(false)}
-                      className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-ice text-xs font-semibold text-navy transition hover:bg-soft hover:text-blue"
-                    >
-                      Open Leads Inbox →
-                    </Link>
-                  </div>
-                )}
-              </div>
-
               <Link
                 to="/"
                 target="_blank"
@@ -421,10 +267,7 @@ export function AdminLayout({ session }: { session: AdminSession }) {
         </main>
       </div>
 
-      <div className="no-print">
-        <ScrollToTopButton hidden={drawerOpen} />
-      </div>
-
+      <ScrollToTopButton />
       <AdminCommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
   )

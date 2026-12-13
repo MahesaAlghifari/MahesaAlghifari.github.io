@@ -18,10 +18,7 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 const AdminGuard = lazy(() => import('@/components/admin/AdminGuard'))
 const AdminLoginPage = lazy(() => import('@/pages/admin/AdminLoginPage'))
 const AdminOverviewPage = lazy(() => import('@/pages/admin/AdminOverviewPage'))
-const AdminLeadsPage = lazy(() => import('@/pages/admin/AdminLeadsPage'))
 const AdminProjectsPage = lazy(() => import('@/pages/admin/AdminProjectsPage'))
-const AdminInsightsPage = lazy(() => import('@/pages/admin/AdminInsightsPage'))
-const AdminPagesPage = lazy(() => import('@/pages/admin/AdminPagesPage'))
 const AdminMediaPage = lazy(() => import('@/pages/admin/AdminMediaPage'))
 const AdminSettingsPage = lazy(() => import('@/pages/admin/AdminSettingsPage'))
 
@@ -93,20 +90,8 @@ export const router = createBrowserRouter(
           element: withSuspense(<AdminOverviewPage />),
         },
         {
-          path: 'leads',
-          element: withSuspense(<AdminLeadsPage />),
-        },
-        {
           path: 'projects',
           element: withSuspense(<AdminProjectsPage />),
-        },
-        {
-          path: 'insights',
-          element: withSuspense(<AdminInsightsPage />),
-        },
-        {
-          path: 'pages',
-          element: withSuspense(<AdminPagesPage />),
         },
         {
           path: 'media',

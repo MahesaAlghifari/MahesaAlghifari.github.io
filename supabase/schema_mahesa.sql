@@ -1,6 +1,11 @@
--- Mahesa Alghifari Portfolio — Unified & Idempotent Supabase Schema
+-- Mahesa Alghifari Portfolio — Lean Unified Supabase Schema (Aligned to Active Public Portfolio)
 -- Target project: https://kshntuksiljyfoivucmy.supabase.co
--- Consolidates migrations 001..013 + projects.discipline + explicit grants + clean site_settings seed.
+-- Tables: admin_users, site_settings, projects (with discipline), case_study_sections + Storage bucket `media`.
+
+-- Clean up deprecated tables if upgrading from an earlier agency schema
+DROP TABLE IF EXISTS public.insights CASCADE;
+DROP TABLE IF EXISTS public.leads CASCADE;
+DROP TABLE IF EXISTS public.page_contents CASCADE;
 
 -- 1. Timestamp trigger helper
 CREATE OR REPLACE FUNCTION public.set_updated_at()
@@ -66,22 +71,7 @@ CREATE TRIGGER trg_site_settings_updated_at
   FOR EACH ROW
   EXECUTE FUNCTION public.set_updated_at();
 
--- 4. JSONB page contents
-CREATE TABLE IF NOT EXISTS public.page_contents (
-  slug text PRIMARY KEY CHECK (
-    slug IN ('home', 'services', 'web-development', 'performance-marketing', 'about', 'contact')
-  ),
-  data jsonb NOT NULL,
-  updated_at timestamptz NOT NULL DEFAULT now()
-);
-
-DROP TRIGGER IF EXISTS trg_page_contents_updated_at ON public.page_contents;
-CREATE TRIGGER trg_page_contents_updated_at
-  BEFORE UPDATE ON public.page_contents
-  FOR EACH ROW
-  EXECUTE FUNCTION public.set_updated_at();
-
--- 5. Portfolio projects / case studies (includes 002..013 + discipline)
+-- 4. Portfolio projects / case studies (includes discipline for /work tabs & Home Showcase)
 CREATE TABLE IF NOT EXISTS public.projects (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   slug text UNIQUE NOT NULL,
@@ -167,7 +157,7 @@ CREATE TRIGGER trg_projects_updated_at
   FOR EACH ROW
   EXECUTE FUNCTION public.set_updated_at();
 
--- 6. Case study sections (normalized 1-to-many)
+-- 5. Case study sections (normalized 1-to-many)
 CREATE TABLE IF NOT EXISTS public.case_study_sections (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   project_id uuid NOT NULL REFERENCES public.projects(id) ON DELETE CASCADE,
@@ -190,74 +180,11 @@ ALTER TABLE public.case_study_sections
 
 CREATE INDEX IF NOT EXISTS idx_case_study_sections_project_sort ON public.case_study_sections (project_id, sort_order);
 
--- 7. Insights articles
-CREATE TABLE IF NOT EXISTS public.insights (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  slug text UNIQUE NOT NULL,
-  category text NOT NULL,
-  published_date text NOT NULL,
-  title text NOT NULL,
-  excerpt text NOT NULL,
-  cover_image_url text,
-  author_name text NOT NULL DEFAULT 'Mahesa Alghifari',
-  author_role text NOT NULL DEFAULT 'Designer & Web Developer',
-  read_time text NOT NULL DEFAULT '4 min read',
-  body_blocks jsonb NOT NULL DEFAULT '[]'::jsonb,
-  status text NOT NULL DEFAULT 'published' CHECK (status IN ('draft', 'published', 'archived')),
-  sort_order integer NOT NULL DEFAULT 0,
-  created_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now()
-);
-
-ALTER TABLE public.insights
-  ADD COLUMN IF NOT EXISTS author_name text NOT NULL DEFAULT 'Mahesa Alghifari',
-  ADD COLUMN IF NOT EXISTS author_role text NOT NULL DEFAULT 'Designer & Web Developer',
-  ADD COLUMN IF NOT EXISTS read_time text NOT NULL DEFAULT '4 min read';
-
-CREATE INDEX IF NOT EXISTS idx_insights_status_sort ON public.insights (status, sort_order);
-
-DROP TRIGGER IF EXISTS trg_insights_updated_at ON public.insights;
-CREATE TRIGGER trg_insights_updated_at
-  BEFORE UPDATE ON public.insights
-  FOR EACH ROW
-  EXECUTE FUNCTION public.set_updated_at();
-
--- 8. Contact inquiry leads
-CREATE TABLE IF NOT EXISTS public.leads (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  name text NOT NULL CHECK (length(trim(name)) > 0),
-  email text NOT NULL CHECK (email ~* '^\S+@\S+\.\S+$'),
-  phone text,
-  company text NOT NULL CHECK (length(trim(company)) > 0),
-  website text,
-  service text NOT NULL CHECK (length(trim(service)) > 0),
-  budget text,
-  details text NOT NULL CHECK (length(trim(details)) > 0),
-  status text NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'contacted', 'qualified', 'archived')),
-  admin_notes text,
-  created_at timestamptz NOT NULL DEFAULT now(),
-  updated_at timestamptz NOT NULL DEFAULT now()
-);
-
-ALTER TABLE public.leads
-  ADD COLUMN IF NOT EXISTS phone text;
-
-CREATE INDEX IF NOT EXISTS idx_leads_status_created ON public.leads (status, created_at DESC);
-
-DROP TRIGGER IF EXISTS trg_leads_updated_at ON public.leads;
-CREATE TRIGGER trg_leads_updated_at
-  BEFORE UPDATE ON public.leads
-  FOR EACH ROW
-  EXECUTE FUNCTION public.set_updated_at();
-
--- 9. Enable Row Level Security on all 7 tables
+-- 6. Enable Row Level Security on all 4 active tables
 ALTER TABLE public.admin_users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.page_contents ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.case_study_sections ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.insights ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.leads ENABLE ROW LEVEL SECURITY;
 
 -- admin_users policies
 DROP POLICY IF EXISTS "admin_users_select_self_or_admin" ON public.admin_users;
@@ -293,36 +220,6 @@ CREATE POLICY "site_settings_admin_update"
 DROP POLICY IF EXISTS "site_settings_admin_delete" ON public.site_settings;
 CREATE POLICY "site_settings_admin_delete"
   ON public.site_settings
-  FOR DELETE
-  TO authenticated
-  USING (public.is_admin());
-
--- page_contents policies
-DROP POLICY IF EXISTS "page_contents_public_read" ON public.page_contents;
-CREATE POLICY "page_contents_public_read"
-  ON public.page_contents
-  FOR SELECT
-  TO anon, authenticated
-  USING (true);
-
-DROP POLICY IF EXISTS "page_contents_admin_insert" ON public.page_contents;
-CREATE POLICY "page_contents_admin_insert"
-  ON public.page_contents
-  FOR INSERT
-  TO authenticated
-  WITH CHECK (public.is_admin());
-
-DROP POLICY IF EXISTS "page_contents_admin_update" ON public.page_contents;
-CREATE POLICY "page_contents_admin_update"
-  ON public.page_contents
-  FOR UPDATE
-  TO authenticated
-  USING (public.is_admin())
-  WITH CHECK (public.is_admin());
-
-DROP POLICY IF EXISTS "page_contents_admin_delete" ON public.page_contents;
-CREATE POLICY "page_contents_admin_delete"
-  ON public.page_contents
   FOR DELETE
   TO authenticated
   USING (public.is_admin());
@@ -395,86 +292,20 @@ CREATE POLICY "case_study_sections_admin_delete"
   TO authenticated
   USING (public.is_admin());
 
--- insights policies
-DROP POLICY IF EXISTS "insights_public_read_published" ON public.insights;
-CREATE POLICY "insights_public_read_published"
-  ON public.insights
-  FOR SELECT
-  TO anon, authenticated
-  USING (status = 'published' OR public.is_admin());
-
-DROP POLICY IF EXISTS "insights_admin_insert" ON public.insights;
-CREATE POLICY "insights_admin_insert"
-  ON public.insights
-  FOR INSERT
-  TO authenticated
-  WITH CHECK (public.is_admin());
-
-DROP POLICY IF EXISTS "insights_admin_update" ON public.insights;
-CREATE POLICY "insights_admin_update"
-  ON public.insights
-  FOR UPDATE
-  TO authenticated
-  USING (public.is_admin())
-  WITH CHECK (public.is_admin());
-
-DROP POLICY IF EXISTS "insights_admin_delete" ON public.insights;
-CREATE POLICY "insights_admin_delete"
-  ON public.insights
-  FOR DELETE
-  TO authenticated
-  USING (public.is_admin());
-
--- leads policies
-DROP POLICY IF EXISTS "leads_public_insert" ON public.leads;
-CREATE POLICY "leads_public_insert"
-  ON public.leads
-  FOR INSERT
-  TO anon, authenticated
-  WITH CHECK (status = 'new' AND admin_notes IS NULL);
-
-DROP POLICY IF EXISTS "leads_admin_select" ON public.leads;
-CREATE POLICY "leads_admin_select"
-  ON public.leads
-  FOR SELECT
-  TO authenticated
-  USING (public.is_admin());
-
-DROP POLICY IF EXISTS "leads_admin_update" ON public.leads;
-CREATE POLICY "leads_admin_update"
-  ON public.leads
-  FOR UPDATE
-  TO authenticated
-  USING (public.is_admin())
-  WITH CHECK (public.is_admin());
-
-DROP POLICY IF EXISTS "leads_admin_delete" ON public.leads;
-CREATE POLICY "leads_admin_delete"
-  ON public.leads
-  FOR DELETE
-  TO authenticated
-  USING (public.is_admin());
-
--- 10. Explicit Table & Schema Privileges (Supabase anon + authenticated)
+-- 7. Explicit Schema & Table Privileges (anon + authenticated)
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.is_admin() TO anon, authenticated;
 
 GRANT SELECT ON public.site_settings TO anon, authenticated;
-GRANT SELECT ON public.page_contents TO anon, authenticated;
 GRANT SELECT ON public.projects TO anon, authenticated;
 GRANT SELECT ON public.case_study_sections TO anon, authenticated;
-GRANT SELECT ON public.insights TO anon, authenticated;
-GRANT INSERT ON public.leads TO anon, authenticated;
 
 GRANT SELECT ON public.admin_users TO authenticated;
 GRANT INSERT, UPDATE, DELETE ON public.site_settings TO authenticated;
-GRANT INSERT, UPDATE, DELETE ON public.page_contents TO authenticated;
 GRANT INSERT, UPDATE, DELETE ON public.projects TO authenticated;
 GRANT INSERT, UPDATE, DELETE ON public.case_study_sections TO authenticated;
-GRANT INSERT, UPDATE, DELETE ON public.insights TO authenticated;
-GRANT SELECT, UPDATE, DELETE ON public.leads TO authenticated;
 
--- 11. Storage Bucket `media` & RLS Policies
+-- 8. Storage Bucket `media` & RLS Policies
 INSERT INTO storage.buckets (id, name, public)
 VALUES ('media', 'media', true)
 ON CONFLICT (id) DO NOTHING;
@@ -508,8 +339,7 @@ CREATE POLICY "media_admin_delete"
   TO authenticated
   USING (bucket_id = 'media' AND public.is_admin());
 
--- 12. Clean Seed for Mahesa Alghifari site_settings (id = 1)
--- No legacy Dexs projects/insights seeded here; upload your own projects via /admin/projects.
+-- 9. Clean Seed for Mahesa Alghifari site_settings (id = 1)
 INSERT INTO public.site_settings (
   id,
   site_name,

@@ -67,10 +67,7 @@ export function slugifyText(value: string): string {
 
 export type AdminIconName =
   | 'overview'
-  | 'leads'
   | 'projects'
-  | 'insights'
-  | 'pages'
   | 'media'
   | 'settings'
   | 'logout'
@@ -84,7 +81,6 @@ export type AdminIconName =
   | 'trash'
   | 'back'
   | 'eye'
-  | 'bell'
   | 'copy'
   | 'download'
   | 'printer'
@@ -93,10 +89,7 @@ export type AdminIconName =
 export function AdminIcon({ name, className = 'h-4 w-4 shrink-0' }: { name: AdminIconName; className?: string }) {
   const paths: Record<AdminIconName, string> = {
     overview: 'M3 3h7v7H3V3Zm11 0h7v7h-7V3ZM3 14h7v7H3v-7Zm11 0h7v7h-7v-7Z',
-    leads: 'M4 4h16v12H5.17L4 17.17V4Zm4 4h8m-8 4h5',
     projects: 'M3 7h18v13H3V7Zm6-4h6v4H9V3Z',
-    insights: 'M5 3h11l3 3v15H5V3Zm3 6h8m-8 4h8m-8 4h5',
-    pages: 'M4 5h16M4 12h16M4 19h10',
     media: 'M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm4 4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm12 7-4.5-4.5L11 16l-2.5-2.5L4 18',
     settings:
       'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm9 4-2.1.8a7.4 7.4 0 0 1-.8 1.9l1 2-2.2 2.2-2-1a7.4 7.4 0 0 1-1.9.8L12 21l-1-2.1a7.4 7.4 0 0 1-1.9-.8l-2 1L4.9 16.9l1-2a7.4 7.4 0 0 1-.8-1.9L3 12l2.1-.8a7.4 7.4 0 0 1 .8-1.9l-1-2 2.2-2.2 2 1a7.4 7.4 0 0 1 1.9-.8L12 3l1 2.1a7.4 7.4 0 0 1 1.9.8l2-1 2.2 2.2-1 2a7.4 7.4 0 0 1 .8 1.9L21 12Z',
@@ -111,7 +104,6 @@ export function AdminIcon({ name, className = 'h-4 w-4 shrink-0' }: { name: Admi
     trash: 'M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14Zm-9 5v6m4-6v6',
     back: 'M19 12H5m0 0 7 7m-7-7 7-7',
     eye: 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Zm11 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
-    bell: 'M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9Zm-4.27 13a2 2 0 0 1-3.46 0',
     copy: 'M9 9h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Zm-4 6H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1',
     download: 'M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2',
     printer: 'M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6v-7Z',
@@ -1010,7 +1002,7 @@ export function AdminImageField({
             </div>
 
             <div className="flex flex-wrap gap-2 border-b border-line/60 bg-ice/50 px-4 py-3 sm:px-6">
-              {(['all', 'projects', 'insights', 'pages'] as const).map((tab) => {
+              {(['all', 'projects', 'general'] as const).map((tab) => {
                 const active = libraryFilter === tab
                 return (
                   <button

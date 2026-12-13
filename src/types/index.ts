@@ -408,30 +408,12 @@ export interface LeadSubmissionResponse {
   mode: 'supabase' | 'prototype'
 }
 
-export type LeadStatus = 'new' | 'contacted' | 'qualified' | 'archived'
 export type PublishStatus = 'draft' | 'published' | 'archived'
-export type PageContentSlug = 'home' | 'services' | 'about' | 'contact'
 
 export interface AdminSession {
   userId: string
   email: string
   role: string
-}
-
-export interface AdminLead {
-  id: string
-  name: string
-  email: string
-  phone: string | null
-  company: string
-  website: string | null
-  service: string
-  budget: string | null
-  details: string
-  status: LeadStatus
-  adminNotes: string | null
-  createdAt: string
-  updatedAt: string
 }
 
 export interface AdminCaseStudySectionInput {
@@ -512,47 +494,7 @@ export interface AdminProjectInput {
   sortOrder: number
 }
 
-export interface AdminInsight {
-  id: string
-  slug: string
-  category: string
-  publishedDate: string
-  title: string
-  excerpt: string
-  coverImageUrl: string | null
-  authorName: string
-  authorRole: string
-  readTime: string
-  bodyBlocks: ContentBlock[]
-  status: PublishStatus
-  sortOrder: number
-  createdAt: string
-  updatedAt: string
-}
-
-export interface AdminInsightInput {
-  id?: string
-  slug: string
-  category: string
-  publishedDate: string
-  title: string
-  excerpt: string
-  coverImageUrl: string | null
-  authorName?: string
-  authorRole?: string
-  readTime?: string
-  bodyBlocks: ContentBlock[]
-  status: PublishStatus
-  sortOrder: number
-}
-
-export interface AdminPageContentRecord {
-  slug: PageContentSlug
-  data: Record<string, unknown>
-  updatedAt: string
-}
-
-export type AdminMediaFolder = 'projects' | 'insights' | 'pages'
+export type AdminMediaFolder = 'projects' | 'general'
 
 export interface AdminMediaItem {
   name: string
@@ -563,19 +505,14 @@ export interface AdminMediaItem {
   createdAt: string
 }
 
-export interface AdminHeaderNotificationData {
-  newCount: number
-  recentLeads: AdminLead[]
-}
-
 export interface AdminOverviewStats {
-  totalLeads: number
-  newLeads: number
+  totalProjects: number
   publishedProjects: number
   draftProjects: number
-  publishedInsights: number
-  draftInsights: number
-  recentLeads: AdminLead[]
-  leadPipeline: Record<LeadStatus, number>
-  draftItems: Array<{ type: 'project' | 'insight'; id: string; title: string; updatedAt: string }>
+  featuredProjects: number
+  designCount: number
+  webCount: number
+  photoCount: number
+  recentProjects: AdminProject[]
+  draftItems: Array<{ type: 'project'; id: string; title: string; updatedAt: string }>
 }

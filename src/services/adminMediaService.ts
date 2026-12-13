@@ -4,7 +4,7 @@ import type { AdminMediaFolder, AdminMediaItem } from '@/types'
 const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/avif'])
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024
 const PUBLIC_MEDIA_PREFIX = '/storage/v1/object/public/media/'
-export const MEDIA_FOLDERS: AdminMediaFolder[] = ['projects', 'insights', 'pages']
+export const MEDIA_FOLDERS: AdminMediaFolder[] = ['projects', 'general']
 
 function getMediaClient() {
   if (!hasSupabase() || !supabase) {

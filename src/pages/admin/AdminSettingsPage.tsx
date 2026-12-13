@@ -373,24 +373,9 @@ export default function AdminSettingsPage() {
               items={savedSettings.navLinks.map((x) => ({ label: x.label, url: x.to }))}
             />
             <ReadOnlyLinksCard
-              badge="04 · Footer Services"
-              title="Footer Services Column"
-              items={savedSettings.footerServices.map((x) => ({ label: x.label, url: x.to }))}
-            />
-            <ReadOnlyLinksCard
-              badge="05 · Footer Company"
-              title="Footer Company Column"
-              items={savedSettings.footerCompany.map((x) => ({ label: x.label, url: x.to }))}
-            />
-            <ReadOnlyLinksCard
-              badge="06 · Social Links"
+              badge="04 · Social Links"
               title="Social Links"
               items={savedSettings.socialLinks.map((x) => ({ label: x.label, url: x.href }))}
-            />
-            <ReadOnlyLinksCard
-              badge="07 · Legal Links"
-              title="Legal Links"
-              items={savedSettings.legalLinks.map((x) => ({ label: x.label, url: x.href }))}
             />
           </div>
         )}
@@ -548,41 +533,12 @@ export default function AdminSettingsPage() {
             onChange={(list) => setForm((p) => ({ ...p, navLinks: list.map((x) => ({ label: x.label, to: x.url })) }))}
           />
           <LinkArrayCard
-            badge="04 · Footer Services"
-            title="Footer Services Column"
-            urlKey="to"
-            items={form.footerServices.map((x) => ({ label: x.label, url: x.to }))}
-            onChange={(list) =>
-              setForm((p) => ({ ...p, footerServices: list.map((x) => ({ label: x.label, to: x.url })) }))
-            }
-          />
-          <LinkArrayCard
-            badge="05 · Footer Company"
-            title="Footer Company Column"
-            urlKey="to"
-            items={form.footerCompany.map((x) => ({ label: x.label, url: x.to }))}
-            onChange={(list) =>
-              setForm((p) => ({ ...p, footerCompany: list.map((x) => ({ label: x.label, to: x.url })) }))
-            }
-          />
-          <LinkArrayCard
-            badge="06 · Social"
+            badge="04 · Social"
             title="Social Links"
             urlKey="href"
             items={form.socialLinks.map((x) => ({ label: x.label, url: x.href }))}
             onChange={(list) =>
               setForm((p) => ({ ...p, socialLinks: list.map((x) => ({ label: x.label, href: x.url })) }))
-            }
-          />
-          <LinkArrayCard
-            badge="07 · Legal"
-            title="Legal Links"
-            urlKey="href"
-            urlPlaceholder="/privacy-policy or https://..."
-            helper="Supports internal routes (e.g. /privacy-policy, /terms) or external URLs (https://...)."
-            items={form.legalLinks.map((x) => ({ label: x.label, url: x.href }))}
-            onChange={(list) =>
-              setForm((p) => ({ ...p, legalLinks: list.map((x) => ({ label: x.label, href: x.url })) }))
             }
           />
 

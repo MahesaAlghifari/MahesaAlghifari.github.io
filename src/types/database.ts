@@ -81,24 +81,6 @@ export interface Database {
         }
         Relationships: []
       }
-      page_contents: {
-        Row: {
-          slug: string
-          data: Json
-          updated_at: string
-        }
-        Insert: {
-          slug: string
-          data: Json
-          updated_at?: string
-        }
-        Update: {
-          slug?: string
-          data?: Json
-          updated_at?: string
-        }
-        Relationships: []
-      }
       projects: {
         Row: {
           id: string
@@ -258,108 +240,6 @@ export interface Database {
           images?: Json
           is_notice?: boolean
           sort_order?: number
-        }
-        Relationships: []
-      }
-      insights: {
-        Row: {
-          id: string
-          slug: string
-          category: string
-          published_date: string
-          title: string
-          excerpt: string
-          cover_image_url: string | null
-          author_name: string
-          author_role: string
-          read_time: string
-          body_blocks: Json
-          status: 'draft' | 'published' | 'archived'
-          sort_order: number
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          id?: string
-          slug: string
-          category: string
-          published_date: string
-          title: string
-          excerpt: string
-          cover_image_url?: string | null
-          author_name?: string
-          author_role?: string
-          read_time?: string
-          body_blocks?: Json
-          status?: 'draft' | 'published' | 'archived'
-          sort_order?: number
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          id?: string
-          slug?: string
-          category?: string
-          published_date?: string
-          title?: string
-          excerpt?: string
-          cover_image_url?: string | null
-          author_name?: string
-          author_role?: string
-          read_time?: string
-          body_blocks?: Json
-          status?: 'draft' | 'published' | 'archived'
-          sort_order?: number
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: []
-      }
-      leads: {
-        Row: {
-          id: string
-          name: string
-          email: string
-          phone: string | null
-          company: string
-          website: string | null
-          service: string
-          budget: string | null
-          details: string
-          status: 'new' | 'contacted' | 'qualified' | 'archived'
-          admin_notes: string | null
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          id?: string
-          name: string
-          email: string
-          phone?: string | null
-          company: string
-          website?: string | null
-          service: string
-          budget?: string | null
-          details: string
-          status?: 'new' | 'contacted' | 'qualified' | 'archived'
-          admin_notes?: string | null
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          id?: string
-          name?: string
-          email?: string
-          phone?: string | null
-          company?: string
-          website?: string | null
-          service?: string
-          budget?: string | null
-          details?: string
-          status?: 'new' | 'contacted' | 'qualified' | 'archived'
-          admin_notes?: string | null
-          created_at?: string
-          updated_at?: string
         }
         Relationships: []
       }

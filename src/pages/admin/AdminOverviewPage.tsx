@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import { ArrowIcon } from '@/components/ui/ArrowIcon'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { getAdminOverviewStats } from '@/services/adminService'
-import type { AdminOverviewStats, LeadStatus } from '@/types'
-import { ArrowIcon } from '@/components/ui/ArrowIcon'
+import type { AdminOverviewStats } from '@/types'
 import {
   ADMIN_CARD_CLASS,
   ADMIN_PILL_BTN_PRIMARY,
@@ -12,13 +12,6 @@ import {
   AdminNotice,
   AdminStatusBadge,
 } from '@/components/admin/AdminUi'
-
-const PIPELINE_META: Array<{ status: LeadStatus; label: string; barClass: string; pillClass: string }> = [
-  { status: 'new', label: 'New', barClass: 'bg-blue', pillClass: 'bg-soft text-blue' },
-  { status: 'contacted', label: 'Contacted', barClass: 'bg-navy', pillClass: 'bg-ice text-navy' },
-  { status: 'qualified', label: 'Qualified', barClass: 'bg-emerald-600', pillClass: 'bg-emerald-50 text-emerald-800' },
-  { status: 'archived', label: 'Archived', barClass: 'bg-slate/45', pillClass: 'bg-ice text-slate' },
-]
 
 export default function AdminOverviewPage() {
   usePageMeta('Admin Overview | Mahesa Alghifari', undefined, { noIndex: true })
@@ -71,72 +64,71 @@ export default function AdminOverviewPage() {
     badgeClass: string
   }> = [
     {
-      label: 'New Inquiries',
-      value: stats.newLeads,
-      sub: 'Awaiting follow-up',
-      to: '/admin/leads',
-      icon: 'leads',
-      badgeClass: 'bg-soft text-blue',
-    },
-    {
-      label: 'Total Leads',
-      value: stats.totalLeads,
-      sub: 'All captured submissions',
-      to: '/admin/leads',
-      icon: 'overview',
-      badgeClass: 'bg-emerald-50 text-emerald-800',
-    },
-    {
       label: 'Published Projects',
       value: stats.publishedProjects,
-      sub: `${stats.draftProjects} in draft`,
+      sub: `${stats.draftProjects} in draft · ${stats.totalProjects} total`,
       to: '/admin/projects',
       icon: 'projects',
       badgeClass: 'bg-soft text-blue',
     },
     {
-      label: 'Published Insights',
-      value: stats.publishedInsights,
-      sub: `${stats.draftInsights} in draft`,
-      to: '/admin/insights',
-      icon: 'insights',
+      label: 'Featured Showcase',
+      value: stats.featuredProjects,
+      sub: 'Highlighted on Home (/)',
+      to: '/admin/projects',
+      icon: 'overview',
+      badgeClass: 'bg-emerald-50 text-emerald-800',
+    },
+    {
+      label: 'Design & Web Dev',
+      value: stats.designCount + stats.webCount,
+      sub: `${stats.designCount} Design · ${stats.webCount} Web Dev`,
+      to: '/admin/projects',
+      icon: 'edit',
+      badgeClass: 'bg-soft text-blue',
+    },
+    {
+      label: 'Photography Series',
+      value: stats.photoCount,
+      sub: 'Active on /work Photography tab',
+      to: '/admin/projects',
+      icon: 'media',
       badgeClass: 'bg-amber-50 text-amber-800',
     },
   ]
 
-  const modules = [
-    { num: '01', title: 'Leads Pipeline', desc: 'Triage new client submissions & CSV/PDF.', to: '/admin/leads' },
-    { num: '02', title: 'Portfolio Work', desc: 'Case studies, covers & process stages.', to: '/admin/projects' },
-    { num: '03', title: 'Insights Blog', desc: 'Structured articles & reading blocks.', to: '/admin/insights' },
-    { num: '04', title: 'Media Library', desc: 'Supabase Storage asset manager.', to: '/admin/media' },
-    { num: '05', title: 'Page Content', desc: 'Headlines, offerings & page sections.', to: '/admin/pages' },
-    { num: '06', title: 'Site Settings', desc: 'Navigation, footer links & SEO toggle.', to: '/admin/settings' },
+  const disciplineBars = [
+    { label: 'Design', count: stats.designCount, barClass: 'bg-blue', pillClass: 'bg-soft text-blue' },
+    { label: 'Web Development', count: stats.webCount, barClass: 'bg-navy', pillClass: 'bg-ice text-navy' },
+    { label: 'Photography', count: stats.photoCount, barClass: 'bg-emerald-600', pillClass: 'bg-emerald-50 text-emerald-800' },
   ]
+  const totalProjectsDivisor = Math.max(1, stats.totalProjects)
 
-  const totalPipeline = Math.max(
-    1,
-    PIPELINE_META.reduce((acc, item) => acc + (stats.leadPipeline[item.status] ?? 0), 0),
-  )
+  const modules = [
+    { num: '01', title: 'Portfolio Projects', desc: 'Case studies, disciplines, covers & stages.', to: '/admin/projects' },
+    { num: '02', title: 'Media Library', desc: 'Supabase Storage asset manager.', to: '/admin/media' },
+    { num: '03', title: 'Site Settings', desc: 'Identity, contact, socials & SEO toggle.', to: '/admin/settings' },
+  ]
 
   return (
     <div className="space-y-6">
       <section className="flex flex-col justify-between gap-4 rounded-2xl bg-soft/50 p-6 sm:flex-row sm:items-center sm:p-7">
         <div>
           <span className="inline-flex rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-blue">
-            Admin Workspace
+            Portfolio CMS
           </span>
           <h2 className="mt-3 font-display text-xl font-bold text-navy sm:text-2xl">
             Welcome back to Mahesa Portfolio Admin
           </h2>
           <p className="mt-1 text-sm text-slate">
-            {stats.newLeads > 0
-              ? `You have ${stats.newLeads} new client ${stats.newLeads === 1 ? 'inquiry' : 'inquiries'} ready for review.`
-              : 'All incoming client inquiries are up to date.'}
+            {stats.totalProjects > 0
+              ? `Managing ${stats.publishedProjects} published case ${stats.publishedProjects === 1 ? 'study' : 'studies'} and ${stats.featuredProjects} featured showcase items.`
+              : 'Your portfolio database is ready. Add your first case study to populate Home & /work.'}
           </p>
         </div>
 
-        <Link to="/admin/leads" className={`${ADMIN_PILL_BTN_PRIMARY} shrink-0`}>
-          <span>Review Inquiries</span>
+        <Link to="/admin/projects?mode=new" className={`${ADMIN_PILL_BTN_PRIMARY} shrink-0`}>
+          <span>New Project</span>
           <ArrowIcon />
         </Link>
       </section>
@@ -160,52 +152,47 @@ export default function AdminOverviewPage() {
         ))}
       </div>
 
-      {/* Lead Pipeline Breakdown & Drafts Waiting Review */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.2fr_1fr]">
         <section className={`${ADMIN_CARD_CLASS} space-y-5 p-6`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="font-display text-lg font-bold text-navy">Lead Pipeline Breakdown</h2>
-              <p className="text-xs text-slate">Distribution across triage stages</p>
+              <h2 className="font-display text-lg font-bold text-navy">Portfolio Discipline Mix</h2>
+              <p className="text-xs text-slate">Distribution across /work tabs</p>
             </div>
             <Link
-              to="/admin/leads"
+              to="/admin/projects"
               className="inline-flex min-h-11 items-center rounded-full bg-ice px-4 text-xs font-semibold text-navy transition hover:bg-soft hover:text-blue"
             >
-              Open Pipeline →
+              Manage Projects →
             </Link>
           </div>
 
           <div
             className="flex h-3.5 w-full overflow-hidden rounded-full bg-ice"
             role="img"
-            aria-label="Proportional lead pipeline status bar"
+            aria-label="Proportional discipline distribution bar"
           >
-            {stats.totalLeads > 0 &&
-              PIPELINE_META.map((item) => {
-                const count = stats.leadPipeline[item.status] ?? 0
-                if (count === 0) return null
-                const pct = (count / totalPipeline) * 100
-                return <div key={item.status} className={`h-full ${item.barClass}`} style={{ width: `${pct}%` }} />
+            {stats.totalProjects > 0 &&
+              disciplineBars.map((item) => {
+                if (item.count === 0) return null
+                const pct = (item.count / totalProjectsDivisor) * 100
+                return <div key={item.label} className={`h-full ${item.barClass}`} style={{ width: `${pct}%` }} />
               })}
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            {PIPELINE_META.map((item) => {
-              const count = stats.leadPipeline[item.status] ?? 0
-              return (
-                <Link
-                  key={item.status}
-                  to="/admin/leads"
-                  className="flex min-h-11 flex-col justify-between rounded-xl border border-line/60 bg-ice/45 p-3.5 transition hover:border-blue/50 hover:bg-soft/30"
-                >
-                  <span className={`inline-flex w-max rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${item.pillClass}`}>
-                    {item.label}
-                  </span>
-                  <span className="mt-2 font-display text-xl font-bold text-navy">{count}</span>
-                </Link>
-              )
-            })}
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+            {disciplineBars.map((item) => (
+              <Link
+                key={item.label}
+                to="/admin/projects"
+                className="flex min-h-11 flex-col justify-between rounded-xl border border-line/60 bg-ice/45 p-3.5 transition hover:border-blue/50 hover:bg-soft/30"
+              >
+                <span className={`inline-flex w-max rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${item.pillClass}`}>
+                  {item.label}
+                </span>
+                <span className="mt-2 font-display text-xl font-bold text-navy">{item.count}</span>
+              </Link>
+            ))}
           </div>
         </section>
 
@@ -213,7 +200,7 @@ export default function AdminOverviewPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="font-display text-lg font-bold text-navy">Drafts Waiting Review</h2>
-              <p className="text-xs text-slate">Unpublished case studies &amp; articles</p>
+              <p className="text-xs text-slate">Unpublished case studies</p>
             </div>
             <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">
               {stats.draftItems.length} drafts
@@ -222,20 +209,20 @@ export default function AdminOverviewPage() {
 
           {stats.draftItems.length === 0 ? (
             <p className="rounded-xl bg-ice/60 p-6 text-center text-sm text-slate">
-              All projects and insights are published.
+              All portfolio projects are published.
             </p>
           ) : (
             <div className="space-y-2.5">
               {stats.draftItems.slice(0, 5).map((item) => (
                 <Link
-                  key={`${item.type}-${item.id}`}
-                  to={item.type === 'project' ? `/admin/projects?id=${item.id}` : `/admin/insights?id=${item.id}`}
+                  key={item.id}
+                  to={`/admin/projects?id=${item.id}`}
                   className="flex min-h-11 items-center justify-between gap-3 rounded-xl bg-ice/55 px-4 py-3 transition hover:bg-soft/40"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-bold text-blue uppercase">
-                        {item.type}
+                        Project
                       </span>
                       <span className="truncate text-sm font-semibold text-navy">{item.title}</span>
                     </div>
@@ -252,49 +239,46 @@ export default function AdminOverviewPage() {
         <section className={`${ADMIN_CARD_CLASS} p-6`}>
           <div className="flex flex-wrap items-center justify-between gap-3 pb-5">
             <div>
-              <h2 className="font-display text-lg font-bold text-navy">Recent Inquiries</h2>
-              <p className="text-xs text-slate">Latest contact form submissions from Supabase</p>
+              <h2 className="font-display text-lg font-bold text-navy">Recent Projects</h2>
+              <p className="text-xs text-slate">Latest updated portfolio items in Supabase</p>
             </div>
             <Link
-              to="/admin/leads"
+              to="/admin/projects"
               className="inline-flex min-h-11 items-center rounded-full bg-ice px-4 text-xs font-semibold text-navy transition hover:bg-soft hover:text-blue"
             >
               See all →
             </Link>
           </div>
 
-          {stats.recentLeads.length === 0 ? (
-            <p className="rounded-xl bg-ice/60 p-6 text-center text-sm text-slate">No inquiries received yet.</p>
+          {stats.recentProjects.length === 0 ? (
+            <p className="rounded-xl bg-ice/60 p-6 text-center text-sm text-slate">No projects created in Supabase yet.</p>
           ) : (
             <div className="space-y-2.5">
-              {stats.recentLeads.map((lead) => (
+              {stats.recentProjects.map((project) => (
                 <div
-                  key={lead.id}
+                  key={project.id}
                   className="flex flex-col justify-between gap-3 rounded-xl bg-ice/55 p-4 transition hover:bg-soft/40 sm:flex-row sm:items-center"
                 >
-                  <div className="flex min-w-0 items-center gap-3.5">
-                    <div
-                      aria-hidden="true"
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white font-display text-sm font-bold text-blue shadow-xs"
-                    >
-                      {lead.company.charAt(0).toUpperCase()}
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="truncate font-semibold text-navy">{project.name}</span>
+                      <AdminStatusBadge status={project.status} />
+                      {project.isFeaturedHome && (
+                        <span className="rounded-full bg-soft px-2.5 py-0.5 text-[10px] font-semibold text-blue">
+                          Featured
+                        </span>
+                      )}
                     </div>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="truncate font-semibold text-navy">{lead.company}</span>
-                        <AdminStatusBadge status={lead.status} />
-                      </div>
-                      <p className="mt-0.5 truncate text-xs text-slate">
-                        {lead.name} · {lead.service}
-                      </p>
-                    </div>
+                    <p className="mt-0.5 truncate text-xs text-slate">
+                      {project.discipline ?? project.category} · {project.industry}
+                    </p>
                   </div>
 
                   <Link
-                    to={`/admin/leads?id=${lead.id}`}
+                    to={`/admin/projects?id=${project.id}`}
                     className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-line bg-white px-4 text-xs font-semibold text-navy transition hover:border-blue hover:text-blue"
                   >
-                    Inspect
+                    Open
                   </Link>
                 </div>
               ))}
@@ -305,7 +289,7 @@ export default function AdminOverviewPage() {
         <section className={`${ADMIN_CARD_CLASS} p-6`}>
           <div className="pb-5">
             <h2 className="font-display text-lg font-bold text-navy">Quick Modules</h2>
-            <p className="text-xs text-slate">Jump directly into a content manager</p>
+            <p className="text-xs text-slate">Active workspace tools</p>
           </div>
 
           <div className="space-y-2.5">

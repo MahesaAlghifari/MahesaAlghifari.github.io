@@ -1,28 +1,32 @@
 # Supabase Backend Setup — Mahesa Alghifari Portfolio
 
-Panduan menghubungkan portofolio pribadi Mahesa Alghifari (`https://kshntuksiljyfoivucmy.supabase.co`) ke Supabase PostgreSQL, Storage, Auth Admin, dan manajemen proyek melalui `/admin`.
+Panduan menghubungkan portofolio pribadi Mahesa Alghifari (`https://kshntuksiljyfoivucmy.supabase.co`) ke Supabase PostgreSQL, Media Storage, Auth Admin, dan CMS Proyek (`/admin`).
 
 > Selama `.env.local` belum diisi (`VITE_SUPABASE_URL` & `VITE_SUPABASE_ANON_KEY`), frontend otomatis berjalan dalam mode fallback lokal memakai `src/data/*.ts`.
 
 ---
 
-## 1. Buat / Buka Project Supabase
-1. Login ke [Supabase Dashboard](https://supabase.com/dashboard) dan buka project (`kshntuksiljyfoivucmy` atau project baru).
-2. Catat **Project URL** dan **anon public key** di **Project Settings → API**.
+## 1. Arsitektur 4 Tabel Inti + Media Storage
+
+Skema ramping di `supabase/schema_mahesa.sql` selaras 100% dengan halaman publik portofolio (`/`, `/work`, `/work/:slug`, `/about`, `/service`, `/contact`):
+
+1. **`public.admin_users`** — Allowlist akses Admin (`/admin/login`) yang dicek oleh helper `is_admin()`.
+2. **`public.site_settings`** — Identitas brand, tagline, email, nomor & pesan WhatsApp, link sosial media, serta flag SEO `robots_index`.
+3. **`public.projects`** — Daftar proyek portofolio untuk **Selected Showcase** di Beranda dan tab **`Design` / `Web Development` / `Photography`** di `/work` (memakai kolom `discipline`).
+4. **`public.case_study_sections`** — Tahapan & galeri detail studi kasus pada `/work/:slug`.
+5. **Storage bucket `media`** — Bucket publik untuk upload & pengelolaan aset gambar proyek melalui **Media Library** (`/admin/media`).
 
 ---
 
-## 2. Jalankan Skema Final (`supabase/schema_mahesa.sql`)
-Buka **SQL Editor** di Supabase Dashboard, salin seluruh isi **`supabase/schema_mahesa.sql`**, lalu klik **Run**:
-- Membuat 7 tabel (`admin_users`, `site_settings`, `page_contents`, `projects` lengkap dengan kolom `discipline`, `case_study_sections`, `insights`, `leads`), trigger `set_updated_at()`, dan fungsi `is_admin()`.
-- Mengaktifkan Row Level Security (RLS), kebijakan akses publik/admin, `GRANT` eksplisit untuk `anon` & `authenticated`, serta membuat bucket publik Storage **`media`**.
-- Mengisi seed bersih `public.site_settings` (`id = 1`) versi **Mahesa Alghifari** tanpa data proyek lama.
+## 2. Jalankan Skema di Supabase SQL Editor
+1. Buka **SQL Editor** pada project Supabase Anda.
+2. Salin seluruh isi **`supabase/schema_mahesa.sql`**, lalu klik **Run**.
 
 ---
 
 ## 3. Buat & Daftarkan Akun Admin
-1. Buka **Authentication → Users → Add user** di Supabase Dashboard dan buat user admin (mis. `mahesawork.19@gmail.com`) beserta password.
-2. Salin `User UID`, lalu jalankan SQL berikut di **SQL Editor**:
+1. Buka **Authentication → Users → Add user** dan buat akun admin (mis. `mahesawork.19@gmail.com`) beserta password.
+2. Salin `User UID`, lalu jalankan di **SQL Editor**:
 
 ```sql
 INSERT INTO public.admin_users (user_id, email, role)
@@ -40,4 +44,4 @@ VITE_SUPABASE_URL=https://kshntuksiljyfoivucmy.supabase.co
 VITE_SUPABASE_ANON_KEY=<your-anon-key>
 ```
 
-Restart `pnpm dev`, login ke `/admin/login`, dan kelola proyek langsung lewat `/admin/projects` dengan pemilih tab **Portfolio Tab (Discipline)**: `Design`, `Web Development`, atau `Photography`.
+Restart `pnpm dev`, login ke `/admin/login`, lalu kelola proyek langsung melalui `/admin/projects` menggunakan pemilih **Portfolio Tab (Discipline)** (`Design`, `Web Development`, atau `Photography`).

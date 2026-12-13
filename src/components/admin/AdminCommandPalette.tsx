@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { listAllInsights, listAllProjects, listLeads } from '@/services/adminService'
+import { listAllProjects } from '@/services/adminService'
 import { ADMIN_CARD_CLASS, AdminIcon, type AdminIconName } from './AdminUi'
 
 interface PaletteItem {
@@ -13,17 +13,11 @@ interface PaletteItem {
 }
 
 const STATIC_ENTRIES: PaletteItem[] = [
-  { id: 'nav-overview', title: 'Overview', subtitle: 'Dashboard stats, pipeline & drafts', group: 'Navigation', icon: 'overview', to: '/admin' },
-  { id: 'nav-leads', title: 'Leads & Inquiries', subtitle: 'Client submissions & CSV/PDF export', group: 'Navigation', icon: 'leads', to: '/admin/leads' },
+  { id: 'nav-overview', title: 'Overview', subtitle: 'Portfolio stats, disciplines & drafts', group: 'Navigation', icon: 'overview', to: '/admin' },
   { id: 'nav-projects', title: 'Projects', subtitle: 'Portfolio work & case studies', group: 'Navigation', icon: 'projects', to: '/admin/projects' },
-  { id: 'nav-insights', title: 'Insights', subtitle: 'Editorial articles & blocks', group: 'Navigation', icon: 'insights', to: '/admin/insights' },
-  { id: 'nav-pages', title: 'Page Content', subtitle: 'Headlines, offerings & page sections', group: 'Navigation', icon: 'pages', to: '/admin/pages' },
+  { id: 'nav-new-project', title: 'Create New Project', subtitle: 'Add a new case study to /work', group: 'Navigation', icon: 'edit', to: '/admin/projects?mode=new' },
   { id: 'nav-media', title: 'Media Library', subtitle: 'Supabase Storage image assets', group: 'Navigation', icon: 'media', to: '/admin/media' },
-  { id: 'nav-settings', title: 'Site Settings', subtitle: 'Brand, navigation links & SEO', group: 'System', icon: 'settings', to: '/admin/settings' },
-  { id: 'page-home', title: 'Page: Home', subtitle: 'Landing hero, principles & steps (/)', group: 'Pages', icon: 'pages', to: '/admin/pages?slug=home' },
-  { id: 'page-services', title: 'Page: Services', subtitle: 'Offerings & connected growth (/services)', group: 'Pages', icon: 'pages', to: '/admin/pages?slug=services' },
-  { id: 'page-about', title: 'Page: About', subtitle: 'Identity, mission & philosophy (/about)', group: 'Pages', icon: 'pages', to: '/admin/pages?slug=about' },
-  { id: 'page-contact', title: 'Page: Contact', subtitle: 'Inquiry copy & dropdown options (/contact)', group: 'Pages', icon: 'pages', to: '/admin/pages?slug=contact' },
+  { id: 'nav-settings', title: 'Site Settings', subtitle: 'Brand, contact, social links & SEO', group: 'System', icon: 'settings', to: '/admin/settings' },
 ]
 
 export function AdminCommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -43,35 +37,17 @@ export function AdminCommandPalette({ open, onClose }: { open: boolean; onClose:
     let active = true
     setLoading(true)
 
-    Promise.all([listAllProjects(), listAllInsights(), listLeads('all')])
-      .then(([projects, insights, leads]) => {
+    listAllProjects()
+      .then((projects) => {
         if (!active) return
-        const next: PaletteItem[] = [
-          ...projects.map((p) => ({
-            id: `proj-${p.id}`,
-            title: p.name,
-            subtitle: `${p.category} · ${p.status}`,
-            group: 'Projects',
-            icon: 'projects' as const,
-            to: `/admin/projects?id=${p.id}`,
-          })),
-          ...insights.map((a) => ({
-            id: `ins-${a.id}`,
-            title: a.title,
-            subtitle: `${a.category} · ${a.status}`,
-            group: 'Insights',
-            icon: 'insights' as const,
-            to: `/admin/insights?id=${a.id}`,
-          })),
-          ...leads.slice(0, 20).map((l) => ({
-            id: `lead-${l.id}`,
-            title: `${l.company} — ${l.name}`,
-            subtitle: `${l.service} · ${l.status}`,
-            group: 'Leads',
-            icon: 'leads' as const,
-            to: `/admin/leads?id=${l.id}`,
-          })),
-        ]
+        const next: PaletteItem[] = projects.map((p) => ({
+          id: `proj-${p.id}`,
+          title: p.name,
+          subtitle: `${p.discipline ?? p.category} · ${p.status}`,
+          group: 'Projects',
+          icon: 'projects' as const,
+          to: `/admin/projects?id=${p.id}`,
+        }))
         setDynamicItems(next)
       })
       .catch(() => {
@@ -148,7 +124,7 @@ export function AdminCommandPalette({ open, onClose }: { open: boolean; onClose:
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to project, insight, lead, page, or setting..."
+            placeholder="Jump to project, media, or setting..."
             aria-label="Quick search admin items"
             className="min-h-11 flex-1 bg-transparent text-base text-navy outline-none lg:text-sm"
           />
@@ -162,17 +138,15 @@ export function AdminCommandPalette({ open, onClose }: { open: boolean; onClose:
           </button>
         </div>
 
-        <div className="max-h-[55vh] overflow-y-auto p-2.5">
-          {loading && dynamicItems.length === 0 && (
-            <p className="px-3 py-2 text-xs text-slate">Loading workspace records...</p>
-          )}
-
-          {results.length === 0 ? (
-            <p className="p-8 text-center text-sm text-slate">No matching items found.</p>
+        <div className="max-h-[60vh] overflow-y-auto p-2.5">
+          {loading && dynamicItems.length === 0 ? (
+            <p className="px-3 py-6 text-center text-xs text-slate">Indexing workspace records...</p>
+          ) : results.length === 0 ? (
+            <p className="px-3 py-6 text-center text-xs text-slate">No matching items found.</p>
           ) : (
             <div className="space-y-1">
               {results.map((item, idx) => {
-                const isSelected = idx === activeIndex
+                const active = idx === activeIndex
                 return (
                   <button
                     key={item.id}
@@ -180,16 +154,16 @@ export function AdminCommandPalette({ open, onClose }: { open: boolean; onClose:
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => selectItem(item)}
                     className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition ${
-                      isSelected ? 'bg-soft text-navy' : 'hover:bg-ice/70'
+                      active ? 'bg-soft text-navy' : 'hover:bg-ice'
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <span
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                          isSelected ? 'bg-white text-blue' : 'bg-ice text-slate'
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+                          active ? 'bg-blue text-white' : 'bg-ice text-slate'
                         }`}
                       >
-                        <AdminIcon name={item.icon} />
+                        <AdminIcon name={item.icon} className="h-3.5 w-3.5" />
                       </span>
                       <div className="min-w-0">
                         <p className="truncate text-sm font-semibold text-navy">{item.title}</p>
@@ -204,11 +178,6 @@ export function AdminCommandPalette({ open, onClose }: { open: boolean; onClose:
               })}
             </div>
           )}
-        </div>
-
-        <div className="flex items-center justify-between border-t border-line/60 bg-ice/50 px-4 py-2 text-[11px] text-slate">
-          <span>Use ↑ ↓ to navigate · Enter to open</span>
-          <span>Esc to close</span>
         </div>
       </div>
     </div>
