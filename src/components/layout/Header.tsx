@@ -90,10 +90,10 @@ export function Header({
     <header className="pointer-events-none fixed inset-x-0 top-3 z-50 sm:top-4">
       <div className="shell relative z-2">
         <div
-          className={`pointer-events-auto flex h-14 items-center justify-between gap-3 rounded-2xl border px-4 backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 sm:h-15 sm:px-5 ${capsuleSurface}`}
+          className={`pointer-events-auto flex h-14 items-center justify-between gap-2 rounded-2xl border px-3.5 backdrop-blur-xl backdrop-saturate-150 transition-all duration-300 sm:h-15 sm:gap-3 sm:px-5 ${capsuleSurface}`}
         >
-          {/* Left — Brand Avatar & Availability */}
-          <div className="flex min-w-0 items-center gap-3">
+          {/* Left: Brand Avatar & Availability */}
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Link
               to="/"
               className={`inline-flex min-h-10 items-center gap-2.5 rounded-full pr-1 transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 ${
@@ -134,7 +134,7 @@ export function Header({
             </span>
           </div>
 
-          {/* Center / Right — Transparent Desktop Menu + Underline Active + Theme Switch + Contact CTA */}
+          {/* Center / Right: Transparent Desktop Menu + Underline Active + Theme Switch + Contact CTA */}
           <nav
             id="main-navigation"
             aria-label="Main navigation"
@@ -191,7 +191,7 @@ export function Header({
                   type="button"
                   onClick={onToggleTheme}
                   aria-label={isDark ? 'Switch to Light mode' : 'Switch to Dark mode'}
-                  className={`inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border px-3.5 py-2 font-sans text-xs font-medium transition-all duration-200 ${themeToggleSurface}`}
+                  className={`hidden min-h-10 items-center justify-center gap-1.5 rounded-full border px-3.5 py-2 font-sans text-xs font-medium transition-all duration-200 lg:inline-flex ${themeToggleSurface}`}
                 >
                   {isDark ? <IconSun className="h-3.5 w-3.5" /> : <IconMoon className="h-3.5 w-3.5" />}
                   <span>{isDark ? 'Light' : 'Dark'}</span>
@@ -218,7 +218,7 @@ export function Header({
           </nav>
 
           {/* Mobile Controls */}
-          <div className="z-3 flex items-center gap-2 lg:hidden">
+          <div className="z-3 flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
             {showThemeToggle && onToggleTheme && (
               <button
                 type="button"

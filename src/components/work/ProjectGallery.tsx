@@ -161,7 +161,7 @@ export function ProjectGallery({
 
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/20 pt-4">
             <p className="max-w-2xl text-xs leading-relaxed text-white/90 sm:text-sm">
-              {activeImage.caption || `${projectName} — Screen ${String(activeIndex + 1).padStart(2, '0')}`}
+              {activeImage.caption || `${projectName} · Screen ${String(activeIndex + 1).padStart(2, '0')}`}
             </p>
 
             {images.length > 1 && (

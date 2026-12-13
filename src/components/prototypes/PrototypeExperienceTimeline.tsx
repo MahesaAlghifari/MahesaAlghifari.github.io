@@ -71,7 +71,7 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                     aria-expanded={isOpen}
                     aria-label={`${isOpen ? 'Collapse' : 'Expand'} ${row.role}`}
                     onClick={() => handleNodeClick(idx)}
-                    className={`absolute top-0 left-0 z-20 flex h-11 w-11 items-center justify-center rounded-full font-sans text-xs font-semibold tracking-wider transition-all duration-300 md:left-1/2 md:-translate-x-1/2 ${
+                    className={`absolute top-0 left-0 z-20 flex h-10 w-10 items-center justify-center rounded-full font-sans text-xs font-semibold tracking-wider transition-all duration-300 sm:h-11 sm:w-11 md:left-1/2 md:-translate-x-1/2 ${
                       isOpen
                         ? isDark
                           ? 'scale-110 bg-[#3B82F6] text-white shadow-[0_0_24px_rgba(59,130,246,0.55)] ring-4 ring-[#3B82F6]/20'
@@ -85,7 +85,7 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                   </button>
 
                   <div
-                    className={`pl-16 md:pl-0 ${
+                    className={`pl-14 sm:pl-16 md:pl-0 ${
                       isRightSide
                         ? 'md:col-start-2 md:pl-14'
                         : 'md:col-start-1 md:pr-14 md:text-right'

@@ -235,7 +235,7 @@ export default function CaseStudyPage() {
   const overviewHeading = project.overviewTitle?.trim() || project.name
   const overviewRightText =
     overviewHeading.toLowerCase() === project.overview.trim().toLowerCase()
-      ? `Built for ${project.industry.toLowerCase()} — ${project.services}.`
+      ? `Built for ${project.industry.toLowerCase()}: ${project.services}.`
       : project.overview
 
   const overviewVisualUrl = project.overviewImageUrl?.trim() || project.coverImageUrl?.trim() || null
@@ -274,11 +274,11 @@ export default function CaseStudyPage() {
           dark={isDark}
           rightSlot={
             deliverables.length > 0 ? (
-              <div className="flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 lg:justify-end">
+              <div className="flex flex-wrap items-center gap-2 lg:justify-end">
                 {deliverables.map((item) => (
                   <span
                     key={item}
-                    className={`inline-flex shrink-0 items-center rounded-full border px-3.5 py-1.5 font-sans text-xs font-medium whitespace-nowrap ${
+                    className={`inline-flex items-center rounded-full border px-3.5 py-1.5 font-sans text-xs font-medium ${
                       isDark
                         ? 'border-white/12 bg-white/[0.06] text-zinc-200'
                         : 'border-zinc-200/80 bg-white text-[#0B0D12]'
@@ -366,7 +366,7 @@ export default function CaseStudyPage() {
 
         {project.isFictional && (
           <p className={`text-left font-sans text-xs font-light ${useDarkCard ? 'text-zinc-400' : 'text-zinc-500'}`}>
-            Concept showcase benchmarks illustrate expected impact targets — no historical client revenue is claimed.
+            Concept showcase benchmarks illustrate expected impact targets; no historical client revenue is claimed.
           </p>
         )}
       </section>
@@ -422,7 +422,7 @@ export default function CaseStudyPage() {
 
             <div className="space-y-3">
               <h1
-                className={`font-display text-[clamp(36px,5vw,60px)] leading-[1.04] font-extrabold tracking-[-0.035em] ${
+                className={`font-display text-[clamp(30px,5vw,60px)] leading-[1.04] font-extrabold tracking-[-0.035em] ${
                   isDark ? 'text-white' : 'text-[#0B0D12]'
                 }`}
               >

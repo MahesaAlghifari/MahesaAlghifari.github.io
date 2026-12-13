@@ -54,7 +54,7 @@ export default function WorkPortfolioPage() {
     >
       <PageBackdrop theme={theme} />
 
-      <section className="relative z-10 bg-transparent pt-32 pb-10 sm:pt-36 sm:pb-14">
+      <section className="relative z-10 bg-transparent pt-28 pb-10 sm:pt-36 sm:pb-14">
         <div className="shell relative z-10 space-y-10 sm:space-y-12">
           {/* Centered Editorial Header */}
           <div className="mx-auto max-w-3xl space-y-5 text-center">
@@ -63,7 +63,7 @@ export default function WorkPortfolioPage() {
             </span>
 
             <h1
-              className={`font-display text-[clamp(34px,5.2vw,60px)] tracking-[-0.035em] leading-[1.04] ${
+              className={`font-display text-[clamp(28px,5.2vw,60px)] tracking-[-0.035em] leading-[1.04] ${
                 isDark ? 'text-white' : 'text-[#0B0D12]'
               }`}
             >

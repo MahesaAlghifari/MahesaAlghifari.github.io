@@ -147,7 +147,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 Multidisciplinary Portfolio
               </p>
               <h1
-                className={`font-display text-[clamp(44px,7.5vw,96px)] tracking-[-0.04em] leading-[0.94] uppercase ${
+                className={`font-display text-[clamp(34px,7.5vw,96px)] tracking-[-0.04em] leading-[0.94] uppercase ${
                   isDark ? 'text-white' : 'text-[#0B0D12]'
                 }`}
               >
@@ -191,7 +191,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 Visual Design · UI/UX · Web Dev
               </p>
               <p className={`font-display text-xl tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                <span className="font-extrabold">2020 — 2026</span>
+                <span className="font-extrabold">2020 – 2026</span>
                 <span className="font-light"> · Cross-Functional</span>
               </p>
             </div>
@@ -216,10 +216,10 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
         </div>
       </section>
 
-      {/* 1. Craft & Capabilities (#disciplines — Full-Width Centered 3-Column Editorial Disciplines) */}
+      {/* 1. Craft & Capabilities (#disciplines: Full-Width Centered 3-Column Editorial Disciplines) */}
       <section
         id="disciplines"
-        className="relative z-10 scroll-mt-24 bg-transparent py-12 sm:py-16"
+        className="relative z-10 scroll-mt-24 bg-transparent py-10 sm:py-16"
       >
         <div className="shell space-y-10 sm:space-y-12">
           <div className="mx-auto max-w-2xl space-y-2 text-center">
@@ -269,10 +269,10 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
         </div>
       </section>
 
-      {/* 2. About (#about — True Alpha Cutout Portrait Centered + Targeted Head Reticle) */}
+      {/* 2. About (#about: True Alpha Cutout Portrait Centered + Targeted Head Reticle) */}
       <section
         id="about"
-        className="relative z-10 scroll-mt-24 bg-transparent py-14 sm:py-20"
+        className="relative z-10 scroll-mt-24 bg-transparent py-12 sm:py-20"
       >
         <div className="shell relative z-10">
           <div className="mx-auto mb-8 max-w-2xl space-y-3 text-center sm:mb-10">
@@ -339,12 +339,12 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
 
             {/* Center Cutout Portrait + Targeted Head Reticle */}
             <div className="order-1 lg:order-2 lg:col-span-4">
-              <div className="relative mx-auto max-w-[340px]">
+              <div className="relative mx-auto max-w-[280px] sm:max-w-[340px]">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 380 380"
                   fill="none"
-                  className={`pointer-events-none absolute top-[22%] left-1/2 -z-10 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 overflow-visible sm:h-[370px] sm:w-[370px] ${
+                  className={`pointer-events-none absolute top-[22%] left-1/2 -z-10 h-[250px] w-[250px] -translate-x-1/2 -translate-y-1/2 overflow-visible sm:h-[370px] sm:w-[370px] ${
                     isDark ? 'text-[#93C5FD]/18' : 'text-[#245bdb]/18'
                   }`}
                 >
@@ -459,10 +459,10 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
         </div>
       </section>
 
-      {/* 3. Selected Showcase (#work — Featured 1+2 Layout without Filter Tabs) */}
+      {/* 3. Selected Showcase (#work: Featured 1+2 Layout without Filter Tabs) */}
       <section
         id="work"
-        className="relative z-10 scroll-mt-24 bg-transparent py-14 sm:py-20"
+        className="relative z-10 scroll-mt-24 bg-transparent py-12 sm:py-20"
       >
         <div className="shell relative z-10">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
@@ -509,13 +509,13 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
       {/* Partner & Institution Logos Strip */}
       <PartnerLogosStrip theme={theme} />
 
-      {/* 5. Experience (#experience — Center-Line Timeline) */}
+      {/* 5. Experience (#experience: Center-Line Timeline) */}
       <PrototypeExperienceTimeline theme={theme} />
 
-      {/* 6. Highlights (#highlights — 05 / Craft Manifesto Editorial Split + Principle Index) */}
+      {/* 6. Highlights (#highlights: 05 / Craft Manifesto Editorial Split + Principle Index) */}
       <section
         id="highlights"
-        className="relative z-10 scroll-mt-24 bg-transparent py-12 sm:py-16"
+        className="relative z-10 scroll-mt-24 bg-transparent py-10 sm:py-16"
       >
         <SectionOrnaments variant="highlights" theme={theme} />
 
@@ -527,7 +527,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               </span>
               <p
                 aria-label={HIGHLIGHT_STATEMENTS.manifesto}
-                className={`font-display text-[clamp(30px,4.5vw,56px)] font-light tracking-[-0.03em] leading-[1.08] ${
+                className={`font-display text-[clamp(26px,4.5vw,56px)] font-light tracking-[-0.03em] leading-[1.08] ${
                   isDark ? 'text-white' : 'text-[#0B0D12]'
                 }`}
               >
@@ -557,12 +557,12 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                     key={line.tag}
                     onMouseEnter={() => setActiveHighlightIdx(idx)}
                     onClick={() => setActiveHighlightIdx(idx)}
-                    className={`group flex cursor-pointer items-center gap-6 py-3 transition-all duration-300 sm:gap-10 ${
-                      active ? 'translate-x-2' : 'opacity-65 hover:opacity-100'
+                    className={`group flex cursor-pointer items-center gap-4 py-3 transition-all duration-300 sm:gap-10 ${
+                      active ? 'sm:translate-x-2' : 'opacity-65 hover:opacity-100'
                     }`}
                   >
                     <span
-                      className={`w-14 shrink-0 font-display text-4xl font-light tracking-tighter transition-colors sm:w-20 sm:text-5xl ${
+                      className={`w-11 shrink-0 font-display text-4xl font-light tracking-tighter transition-colors sm:w-20 sm:text-5xl ${
                         active
                           ? accentText
                           : isDark

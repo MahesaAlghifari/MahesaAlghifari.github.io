@@ -54,9 +54,9 @@ export const ABOUT_SNAPSHOT: AboutSnapshot = {
   headline: 'Design. Code. Deliver.',
   tagline: 'Multidisciplinary Designer & Developer.',
   studioNote:
-    'Detail-oriented Designer and Developer crafting visual communication, intuitive UI/UX systems, and functional web solutions—end-to-end from concept and design to API integration and testing.',
+    'Detail-oriented Designer and Developer crafting visual communication, intuitive UI/UX systems, and functional web solutions, built end-to-end from concept and design to API integration and testing.',
   portraitUrl: '/media/team/mahesa-alghifari-cutout.webp',
-  portraitCaption: 'Mahesa Alghifari — Bogor, ID',
+  portraitCaption: 'Mahesa Alghifari · Bogor, ID',
   highlights: [
     { value: '4+ Yrs', label: 'Total Experience', note: '2020–2026 Cross-Functional' },
     { value: '15+', label: 'Total Project', note: 'Web Apps, UI/UX & Brand Systems' },
@@ -74,7 +74,7 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     place: 'Kementerian Ketenagakerjaan RI · South Jakarta',
     discipline: 'Design',
     summary:
-      'Designed social branding and ministry-level digital and print campaign assets—growing Instagram from 9,000 to 160,000 followers (+1,600%)—and contributed to UI/UX design and web development for a nationwide apprenticeship alumni Learning Management System (LMS).',
+      'Designed social branding and ministry-level digital and print campaign assets, growing Instagram from 9,000 to 160,000 followers (+1,600%), and contributed to UI/UX design and web development for a nationwide apprenticeship alumni Learning Management System (LMS).',
     outcome: '9K → 160K Instagram Followers (+1,600%) & Alumni LMS Design + Web',
   },
   {
@@ -118,7 +118,7 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     place: 'Second Green Studio Agency · Bogor',
     discipline: 'Design',
     summary:
-      'Formulated monthly content calendars, designed visual assets, and wrote brand-aligned copywriting—systematically scheduling and publishing content to maintain brand consistency and improve client digital communications.',
+      'Formulated monthly content calendars, designed visual assets, and wrote brand-aligned copywriting, systematically scheduling and publishing content to maintain brand consistency and improve client digital communications.',
     outcome: 'Brand Consistency, Content Calendars & Client Digital Growth',
   },
 ]
@@ -130,17 +130,17 @@ export const HIGHLIGHT_STATEMENTS: HighlightStatements = {
     {
       tag: '01',
       discipline: 'Design',
-      text: 'Clarity first — every pixel earns its place.',
+      text: 'Clarity first: every pixel earns its place.',
     },
     {
       tag: '02',
       discipline: 'Web Development',
-      text: 'Fast by default — built for real-world performance.',
+      text: 'Fast by default, built for real-world performance.',
     },
     {
       tag: '03',
       discipline: 'Web Development',
-      text: 'End-to-end craft — from visual concept to tested production.',
+      text: 'End-to-end craft, from visual concept to tested production.',
     },
   ],
 }
@@ -259,7 +259,7 @@ export interface CoreSkillGroup {
 }
 
 export const ABOUT_FULL_BIO =
-  'A multidisciplinary, detail-oriented Designer and Developer with experience in visual communication, UI/UX design, and web development. Skilled in creating engaging visual content, developing intuitive user interfaces, and building functional digital solutions—managing end-to-end projects from concept and design to programming, API integration, and testing.'
+  'A multidisciplinary, detail-oriented Designer and Developer with experience in visual communication, UI/UX design, and web development. Skilled in creating engaging visual content, developing intuitive user interfaces, and building functional digital solutions, managing end-to-end projects from concept and design to programming, API integration, and testing.'
 
 export const EDUCATION_INFO: EducationInfo = {
   degree: 'Bachelor of Information Technology',
@@ -285,7 +285,7 @@ export const ORGANIZATIONAL_INFO: OrganizationalInfo = {
 export const AWARDS_LIST: AwardItem[] = [
   {
     rank: '3rd Place',
-    title: 'UI/UX Design Competition — Smart IT Fest 2024',
+    title: 'UI/UX Design Competition · Smart IT Fest 2024',
     organizer: 'Universitas Sebelas Maret',
     period: 'Sep 2024',
     mode: 'Online',
@@ -295,7 +295,7 @@ export const AWARDS_LIST: AwardItem[] = [
   },
   {
     rank: 'Top 5 Nominee',
-    title: 'Web Design Competition — CROWD IT Competition 2023',
+    title: 'Web Design Competition · CROWD IT Competition 2023',
     organizer: 'Institut Bisnis dan Informatika Kesatuan',
     period: 'Nov 2023',
     mode: 'Bogor',
@@ -328,7 +328,7 @@ export const CERTIFICATIONS_LIST: CertificationItem[] = [
   },
   {
     title: 'Junior Web Developer (BNSP)',
-    issuer: 'BPPTIK Cikarang — National Professional Certification Institution',
+    issuer: 'BPPTIK Cikarang (National Professional Certification Institution)',
     period: 'Aug 2023',
     location: 'Bekasi',
     summary:
@@ -353,7 +353,7 @@ export const PROJECT_EXPERIENCE_LIST: ProjectExperienceItem[] = [
     name: 'Eduprima & IBI Kesatuan Bogor',
     mode: 'UI/UX Designer & Frontend Developer',
     summary:
-      'Designed UI/UX flows and built frontend interfaces for a web-based early childhood school information system in a collaborative team—developing interactive administrative dashboards, user data management views, academic activity tracking, and learning analytics.',
+      'Designed UI/UX flows and built frontend interfaces for a web-based early childhood school information system in a collaborative team, developing interactive administrative dashboards, user data management views, academic activity tracking, and learning analytics.',
   },
   {
     name: 'SLB Bogor & IBI Kesatuan Bogor',

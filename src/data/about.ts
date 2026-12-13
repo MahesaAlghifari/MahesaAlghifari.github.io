@@ -17,7 +17,7 @@ export const ABOUT_DATA: AboutData = {
   whoWeAre: {
     eyebrow: 'WHO WE ARE',
     title: 'One integrated system built beyond vanity traffic.',
-    text: 'Backed by specialist teams across performance ads, creative content, copywriting, and web engineering, our focus goes beyond traffic alone—prioritizing high-quality leads, sales, and long-term brand growth.',
+    text: 'Backed by specialist teams across performance ads, creative content, copywriting, and web engineering, our focus goes beyond traffic alone, prioritizing high-quality leads, sales, and long-term brand growth.',
   },
   mission: {
     eyebrow: 'OUR MISSION',

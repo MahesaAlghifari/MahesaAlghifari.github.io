@@ -85,8 +85,8 @@ export default function ServicePortfolioPage() {
     >
       <PageBackdrop theme={theme} />
 
-      {/* Section 1 — Editorial Service Intro & 4 Key Stats */}
-      <section className="relative z-10 bg-transparent pt-32 pb-14 sm:pt-36 sm:pb-20">
+      {/* Section 1: Editorial Service Intro & 4 Key Stats */}
+      <section className="relative z-10 bg-transparent pt-28 pb-12 sm:pt-36 sm:pb-20">
         <div className="shell relative z-10 max-w-5xl space-y-8">
           <div className="space-y-4">
             <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
@@ -94,7 +94,7 @@ export default function ServicePortfolioPage() {
             </span>
 
             <h1
-              className={`font-display text-[clamp(36px,5.4vw,64px)] tracking-[-0.035em] leading-[1.03] ${
+              className={`font-display text-[clamp(30px,5.4vw,64px)] tracking-[-0.035em] leading-[1.04] ${
                 isDark ? 'text-white' : 'text-[#0B0D12]'
               }`}
             >
@@ -149,7 +149,7 @@ export default function ServicePortfolioPage() {
         </div>
       </section>
 
-      {/* Section 2 — 01 / Service Disciplines (12-Column Editorial Rows) */}
+      {/* Section 2: 01 / Service Disciplines (12-Column Editorial Rows) */}
       <section className="relative z-10 bg-transparent py-14 sm:py-20">
         <div className="shell space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -219,7 +219,7 @@ export default function ServicePortfolioPage() {
         </div>
       </section>
 
-      {/* Section 3 — 02 / Delivery Process (Monumental Number Spread + Left Accent Bar) */}
+      {/* Section 3: 02 / Delivery Process (Monumental Number Spread + Left Accent Bar) */}
       <section className="relative z-10 bg-transparent py-14 sm:py-20">
         <div className="shell space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -285,7 +285,7 @@ export default function ServicePortfolioPage() {
         </div>
       </section>
 
-      {/* Section 4 — 03 / Tools & Stack (Centered Editorial Matrix) + Closing Strip */}
+      {/* Section 4: 03 / Tools & Stack (Centered Editorial Matrix) + Closing Strip */}
       <section className="relative z-10 bg-transparent pt-14 pb-24 sm:pt-20 sm:pb-32">
         <div className="shell space-y-14">
           <div className="mx-auto max-w-2xl space-y-3 text-center">
@@ -346,7 +346,7 @@ export default function ServicePortfolioPage() {
             ))}
           </div>
 
-          {/* Section 5 — Closing Strip Minimalis */}
+          {/* Section 5: Closing Strip Minimalis */}
           <div className={`flex flex-wrap items-center justify-between gap-4 border-t pt-8 ${dividerBorder}`}>
             <p className={`font-sans text-sm font-light ${bodyText}`}>
               Have a product or brand system in mind? Let&rsquo;s map the scope together.

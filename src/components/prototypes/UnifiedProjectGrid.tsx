@@ -38,7 +38,7 @@ export function UnifiedProjectGrid({
             ? 'aspect-[4/3] lg:col-span-5'
             : 'aspect-[4/3]'
 
-        const overlayPadding = isFeaturedHero ? 'p-6 sm:p-7' : 'p-5'
+        const overlayPadding = isFeaturedHero ? 'p-5 sm:p-7' : 'p-4 sm:p-5'
         const titleSize = isFeaturedHero ? 'text-xl sm:text-2xl lg:text-3xl' : 'text-lg sm:text-xl'
 
         return (

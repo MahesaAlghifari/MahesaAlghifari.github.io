@@ -132,7 +132,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
             isDark ? 'border-white/10' : 'border-zinc-200/80'
           }`}
         >
-          {/* Column 1 — Direct Email */}
+          {/* Column 1: Direct Email */}
           <div className="space-y-2">
             <p
               className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
@@ -151,7 +151,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
             </a>
           </div>
 
-          {/* Column 2 — Location & Availability */}
+          {/* Column 2: Location & Availability */}
           <div className="space-y-2">
             <p
               className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
@@ -180,7 +180,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
             </span>
           </div>
 
-          {/* Column 3 — Social Profiles (Icon-Only) */}
+          {/* Column 3: Social Profiles (Icon-Only) */}
           <div className="space-y-2.5">
             <p
               className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${

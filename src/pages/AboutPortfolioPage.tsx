@@ -69,13 +69,13 @@ export default function AboutPortfolioPage() {
     >
       <PageBackdrop theme={theme} />
 
-      {/* Section 1 — Asymmetric Profile Split */}
-      <section className="relative z-10 bg-transparent pt-32 pb-16 sm:pt-36 sm:pb-24">
+      {/* Section 1: Asymmetric Profile Split */}
+      <section className="relative z-10 bg-transparent pt-28 pb-12 sm:pt-36 sm:pb-24">
         <div className="shell">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left — Alpha Cutout Portrait */}
+            {/* Left: Alpha Cutout Portrait */}
             <div className="flex flex-col items-center lg:col-span-5">
-              <div className="w-full max-w-[360px]">
+              <div className="w-full max-w-[290px] sm:max-w-[360px]">
                 <img
                   src={resolveMediaUrl(ABOUT_SNAPSHOT.portraitUrl)}
                   alt={ABOUT_SNAPSHOT.portraitCaption}
@@ -116,14 +116,14 @@ export default function AboutPortfolioPage() {
               </div>
             </div>
 
-            {/* Right — CV Intro & 4 Key Stats */}
+            {/* Right: CV Intro & 4 Key Stats */}
             <div className="space-y-7 lg:col-span-7">
               <div className="space-y-3">
                 <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
                   About Me · Curriculum Vitae
                 </span>
                 <h1
-                  className={`font-display text-[clamp(36px,5.4vw,64px)] leading-[1.02] tracking-[-0.035em] ${
+                  className={`font-display text-[clamp(30px,5.4vw,64px)] leading-[1.02] tracking-[-0.035em] ${
                     isDark ? 'text-white' : 'text-[#0B0D12]'
                   }`}
                 >
@@ -182,7 +182,7 @@ export default function AboutPortfolioPage() {
         </div>
       </section>
 
-      {/* Section 2 — 01 / Education & Organization (Asymmetric Milestone Split) */}
+      {/* Section 2: 01 / Education & Organization (Asymmetric Milestone Split) */}
       <section className="relative z-10 bg-transparent py-14 sm:py-20">
         <div className="shell space-y-10">
           <div>
@@ -196,7 +196,7 @@ export default function AboutPortfolioPage() {
           </div>
 
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left Anchor — Academic Milestone */}
+            {/* Left Anchor: Academic Milestone */}
             <article className="space-y-5 lg:col-span-7">
               <div className="flex items-center gap-2.5">
                 <IconGraduationCap className={`h-5 w-5 ${accentText}`} />
@@ -227,7 +227,7 @@ export default function AboutPortfolioPage() {
               </ul>
             </article>
 
-            {/* Right Offset Step — Organizational Leadership */}
+            {/* Right Offset Step: Organizational Leadership */}
             <div className="lg:col-span-5 lg:pt-8">
               <article
                 className={`relative space-y-4 rounded-3xl border p-6 backdrop-blur-md sm:p-8 ${
@@ -264,7 +264,7 @@ export default function AboutPortfolioPage() {
         </div>
       </section>
 
-      {/* Section 3 — 02 / Work Experience (12-Column Editorial Rows) */}
+      {/* Section 3: 02 / Work Experience (12-Column Editorial Rows) */}
       <section className="relative z-10 bg-transparent py-14 sm:py-20">
         <div className="shell space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -278,7 +278,7 @@ export default function AboutPortfolioPage() {
               </h2>
             </div>
             <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${mutedText}`}>
-              2020 — 2026 Chronology
+              2020 – 2026 Chronology
             </span>
           </div>
 
@@ -312,7 +312,7 @@ export default function AboutPortfolioPage() {
         </div>
       </section>
 
-      {/* Section 4 — 03 / Project Experience (12-Column Editorial Rows matching Work Experience) */}
+      {/* Section 4: 03 / Project Experience (12-Column Editorial Rows matching Work Experience) */}
       <section className="relative z-10 bg-transparent py-14 sm:py-20">
         <div className="shell space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -373,7 +373,7 @@ export default function AboutPortfolioPage() {
         </div>
       </section>
 
-      {/* Section 5 — 04 / Awards & Achievements (Monumental Rank Spread) */}
+      {/* Section 5: 04 / Awards & Achievements (Monumental Rank Spread) */}
       <section className="relative z-10 bg-transparent py-14 sm:py-20">
         <div className="shell space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -450,7 +450,7 @@ export default function AboutPortfolioPage() {
         </div>
       </section>
 
-      {/* Section 6 — 05 / Certifications & Training (With Clickable Image Preview) */}
+      {/* Section 6: 05 / Certifications & Training (With Clickable Image Preview) */}
       <section className="relative z-10 bg-transparent py-14 sm:py-20">
         <div className="shell space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -484,7 +484,7 @@ export default function AboutPortfolioPage() {
                 >
                   <img
                     src={resolveMediaUrl(cert.imageUrl)}
-                    alt={`${cert.title} — ${cert.issuer}`}
+                    alt={`${cert.title} · ${cert.issuer}`}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                   />
@@ -521,7 +521,7 @@ export default function AboutPortfolioPage() {
         </div>
       </section>
 
-      {/* Section 7 — 06 / Core Skills & Workflow (Vertical Stacked Centered Header + 3-Tier Matrix) + Closing Strip */}
+      {/* Section 7: 06 / Core Skills & Workflow (Vertical Stacked Centered Header + 3-Tier Matrix) + Closing Strip */}
       <section className="relative z-10 bg-transparent pt-14 pb-24 sm:pt-20 sm:pb-32">
         <div className="shell space-y-14">
           <div className="mx-auto max-w-2xl space-y-3 text-center">
@@ -626,7 +626,7 @@ export default function AboutPortfolioPage() {
             <div className="overflow-hidden rounded-2xl bg-[#08090C]">
               <img
                 src={resolveMediaUrl(activeCert.imageUrl)}
-                alt={`${activeCert.title} — ${activeCert.issuer}`}
+                alt={`${activeCert.title} · ${activeCert.issuer}`}
                 className="max-h-[64vh] w-full object-contain"
               />
             </div>

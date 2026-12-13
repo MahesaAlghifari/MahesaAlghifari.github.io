@@ -12,7 +12,7 @@ export function Footer({ settings, inert = false, theme = 'light' }: FooterProps
   return (
     <footer
       inert={inert}
-      className={`relative z-10 border-t bg-transparent py-8 transition-colors ${
+      className={`relative z-10 border-t bg-transparent pt-8 pb-24 transition-colors sm:py-8 ${
         isDark ? 'border-white/10 text-zinc-400' : 'border-zinc-200/70 text-zinc-500'
       }`}
     >

@@ -297,8 +297,8 @@ const CASE_STUDY_SECTIONS_BY_SLUG: Record<string, CaseStudySection[]> = {
       text: 'Directed relaxed portrait sessions using 50mm and 85mm primes to balance crisp facial detail with natural background separation.',
       deliverables: ['50mm & 85mm RAW', 'Tethered Review', 'Expression Selects'],
       images: [
-        { url: '/media/studio/team-1.webp', caption: 'Studio portrait frame 01 — relaxed upright posture' },
-        { url: '/media/studio/team-2.webp', caption: 'Studio portrait frame 02 — soft window side light' },
+        { url: '/media/studio/team-1.webp', caption: 'Studio portrait frame 01 · relaxed upright posture' },
+        { url: '/media/studio/team-2.webp', caption: 'Studio portrait frame 02 · soft window side light' },
       ],
       isNotice: false,
     },

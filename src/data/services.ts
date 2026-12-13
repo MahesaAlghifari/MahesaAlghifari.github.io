@@ -65,7 +65,7 @@ export const HOME_TESTIMONIALS_DEFAULT: HomeTestimonialItem[] = [
     eyebrow: 'FOUNDER SAY',
     heading: 'DEXS DIGITAL',
     quote:
-      '“We build digital systems that unite crisp commercial positioning, fast React engineering, and conversion architecture — so businesses own a growth engine they can scale without agency bottlenecks.”',
+      '“We build digital systems that unite crisp commercial positioning, fast React engineering, and conversion architecture, so businesses own a growth engine they can scale without agency bottlenecks.”',
     author: 'AFRIZAR KUMAR',
     role: 'Founder & CEO Dexs Digital',
   },
@@ -78,7 +78,7 @@ export const HOME_BRIEF_DEFAULT: HomeBriefSectionCopy = {
   boxBody:
     'Stay sharp on web performance, conversion UX, and paid growth tactics built for modern businesses.',
   highlightText:
-    'Every issue delivers practical digital strategy, case breakdowns, and tech notes straight from the Dexs team — zero spam.',
+    'Every issue delivers practical digital strategy, case breakdowns, and tech notes straight from the Dexs team, with zero spam.',
   emailPlaceholder: 'YOUR EMAIL',
   buttonLabel: 'SUBSCRIBE',
 }
@@ -163,7 +163,7 @@ export const HOME_DATA: HomeData = {
         number: '01',
         title: 'Results-Oriented Focus.',
         description:
-          'Our focus goes beyond clicks—prioritizing high-quality leads, stronger closing rates, and lasting brand growth.',
+          'Our focus goes beyond clicks, prioritizing high-quality leads, stronger closing rates, and lasting brand growth.',
       },
       {
         number: '02',
@@ -337,7 +337,7 @@ export const SERVICES_PLANS_DEFAULT: Record<'web' | 'marketing', ServicePlanItem
       name: 'Scale',
       cadence: 'Full Digital Growth System',
       summary:
-        'Complete growth partnership uniting multi-channel ads, specialist creative & copy production, and landing page CRO—customizable to budget.',
+        'Complete growth partnership uniting multi-channel ads, specialist creative & copy production, and landing page CRO, customizable to budget.',
       features: [
         'Full-funnel creative, ads & web CRO sprints',
         'Specialist Ads, Creative & Copy team',
@@ -359,7 +359,7 @@ export const SERVICES_OVERVIEW: ServicesOverviewData = {
   hero: {
     eyebrow: 'OUR SERVICES',
     title: 'Strategy, Creative & Performance Growth',
-    text: 'Packages are customizable based on your budget requirements—built to drive high-quality leads, sales, and long-term brand growth.',
+    text: 'Packages are customizable based on your budget requirements, built to drive high-quality leads, sales, and long-term brand growth.',
   },
   offerings: [
     {

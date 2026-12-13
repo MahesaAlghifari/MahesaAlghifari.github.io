@@ -81,8 +81,8 @@ export default function ContactPortfolioPage() {
     >
       <PageBackdrop theme={theme} />
 
-      {/* Section 1 — Header Intro */}
-      <section className="relative z-10 bg-transparent pt-32 pb-12 sm:pt-36 sm:pb-16">
+      {/* Section 1: Header Intro */}
+      <section className="relative z-10 bg-transparent pt-28 pb-10 sm:pt-36 sm:pb-16">
         <div className="shell max-w-5xl space-y-6">
           <div className="space-y-4">
             <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
@@ -90,7 +90,7 @@ export default function ContactPortfolioPage() {
             </span>
 
             <h1
-              className={`font-display text-[clamp(36px,5.4vw,64px)] tracking-[-0.035em] leading-[1.03] ${
+              className={`font-display text-[clamp(30px,5.4vw,64px)] tracking-[-0.035em] leading-[1.04] ${
                 isDark ? 'text-white' : 'text-[#0B0D12]'
               }`}
             >
@@ -99,7 +99,7 @@ export default function ContactPortfolioPage() {
             </h1>
 
             <p className={`max-w-2xl font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-              Direct communication with no forms or middlemen—reach out straight via WhatsApp, Email, or LinkedIn for
+              Direct communication with no forms or middlemen. Reach out straight via WhatsApp, Email, or LinkedIn for
               projects, product roles, or collaborations.
             </p>
           </div>
@@ -128,12 +128,12 @@ export default function ContactPortfolioPage() {
         </div>
       </section>
 
-      {/* Section 2 — 3 Direct Contact Channels (12-Column Swiss Editorial) */}
+      {/* Section 2: 3 Direct Contact Channels (12-Column Swiss Editorial) */}
       <section className="relative z-10 bg-transparent">
         <div className="shell max-w-5xl">
           <div className={`divide-y border-y ${divideSection}`}>
-            {/* 01 — WhatsApp */}
-            <article className="grid grid-cols-1 gap-5 py-8 lg:grid-cols-12 lg:items-center lg:gap-8">
+            {/* 01: WhatsApp */}
+            <article className="grid grid-cols-1 gap-5 py-7 sm:py-8 lg:grid-cols-12 lg:items-center lg:gap-8">
               <div className="space-y-1.5 lg:col-span-4">
                 <span className={`block font-sans text-[11px] font-medium tracking-[0.18em] uppercase ${mutedText}`}>
                   01 / Instant Messaging
@@ -164,8 +164,8 @@ export default function ContactPortfolioPage() {
               </div>
             </article>
 
-            {/* 02 — Email */}
-            <article className="grid grid-cols-1 gap-5 py-8 lg:grid-cols-12 lg:items-center lg:gap-8">
+            {/* 02: Email */}
+            <article className="grid grid-cols-1 gap-5 py-7 sm:py-8 lg:grid-cols-12 lg:items-center lg:gap-8">
               <div className="space-y-1.5 lg:col-span-4">
                 <span className={`block font-sans text-[11px] font-medium tracking-[0.18em] uppercase ${mutedText}`}>
                   02 / Direct Mail
@@ -208,8 +208,8 @@ export default function ContactPortfolioPage() {
               </div>
             </article>
 
-            {/* 03 — LinkedIn */}
-            <article className="grid grid-cols-1 gap-5 py-8 lg:grid-cols-12 lg:items-center lg:gap-8">
+            {/* 03: LinkedIn */}
+            <article className="grid grid-cols-1 gap-5 py-7 sm:py-8 lg:grid-cols-12 lg:items-center lg:gap-8">
               <div className="space-y-1.5 lg:col-span-4">
                 <span className={`block font-sans text-[11px] font-medium tracking-[0.18em] uppercase ${mutedText}`}>
                   03 / Professional Network
@@ -243,7 +243,7 @@ export default function ContactPortfolioPage() {
         </div>
       </section>
 
-      {/* Section 3 — Bottom Minimal Strip */}
+      {/* Section 3: Bottom Minimal Strip */}
       <section className="relative z-10 bg-transparent pt-10 pb-20 sm:pb-24">
         <div className="shell max-w-5xl">
           <div className="flex flex-wrap items-center justify-between gap-4">
