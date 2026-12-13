@@ -6,9 +6,14 @@ interface PartnerLogosStripProps {
 }
 
 const SLOT_CLASS_BY_SHAPE: Record<PartnerLogoItem['shape'], string> = {
-  square: 'flex h-11 w-16 items-center justify-center sm:h-12 sm:w-20 lg:h-13 lg:w-20',
-  wide: 'flex h-7 w-28 items-center justify-center sm:h-8 sm:w-32 lg:h-9 lg:w-36',
+  square: 'flex h-14 w-24 items-center justify-center sm:h-16 sm:w-28 lg:h-20 lg:w-full',
+  wide: 'flex h-9 w-36 items-center justify-center sm:h-11 sm:w-44 lg:h-14 lg:w-full',
 }
+
+const SYMMETRIC_ROW_CLASS =
+  'flex flex-wrap items-center justify-center gap-x-6 gap-y-6 lg:grid lg:w-full lg:grid-cols-[1fr_1fr_1.85fr_1.85fr_1.85fr_1fr_1fr] lg:items-center lg:justify-items-center lg:gap-x-6 xl:gap-x-8'
+
+const FALLBACK_ROW_CLASS = 'flex flex-wrap items-center justify-center gap-6'
 
 /** Arranges 8 square + 6 wide logos into 2 symmetric rows (2 square - 3 wide - 2 square). */
 function buildLogoRows(logos: PartnerLogoItem[]): PartnerLogoItem[][] {
@@ -22,7 +27,7 @@ function buildLogoRows(logos: PartnerLogoItem[]): PartnerLogoItem[][] {
   return [row1, row2, overflow].filter((row) => row.length > 0)
 }
 
-/** Renders partner logos statically on a transparent backdrop with grayscale-to-color hover. */
+/** Renders partner logos statically across full container width with grayscale-to-color hover. */
 export function PartnerLogosStrip({ theme }: PartnerLogosStripProps) {
   const isDark = theme === 'dark'
   const rows = buildLogoRows(PARTNER_LOGOS)
@@ -44,11 +49,11 @@ export function PartnerLogosStrip({ theme }: PartnerLogosStripProps) {
           Trusted &amp; Collaborated With
         </p>
 
-        <div className="mx-auto max-w-6xl space-y-6 sm:space-y-8">
+        <div className="w-full space-y-8 sm:space-y-10">
           {rows.map((row, rowIndex) => (
             <div
               key={`partner-row-${rowIndex + 1}`}
-              className="flex flex-wrap items-center justify-center gap-x-5 gap-y-5 lg:flex-nowrap lg:justify-center lg:gap-7 xl:gap-9"
+              className={row.length === 7 ? SYMMETRIC_ROW_CLASS : FALLBACK_ROW_CLASS}
             >
               {row.map((partner) => {
                 const src = isDark && partner.darkImageUrl ? partner.darkImageUrl : partner.imageUrl
