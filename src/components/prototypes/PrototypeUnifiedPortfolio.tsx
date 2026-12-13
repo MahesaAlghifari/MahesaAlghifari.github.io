@@ -71,9 +71,6 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
   const glassFloatClass = isDark
     ? 'border border-white/15 bg-[#101521]/92 text-white shadow-[0_14px_34px_rgba(0,0,0,0.45)] backdrop-blur-md'
     : 'border border-zinc-200/80 bg-white/95 text-[#0B0D12] shadow-[0_12px_30px_rgba(11,13,18,0.09)] backdrop-blur-md'
-  const highlightCardClass = isDark
-    ? 'rounded-2xl border border-white/10 bg-white/[0.025] backdrop-blur-sm'
-    : 'rounded-2xl border border-zinc-200/80 bg-white/70 backdrop-blur-sm'
 
   return (
     <div
@@ -320,7 +317,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
 
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
             {/* Left Info Flanking Cutout */}
-            <div className="order-2 space-y-5 lg:order-1 lg:col-span-4 lg:text-right">
+            <div className="order-2 space-y-6 lg:order-1 lg:col-span-4 lg:text-right">
               <p
                 className={`mx-auto max-w-md text-center font-sans text-sm leading-relaxed font-light sm:text-base lg:mx-0 lg:max-w-none lg:text-right ${
                   isDark ? 'text-zinc-300' : 'text-zinc-700'
@@ -329,9 +326,9 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 {ABOUT_SNAPSHOT.studioNote}
               </p>
 
-              <div className="hidden space-y-3 lg:block">
+              <div className="hidden space-y-4 lg:block">
                 {leftHighlights.map((item) => (
-                  <div key={item.label} className={`space-y-1 p-4 ${highlightCardClass}`}>
+                  <div key={item.label} className="space-y-1">
                     <div className="flex items-center justify-end gap-3">
                       <span
                         className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
@@ -356,9 +353,9 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               </div>
             </div>
 
-            {/* Center Cutout Portrait + Targeted Head Reticle + 4 Floating Glass Cards */}
+            {/* Center Cutout Portrait + Targeted Head Reticle + Mobile-Only Floating Bubbles */}
             <div className="order-1 lg:order-2 lg:col-span-4">
-              <div className="relative mx-auto max-w-[300px] sm:max-w-[360px]">
+              <div className="relative mx-auto max-w-[300px] sm:max-w-[340px]">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 380 380"
@@ -398,36 +395,36 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                   className={`aspect-[4/5] w-full bg-transparent object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] transition-all duration-500 ${portraitFilterClass}`}
                 />
 
-                {/* Top-Left Floating Pill */}
+                {/* Top-Left Mobile Floating Bubble */}
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute top-[12%] -left-1 z-10 -rotate-2 rounded-full px-3 py-1.5 sm:-left-6 sm:px-3.5 sm:py-2 ${glassFloatClass}`}
+                  className={`pointer-events-none absolute top-[12%] -left-1 z-10 -rotate-2 rounded-full px-3 py-1.5 sm:-left-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
                 >
                   <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                    Turning Ideas Into
+                    Total Experience
                   </p>
-                  <p className="font-display text-[11px] font-extrabold leading-tight sm:text-xs">
-                    Digital Craft
-                  </p>
-                </div>
-
-                {/* Top-Right Floating Card */}
-                <div
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute top-[28%] -right-1 z-10 rotate-3 rounded-2xl px-3 py-1.5 sm:-right-6 sm:px-3.5 sm:py-2 ${glassFloatClass}`}
-                >
-                  <p className={`font-display text-xs font-extrabold leading-none sm:text-sm ${accentText}`}>
+                  <p className={`font-display text-xs font-extrabold leading-tight sm:text-sm ${accentText}`}>
                     4+ Yrs
                   </p>
-                  <p className={`mt-0.5 font-sans text-[10px] font-medium sm:text-[11px] ${isDark ? 'text-zinc-300' : 'text-zinc-600'}`}>
-                    Design &amp; Web Dev
+                </div>
+
+                {/* Top-Right Mobile Floating Bubble */}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute top-[28%] -right-1 z-10 rotate-3 rounded-2xl px-3 py-1.5 sm:-right-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
+                >
+                  <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                    Total Project
+                  </p>
+                  <p className="font-display text-xs font-extrabold leading-tight sm:text-sm">
+                    15+ Shipped
                   </p>
                 </div>
 
-                {/* Mid/Bottom-Left Floating Pill */}
+                {/* Mid/Bottom-Left Mobile Floating Bubble */}
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute bottom-[28%] -left-1 z-10 flex -rotate-2 items-center gap-2 rounded-full px-3 py-1.5 sm:-left-6 sm:px-3.5 sm:py-2 ${glassFloatClass}`}
+                  className={`pointer-events-none absolute bottom-[28%] -left-1 z-10 flex -rotate-2 items-center gap-2 rounded-full px-3 py-1.5 sm:-left-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
                 >
                   <span
                     className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white ${
@@ -437,30 +434,30 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                     <IconCode className="h-3 w-3" />
                   </span>
                   <div>
-                    <p className="font-display text-[10px] font-bold leading-tight sm:text-xs">
-                      UI/UX &amp; Frontend
-                    </p>
                     <p className={`font-sans text-[9px] font-medium sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                      Problem Solver
+                      Track Record
+                    </p>
+                    <p className="font-display text-[11px] font-extrabold leading-tight sm:text-xs">
+                      5 Roles
                     </p>
                   </div>
                 </div>
 
-                {/* Bottom-Right Floating Card */}
+                {/* Bottom-Right Mobile Floating Bubble */}
                 <div
                   aria-hidden="true"
-                  className={`pointer-events-none absolute bottom-[10%] -right-1 z-10 rotate-2 rounded-2xl px-3 py-1.5 sm:-right-5 sm:px-3.5 sm:py-2 ${glassFloatClass}`}
+                  className={`pointer-events-none absolute bottom-[10%] -right-1 z-10 rotate-2 rounded-2xl px-3 py-1.5 sm:-right-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
                 >
                   <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                    Design With
+                    Availability
                   </p>
-                  <p className="font-display text-[10px] font-extrabold leading-tight sm:text-xs">
-                    Intent · 15+ Shipped
+                  <p className="font-display text-[11px] font-extrabold leading-tight sm:text-xs">
+                    Jabodetabek
                   </p>
                 </div>
               </div>
 
-              <div className="mt-2 flex items-center justify-center gap-3">
+              <div className="mt-2 hidden items-center justify-center gap-3 lg:flex">
                 <span
                   className={`font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${
                     isDark ? 'text-zinc-400' : 'text-zinc-500'
@@ -502,33 +499,16 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               </div>
             </div>
 
-            {/* Mobile 2x2 Compact Bento Grid (< lg) */}
-            <div className="order-3 grid grid-cols-2 gap-2.5 lg:hidden">
-              {ABOUT_SNAPSHOT.highlights.map((item) => (
-                <div
-                  key={item.label}
-                  className={`p-3.5 text-center ${highlightCardClass}`}
-                >
-                  <p className={`font-display text-xl font-extrabold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                    {item.value}
-                  </p>
-                  <p className={`mt-1 font-sans text-[10px] font-medium tracking-[0.14em] uppercase ${accentText}`}>
-                    {item.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-
             {/* Right Info Flanking Cutout (Desktop lg+) */}
-            <div className="hidden space-y-5 lg:order-3 lg:col-span-4 lg:block">
+            <div className="hidden space-y-6 lg:order-3 lg:col-span-4 lg:block">
               <div className="flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] font-medium tracking-[0.2em] uppercase">
                 <span className={accentText}>Core Strengths</span>
                 <span className={isDark ? 'text-zinc-400' : 'text-zinc-500'}>Open for Full-Time &amp; Contract</span>
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {rightHighlights.map((item) => (
-                  <div key={item.label} className={`space-y-1 p-4 ${highlightCardClass}`}>
+                  <div key={item.label} className="space-y-1">
                     <div className="flex items-center gap-3">
                       <span
                         aria-hidden="true"

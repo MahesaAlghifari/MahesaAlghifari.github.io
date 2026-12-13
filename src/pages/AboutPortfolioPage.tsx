@@ -93,7 +93,7 @@ export default function AboutPortfolioPage() {
                   className={`aspect-[4/5] w-full bg-transparent object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)] transition-all duration-500 ${portraitFilterClass}`}
                 />
 
-                <div className="mt-3 flex items-center justify-center gap-1.5 font-sans text-[11px] font-medium tracking-wider uppercase">
+                <div className="mt-3 hidden items-center justify-center gap-1.5 font-sans text-[11px] font-medium tracking-wider uppercase lg:flex">
                   {(['natural', 'monochrome'] as const).map((mode) => (
                     <button
                       key={mode}
