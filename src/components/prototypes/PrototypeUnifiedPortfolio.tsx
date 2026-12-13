@@ -11,6 +11,7 @@ import type { Project, ProjectDiscipline, SiteSettings } from '@/types'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
 import { getStackItem, StackLogoIcon } from '@/components/work/StackLogoRegistry'
 import { PageBackdrop } from './PageBackdrop'
+import { PartnerLogosStrip } from './PartnerLogosStrip'
 import {
   DisciplineIcon,
   IconArrowUpRight,
@@ -222,6 +223,9 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           </button>
         </div>
       </section>
+
+      {/* Partner & Institution Logos Strip */}
+      <PartnerLogosStrip theme={theme} />
 
       {/* 2. About (#about — True Alpha Cutout Portrait Centered + Targeted Head Reticle) */}
       <section

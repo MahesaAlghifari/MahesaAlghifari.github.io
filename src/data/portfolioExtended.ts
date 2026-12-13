@@ -393,3 +393,77 @@ export function getVisibleWorkProjects(
   }
   return picked.length > 0 ? picked.slice(0, curatedCount) : projects.slice(0, curatedCount)
 }
+
+export interface PartnerLogoItem {
+  id: string
+  name: string
+  shortLabel: string
+  imageUrl: string
+}
+
+export const PARTNER_LOGOS: PartnerLogoItem[] = [
+  {
+    id: 'pertamina-patra-niaga',
+    name: 'Pertamina Patra Niaga',
+    shortLabel: 'Pertamina Patra Niaga',
+    imageUrl: '/media/partners/pertamina-patra-niaga.svg',
+  },
+  {
+    id: 'kemdikbud',
+    name: 'Kemdikbud RI',
+    shortLabel: 'Kemdikbud RI',
+    imageUrl: '/media/partners/kemdikbud.svg',
+  },
+  {
+    id: 'kemnaker',
+    name: 'Kemnaker RI',
+    shortLabel: 'Kemnaker RI',
+    imageUrl: '/media/partners/kemnaker.svg',
+  },
+  {
+    id: 'pupr',
+    name: 'PUPR',
+    shortLabel: 'Kementerian PUPR',
+    imageUrl: '/media/partners/pupr.svg',
+  },
+  {
+    id: 'yayasan-kesatuan-bogor',
+    name: 'Yayasan Kesatuan Bogor',
+    shortLabel: 'Yayasan Kesatuan',
+    // TODO: replace placeholder with official logo file if provided
+    imageUrl: '/media/partners/yayasan-kesatuan-bogor.svg',
+  },
+  {
+    id: 'saudagar-property-syariah',
+    name: 'PT Saudagar Property Syariah · Bogor',
+    shortLabel: 'Saudagar Property',
+    imageUrl: '/media/partners/saudagar-properti.webp',
+  },
+  {
+    id: 'sun89-birojasa',
+    name: 'Sun89 BiroJasa',
+    shortLabel: 'Sun89 BiroJasa',
+    // TODO: replace placeholder with official logo file if provided
+    imageUrl: '/media/partners/sun89-birojasa.svg',
+  },
+  {
+    id: 'klevv-indonesia',
+    name: 'Klevv Indonesia',
+    shortLabel: 'KLEVV Indonesia',
+    imageUrl: '/media/partners/klevv.webp',
+  },
+  {
+    id: 'yayasan-eduprima',
+    name: 'Yayasan Eduprima',
+    shortLabel: 'Yayasan Eduprima',
+    // TODO: replace placeholder with official logo file if provided
+    imageUrl: '/media/partners/yayasan-eduprima.svg',
+  },
+  {
+    id: 'second-green-studio',
+    name: 'Second Green Studio Bogor',
+    shortLabel: 'Second Green Studio',
+    // TODO: replace placeholder with official logo file if provided
+    imageUrl: '/media/partners/second-green-studio.svg',
+  },
+]

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186 56" fill="none">
+  <circle cx="24" cy="28" r="17" fill="#0F172A" />
+  <circle cx="24" cy="28" r="7" fill="#3B82F6" />
+  <path d="M24 6v5M24 45v5M2 28h5M41 28h5" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" />
+  <text x="54" y="27" fill="#0B0D12" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="800" letter-spacing="0.04em">SUN89</text>
+  <text x="54" y="41" fill="#245BDB" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="0.18em">BIROJASA</text>
+</svg>
