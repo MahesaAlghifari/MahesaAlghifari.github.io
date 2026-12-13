@@ -39,7 +39,7 @@ function getBogorTime(): string {
   }
 }
 
-type ExposureMode = 'natural' | 'monochrome' | 'cobalt'
+type ExposureMode = 'natural' | 'monochrome'
 
 export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkroomExtendedProps) {
   const [workFilter, setWorkFilter] = useState<'All' | ProjectDiscipline>('All')
@@ -76,12 +76,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
     document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
   }
 
-  const portraitFilterClass =
-    exposureMode === 'monochrome'
-      ? 'grayscale contrast-125'
-      : exposureMode === 'cobalt'
-        ? 'grayscale-[20%] sepia-[30%] hue-rotate-[185deg] saturate-150 contrast-110'
-        : ''
+  const portraitFilterClass = exposureMode === 'monochrome' ? 'grayscale contrast-125' : ''
 
   const leftHighlights = ABOUT_SNAPSHOT.highlights.slice(0, 2)
   const rightHighlights = ABOUT_SNAPSHOT.highlights.slice(2, 4)
@@ -254,7 +249,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                     Tone
                   </span>
                   <div className="flex gap-1.5 font-sans text-[11px] font-medium tracking-wider uppercase">
-                    {(['natural', 'monochrome', 'cobalt'] as const).map((mode) => (
+                    {(['natural', 'monochrome'] as const).map((mode) => (
                       <button
                         key={mode}
                         type="button"
@@ -265,7 +260,7 @@ export function PrototypeDarkroomExtended({ projects, settings }: PrototypeDarkr
                             : 'text-zinc-400 hover:text-white'
                         }`}
                       >
-                        {mode === 'monochrome' ? 'B&W' : mode}
+                        {mode === 'monochrome' ? 'B&W' : 'Natural'}
                       </button>
                     ))}
                   </div>

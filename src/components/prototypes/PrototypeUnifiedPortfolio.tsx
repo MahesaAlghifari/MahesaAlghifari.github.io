@@ -28,7 +28,7 @@ interface PrototypeUnifiedPortfolioProps {
   theme: 'light' | 'dark'
 }
 
-type ExposureMode = 'natural' | 'monochrome' | 'cobalt'
+type ExposureMode = 'natural' | 'monochrome'
 
 function getBogorTime(): string {
   try {
@@ -68,12 +68,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
     document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })
   }
 
-  const portraitFilterClass =
-    exposureMode === 'monochrome'
-      ? 'grayscale contrast-125'
-      : exposureMode === 'cobalt'
-        ? 'grayscale-[20%] sepia-[30%] hue-rotate-[185deg] saturate-150 contrast-110'
-        : ''
+  const portraitFilterClass = exposureMode === 'monochrome' ? 'grayscale contrast-125' : ''
 
   const leftHighlights = ABOUT_SNAPSHOT.highlights.slice(0, 2)
   const rightHighlights = ABOUT_SNAPSHOT.highlights.slice(2, 4)
@@ -303,7 +298,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                     Tone
                   </span>
                   <div className="flex gap-1.5 font-sans text-[11px] font-medium tracking-wider uppercase">
-                    {(['natural', 'monochrome', 'cobalt'] as const).map((mode) => (
+                    {(['natural', 'monochrome'] as const).map((mode) => (
                       <button
                         key={mode}
                         type="button"
@@ -318,7 +313,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                               : 'text-zinc-500 hover:text-[#0B0D12]'
                         }`}
                       >
-                        {mode === 'monochrome' ? 'B&W' : mode}
+                        {mode === 'monochrome' ? 'B&W' : 'Natural'}
                       </button>
                     ))}
                   </div>

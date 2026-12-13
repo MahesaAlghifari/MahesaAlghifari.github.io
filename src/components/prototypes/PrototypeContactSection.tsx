@@ -129,7 +129,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
 
         {/* Bottom 3-Column Hairline Contact Strip */}
         <div
-          className={`mt-14 grid grid-cols-1 gap-8 border-t pt-8 sm:grid-cols-3 ${
+          className={`mt-14 grid grid-cols-1 gap-8 border-t pt-8 text-center sm:grid-cols-3 ${
             isDark ? 'border-white/10' : 'border-zinc-200/80'
           }`}
         >
@@ -161,7 +161,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
               Bogor, Indonesia · GMT+7
             </p>
             <span
-              className={`inline-flex items-center gap-1.5 font-sans text-xs font-medium ${
+              className={`mx-auto inline-flex items-center justify-center gap-1.5 font-sans text-xs font-medium ${
                 isDark ? 'text-emerald-400' : 'text-emerald-700'
               }`}
             >
@@ -178,7 +178,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
             <p className="font-sans text-[11px] font-medium tracking-[0.2em] text-zinc-500 uppercase">
               Socials
             </p>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center justify-center gap-2.5">
               <a
                 href="https://www.instagram.com/mahesaal19"
                 target="_blank"
