@@ -100,8 +100,8 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     outcome: 'Multimedia, UI/UX Slicing, Tailwind, Laravel CRUD & MERN Mentoring',
   },
   {
-    period: 'Oct 2021 – Apr 2022',
-    durationLabel: '7 Months',
+    period: 'Oct 2021 – May 2022',
+    durationLabel: '8 Months',
     spanPercent: 70,
     role: 'Graphic & Social Media Designer',
     place: 'PT Saudagar Property Syariah · Bogor',
