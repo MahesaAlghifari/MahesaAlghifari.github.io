@@ -21,7 +21,7 @@ export function AboutPortraitStage({
   const accentText = isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
   const portraitFilterClass = exposureMode === 'monochrome' ? 'grayscale contrast-125' : ''
   const widthClass = compact
-    ? 'max-w-[230px] sm:max-w-[260px] lg:max-w-[340px]'
+    ? 'max-w-[280px] sm:max-w-[320px] lg:max-w-[340px]'
     : 'max-w-[290px] sm:max-w-[340px]'
 
   const glassFloatClass = isDark
@@ -35,7 +35,9 @@ export function AboutPortraitStage({
           aria-hidden="true"
           viewBox="0 0 380 380"
           fill="none"
-          className={`pointer-events-none absolute top-[22%] left-1/2 -z-10 h-[230px] w-[230px] -translate-x-1/2 -translate-y-1/2 overflow-visible sm:h-[320px] sm:w-[320px] lg:h-[370px] lg:w-[370px] ${
+          className={`pointer-events-none absolute top-[22%] left-1/2 -z-10 ${
+            compact ? 'h-[265px] w-[265px]' : 'h-[230px] w-[230px]'
+          } -translate-x-1/2 -translate-y-1/2 overflow-visible sm:h-[320px] sm:w-[320px] lg:h-[370px] lg:w-[370px] ${
             isDark ? 'text-[#93C5FD]/18' : 'text-[#245bdb]/18'
           }`}
         >
@@ -67,7 +69,7 @@ export function AboutPortraitStage({
         <div
           className={
             compact
-              ? 'aspect-[1/0.92] w-full overflow-hidden [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)] lg:aspect-[4/5] lg:[mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]'
+              ? 'aspect-[1/0.95] w-full overflow-hidden [mask-image:linear-gradient(to_bottom,black_76%,transparent_100%)] lg:aspect-[4/5] lg:[mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]'
               : 'w-full'
           }
         >
@@ -76,7 +78,7 @@ export function AboutPortraitStage({
             alt={ABOUT_SNAPSHOT.portraitCaption}
             className={`${
               compact
-                ? 'aspect-[4/5] w-full origin-top scale-[1.26] bg-transparent object-cover object-top lg:scale-100'
+                ? 'aspect-[4/5] w-full origin-top scale-[1.22] bg-transparent object-cover object-top lg:scale-100'
                 : 'aspect-[4/5] w-full bg-transparent object-cover object-top [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]'
             } transition-all duration-500 ${portraitFilterClass}`}
           />
@@ -86,8 +88,8 @@ export function AboutPortraitStage({
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute ${
-            compact ? 'top-[10%]' : 'top-[12%]'
-          } -left-2 z-10 -rotate-2 rounded-full px-3 py-1.5 sm:-left-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
+            compact ? 'top-[10%] -left-1 sm:-left-3' : 'top-[12%] -left-2 sm:-left-4'
+          } z-10 -rotate-2 rounded-full px-3 py-1.5 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
         >
           <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
             Experience
@@ -101,8 +103,8 @@ export function AboutPortraitStage({
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute ${
-            compact ? 'top-[24%]' : 'top-[28%]'
-          } -right-2 z-10 rotate-3 rounded-2xl px-3 py-1.5 sm:-right-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
+            compact ? 'top-[24%] -right-1 sm:-right-3' : 'top-[28%] -right-2 sm:-right-4'
+          } z-10 rotate-3 rounded-2xl px-3 py-1.5 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
         >
           <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
             Projects
@@ -116,8 +118,8 @@ export function AboutPortraitStage({
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute ${
-            compact ? 'bottom-[22%]' : 'bottom-[28%]'
-          } -left-2 z-10 flex -rotate-2 items-center gap-2 rounded-full px-3 py-1.5 sm:-left-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
+            compact ? 'bottom-[22%] -left-1 sm:-left-3' : 'bottom-[28%] -left-2 sm:-left-4'
+          } z-10 flex -rotate-2 items-center gap-2 rounded-full px-3 py-1.5 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
         >
           <span
             className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white ${
@@ -140,8 +142,8 @@ export function AboutPortraitStage({
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute ${
-            compact ? 'bottom-[6%]' : 'bottom-[10%]'
-          } -right-2 z-10 rotate-2 rounded-2xl px-3 py-1.5 sm:-right-4 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
+            compact ? 'bottom-[6%] -right-1 sm:-right-3' : 'bottom-[10%] -right-2 sm:-right-4'
+          } z-10 rotate-2 rounded-2xl px-3 py-1.5 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
         >
           <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
             Availability

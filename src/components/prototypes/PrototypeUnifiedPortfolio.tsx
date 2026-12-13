@@ -171,11 +171,11 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-1 lg:justify-start lg:pt-2">
+              <div className="flex flex-col items-center justify-center gap-2.5 pt-1 lg:flex-row lg:flex-wrap lg:justify-start lg:gap-3 lg:pt-2">
                 <button
                   type="button"
                   onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
-                  className={`inline-flex min-h-11 items-center gap-2 rounded-full px-6 py-3 font-sans text-xs font-semibold text-white transition-colors ${
+                  className={`inline-flex min-h-11 w-full max-w-[230px] items-center justify-center gap-2 rounded-full px-6 py-3 font-sans text-xs font-semibold text-white transition-colors lg:w-auto lg:max-w-none ${
                     isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#0B0D12] hover:bg-[#245bdb]'
                   }`}
                 >
@@ -184,7 +184,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 </button>
                 <Link
                   to="/about"
-                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-5 py-3 font-sans text-xs font-semibold transition-colors lg:hidden ${
+                  className={`inline-flex min-h-11 w-full max-w-[230px] items-center justify-center gap-1.5 rounded-full border px-5 py-3 font-sans text-xs font-semibold transition-colors lg:hidden lg:w-auto lg:max-w-none ${
                     isDark
                       ? 'border-white/20 bg-white/[0.04] text-[#93C5FD] hover:border-[#3B82F6]'
                       : 'border-zinc-300 bg-white/85 text-[#245bdb] hover:border-[#245bdb]'
