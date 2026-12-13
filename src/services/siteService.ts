@@ -55,7 +55,9 @@ export async function getSiteSettings(): Promise<SiteSettings> {
           ((data as Record<string, unknown>).office_address as string | undefined) ||
           SITE_SETTINGS.officeAddress,
         contactEmail:
-          !data.contact_email || data.contact_email.trim().toLowerCase() === 'hello@dexsdigital.com'
+          !data.contact_email ||
+          data.contact_email.trim().toLowerCase() === 'hello@dexsdigital.com' ||
+          data.contact_email.trim().toLowerCase() === 'dexsinfo@dexsdigital.com'
             ? OFFICIAL_CONTACT_EMAIL
             : data.contact_email,
         whatsappNumber:
@@ -106,7 +108,10 @@ export async function getContactData(): Promise<ContactData> {
     ...data,
     side: {
       ...data.side,
-      email: !rawEmail || rawEmail === 'hello@dexsdigital.com' ? OFFICIAL_CONTACT_EMAIL : data.side.email,
+      email:
+        !rawEmail || rawEmail === 'hello@dexsdigital.com' || rawEmail === 'dexsinfo@dexsdigital.com'
+          ? OFFICIAL_CONTACT_EMAIL
+          : data.side.email,
     },
   }
 }

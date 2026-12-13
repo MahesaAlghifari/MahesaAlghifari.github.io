@@ -169,14 +169,18 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
                 <IconGithub className="h-4 w-4" />
               </a>
               <a
-                href="#work"
+                href="https://www.instagram.com/mahesaal19"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Instagram"
                 className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${subtleBtnClass}`}
               >
                 <IconInstagram className="h-4 w-4" />
               </a>
               <a
-                href="#work"
+                href="https://www.linkedin.com/in/mahesaalghifari/"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${subtleBtnClass}`}
               >

@@ -322,7 +322,7 @@ function drawStudioGlassToCanvas(
   ctx.fillStyle = 'rgba(255, 255, 255, 0.58)'
   ctx.font = '600 13px system-ui, sans-serif'
   ctx.textAlign = 'right'
-  ctx.fillText('DEXS DIGITAL', cardX + cardW - 22, cardY + 25)
+  ctx.fillText('MAHESA ALGHIFARI', cardX + cardW - 22, cardY + 25)
 
   // Thin dark inner bezel wrapper around screen matching sharp studio-glass frame
   const bx = cardX + glassPad

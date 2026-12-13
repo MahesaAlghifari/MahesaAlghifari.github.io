@@ -411,7 +411,7 @@ export function ProjectMockupFrame({
             aria-hidden="true"
             className="whitespace-nowrap text-[8px] font-semibold tracking-widest text-white/55 uppercase sm:text-[10px]"
           >
-            DEXS DIGITAL
+            MAHESA ALGHIFARI
           </span>
         </div>
 

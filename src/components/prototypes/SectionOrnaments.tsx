@@ -62,8 +62,6 @@ export function SectionOrnaments({ variant, theme }: SectionOrnamentsProps) {
         >
           <path d="M120 110 H70 V490 H120" stroke="currentColor" strokeWidth="1.4" />
           <path d="M1080 110 H1130 V490 H1080" stroke="currentColor" strokeWidth="1.4" />
-          <line x1="200" y1="540" x2="1000" y2="60" stroke="currentColor" strokeWidth="0.8" />
-          <line x1="340" y1="540" x2="1140" y2="60" stroke="currentColor" strokeWidth="0.7" strokeDasharray="4 8" />
         </svg>
       )}
     </div>
