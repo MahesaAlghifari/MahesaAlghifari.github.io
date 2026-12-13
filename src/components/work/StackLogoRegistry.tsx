@@ -61,6 +61,9 @@ export const STACK_ITEMS: readonly StackItemDefinition[] = [
   { key: 'github', label: 'GitHub', group: 'backend', accent: '#181717' },
   { key: 'vscode', label: 'VS Code', group: 'backend', accent: '#007ACC' },
   { key: 'antigravity', label: 'Antigravity', group: 'backend', accent: '#2563EB' },
+  { key: 'chatgpt', label: 'ChatGPT', group: 'backend', accent: '#10A37F' },
+  { key: 'gemini', label: 'Gemini', group: 'backend', accent: '#3186FF' },
+  { key: 'claude', label: 'Claude', group: 'backend', accent: '#D97757' },
   { key: 'mysql', label: 'MySQL', group: 'backend', accent: '#00758F' },
   { key: 'mongodb', label: 'MongoDB', group: 'backend', accent: '#13AA52' },
   { key: 'redis', label: 'Redis', group: 'backend', accent: '#DC382D' },
@@ -692,6 +695,15 @@ function renderStackIcon(key: ProjectStackKey, accent: string, className: string
           <path d="M8 16.2V7.8l8 8.4V7.8" stroke="#111827" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )
+    case 'chatgpt':
+    case 'gemini':
+    case 'claude':
+      return (
+        <svg {...shared}>
+          <circle cx="12" cy="12" r="9" fill={accent} />
+          <path d="M12 7v10M7 12h10" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
+      )
   }
 }
 
@@ -713,6 +725,9 @@ const OFFICIAL_LOGO_KEYS = new Set<ProjectStackKey>([
   'github',
   'vscode',
   'antigravity',
+  'chatgpt',
+  'gemini',
+  'claude',
   'html5',
   'javascript',
   'typescript',

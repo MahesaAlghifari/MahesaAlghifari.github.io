@@ -7,17 +7,27 @@ import { getStackItem, StackLogoIcon } from '@/components/work/StackLogoRegistry
 import { PageBackdrop } from '@/components/prototypes/PageBackdrop'
 import { DisciplineIcon, IconArrowUpRight } from '@/components/prototypes/PortfolioIcons'
 
+const SERVICE_DISCIPLINES = new Set<ProjectDiscipline>(['Design', 'Web Development'])
+
+const SERVICE_PILLARS = DISCIPLINE_PILLARS.filter((pillar) =>
+  SERVICE_DISCIPLINES.has(pillar.discipline),
+)
+
+const TOTAL_SERVICE_TOOLS = SERVICE_PILLARS.reduce(
+  (sum, pillar) => sum + pillar.stackKeys.length,
+  0,
+)
+
 const SERVICE_STATS = [
-  { value: '3 Disciplines', label: 'Core Craft' },
-  { value: '28 Tools', label: 'Production Stack' },
+  { value: '2 Disciplines', label: 'Core Craft' },
+  { value: `${TOTAL_SERVICE_TOOLS} Tools`, label: 'Production Stack' },
   { value: '4 Phases', label: 'Delivery Workflow' },
   { value: 'End-to-End', label: 'Concept to Launch' },
 ] as const
 
-const DISCIPLINE_DISPLAY_TITLES: Record<ProjectDiscipline, string> = {
+const DISCIPLINE_DISPLAY_TITLES: Partial<Record<ProjectDiscipline, string>> = {
   Design: 'Design / UI/UX',
-  'Web Development': 'Web Engineering & AI',
-  Photography: 'Editorial Photography',
+  'Web Development': 'Web Engineering',
 }
 
 const WORKFLOW_PHASES = [
@@ -38,9 +48,9 @@ const WORKFLOW_PHASES = [
   {
     step: '03',
     phaseLabel: 'Phase 03',
-    badge: 'Build & AI Integration',
-    title: 'Engineering & AI',
-    summary: 'Responsive frontend, backend APIs, database modeling & AI workflow integration.',
+    badge: 'Build & Integration',
+    title: 'Engineering',
+    summary: 'Responsive frontend, backend APIs, database modeling & clean system architecture.',
   },
   {
     step: '04',
@@ -55,7 +65,7 @@ const WORKFLOW_PHASES = [
 export default function ServicePortfolioPage() {
   usePageMeta(
     'Services | Mahesa Alghifari',
-    'Capabilities across Design / UI/UX, Web Engineering & AI workflows, and Editorial Photography.',
+    'Capabilities across Design / UI/UX and Full-Stack Web Engineering.',
   )
   const [theme] = useUnifiedThemeMode()
   const isDark = theme === 'dark'
@@ -87,13 +97,13 @@ export default function ServicePortfolioPage() {
                 isDark ? 'text-white' : 'text-[#0B0D12]'
               }`}
             >
-              <span className="font-light">End-to-End Craft </span>
-              <span className="font-extrabold">Across Design, Web &amp; Photography.</span>
+              <span className="font-light">End-to-End Craft Across </span>
+              <span className="font-extrabold">Design &amp; Web Engineering.</span>
             </h1>
 
             <p className={`max-w-3xl font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-              From visual brand direction and scalable UI/UX systems to full-stack web engineering, AI workflow
-              integration, and calibrated editorial imagery.
+              From visual brand direction and scalable UI/UX systems to responsive web development, API integration, and
+              production deployment.
             </p>
           </div>
 
@@ -152,12 +162,12 @@ export default function ServicePortfolioPage() {
               </h2>
             </div>
             <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${mutedText}`}>
-              Design · Engineering · Photography
+              Design · Web Engineering
             </span>
           </div>
 
           <div className={`divide-y border-y ${divideSection}`}>
-            {DISCIPLINE_PILLARS.map((pillar) => {
+            {SERVICE_PILLARS.map((pillar) => {
               const title = DISCIPLINE_DISPLAY_TITLES[pillar.discipline] ?? pillar.title
               return (
                 <article
@@ -289,13 +299,13 @@ export default function ServicePortfolioPage() {
               <span className="font-extrabold">Stack &amp; Tools</span>
             </h2>
             <p className={`font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-              Calibrated design tools, full-stack web frameworks, databases, and imaging software powering every
+              Calibrated design tools, full-stack web frameworks, databases, and developer workflow tools powering every
               deliverable.
             </p>
           </div>
 
           <div className={`mx-auto max-w-5xl divide-y border-y ${divideSection}`}>
-            {DISCIPLINE_PILLARS.map((pillar) => {
+            {SERVICE_PILLARS.map((pillar) => {
               const title = DISCIPLINE_DISPLAY_TITLES[pillar.discipline] ?? pillar.title
               return (
                 <div key={pillar.code} className="space-y-6 py-8 text-center">
@@ -344,7 +354,7 @@ export default function ServicePortfolioPage() {
           {/* Section 5 — Closing Strip Minimalis */}
           <div className={`flex flex-wrap items-center justify-between gap-4 border-t pt-8 ${dividerBorder}`}>
             <p className={`font-sans text-sm font-light ${bodyText}`}>
-              Have a product, brand system, or visual story in mind? Let&rsquo;s map the scope together.
+              Have a product or brand system in mind? Let&rsquo;s map the scope together.
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
