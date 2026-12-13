@@ -448,6 +448,21 @@ export const PARTNER_LOGOS: PartnerLogoItem[] = [
     darkImageUrl: '/media/partners/sekolah-ss-dark.webp',
   },
   {
+    id: 'asinan-sedap-gedung-dalam',
+    name: 'Asinan Sedap Gedung Dalam',
+    shortLabel: 'Asinan Sedap',
+    shape: 'square',
+    imageUrl: '/media/partners/asinan-sedap-gedung-dalam.webp',
+    darkImageUrl: '/media/partners/asinan-sedap-gedung-dalam-dark.webp',
+  },
+  {
+    id: 'pawon-arep',
+    name: 'Pawon Arep',
+    shortLabel: 'Pawon Arep',
+    shape: 'square',
+    imageUrl: '/media/partners/pawon-arep.webp',
+  },
+  {
     id: 'pertamina-patra-niaga',
     name: 'Pertamina Patra Niaga',
     shortLabel: 'Pertamina Patra Niaga',

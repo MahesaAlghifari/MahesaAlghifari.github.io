@@ -13,7 +13,7 @@ const GROUP_CONFIG: ReadonlyArray<{
   {
     shape: 'square',
     containerClass:
-      'mx-auto flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-6 sm:gap-x-12',
+      'mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-x-10 gap-y-6 sm:gap-x-12 sm:gap-y-7',
     slotClass: 'flex h-12 w-24 items-center justify-center sm:h-14 sm:w-28',
   },
   {
