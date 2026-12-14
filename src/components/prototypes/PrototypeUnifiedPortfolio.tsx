@@ -66,6 +66,51 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
   const rightHighlights = ABOUT_SNAPSHOT.highlights.slice(2, 4)
   const accentText = isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
 
+  const renderHighlightColumn = (items: typeof leftHighlights, side: 'left' | 'right') => {
+    const isLeft = side === 'left'
+    return (
+      <div
+        className={`divide-y lg:col-span-4 ${
+          isLeft ? 'lg:order-1 lg:text-right' : 'lg:order-3 lg:text-left'
+        } ${isDark ? 'divide-white/10' : 'divide-zinc-200/80'}`}
+      >
+        {items.map((item) => (
+          <div key={item.label} className="space-y-1.5 py-6 first:pt-0 last:pb-0">
+            <div className={`flex items-center gap-3 ${isLeft ? 'justify-end' : 'justify-start'}`}>
+              {!isLeft && (
+                <span
+                  aria-hidden="true"
+                  className={`inline-block h-px w-8 ${isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'}`}
+                />
+              )}
+              <span
+                className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                  isDark ? 'text-zinc-400' : 'text-zinc-500'
+                }`}
+              >
+                {item.label}
+              </span>
+              {isLeft && (
+                <span
+                  aria-hidden="true"
+                  className={`inline-block h-px w-8 ${isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'}`}
+                />
+              )}
+            </div>
+            <p
+              className={`font-display text-2xl font-extrabold tracking-tight sm:text-3xl ${
+                isDark ? 'text-white' : 'text-[#0B0D12]'
+              }`}
+            >
+              {item.value}
+            </p>
+            <p className={`font-sans text-xs font-normal ${accentText}`}>{item.note}</p>
+          </div>
+        ))}
+      </div>
+    )
+  }
+
   return (
     <div
       className={`relative overflow-x-clip transition-colors duration-300 ${
@@ -230,7 +275,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           <span className={isDark ? 'text-zinc-300' : 'text-[#0B0D12]'}>Bogor · {wibTime} WIB</span>
           <button
             type="button"
-            onClick={() => document.getElementById('disciplines')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
             className={`hidden transition-colors lg:inline-flex ${
               isDark ? 'text-[#93C5FD] hover:text-white' : 'text-[#245bdb] hover:text-[#0B0D12]'
             }`}
@@ -240,7 +285,81 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
         </div>
       </section>
 
-      {/* 1. Craft & Capabilities (#disciplines: Full-Width Centered 3-Column Editorial Disciplines) */}
+      {/* 1. About (#about: Desktop-Only Classic Symmetric Layout; Mobile Snapshot is merged into Hero) */}
+      <section
+        id="about"
+        className="relative z-10 hidden scroll-mt-24 bg-transparent py-12 sm:py-20 lg:block"
+      >
+        <div className="shell relative z-10">
+          <div className="mx-auto mb-10 max-w-2xl space-y-3 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
+                01 / About Mahesa
+              </span>
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${
+                  isDark ? 'bg-emerald-500/12 text-emerald-400' : 'bg-emerald-500/10 text-emerald-700'
+                }`}
+              >
+                <span className={`h-1.5 w-1.5 rounded-full ${isDark ? 'bg-emerald-400' : 'bg-emerald-500'}`} />
+                Available
+              </span>
+              <span
+                className={`font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${
+                  isDark ? 'text-zinc-400' : 'text-zinc-500'
+                }`}
+              >
+                Open for Full-Time &amp; Contract
+              </span>
+            </div>
+            <h2
+              className={`font-display text-[clamp(32px,4.4vw,52px)] tracking-[-0.035em] leading-[1.04] ${
+                isDark ? 'text-white' : 'text-[#0B0D12]'
+              }`}
+            >
+              <span className="font-light">Design. Code. </span>
+              <span className="font-extrabold">Deliver.</span>
+            </h2>
+            <p
+              className={`mx-auto max-w-2xl pt-1 font-sans text-sm leading-relaxed font-light sm:text-base ${
+                isDark ? 'text-zinc-300' : 'text-zinc-700'
+              }`}
+            >
+              {ABOUT_SNAPSHOT.studioNote}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Left Info Flanking Cutout */}
+            {renderHighlightColumn(leftHighlights, 'left')}
+
+            {/* Center Cutout Portrait + Targeted Head Reticle */}
+            <div className="lg:order-2 lg:col-span-4">
+              <AboutPortraitStage
+                isDark={isDark}
+                exposureMode={exposureMode}
+                onChangeExposure={setExposureMode}
+              />
+
+              <div className="mt-4 flex justify-center">
+                <Link
+                  to="/about"
+                  className={`inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-wide underline-offset-4 transition-all hover:gap-2.5 hover:underline ${
+                    isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
+                  }`}
+                >
+                  <span>Full Profile &amp; Journey →</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Info Flanking Cutout (Symmetric Mirror) */}
+            {renderHighlightColumn(rightHighlights, 'right')}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Craft & Capabilities (#disciplines: Full-Width Centered 3-Column Editorial Disciplines) */}
       <section
         id="disciplines"
         className="relative z-10 scroll-mt-24 bg-transparent py-8 lg:py-12"
@@ -337,131 +456,6 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 </div>
               )
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* 2. About (#about: Desktop-Only Classic Layout; Mobile Snapshot is merged into Hero) */}
-      <section
-        id="about"
-        className="relative z-10 hidden scroll-mt-24 bg-transparent py-12 sm:py-20 lg:block"
-      >
-        <div className="shell relative z-10">
-          <div className="mx-auto mb-8 max-w-2xl space-y-3 text-center sm:mb-10">
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                01 / About Mahesa
-              </span>
-              <span
-                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${
-                  isDark ? 'bg-emerald-500/12 text-emerald-400' : 'bg-emerald-500/10 text-emerald-700'
-                }`}
-              >
-                <span className={`h-1.5 w-1.5 rounded-full ${isDark ? 'bg-emerald-400' : 'bg-emerald-500'}`} />
-                Available
-              </span>
-            </div>
-            <h2
-              className={`font-display text-[clamp(32px,4.4vw,52px)] tracking-[-0.035em] leading-[1.04] ${
-                isDark ? 'text-white' : 'text-[#0B0D12]'
-              }`}
-            >
-              <span className="font-light">Design. Code. </span>
-              <span className="font-extrabold">Deliver.</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
-            {/* Left Info Flanking Cutout */}
-            <div className="order-2 space-y-6 lg:order-1 lg:col-span-4 lg:text-right">
-              <p
-                className={`mx-auto max-w-md text-center font-sans text-sm leading-relaxed font-light sm:text-base lg:mx-0 lg:max-w-none lg:text-right ${
-                  isDark ? 'text-zinc-300' : 'text-zinc-700'
-                }`}
-              >
-                {ABOUT_SNAPSHOT.studioNote}
-              </p>
-
-              <div className="hidden space-y-4 lg:block">
-                {leftHighlights.map((item) => (
-                  <div key={item.label} className="space-y-1">
-                    <div className="flex items-center justify-end gap-3">
-                      <span
-                        className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
-                          isDark ? 'text-zinc-400' : 'text-zinc-500'
-                        }`}
-                      >
-                        {item.label}
-                      </span>
-                      <span
-                        aria-hidden="true"
-                        className={`inline-block h-px w-8 ${
-                          isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'
-                        }`}
-                      />
-                    </div>
-                    <p className={`font-display text-2xl font-extrabold ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                      {item.value}
-                    </p>
-                    <p className={`font-sans text-xs font-normal ${accentText}`}>{item.note}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Center Cutout Portrait + Targeted Head Reticle */}
-            <div className="order-1 lg:order-2 lg:col-span-4">
-              <AboutPortraitStage
-                isDark={isDark}
-                exposureMode={exposureMode}
-                onChangeExposure={setExposureMode}
-              />
-
-              <div className="mt-4 flex justify-center">
-                <Link
-                  to="/about"
-                  className={`inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-wide underline-offset-4 transition-all hover:gap-2.5 hover:underline ${
-                    isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
-                  }`}
-                >
-                  <span>Full Profile &amp; Journey →</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Right Info Flanking Cutout (Desktop lg+) */}
-            <div className="hidden space-y-6 lg:order-3 lg:col-span-4 lg:block">
-              <div className="flex flex-wrap items-center justify-between gap-2 font-sans text-[11px] font-medium tracking-[0.2em] uppercase">
-                <span className={accentText}>Core Strengths</span>
-                <span className={isDark ? 'text-zinc-400' : 'text-zinc-500'}>Open for Full-Time &amp; Contract</span>
-              </div>
-
-              <div className="space-y-4">
-                {rightHighlights.map((item) => (
-                  <div key={item.label} className="space-y-1">
-                    <div className="flex items-center gap-3">
-                      <span
-                        aria-hidden="true"
-                        className={`inline-block h-px w-8 ${
-                          isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'
-                        }`}
-                      />
-                      <span
-                        className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
-                          isDark ? 'text-zinc-400' : 'text-zinc-500'
-                        }`}
-                      >
-                        {item.label}
-                      </span>
-                    </div>
-                    <p className={`font-display text-2xl font-extrabold ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                      {item.value}
-                    </p>
-                    <p className={`font-sans text-xs font-normal ${accentText}`}>{item.note}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </section>
