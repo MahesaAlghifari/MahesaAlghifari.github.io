@@ -12,6 +12,7 @@ const AboutPortfolioPage = lazy(() => import('@/pages/AboutPortfolioPage'))
 const ServicePortfolioPage = lazy(() => import('@/pages/ServicePortfolioPage'))
 const ContactPortfolioPage = lazy(() => import('@/pages/ContactPortfolioPage'))
 const CaseStudyPage = lazy(() => import('@/pages/CaseStudyPage'))
+const PrototypeDesignDetailsPage = lazy(() => import('@/pages/PrototypeDesignDetailsPage'))
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'))
 
 // Isolated lazy admin bundle — never included in public route chunks
@@ -70,6 +71,10 @@ export const router = createBrowserRouter(
         {
           path: 'contact',
           element: withSuspense(<ContactPortfolioPage />),
+        },
+        {
+          path: 'prototype-design-details',
+          element: withSuspense(<PrototypeDesignDetailsPage />),
         },
         {
           path: '*',
