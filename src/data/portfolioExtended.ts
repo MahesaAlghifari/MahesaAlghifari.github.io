@@ -172,7 +172,7 @@ export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
     shortTag: 'Brand & Visual Content',
     metric: 'Visual Systems',
     focusNote: 'Brand identity, social media content, editorial layouts, event branding, marketing tools.',
-    deliverables: ['Brand Identity', 'Social Visuals', 'Art Direction', 'Print Assets'],
+    deliverables: ['Brand Identity', 'Social Media Content', 'Editorial Layouts', 'Event Branding', 'Marketing Tools'],
     stackKeys: ['illustrator', 'photoshop', 'canva'],
   },
   {
@@ -182,7 +182,14 @@ export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
     shortTag: 'Systems & Product UI',
     metric: '48+ UI Kits',
     focusNote: 'Design systems, user flows, wireframes, visual UI design, interactive prototyping, UI slicing.',
-    deliverables: ['Design Tokens', 'Figma Systems', 'Wireframes', 'Interactive Prototypes'],
+    deliverables: [
+      'Design Systems',
+      'User Flows',
+      'Wireframes',
+      'Visual UI Design',
+      'Interactive Prototyping',
+      'UI Slicing',
+    ],
     stackKeys: ['figma', 'whimsical', 'notion'],
   },
   {
@@ -192,7 +199,7 @@ export const DISCIPLINE_PILLARS: DisciplineVisualPillar[] = [
     shortTag: 'Web & Digital Products',
     metric: '99 Perf Score',
     focusNote: 'Responsive websites, interactive web apps, custom dashboards, seamless API integrations.',
-    deliverables: ['TypeScript SPA', 'Tailwind Systems', 'Supabase RLS', 'Performance QA'],
+    deliverables: ['Responsive Websites', 'Interactive Web Apps', 'Custom Dashboards', 'API Integrations'],
     stackKeys: [
       'react',
       'laravel',

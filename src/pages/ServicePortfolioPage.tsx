@@ -13,9 +13,9 @@ const SERVICE_PILLARS = DISCIPLINE_PILLARS.filter((pillar) =>
   SERVICE_DISCIPLINES.has(pillar.discipline),
 )
 
-const STACK_ECOSYSTEM_GROUPS = DISCIPLINE_PILLARS.map((pillar) => ({
+const STACK_ECOSYSTEM_GROUPS = SERVICE_PILLARS.map((pillar) => ({
   code: pillar.code,
-  title: pillar.discipline === 'Photography' ? 'Camera & Visual Gear' : pillar.title,
+  title: pillar.title,
   stackKeys: pillar.stackKeys,
 }))
 
@@ -50,8 +50,8 @@ const WORKFLOW_PHASES = [
     step: '03',
     phaseLabel: 'Phase 03',
     badge: 'Build & Integration',
-    title: 'Engineering',
-    summary: 'Responsive frontend, backend APIs, database modeling & clean system architecture.',
+    title: 'Development',
+    summary: 'Responsive websites, interactive web apps, custom dashboards & seamless API integrations.',
   },
   {
     step: '04',
@@ -66,7 +66,7 @@ const WORKFLOW_PHASES = [
 export default function ServicePortfolioPage() {
   usePageMeta(
     'Services | Mahesa Alghifari',
-    'Capabilities across Design / UI/UX and Full-Stack Web Engineering.',
+    'Capabilities across Graphic Design, UI/UX Design, and Web Development.',
   )
   const [theme] = useUnifiedThemeMode()
   const isDark = theme === 'dark'
@@ -86,25 +86,25 @@ export default function ServicePortfolioPage() {
       <PageBackdrop theme={theme} />
 
       {/* Section 1: Editorial Service Intro & 4 Key Stats */}
-      <section className="relative z-10 bg-transparent pt-28 pb-12 sm:pt-36 sm:pb-20">
-        <div className="shell relative z-10 max-w-5xl space-y-8">
+      <section className="relative z-10 bg-transparent pt-24 pb-10 sm:pt-36 sm:pb-20">
+        <div className="shell relative z-10 space-y-8">
           <div className="space-y-4">
             <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
               Services · Capabilities
             </span>
 
             <h1
-              className={`font-display text-[clamp(30px,5.4vw,64px)] tracking-[-0.035em] leading-[1.04] ${
+              className={`max-w-4xl font-display text-[clamp(30px,5.4vw,64px)] tracking-[-0.035em] leading-[1.04] ${
                 isDark ? 'text-white' : 'text-[#0B0D12]'
               }`}
             >
               <span className="font-light">End-to-End Craft Across </span>
-              <span className="font-extrabold">Design &amp; Web Engineering.</span>
+              <span className="font-extrabold">Design &amp; Web Development.</span>
             </h1>
 
             <p className={`max-w-3xl font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-              From visual brand direction and scalable UI/UX systems to responsive web development, API integration, and
-              production deployment.
+              From visual brand identity and scalable UI/UX systems to responsive web development, interactive web apps,
+              and seamless API integration.
             </p>
           </div>
 
@@ -150,7 +150,7 @@ export default function ServicePortfolioPage() {
       </section>
 
       {/* Section 2: 01 / Service Disciplines (12-Column Editorial Rows) */}
-      <section className="relative z-10 bg-transparent py-14 sm:py-20">
+      <section className="relative z-10 bg-transparent py-10 sm:py-20">
         <div className="shell space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -220,7 +220,7 @@ export default function ServicePortfolioPage() {
       </section>
 
       {/* Section 3: 02 / Delivery Process (Monumental Number Spread + Left Accent Bar) */}
-      <section className="relative z-10 bg-transparent py-14 sm:py-20">
+      <section className="relative z-10 bg-transparent py-10 sm:py-20">
         <div className="shell space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -286,8 +286,8 @@ export default function ServicePortfolioPage() {
       </section>
 
       {/* Section 4: 03 / Tools & Stack (Centered Editorial Matrix) + Closing Strip */}
-      <section className="relative z-10 bg-transparent pt-14 pb-24 sm:pt-20 sm:pb-32">
-        <div className="shell space-y-14">
+      <section className="relative z-10 bg-transparent pt-10 pb-20 sm:pt-20 sm:pb-32">
+        <div className="shell space-y-12 sm:space-y-14">
           <div className="mx-auto max-w-2xl space-y-3 text-center">
             <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
               03 / Ecosystem &amp; Stack
@@ -297,14 +297,14 @@ export default function ServicePortfolioPage() {
               <span className="font-extrabold">Stack &amp; Tools</span>
             </h2>
             <p className={`font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-              Calibrated design tools, full-stack web frameworks, databases, developer workflow tools, and camera gear
-              powering every deliverable.
+              Calibrated design tools, full-stack web frameworks, databases, and developer workflow tools powering every
+              deliverable.
             </p>
           </div>
 
-          <div className={`mx-auto max-w-5xl divide-y border-y ${divideSection}`}>
+          <div className={`w-full divide-y border-y ${divideSection}`}>
             {STACK_ECOSYSTEM_GROUPS.map((group) => (
-              <div key={group.code} className="space-y-6 py-8 text-center">
+              <div key={group.code} className="space-y-5 py-7 text-center sm:space-y-6 sm:py-8">
                 <div className="space-y-1">
                   <h3 className={`font-display text-lg font-bold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
                     {group.title}
@@ -314,7 +314,7 @@ export default function ServicePortfolioPage() {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-7">
+                <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-7">
                   {group.stackKeys.map((key) => {
                     const item = getStackItem(key)
                     return (
@@ -323,11 +323,11 @@ export default function ServicePortfolioPage() {
                         className="group flex flex-col items-center gap-2 text-center transition-transform duration-200 hover:-translate-y-0.5"
                       >
                         <span
-                          className={`inline-flex items-center justify-center rounded-xl p-2 ${
+                          className={`inline-flex items-center justify-center rounded-xl p-1.5 sm:p-2 ${
                             isDark ? 'bg-white/95' : 'bg-white/85 ring-1 ring-zinc-200/60'
                           }`}
                         >
-                          <StackLogoIcon stackKey={key} className="h-10 w-10 sm:h-11 sm:w-11" />
+                          <StackLogoIcon stackKey={key} className="h-9 w-9 sm:h-11 sm:w-11" />
                         </span>
                         <span
                           className={`font-sans text-xs font-medium transition-colors ${
