@@ -39,7 +39,7 @@ export const TEMPORARY_WEB_DEV_VIDEO_PROJECT: Project = {
   mockupStyle: 'none',
   coverImageUrl: '/media/videos/web-dev-showcase-poster.webp',
   videoUrl: '/media/videos/web-dev-showcase.mp4',
-  liveUrl: null,
+  liveUrl: 'https://dexsdigital.com/',
   repoUrl: null,
   stackKeys: ['react', 'typescript', 'tailwindcss', 'vite'],
   galleryImages: [],

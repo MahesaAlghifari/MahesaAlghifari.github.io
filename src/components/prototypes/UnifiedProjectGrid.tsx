@@ -13,6 +13,18 @@ interface UnifiedProjectGridProps {
   emptyLabel?: string
 }
 
+function getSafeExternalUrl(raw?: string | null): string | null {
+  if (!raw) return null
+  const trimmed = raw.trim()
+  if (!/^https?:\/\//i.test(trimmed)) return null
+  try {
+    const parsed = new URL(trimmed)
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.toString() : null
+  } catch {
+    return null
+  }
+}
+
 export function UnifiedProjectGrid({
   projects,
   isDark,
@@ -134,6 +146,8 @@ export function UnifiedProjectGrid({
     ? 'grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2 lg:gap-4'
     : 'grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3'
 
+  const safeLiveUrl = activeVideoProject ? getSafeExternalUrl(activeVideoProject.liveUrl) : null
+
   const videoModal =
     activeVideoProject && activeVideoProject.videoUrl && typeof document !== 'undefined'
       ? createPortal(
@@ -212,22 +226,40 @@ export function UnifiedProjectGrid({
 
               {/* Modal Footer */}
               <div
-                className={`flex flex-col gap-2.5 border-t px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6 ${
+                className={`flex flex-col gap-3 border-t px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 ${
                   isDark ? 'border-white/10 text-zinc-300' : 'border-zinc-200/80 text-zinc-600'
                 }`}
               >
-                <p className="font-sans text-xs leading-relaxed font-light sm:text-sm">
-                  {activeVideoProject.overview}
-                </p>
-                <span
-                  className={`inline-block shrink-0 self-start rounded-full border px-3 py-1 font-sans text-[11px] font-medium sm:self-center ${
-                    isDark
-                      ? 'border-white/12 bg-white/[0.04] text-zinc-200'
-                      : 'border-zinc-200 bg-zinc-50 text-zinc-700'
-                  }`}
-                >
-                  {activeVideoProject.scopeLabel || activeVideoProject.category}
-                </span>
+                <div className="min-w-0 flex-1 space-y-2">
+                  <p className="font-sans text-xs leading-relaxed font-light sm:text-sm">
+                    {activeVideoProject.overview}
+                  </p>
+                  <span
+                    className={`inline-block rounded-full border px-3 py-1 font-sans text-[11px] font-medium ${
+                      isDark
+                        ? 'border-white/12 bg-white/[0.04] text-zinc-200'
+                        : 'border-zinc-200 bg-zinc-50 text-zinc-700'
+                    }`}
+                  >
+                    {activeVideoProject.scopeLabel || activeVideoProject.category}
+                  </span>
+                </div>
+
+                {safeLiveUrl && (
+                  <a
+                    href={safeLiveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-1.5 rounded-full px-5 py-2 font-sans text-xs font-semibold text-white transition-colors sm:w-auto ${
+                      isDark
+                        ? 'bg-[#3B82F6] hover:bg-[#2563EB]'
+                        : 'bg-[#0B0D12] hover:bg-[#245bdb]'
+                    }`}
+                  >
+                    <span>Live View</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
               </div>
             </div>
           </div>,
