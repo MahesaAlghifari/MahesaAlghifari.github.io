@@ -142,9 +142,17 @@ export function UnifiedProjectGrid({
     )
   }
 
-  const containerClass = isFeatured
-    ? 'grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2 lg:gap-4'
-    : 'grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3'
+  const isSingleFeatured = isFeatured && projects.length === 1
+  const isPairFeatured = isFeatured && projects.length === 2
+  const isBentoFeatured = isFeatured && projects.length >= 3
+
+  const containerClass = isSingleFeatured
+    ? 'grid grid-cols-1 gap-3'
+    : isPairFeatured
+      ? 'grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4'
+      : isBentoFeatured
+        ? 'grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2 lg:gap-4'
+        : 'grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3'
 
   const safeLiveUrl = activeVideoProject ? getSafeExternalUrl(activeVideoProject.liveUrl) : null
 
@@ -275,16 +283,28 @@ export function UnifiedProjectGrid({
           const imageSrc = resolveMediaUrl(
             project.coverImageUrl || '/work/placeholders/design-placeholder.svg',
           )
-          const isFeaturedHero = isFeatured && index === 0
+          const isFeaturedHero = isBentoFeatured && index === 0
 
-          const spanClass = isFeaturedHero
-            ? 'sm:col-span-2 aspect-[16/10] lg:col-span-7 lg:row-span-2 lg:aspect-auto lg:h-full lg:min-h-[460px]'
-            : isFeatured
-              ? 'aspect-[4/3] lg:col-span-5'
-              : 'aspect-[4/3]'
+          const spanClass = isSingleFeatured
+            ? 'aspect-[16/9] max-h-[540px]'
+            : isPairFeatured
+              ? 'aspect-[16/10]'
+              : isFeaturedHero
+                ? 'sm:col-span-2 aspect-[16/10] lg:col-span-7 lg:row-span-2 lg:aspect-auto lg:h-full lg:min-h-[460px]'
+                : isBentoFeatured
+                  ? 'aspect-[4/3] lg:col-span-5'
+                  : 'aspect-[4/3]'
 
-          const overlayPadding = isFeaturedHero ? 'p-5 sm:p-7' : 'p-4 sm:p-5'
-          const titleSize = isFeaturedHero ? 'text-xl sm:text-2xl lg:text-3xl' : 'text-lg sm:text-xl'
+          const overlayPadding = isSingleFeatured || isFeaturedHero
+            ? 'p-5 sm:p-7'
+            : isPairFeatured
+              ? 'p-5 sm:p-6'
+              : 'p-4 sm:p-5'
+          const titleSize = isSingleFeatured || isFeaturedHero
+            ? 'text-xl sm:text-2xl lg:text-3xl'
+            : isPairFeatured
+              ? 'text-lg sm:text-xl lg:text-2xl'
+              : 'text-lg sm:text-xl'
           const cardClassName = `group relative block w-full overflow-hidden rounded-2xl border-0 p-0 text-left ${spanClass} ${
             project.videoUrl ? 'cursor-pointer' : ''
           } ${isDark ? 'bg-[#0E131D]' : 'bg-zinc-200/70'}`

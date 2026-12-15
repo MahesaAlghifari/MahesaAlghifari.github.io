@@ -2,7 +2,7 @@ import {
   buildCaseStudySections,
   PROJECTS,
   resolveProjectDiscipline,
-  TEMPORARY_WEB_DEV_VIDEO_PROJECT,
+  TEMPORARY_WEB_DEV_VIDEO_PROJECTS,
 } from '@/data/projects'
 import { hasSupabase, supabase } from '@/lib/supabase'
 import type { Project, ProjectCategory, ProjectDetail, ProjectDiscipline } from '@/types'
@@ -68,7 +68,7 @@ function includeTemporaryWebDevVideo(items: Project[], category?: string): Proje
   const allowsWebDev = !category || category === 'All Projects' || category === 'Web Development'
   if (!allowsWebDev) return items
   const hasWebDev = items.some((project) => resolveProjectDiscipline(project) === 'Web Development')
-  return hasWebDev ? items : [...items, TEMPORARY_WEB_DEV_VIDEO_PROJECT]
+  return hasWebDev ? items : [...items, ...TEMPORARY_WEB_DEV_VIDEO_PROJECTS]
 }
 
 export async function getProjects(category?: string): Promise<Project[]> {
@@ -94,7 +94,7 @@ export async function getProjects(category?: string): Promise<Project[]> {
     return includeTemporaryWebDevVideo(mapped, category)
   }
 
-  const offlineProjects = [TEMPORARY_WEB_DEV_VIDEO_PROJECT, ...PROJECTS]
+  const offlineProjects = [...TEMPORARY_WEB_DEV_VIDEO_PROJECTS, ...PROJECTS]
   if (!category || category === 'All Projects') return offlineProjects
   return offlineProjects.filter((project) => project.category === category)
 }

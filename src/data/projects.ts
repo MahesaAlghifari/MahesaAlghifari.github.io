@@ -20,33 +20,64 @@ export function resolveProjectDiscipline(project: Project): ProjectDiscipline {
   return 'Design'
 }
 
-export const TEMPORARY_WEB_DEV_VIDEO_PROJECT: Project = {
-  slug: 'web-dev-video-showcase',
-  name: 'Dexs Agency Web Platform',
-  scopeLabel: 'Frontend & Interactive UI Demo',
-  overviewTitle: 'Responsive corporate agency web platform with interactive UI architecture.',
-  overviewImageUrl: '/media/videos/web-dev-showcase-poster.webp',
-  clientName: 'Dexs Digital',
-  industry: 'Digital Agency & Web Platform',
-  category: 'Web Development',
-  discipline: 'Web Development',
-  year: '2026',
-  services: 'Frontend Engineering, Interactive UI, Conversion Web Architecture',
-  timeline: '2026 · Video Showcase',
-  overview:
-    'Interactive video walkthrough of a production agency web platform featuring responsive layout architecture, conversion-focused hero framing, and smooth UI transitions.',
-  tone: 'visual-blue',
-  mockupStyle: 'none',
-  coverImageUrl: '/media/videos/web-dev-showcase-poster.webp',
-  videoUrl: '/media/videos/web-dev-showcase.mp4',
-  liveUrl: 'https://dexsdigital.com/',
-  repoUrl: null,
-  stackKeys: ['react', 'typescript', 'tailwindcss', 'vite'],
-  galleryImages: [],
-  metrics: [],
-  isFictional: false,
-  isFeaturedHome: true,
-}
+export const TEMPORARY_WEB_DEV_VIDEO_PROJECTS: Project[] = [
+  {
+    slug: 'web-dev-video-showcase',
+    name: 'Dexs Agency Web Platform',
+    scopeLabel: 'Frontend & Interactive UI Demo',
+    overviewTitle: 'Responsive corporate agency web platform with interactive UI architecture.',
+    overviewImageUrl: '/media/videos/web-dev-showcase-poster.webp',
+    clientName: 'Dexs Digital',
+    industry: 'Digital Agency & Web Platform',
+    category: 'Web Development',
+    discipline: 'Web Development',
+    year: '2026',
+    services: 'Frontend Engineering, Interactive UI, Conversion Web Architecture',
+    timeline: '2026 · Video Showcase',
+    overview:
+      'Interactive video walkthrough of a production agency web platform featuring responsive layout architecture, conversion-focused hero framing, and smooth UI transitions.',
+    tone: 'visual-blue',
+    mockupStyle: 'none',
+    coverImageUrl: '/media/videos/web-dev-showcase-poster.webp',
+    videoUrl: '/media/videos/web-dev-showcase.mp4',
+    liveUrl: 'https://dexsdigital.com/',
+    repoUrl: null,
+    stackKeys: ['react', 'typescript', 'tailwindcss', 'vite'],
+    galleryImages: [],
+    metrics: [],
+    isFictional: false,
+    isFeaturedHome: true,
+  },
+  {
+    slug: 'dexs-admin-showcase',
+    name: 'Dexs Digital Admin CMS',
+    scopeLabel: 'Admin Dashboard & CMS Architecture',
+    overviewTitle: 'Custom back-office CMS managing leads, projects, insights, and media assets.',
+    overviewImageUrl: '/media/videos/dexs-admin-showcase-poster.webp',
+    clientName: 'Dexs Digital',
+    industry: 'Digital Agency & SaaS CMS',
+    category: 'Web Development',
+    discipline: 'Web Development',
+    year: '2026',
+    services: 'Full-Stack Admin Dashboard, Role-Based Auth, Real-Time Content Management',
+    timeline: '2026 · Video Showcase',
+    overview:
+      'Modular administration dashboard built to oversee incoming leads, draft queues, project showcases, editorial insights, media galleries, and site-wide configuration from one workspace.',
+    tone: 'visual-navy',
+    mockupStyle: 'none',
+    coverImageUrl: '/media/videos/dexs-admin-showcase-poster.webp',
+    videoUrl: '/media/videos/dexs-admin-showcase-720p.mp4',
+    liveUrl: null,
+    repoUrl: null,
+    stackKeys: ['react', 'typescript', 'tailwindcss', 'vite', 'supabase', 'postgresql'],
+    galleryImages: [],
+    metrics: [],
+    isFictional: false,
+    isFeaturedHome: true,
+  },
+]
+
+export const TEMPORARY_WEB_DEV_VIDEO_PROJECT: Project = TEMPORARY_WEB_DEV_VIDEO_PROJECTS[0]
 
 export const PROJECTS: Project[] = [
   {
