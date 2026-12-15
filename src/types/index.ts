@@ -146,6 +146,7 @@ export interface Project {
   backdropMetaLeft?: string | null
   backdropMetaRight?: string | null
   coverImageUrl?: string | null
+  videoUrl?: string | null
   scopeLabel?: string | null
   overviewTitle?: string | null
   overviewImageUrl?: string | null

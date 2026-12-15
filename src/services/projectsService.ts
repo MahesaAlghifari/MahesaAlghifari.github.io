@@ -1,4 +1,9 @@
-import { buildCaseStudySections, PROJECTS } from '@/data/projects'
+import {
+  buildCaseStudySections,
+  PROJECTS,
+  resolveProjectDiscipline,
+  TEMPORARY_WEB_DEV_VIDEO_PROJECT,
+} from '@/data/projects'
 import { hasSupabase, supabase } from '@/lib/supabase'
 import type { Project, ProjectCategory, ProjectDetail, ProjectDiscipline } from '@/types'
 import type { Database } from '@/types/database'
@@ -59,6 +64,13 @@ function mapProjectRow(row: ProjectRow): Project {
   }
 }
 
+function includeTemporaryWebDevVideo(items: Project[], category?: string): Project[] {
+  const allowsWebDev = !category || category === 'All Projects' || category === 'Web Development'
+  if (!allowsWebDev) return items
+  const hasWebDev = items.some((project) => resolveProjectDiscipline(project) === 'Web Development')
+  return hasWebDev ? items : [...items, TEMPORARY_WEB_DEV_VIDEO_PROJECT]
+}
+
 export async function getProjects(category?: string): Promise<Project[]> {
   if (hasSupabase() && supabase) {
     let query = supabase
@@ -78,11 +90,13 @@ export async function getProjects(category?: string): Promise<Project[]> {
     if (error) {
       throw error
     }
-    return (data ?? []).map(mapProjectRow)
+    const mapped = (data ?? []).map(mapProjectRow)
+    return includeTemporaryWebDevVideo(mapped, category)
   }
 
-  if (!category || category === 'All Projects') return PROJECTS
-  return PROJECTS.filter((project) => project.category === category)
+  const offlineProjects = [TEMPORARY_WEB_DEV_VIDEO_PROJECT, ...PROJECTS]
+  if (!category || category === 'All Projects') return offlineProjects
+  return offlineProjects.filter((project) => project.category === category)
 }
 
 export async function getProjectBySlug(slug: string): Promise<ProjectDetail | null> {

@@ -20,6 +20,34 @@ export function resolveProjectDiscipline(project: Project): ProjectDiscipline {
   return 'Design'
 }
 
+export const TEMPORARY_WEB_DEV_VIDEO_PROJECT: Project = {
+  slug: 'web-dev-video-showcase',
+  name: 'Dexs Agency Web Platform',
+  scopeLabel: 'Frontend & Interactive UI Demo',
+  overviewTitle: 'Responsive corporate agency web platform with interactive UI architecture.',
+  overviewImageUrl: '/media/videos/web-dev-showcase-poster.webp',
+  clientName: 'Dexs Digital',
+  industry: 'Digital Agency & Web Platform',
+  category: 'Web Development',
+  discipline: 'Web Development',
+  year: '2026',
+  services: 'Frontend Engineering, Interactive UI, Conversion Web Architecture',
+  timeline: '2026 · Video Showcase',
+  overview:
+    'Interactive video walkthrough of a production agency web platform featuring responsive layout architecture, conversion-focused hero framing, and smooth UI transitions.',
+  tone: 'visual-blue',
+  mockupStyle: 'none',
+  coverImageUrl: '/media/videos/web-dev-showcase-poster.webp',
+  videoUrl: '/media/videos/web-dev-showcase.mp4',
+  liveUrl: null,
+  repoUrl: null,
+  stackKeys: ['react', 'typescript', 'tailwindcss', 'vite'],
+  galleryImages: [],
+  metrics: [],
+  isFictional: false,
+  isFeaturedHome: true,
+}
+
 export const PROJECTS: Project[] = [
   {
     slug: 'kinetik-design-system',

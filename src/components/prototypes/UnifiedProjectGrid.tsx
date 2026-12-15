@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router'
 import { resolveProjectDiscipline } from '@/data/projects'
 import type { Project } from '@/types'
@@ -18,8 +20,28 @@ export function UnifiedProjectGrid({
   layout = 'grid',
   emptyLabel,
 }: UnifiedProjectGridProps) {
+  const [activeVideoProject, setActiveVideoProject] = useState<Project | null>(null)
   const isCenter = align === 'center'
   const isFeatured = layout === 'featured'
+
+  useEffect(() => {
+    if (!activeVideoProject) return
+
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setActiveVideoProject(null)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [activeVideoProject])
 
   if (projects.length === 0) {
     return (
@@ -112,59 +134,190 @@ export function UnifiedProjectGrid({
     ? 'grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2 lg:gap-4'
     : 'grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3'
 
-  return (
-    <div className={containerClass}>
-      {projects.map((project, index) => {
-        const discipline = resolveProjectDiscipline(project)
-        const imageSrc = resolveMediaUrl(
-          project.coverImageUrl || '/work/placeholders/design-placeholder.svg',
-        )
-        const isFeaturedHero = isFeatured && index === 0
-
-        const spanClass = isFeaturedHero
-          ? 'sm:col-span-2 aspect-[16/10] lg:col-span-7 lg:row-span-2 lg:aspect-auto lg:h-full lg:min-h-[460px]'
-          : isFeatured
-            ? 'aspect-[4/3] lg:col-span-5'
-            : 'aspect-[4/3]'
-
-        const overlayPadding = isFeaturedHero ? 'p-5 sm:p-7' : 'p-4 sm:p-5'
-        const titleSize = isFeaturedHero ? 'text-xl sm:text-2xl lg:text-3xl' : 'text-lg sm:text-xl'
-
-        return (
-          <Link
-            key={project.slug}
-            to={`/work/${project.slug}`}
-            className={`group relative block w-full overflow-hidden rounded-2xl ${spanClass} ${
-              isDark ? 'bg-[#0E131D]' : 'bg-zinc-200/70'
-            }`}
+  const videoModal =
+    activeVideoProject && activeVideoProject.videoUrl && typeof document !== 'undefined'
+      ? createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="video-showcase-modal-title"
+            onClick={() => setActiveVideoProject(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
           >
-            <img
-              src={imageSrc}
-              alt={project.name}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-            />
-
             <div
-              className={`absolute inset-0 flex flex-col justify-end space-y-1 bg-gradient-to-t from-black/80 via-black/25 to-transparent transition-colors duration-300 group-hover:from-black/88 ${overlayPadding} ${
-                isCenter ? 'items-center text-center' : 'items-start text-left'
+              onClick={(event) => event.stopPropagation()}
+              className={`relative w-full max-w-5xl overflow-hidden rounded-2xl border shadow-2xl ${
+                isDark
+                  ? 'border-white/15 bg-[#0D111A] text-white'
+                  : 'border-zinc-200/90 bg-white text-[#0B0D12]'
               }`}
             >
-              <span className="font-sans text-[11px] font-medium tracking-[0.18em] text-white/75 uppercase">
-                {discipline} · {project.year || '2026'}
-              </span>
+              {/* Modal Header */}
+              <div
+                className={`flex items-start justify-between gap-4 border-b px-4 py-3.5 sm:px-6 sm:py-4 ${
+                  isDark ? 'border-white/10' : 'border-zinc-200/80'
+                }`}
+              >
+                <div className="min-w-0 space-y-1">
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-sans text-[11px] font-medium tracking-[0.14em] uppercase ${
+                      isDark
+                        ? 'bg-[#3B82F6]/15 text-[#93C5FD]'
+                        : 'bg-[#245bdb]/10 text-[#245bdb]'
+                    }`}
+                  >
+                    {resolveProjectDiscipline(activeVideoProject)} · Video Demo
+                  </span>
+                  <h3
+                    id="video-showcase-modal-title"
+                    className="truncate font-display text-lg font-bold tracking-tight sm:text-xl"
+                  >
+                    {activeVideoProject.name}
+                  </h3>
+                </div>
 
-              <h3 className={`font-display font-bold tracking-tight text-white ${titleSize}`}>
-                {project.name}
-              </h3>
+                <button
+                  type="button"
+                  onClick={() => setActiveVideoProject(null)}
+                  aria-label="Close video modal"
+                  className={`inline-flex h-10 w-10 min-h-10 min-w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors ${
+                    isDark
+                      ? 'border-white/15 bg-white/[0.04] text-zinc-200 hover:border-white/30 hover:bg-white/10 hover:text-white'
+                      : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-300 hover:bg-zinc-100 hover:text-[#0B0D12]'
+                  }`}
+                >
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 5l10 10M15 5L5 15" />
+                  </svg>
+                </button>
+              </div>
 
-              <p className="font-sans text-xs font-light text-white/80">
-                {project.scopeLabel || project.category}
-              </p>
+              {/* Video Player */}
+              <div className="p-3 sm:p-5">
+                <video
+                  key={activeVideoProject.slug}
+                  src={resolveMediaUrl(activeVideoProject.videoUrl)}
+                  poster={
+                    activeVideoProject.coverImageUrl
+                      ? resolveMediaUrl(activeVideoProject.coverImageUrl)
+                      : undefined
+                  }
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  className="aspect-video max-h-[72vh] w-full rounded-xl bg-black object-contain"
+                />
+              </div>
+
+              {/* Modal Footer */}
+              <div
+                className={`flex flex-col gap-2.5 border-t px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6 ${
+                  isDark ? 'border-white/10 text-zinc-300' : 'border-zinc-200/80 text-zinc-600'
+                }`}
+              >
+                <p className="font-sans text-xs leading-relaxed font-light sm:text-sm">
+                  {activeVideoProject.overview}
+                </p>
+                <span
+                  className={`inline-block shrink-0 self-start rounded-full border px-3 py-1 font-sans text-[11px] font-medium sm:self-center ${
+                    isDark
+                      ? 'border-white/12 bg-white/[0.04] text-zinc-200'
+                      : 'border-zinc-200 bg-zinc-50 text-zinc-700'
+                  }`}
+                >
+                  {activeVideoProject.scopeLabel || activeVideoProject.category}
+                </span>
+              </div>
             </div>
-          </Link>
+          </div>,
+          document.body,
         )
-      })}
-    </div>
+      : null
+
+  return (
+    <>
+      <div className={containerClass}>
+        {projects.map((project, index) => {
+          const discipline = resolveProjectDiscipline(project)
+          const imageSrc = resolveMediaUrl(
+            project.coverImageUrl || '/work/placeholders/design-placeholder.svg',
+          )
+          const isFeaturedHero = isFeatured && index === 0
+
+          const spanClass = isFeaturedHero
+            ? 'sm:col-span-2 aspect-[16/10] lg:col-span-7 lg:row-span-2 lg:aspect-auto lg:h-full lg:min-h-[460px]'
+            : isFeatured
+              ? 'aspect-[4/3] lg:col-span-5'
+              : 'aspect-[4/3]'
+
+          const overlayPadding = isFeaturedHero ? 'p-5 sm:p-7' : 'p-4 sm:p-5'
+          const titleSize = isFeaturedHero ? 'text-xl sm:text-2xl lg:text-3xl' : 'text-lg sm:text-xl'
+          const cardClassName = `group relative block w-full overflow-hidden rounded-2xl border-0 p-0 text-left ${spanClass} ${
+            project.videoUrl ? 'cursor-pointer' : ''
+          } ${isDark ? 'bg-[#0E131D]' : 'bg-zinc-200/70'}`
+
+          const innerCard = (
+            <>
+              <img
+                src={imageSrc}
+                alt={project.name}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+              />
+
+              {project.videoUrl && (
+                <span className="pointer-events-none absolute top-3.5 right-3.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/60 px-3 py-1 font-sans text-[11px] font-medium tracking-[0.06em] text-white backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:border-[#3B82F6]/60 group-hover:bg-[#245bdb]">
+                  <svg viewBox="0 0 16 16" fill="currentColor" className="h-3 w-3 shrink-0" aria-hidden="true">
+                    <path d="M4.5 3.25a.75.75 0 0 1 1.14-.64l7 4.25a.75.75 0 0 1 0 1.28l-7 4.25A.75.75 0 0 1 4.5 11.75v-8.5Z" />
+                  </svg>
+                  <span>Video Demo</span>
+                </span>
+              )}
+
+              <div
+                className={`absolute inset-0 flex flex-col justify-end space-y-1 bg-gradient-to-t from-black/80 via-black/25 to-transparent transition-colors duration-300 group-hover:from-black/88 ${overlayPadding} ${
+                  isCenter ? 'items-center text-center' : 'items-start text-left'
+                }`}
+              >
+                <span className="font-sans text-[11px] font-medium tracking-[0.18em] text-white/75 uppercase">
+                  {discipline} · {project.year || '2026'}
+                </span>
+
+                <h3 className={`font-display font-bold tracking-tight text-white ${titleSize}`}>
+                  {project.name}
+                </h3>
+
+                <p className="font-sans text-xs font-light text-white/80">
+                  {project.scopeLabel || project.category}
+                </p>
+              </div>
+            </>
+          )
+
+          if (project.videoUrl) {
+            return (
+              <button
+                key={project.slug}
+                type="button"
+                onClick={() => setActiveVideoProject(project)}
+                aria-label={`Play ${project.name} video demo`}
+                className={cardClassName}
+              >
+                {innerCard}
+              </button>
+            )
+          }
+
+          return (
+            <Link key={project.slug} to={`/work/${project.slug}`} className={cardClassName}>
+              {innerCard}
+            </Link>
+          )
+        })}
+      </div>
+
+      {videoModal}
+    </>
   )
 }
