@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { splitRoleSubtitle, VISIBLE_EXPERIENCE_ROWS } from '@/data/portfolioExtended'
+import { ExperienceInstitutionLogo } from './PartnerLogosStrip'
 
 interface PrototypeExperienceTimelineProps {
   theme: 'light' | 'dark'
@@ -141,13 +142,26 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                         })()}
                       </h3>
 
-                      <p
-                        className={`mt-1 font-sans text-xs font-light ${
-                          isDark ? 'text-zinc-400' : 'text-zinc-500'
+                      <div
+                        className={`mt-1.5 flex items-center gap-2.5 ${
+                          isRightSide ? '' : 'md:flex-row-reverse md:justify-start'
                         }`}
                       >
-                        {row.place}
-                      </p>
+                        <ExperienceInstitutionLogo
+                          logoUrl={row.logoUrl}
+                          darkLogoUrl={row.darkLogoUrl}
+                          logoShape={row.logoShape}
+                          alt={row.place}
+                          isDark={isDark}
+                        />
+                        <p
+                          className={`min-w-0 font-sans text-xs font-light ${
+                            isDark ? 'text-zinc-400' : 'text-zinc-500'
+                          }`}
+                        >
+                          {row.place}
+                        </p>
+                      </div>
                     </button>
 
                     <div

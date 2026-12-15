@@ -29,6 +29,53 @@ function buildLogoRows(logos: PartnerLogoItem[]): PartnerLogoItem[][] {
   return [row1, row2, overflow].filter((row) => row.length > 0)
 }
 
+/** Shared grayscale-to-color filter classes matching PartnerLogosStrip styling. */
+export function getLogoGrayscaleHoverClass(isDark: boolean, withGroupHover = false): string {
+  if (isDark) {
+    return withGroupHover
+      ? 'grayscale brightness-90 opacity-50 hover:grayscale-0 hover:brightness-100 hover:opacity-100 group-hover:grayscale-0 group-hover:brightness-100 group-hover:opacity-100'
+      : 'grayscale brightness-90 opacity-50 hover:grayscale-0 hover:brightness-100 hover:opacity-100'
+  }
+  return withGroupHover
+    ? 'grayscale contrast-75 brightness-110 opacity-50 hover:grayscale-0 hover:contrast-100 hover:brightness-100 hover:opacity-100 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 group-hover:opacity-100'
+    : 'grayscale contrast-75 brightness-110 opacity-50 hover:grayscale-0 hover:contrast-100 hover:brightness-100 hover:opacity-100'
+}
+
+interface ExperienceInstitutionLogoProps {
+  logoUrl?: string
+  darkLogoUrl?: string
+  logoShape?: 'square' | 'wide'
+  alt: string
+  isDark: boolean
+}
+
+/** Shared transparent institution logo mark used in experience rows. */
+export function ExperienceInstitutionLogo({
+  logoUrl,
+  darkLogoUrl,
+  logoShape = 'square',
+  alt,
+  isDark,
+}: ExperienceInstitutionLogoProps) {
+  const src = isDark && darkLogoUrl ? darkLogoUrl : logoUrl
+  if (!src) return null
+
+  const sizeClass =
+    logoShape === 'wide'
+      ? 'h-5 w-auto max-w-[92px] sm:h-6'
+      : 'h-6 w-auto max-w-[76px] sm:h-7'
+
+  return (
+    <img
+      src={resolveMediaUrl(src)}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      className={`${sizeClass} shrink-0 object-contain transition-all duration-300 ease-out ${getLogoGrayscaleHoverClass(isDark, true)}`}
+    />
+  )
+}
+
 /** Renders a single partner logo image with consistent grayscale-to-color hover styling. */
 function renderPartnerImage(
   partner: PartnerLogoItem,
@@ -66,9 +113,7 @@ export function PartnerLogosStrip({ theme }: PartnerLogosStripProps) {
   const rows = buildLogoRows(logos)
   const squareItems = logos.filter((logo) => logo.shape === 'square')
   const wideItems = logos.filter((logo) => logo.shape === 'wide')
-  const logoFilterClass = isDark
-    ? 'grayscale brightness-90 opacity-50 hover:grayscale-0 hover:brightness-100 hover:opacity-100'
-    : 'grayscale contrast-75 brightness-110 opacity-50 hover:grayscale-0 hover:contrast-100 hover:brightness-100 hover:opacity-100'
+  const logoFilterClass = getLogoGrayscaleHoverClass(isDark)
 
   return (
     <section

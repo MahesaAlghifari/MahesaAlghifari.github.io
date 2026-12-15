@@ -17,6 +17,7 @@ import { resolveMediaUrl } from '@/utils/mediaUrl'
 import { useUnifiedThemeMode } from '@/utils/prototypeVariant'
 import { AboutPortraitStage, type ExposureMode } from '@/components/prototypes/AboutPortraitStage'
 import { PageBackdrop } from '@/components/prototypes/PageBackdrop'
+import { ExperienceInstitutionLogo } from '@/components/prototypes/PartnerLogosStrip'
 import {
   IconArrowUpRight,
   IconAward,
@@ -284,9 +285,9 @@ export default function AboutPortfolioPage() {
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => setOpenWorkIdx((prev) => (prev === idx ? -1 : idx))}
-                    className="flex w-full items-start justify-between gap-3 text-left md:cursor-default lg:col-span-4"
+                    className="group flex w-full items-start justify-between gap-3 text-left md:cursor-default lg:col-span-4"
                   >
-                    <div className="space-y-1">
+                    <div className="min-w-0 space-y-1">
                       <span className={`font-sans text-[11px] font-medium tracking-[0.18em] uppercase ${mutedText}`}>
                         {String(idx + 1).padStart(2, '0')} · {row.period}
                       </span>
@@ -305,7 +306,16 @@ export default function AboutPortfolioPage() {
                           )
                         })()}
                       </h3>
-                      <p className={`font-sans text-xs font-medium ${accentText}`}>{row.place}</p>
+                      <div className="mt-1.5 flex items-center gap-2.5">
+                        <ExperienceInstitutionLogo
+                          logoUrl={row.logoUrl}
+                          darkLogoUrl={row.darkLogoUrl}
+                          logoShape={row.logoShape}
+                          alt={row.place}
+                          isDark={isDark}
+                        />
+                        <p className={`min-w-0 font-sans text-xs font-medium ${accentText}`}>{row.place}</p>
+                      </div>
                     </div>
                     <span
                       aria-hidden="true"

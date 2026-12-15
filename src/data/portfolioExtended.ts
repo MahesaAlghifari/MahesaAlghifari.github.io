@@ -38,6 +38,9 @@ export interface ExperienceRow {
   summary: string
   outcome: string
   hidden?: boolean
+  logoUrl?: string
+  darkLogoUrl?: string
+  logoShape?: 'square' | 'wide'
 }
 
 export interface HighlightLine {
@@ -62,6 +65,9 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     summary:
       'Designed social branding and ministry-level digital and print campaign assets, growing Instagram from 9,000 to 160,000 followers (+1,600%), while designing UI/UX flows and developing the frontend for a nationwide apprenticeship alumni Learning Management System (LMS).',
     outcome: '9K → 160K Instagram Followers (+1,600%) & Alumni LMS Design + Web',
+    logoUrl: '/media/partners/kemnaker.svg',
+    darkLogoUrl: '/media/partners/kemnaker-dark.svg',
+    logoShape: 'square',
   },
   {
     period: 'Aug 2024 – Aug 2025',
@@ -73,6 +79,8 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     summary:
       'Mentored practicum sessions and evaluated student assignments covering multimedia production, OBS Studio multiplatform live streaming workflows across Instagram, YouTube, and Facebook, UI/UX slicing, responsive Bootstrap and Tailwind CSS layouts, Laravel CRUD applications, and MERN Stack fundamentals.',
     outcome: 'OBS Multiplatform Live Streaming (IG/YT/FB), UI/UX Slicing, Tailwind, Laravel & MERN Mentoring',
+    logoUrl: '/media/partners/ibi-kesatuan-bogor.webp',
+    logoShape: 'square',
   },
   {
     period: 'Oct 2021 – Jul 2022',
@@ -84,6 +92,8 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     summary:
       'Developed monthly content calendars and visual strategies, designing digital and print marketing materials to keep housing listings consistent and support property sales targets.',
     outcome: 'Consistent Brand Promotion & Sales Campaign Support',
+    logoUrl: '/media/partners/saudagar-properti-syariah.webp',
+    logoShape: 'square',
   },
   {
     period: 'Mar 2021 – Aug 2021',
@@ -107,6 +117,8 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     summary:
       'Formulated monthly content calendars, designed visual assets, and wrote brand-aligned copywriting, systematically scheduling and publishing content to strengthen client digital communications.',
     outcome: 'Brand Consistency, Content Calendars & Client Digital Growth',
+    logoUrl: '/media/partners/dexs-digital.webp',
+    logoShape: 'wide',
   },
   {
     period: 'Oct 2018 – Dec 2018',
@@ -118,6 +130,8 @@ export const EXPERIENCE_ROWS: ExperienceRow[] = [
     summary:
       'Collaborated on visual content creation projects at Kementerian Pendidikan dan Kebudayaan RI, producing graphic assets to support public communication initiatives.',
     outcome: 'Public Communication Visual Assets & Editorial Content Support',
+    logoUrl: '/media/partners/kemdikbud.svg',
+    logoShape: 'square',
   },
 ]
 
