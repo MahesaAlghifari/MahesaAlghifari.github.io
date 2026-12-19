@@ -148,11 +148,7 @@ export function UnifiedProjectGrid({
 
   const containerClass = isSingleFeatured
     ? 'grid grid-cols-1 gap-3'
-    : isPairFeatured
-      ? 'grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4'
-      : isBentoFeatured
-        ? 'grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-2 lg:gap-4'
-        : 'grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-3'
+    : 'grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4'
 
   const safeLiveUrl = activeVideoProject ? getSafeExternalUrl(activeVideoProject.liveUrl) : null
 
@@ -287,18 +283,14 @@ export function UnifiedProjectGrid({
 
           const spanClass = isSingleFeatured
             ? 'aspect-[16/9] max-h-[540px]'
-            : isPairFeatured
-              ? 'aspect-[16/10]'
-              : isFeaturedHero
-                ? 'sm:col-span-2 aspect-[16/10] lg:col-span-7 lg:row-span-2 lg:aspect-auto lg:h-full lg:min-h-[460px]'
-                : isBentoFeatured
-                  ? 'aspect-[4/3] lg:col-span-5'
-                  : 'aspect-[4/3]'
+            : isFeaturedHero
+              ? 'sm:col-span-2 aspect-[16/9]'
+              : 'aspect-[16/9]'
 
           const overlayPadding = isSingleFeatured || isFeaturedHero
-            ? 'p-5 sm:p-7'
+            ? 'p-4 sm:p-6'
             : isPairFeatured
-              ? 'p-5 sm:p-6'
+              ? 'p-4 sm:p-5'
               : 'p-4 sm:p-5'
           const titleSize = isSingleFeatured || isFeaturedHero
             ? 'text-xl sm:text-2xl lg:text-3xl'
@@ -328,7 +320,7 @@ export function UnifiedProjectGrid({
               )}
 
               <div
-                className={`absolute inset-0 flex flex-col justify-end space-y-1 bg-gradient-to-t from-black/80 via-black/25 to-transparent transition-colors duration-300 group-hover:from-black/88 ${overlayPadding} ${
+                className={`absolute inset-0 flex flex-col justify-end space-y-1 bg-gradient-to-t from-black/85 via-black/30 via-40% to-transparent transition-colors duration-300 group-hover:from-black/90 ${overlayPadding} ${
                   isCenter ? 'items-center text-center' : 'items-start text-left'
                 }`}
               >

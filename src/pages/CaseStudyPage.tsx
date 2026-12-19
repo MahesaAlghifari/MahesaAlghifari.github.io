@@ -486,7 +486,7 @@ export default function CaseStudyPage() {
               className={`w-full overflow-hidden rounded-3xl border text-[#0B0D12] shadow-2xl [&_.project-visual]:!h-full [&_.project-visual]:!w-full ${
                 isDark ? 'border-white/12' : 'border-zinc-200/80'
               } ${
-                project.coverImageUrl ? 'aspect-[16/10]' : 'min-h-[250px] sm:aspect-[16/10] sm:min-h-0'
+                project.coverImageUrl ? 'aspect-[16/9]' : 'min-h-[250px] sm:aspect-[16/9] sm:min-h-0'
               }`}
             >
               <ProjectVisual project={project} />

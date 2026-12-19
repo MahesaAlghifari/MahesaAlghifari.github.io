@@ -20,6 +20,46 @@ export function resolveProjectDiscipline(project: Project): ProjectDiscipline {
   return 'Design'
 }
 
+function createMagangHubSocialProject(index: 1 | 2 | 3): Project {
+  return {
+    slug: `maganghub-social-media-${index}`,
+    name: 'MagangHub Social Media Design',
+    scopeLabel: 'Social Media Design · Campaign Visuals',
+    overviewTitle: 'Cohesive Instagram visual system for @maganghub.kemnaker national apprenticeship campaigns.',
+    overviewImageUrl: '/media/work/maganghub-social-overview.webp',
+    clientName: 'Kementerian Ketenagakerjaan RI',
+    industry: 'Government & Public Communication',
+    category: 'Digital Experience',
+    discipline: 'Design',
+    year: '2026',
+    services: 'Social Media Design, Campaign Key Visuals, Carousel Systems',
+    timeline: 'Nov 2025 – Aug 2026',
+    overview:
+      'Designed social media feeds, interactive carousels, and program announcement visuals for @maganghub.kemnaker at Kementerian Ketenagakerjaan RI, helping grow Instagram followers from 9,000 to 160,000.',
+    tone: 'visual-blue',
+    mockupStyle: 'none',
+    mockupFit: 'fill',
+    coverImageUrl: '/media/work/maganghub-social-thumb.webp',
+    liveUrl: null,
+    repoUrl: null,
+    stackKeys: ['illustrator', 'photoshop', 'figma', 'canva'],
+    galleryImages: [],
+    metrics: [
+      { label: 'Audience Scale', value: '9K -> 160K', detail: 'Instagram followers growth across @maganghub.kemnaker campaigns' },
+      { label: 'Follower Lift', value: '+1,600%', detail: 'Sustained civic engagement through structured carousel systems' },
+      { label: 'Deliverables', value: 'Social & Campaign Kit', detail: 'Reusable templates for briefings, AI assistant promo & policy guides' },
+    ],
+    isFictional: false,
+    isFeaturedHome: true,
+  }
+}
+
+export const TEMPORARY_DESIGN_PROJECTS: Project[] = [
+  createMagangHubSocialProject(1),
+  createMagangHubSocialProject(2),
+  createMagangHubSocialProject(3),
+]
+
 export const TEMPORARY_WEB_DEV_VIDEO_PROJECTS: Project[] = [
   {
     slug: 'web-dev-video-showcase',
@@ -262,7 +302,43 @@ export const PROJECTS: Project[] = [
   },
 ]
 
+const MAGANGHUB_SOCIAL_SECTIONS: CaseStudySection[] = [
+  {
+    sectionKey: 'visual-direction',
+    sectionLabel: '03 / VISUAL DIRECTION',
+    heading: 'Civic Clarity & Modern Grid Identity',
+    shortSummary: 'Accessible typography & modular grid templates',
+    text: 'Unified ministry announcements, live Q&A schedules, and AI assistant education posts under one clean sky-to-cobalt visual language so dense public information scans effortlessly on mobile.',
+    deliverables: ['Visual Direction', 'Typography Hierarchy', 'Template System'],
+    images: [
+      {
+        url: '/media/work/maganghub-social-thumb.webp',
+        caption: 'Social Media Design key visual and promotional teaser layout for @maganghub.kemnaker',
+      },
+    ],
+    isNotice: false,
+  },
+  {
+    sectionKey: 'feed-carousel-system',
+    sectionLabel: '04 / FEED & CAROUSEL SYSTEM',
+    heading: 'Interactive Feed & Announcement Series',
+    shortSummary: 'Multi-slide editorial carousels for nationwide reach',
+    text: 'Designed multi-slide onboarding guides, Live QnA posters, briefing cards, and closing announcements tailored for high save and share rates across Indonesian apprenticeship participants.',
+    deliverables: ['Carousel Slides', 'Event Announcements', 'Mobile Feed Previews'],
+    images: [
+      {
+        url: '/media/work/maganghub-social-overview.webp',
+        caption: 'Curated @maganghub.kemnaker Instagram feed and multi-format campaign cards',
+      },
+    ],
+    isNotice: false,
+  },
+]
+
 const CASE_STUDY_SECTIONS_BY_SLUG: Record<string, CaseStudySection[]> = {
+  'maganghub-social-media-1': MAGANGHUB_SOCIAL_SECTIONS,
+  'maganghub-social-media-2': MAGANGHUB_SOCIAL_SECTIONS,
+  'maganghub-social-media-3': MAGANGHUB_SOCIAL_SECTIONS,
   'kinetik-design-system': [
     {
       sectionKey: 'research',

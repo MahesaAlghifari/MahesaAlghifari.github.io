@@ -2,6 +2,7 @@ import {
   buildCaseStudySections,
   PROJECTS,
   resolveProjectDiscipline,
+  TEMPORARY_DESIGN_PROJECTS,
   TEMPORARY_WEB_DEV_VIDEO_PROJECTS,
 } from '@/data/projects'
 import { hasSupabase, supabase } from '@/lib/supabase'
@@ -64,11 +65,36 @@ function mapProjectRow(row: ProjectRow): Project {
   }
 }
 
-function includeTemporaryWebDevVideo(items: Project[], category?: string): Project[] {
+const FALLBACK_DETAIL_PROJECTS: Project[] = [...TEMPORARY_DESIGN_PROJECTS, ...PROJECTS]
+
+function includeTemporaryShowcases(items: Project[], category?: string): Project[] {
+  const allowsDesign = !category || category === 'All Projects' || category === 'Digital Experience'
   const allowsWebDev = !category || category === 'All Projects' || category === 'Web Development'
-  if (!allowsWebDev) return items
+
+  const hasDesign = items.some((project) => resolveProjectDiscipline(project) === 'Design')
   const hasWebDev = items.some((project) => resolveProjectDiscipline(project) === 'Web Development')
-  return hasWebDev ? items : [...items, ...TEMPORARY_WEB_DEV_VIDEO_PROJECTS]
+
+  const extras: Project[] = []
+  if (allowsDesign && !hasDesign) {
+    extras.push(...TEMPORARY_DESIGN_PROJECTS)
+  }
+  if (allowsWebDev && !hasWebDev) {
+    extras.push(...TEMPORARY_WEB_DEV_VIDEO_PROJECTS)
+  }
+
+  return extras.length > 0 ? [...items, ...extras] : items
+}
+
+function buildFallbackProjectDetail(slug: string, extraRelated: Project[] = []): ProjectDetail | null {
+  const project = FALLBACK_DETAIL_PROJECTS.find((item) => item.slug === slug)
+  if (!project) return null
+
+  const relatedPool = extraRelated.length > 0 ? extraRelated : FALLBACK_DETAIL_PROJECTS
+  return {
+    ...project,
+    sections: buildCaseStudySections(project),
+    related: relatedPool.filter((item) => item.slug !== project.slug).slice(0, 2),
+  }
 }
 
 export async function getProjects(category?: string): Promise<Project[]> {
@@ -91,10 +117,14 @@ export async function getProjects(category?: string): Promise<Project[]> {
       throw error
     }
     const mapped = (data ?? []).map(mapProjectRow)
-    return includeTemporaryWebDevVideo(mapped, category)
+    return includeTemporaryShowcases(mapped, category)
   }
 
-  const offlineProjects = [...TEMPORARY_WEB_DEV_VIDEO_PROJECTS, ...PROJECTS]
+  const offlineProjects = [
+    ...TEMPORARY_DESIGN_PROJECTS,
+    ...TEMPORARY_WEB_DEV_VIDEO_PROJECTS,
+    ...PROJECTS,
+  ]
   if (!category || category === 'All Projects') return offlineProjects
   return offlineProjects.filter((project) => project.category === category)
 }
@@ -112,7 +142,15 @@ export async function getProjectBySlug(slug: string): Promise<ProjectDetail | nu
       throw error
     }
     if (!projectRow) {
-      return null
+      const { data: fallbackRelRows } = await supabase
+        .from('projects')
+        .select('*')
+        .eq('status', 'published')
+        .neq('slug', slug)
+        .order('sort_order', { ascending: true })
+        .limit(2)
+      const mappedRel = (fallbackRelRows ?? []).map(mapProjectRow)
+      return buildFallbackProjectDetail(slug, mappedRel)
     }
 
     const [{ data: sectionRows, error: secError }, { data: relatedRows, error: relError }] = await Promise.all([
@@ -149,13 +187,7 @@ export async function getProjectBySlug(slug: string): Promise<ProjectDetail | nu
     }
   }
 
-  const project = PROJECTS.find((item) => item.slug === slug)
-  if (!project) return null
-  return {
-    ...project,
-    sections: buildCaseStudySections(project),
-    related: PROJECTS.filter((item) => item.slug !== project.slug).slice(0, 2),
-  }
+  return buildFallbackProjectDetail(slug)
 }
 
 export async function getPublishedProjectsWithSections(): Promise<ProjectDetail[]> {
