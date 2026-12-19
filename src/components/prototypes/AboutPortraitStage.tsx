@@ -49,6 +49,7 @@ export function AboutPortraitStage({
             stroke="currentColor"
             strokeWidth="0.9"
             strokeDasharray="6 8"
+            className="animate-reticle-spin"
           />
           <circle cx="190" cy="190" r="130" stroke="currentColor" strokeWidth="0.85" />
           <circle
@@ -58,6 +59,7 @@ export function AboutPortraitStage({
             stroke="currentColor"
             strokeWidth="0.7"
             strokeDasharray="4 10"
+            className="animate-reticle-spin-reverse"
           />
           <path
             d="M190 8v34M190 338v34M8 190h34M338 190h34"
@@ -87,70 +89,81 @@ export function AboutPortraitStage({
         {/* Top-Left Mobile Floating Bubble */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute ${
+          className={`animate-float-bubble pointer-events-none absolute ${
             compact ? 'top-[10%] -left-1 sm:-left-3' : 'top-[12%] -left-2 sm:-left-4'
-          } z-10 -rotate-2 rounded-full px-3 py-1.5 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
+          } z-10 lg:hidden`}
         >
-          <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-            Experience
-          </p>
-          <p className={`font-display text-xs font-extrabold leading-tight sm:text-sm ${accentText}`}>
-            4+ Yrs
-          </p>
+          <div className={`-rotate-2 rounded-full px-3 py-1.5 sm:px-3.5 sm:py-2 ${glassFloatClass}`}>
+            <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+              Experience
+            </p>
+            <p className={`font-display text-xs font-extrabold leading-tight sm:text-sm ${accentText}`}>
+              4+ Yrs
+            </p>
+          </div>
         </div>
 
         {/* Top-Right Mobile Floating Bubble */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute ${
+          style={{ animationDelay: '0.8s' }}
+          className={`animate-float-bubble-alt pointer-events-none absolute ${
             compact ? 'top-[24%] -right-1 sm:-right-3' : 'top-[28%] -right-2 sm:-right-4'
-          } z-10 rotate-3 rounded-2xl px-3 py-1.5 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
+          } z-10 lg:hidden`}
         >
-          <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-            Projects
-          </p>
-          <p className="font-display text-xs font-extrabold leading-tight sm:text-sm">
-            15+
-          </p>
+          <div className={`rotate-3 rounded-2xl px-3 py-1.5 sm:px-3.5 sm:py-2 ${glassFloatClass}`}>
+            <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+              Projects
+            </p>
+            <p className="font-display text-xs font-extrabold leading-tight sm:text-sm">
+              15+
+            </p>
+          </div>
         </div>
 
         {/* Mid/Bottom-Left Mobile Floating Bubble */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute ${
+          style={{ animationDelay: '1.4s' }}
+          className={`animate-float-bubble pointer-events-none absolute ${
             compact ? 'bottom-[22%] -left-1 sm:-left-3' : 'bottom-[28%] -left-2 sm:-left-4'
-          } z-10 flex -rotate-2 items-center gap-2 rounded-full px-3 py-1.5 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
+          } z-10 lg:hidden`}
         >
-          <span
-            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white ${
-              isDark ? 'bg-[#3B82F6]' : 'bg-[#0B0D12]'
-            }`}
-          >
-            <IconCode className="h-3 w-3" />
-          </span>
-          <div>
-            <p className={`font-sans text-[9px] font-medium sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-              Track Record
-            </p>
-            <p className="font-display text-[11px] font-extrabold leading-tight sm:text-xs">
-              {ABOUT_SNAPSHOT.highlights[2]?.value || '5 Roles'}
-            </p>
+          <div className={`flex -rotate-2 items-center gap-2 rounded-full px-3 py-1.5 sm:px-3.5 sm:py-2 ${glassFloatClass}`}>
+            <span
+              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white ${
+                isDark ? 'bg-[#3B82F6]' : 'bg-[#0B0D12]'
+              }`}
+            >
+              <IconCode className="h-3 w-3" />
+            </span>
+            <div>
+              <p className={`font-sans text-[9px] font-medium sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                Track Record
+              </p>
+              <p className="font-display text-[11px] font-extrabold leading-tight sm:text-xs">
+                {ABOUT_SNAPSHOT.highlights[2]?.value || '5 Roles'}
+              </p>
+            </div>
           </div>
         </div>
 
         {/* Bottom-Right Mobile Floating Bubble */}
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute ${
+          style={{ animationDelay: '2.1s' }}
+          className={`animate-float-bubble-alt pointer-events-none absolute ${
             compact ? 'bottom-[6%] -right-1 sm:-right-3' : 'bottom-[10%] -right-2 sm:-right-4'
-          } z-10 rotate-2 rounded-2xl px-3 py-1.5 sm:px-3.5 sm:py-2 lg:hidden ${glassFloatClass}`}
+          } z-10 lg:hidden`}
         >
-          <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-            Availability
-          </p>
-          <p className="font-display text-[11px] font-extrabold leading-tight sm:text-xs">
-            Jabodetabek
-          </p>
+          <div className={`rotate-2 rounded-2xl px-3 py-1.5 sm:px-3.5 sm:py-2 ${glassFloatClass}`}>
+            <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+              Availability
+            </p>
+            <p className="font-display text-[11px] font-extrabold leading-tight sm:text-xs">
+              Jabodetabek
+            </p>
+          </div>
         </div>
       </div>
 

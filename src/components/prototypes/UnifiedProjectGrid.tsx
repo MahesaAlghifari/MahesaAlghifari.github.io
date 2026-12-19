@@ -297,9 +297,11 @@ export function UnifiedProjectGrid({
             : isPairFeatured
               ? 'text-lg sm:text-xl lg:text-2xl'
               : 'text-lg sm:text-xl'
-          const cardClassName = `group relative block w-full overflow-hidden rounded-2xl border-0 p-0 text-left ${spanClass} ${
-            project.videoUrl ? 'cursor-pointer' : ''
-          } ${isDark ? 'bg-[#0E131D]' : 'bg-zinc-200/70'}`
+          const cardClassName = `group relative block w-full overflow-hidden rounded-2xl border-0 p-0 text-left transition-all duration-300 ease-out hover:-translate-y-1 ${
+            isDark
+              ? 'bg-[#0E131D] hover:shadow-[0_20px_40px_-18px_rgba(0,0,0,0.65)]'
+              : 'bg-zinc-200/70 hover:shadow-[0_20px_40px_-18px_rgba(11,13,18,0.28)]'
+          } ${spanClass} ${project.videoUrl ? 'cursor-pointer' : ''}`
 
           const innerCard = (
             <>

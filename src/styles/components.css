@@ -95,8 +95,8 @@
     opacity: 0;
     transform: translateY(20px);
     transition:
-      opacity 0.5s ease,
-      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .reveal.shown {
@@ -104,10 +104,131 @@
     transform: none;
   }
 
+  @keyframes heroFadeUp {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes reticleSpinSlow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes reticleSpinReverse {
+    from {
+      transform: rotate(360deg);
+    }
+    to {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes floatBubble {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -5px, 0);
+    }
+  }
+
+  @keyframes floatBubbleAlt {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, 4px, 0);
+    }
+  }
+
+  @keyframes ambientDrift {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(18px, -14px, 0) scale(1.04);
+    }
+  }
+
+  @keyframes scrollBob {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, 4px, 0);
+    }
+  }
+
+  .animate-hero-in {
+    animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+  }
+
+  .animate-reticle-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: reticleSpinSlow 48s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-reticle-spin-reverse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: reticleSpinReverse 64s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-float-bubble {
+    animation: floatBubble 5.5s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-float-bubble-alt {
+    animation: floatBubbleAlt 6.5s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .animate-ambient-drift {
+    animation: ambientDrift 18s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .animate-scroll-bob {
+    animation: scrollBob 2.2s ease-in-out infinite;
+    will-change: transform;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .reveal {
       opacity: 1;
       transform: none;
+      transition: none;
+    }
+
+    .animate-hero-in,
+    .animate-reticle-spin,
+    .animate-reticle-spin-reverse,
+    .animate-float-bubble,
+    .animate-float-bubble-alt,
+    .animate-ambient-drift,
+    .animate-scroll-bob {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      will-change: auto !important;
     }
   }
 

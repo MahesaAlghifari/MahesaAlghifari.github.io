@@ -21,17 +21,20 @@ export function PageBackdrop({ theme }: PageBackdropProps) {
         }`}
       />
       <div
-        className={`absolute top-[22%] -left-32 h-[520px] w-[520px] rounded-full blur-[130px] ${
+        style={{ animationDuration: '16s' }}
+        className={`animate-ambient-drift absolute top-[22%] -left-32 h-[520px] w-[520px] rounded-full blur-[130px] ${
           isDark ? 'bg-[#1D4ED8]/[0.08]' : 'bg-[#93C5FD]/[0.16]'
         }`}
       />
       <div
-        className={`absolute top-[48%] -right-32 h-[560px] w-[560px] rounded-full blur-[140px] ${
+        style={{ animationDuration: '20s', animationDirection: 'alternate-reverse' }}
+        className={`animate-ambient-drift absolute top-[48%] -right-32 h-[560px] w-[560px] rounded-full blur-[140px] ${
           isDark ? 'bg-[#3B82F6]/[0.08]' : 'bg-[#245bdb]/[0.06]'
         }`}
       />
       <div
-        className={`absolute top-[74%] left-1/4 h-[520px] w-[520px] rounded-full blur-[130px] ${
+        style={{ animationDuration: '24s' }}
+        className={`animate-ambient-drift absolute top-[74%] left-1/4 h-[520px] w-[520px] rounded-full blur-[130px] ${
           isDark ? 'bg-[#1E40AF]/[0.09]' : 'bg-[#93C5FD]/[0.14]'
         }`}
       />

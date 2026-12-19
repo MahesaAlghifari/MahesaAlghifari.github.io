@@ -1,3 +1,4 @@
+import { Reveal } from '@/components/ui/Reveal'
 import { useCopyFeedback } from '@/hooks/useCopyFeedback'
 import type { ProjectDiscipline, SiteSettings } from '@/types'
 import { buildWhatsAppUrl } from '@/utils/whatsapp'
@@ -53,8 +54,9 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
       className={`relative z-10 scroll-mt-24 py-14 sm:py-20 ${sectionBg}`}
     >
       <div className="shell">
-        {/* Top / Center Editorial Stage */}
-        <div className="mx-auto max-w-3xl space-y-6 text-center sm:space-y-7">
+        <Reveal delay={60}>
+          {/* Top / Center Editorial Stage */}
+          <div className="mx-auto max-w-3xl space-y-6 text-center sm:space-y-7">
           <span
             className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
               isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
@@ -223,6 +225,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
             </div>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   )

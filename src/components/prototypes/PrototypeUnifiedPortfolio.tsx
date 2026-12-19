@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
+import { Reveal } from '@/components/ui/Reveal'
 import {
   ABOUT_SNAPSHOT,
   DISCIPLINE_PILLARS,
@@ -134,7 +135,15 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           fill="none"
         >
           <circle cx="300" cy="300" r="240" stroke="currentColor" strokeWidth="1" />
-          <circle cx="300" cy="300" r="175" stroke="currentColor" strokeWidth="0.75" strokeDasharray="6 8" />
+          <circle
+            cx="300"
+            cy="300"
+            r="175"
+            stroke="currentColor"
+            strokeWidth="0.75"
+            strokeDasharray="6 8"
+            className="animate-reticle-spin"
+          />
           <path d="M60 300H540M300 60V540" stroke="currentColor" strokeWidth="0.5" opacity="0.55" />
         </svg>
 
@@ -151,7 +160,10 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           </p>
         </div>
 
-        <div className="shell relative z-10 hidden flex-wrap items-center justify-between gap-3 lg:flex">
+        <div
+          style={{ animationDelay: '40ms' }}
+          className="animate-hero-in shell relative z-10 hidden flex-wrap items-center justify-between gap-3 lg:flex"
+        >
           <div className="flex flex-wrap items-center gap-2">
             {[
               { label: 'Design', Icon: IconPenTool },
@@ -185,11 +197,15 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
         <div className="shell relative z-10 flex flex-1 flex-col pt-5 pb-4 lg:my-auto lg:block lg:flex-initial lg:py-8">
           <div className="flex flex-1 flex-col lg:grid lg:grid-cols-12 lg:items-end lg:gap-8">
             <div className="flex flex-1 flex-col gap-3 text-center lg:col-span-8 lg:block lg:space-y-6 lg:text-left">
-              <p className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
+              <p
+                style={{ animationDelay: '110ms' }}
+                className={`animate-hero-in font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}
+              >
                 Multidisciplinary Portfolio
               </p>
               <h1
-                className={`font-display text-[clamp(34px,8.6vw,54px)] tracking-[-0.01em] leading-[1.06] uppercase lg:text-[clamp(44px,7.5vw,96px)] lg:tracking-[-0.025em] lg:leading-[0.98] ${
+                style={{ animationDelay: '180ms' }}
+                className={`animate-hero-in font-display text-[clamp(34px,8.6vw,54px)] tracking-[-0.01em] leading-[1.06] uppercase lg:text-[clamp(44px,7.5vw,96px)] lg:tracking-[-0.025em] lg:leading-[0.98] ${
                   isDark ? 'text-white' : 'text-[#0B0D12]'
                 }`}
               >
@@ -200,14 +216,15 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
 
               {/* Mobile-only compact bio + portrait merged into Hero */}
               <p
-                className={`mx-auto max-w-md font-sans text-sm leading-relaxed font-light lg:mx-0 lg:hidden ${
+                style={{ animationDelay: '220ms' }}
+                className={`animate-hero-in mx-auto max-w-md font-sans text-sm leading-relaxed font-light lg:mx-0 lg:hidden ${
                   isDark ? 'text-zinc-300' : 'text-zinc-700'
                 }`}
               >
                 Designer &amp; Web Developer crafting clear visual identities, UI/UX systems, and fast web products.
               </p>
 
-              <div className="my-auto py-2 lg:hidden">
+              <div style={{ animationDelay: '260ms' }} className="animate-hero-in my-auto py-2 lg:hidden">
                 <AboutPortraitStage
                   compact
                   isDark={isDark}
@@ -216,7 +233,10 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 />
               </div>
 
-              <div className="mt-auto flex flex-col items-center justify-center gap-2.5 pt-2 lg:mt-0 lg:flex-row lg:flex-wrap lg:justify-start lg:gap-3 lg:pt-2">
+              <div
+                style={{ animationDelay: '300ms' }}
+                className="animate-hero-in mt-auto flex flex-col items-center justify-center gap-2.5 pt-2 lg:mt-0 lg:flex-row lg:flex-wrap lg:justify-start lg:gap-3 lg:pt-2"
+              >
                 <button
                   type="button"
                   onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
@@ -251,7 +271,10 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               </div>
             </div>
 
-            <div className="hidden space-y-2.5 lg:col-span-4 lg:block lg:text-right">
+            <div
+              style={{ animationDelay: '260ms' }}
+              className="animate-hero-in hidden space-y-2.5 lg:col-span-4 lg:block lg:text-right"
+            >
               <p
                 className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
                   isDark ? 'text-zinc-400' : 'text-zinc-500'
@@ -268,7 +291,8 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
         </div>
 
         <div
-          className={`shell relative z-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center font-sans text-[11px] font-medium tracking-[0.2em] uppercase lg:justify-between lg:text-left ${
+          style={{ animationDelay: '340ms' }}
+          className={`animate-hero-in shell relative z-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center font-sans text-[11px] font-medium tracking-[0.2em] uppercase lg:justify-between lg:text-left ${
             isDark ? 'text-zinc-400' : 'text-zinc-500'
           }`}
         >
@@ -276,7 +300,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           <button
             type="button"
             onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
-            className={`hidden transition-colors lg:inline-flex ${
+            className={`animate-scroll-bob hidden cursor-pointer transition-colors lg:inline-flex ${
               isDark ? 'text-[#93C5FD] hover:text-white' : 'text-[#245bdb] hover:text-[#0B0D12]'
             }`}
           >
@@ -291,7 +315,8 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
         className="relative z-10 hidden scroll-mt-24 bg-transparent py-12 sm:py-20 lg:block"
       >
         <div className="shell relative z-10">
-          <div className="mx-auto mb-10 max-w-2xl space-y-3 text-center">
+          <Reveal delay={0}>
+            <div className="mx-auto mb-10 max-w-2xl space-y-3 text-center">
             <div className="flex flex-wrap items-center justify-center gap-3">
               <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
                 01 / About Mahesa
@@ -328,34 +353,37 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               {ABOUT_SNAPSHOT.studioNote}
             </p>
           </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Left Info Flanking Cutout */}
-            {renderHighlightColumn(leftHighlights, 'left')}
+          <Reveal delay={80}>
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+              {/* Left Info Flanking Cutout */}
+              {renderHighlightColumn(leftHighlights, 'left')}
 
-            {/* Center Cutout Portrait + Targeted Head Reticle */}
-            <div className="lg:order-2 lg:col-span-4">
-              <AboutPortraitStage
-                isDark={isDark}
-                exposureMode={exposureMode}
-                onChangeExposure={setExposureMode}
-              />
+              {/* Center Cutout Portrait + Targeted Head Reticle */}
+              <div className="lg:order-2 lg:col-span-4">
+                <AboutPortraitStage
+                  isDark={isDark}
+                  exposureMode={exposureMode}
+                  onChangeExposure={setExposureMode}
+                />
 
-              <div className="mt-4 flex justify-center">
-                <Link
-                  to="/about"
-                  className={`inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-wide underline-offset-4 transition-all hover:gap-2.5 hover:underline ${
-                    isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
-                  }`}
-                >
-                  <span>Full Profile &amp; Journey →</span>
-                </Link>
+                <div className="mt-4 flex justify-center">
+                  <Link
+                    to="/about"
+                    className={`inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-wide underline-offset-4 transition-all hover:gap-2.5 hover:underline ${
+                      isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
+                    }`}
+                  >
+                    <span>Full Profile &amp; Journey →</span>
+                  </Link>
+                </div>
               </div>
-            </div>
 
-            {/* Right Info Flanking Cutout (Symmetric Mirror) */}
-            {renderHighlightColumn(rightHighlights, 'right')}
-          </div>
+              {/* Right Info Flanking Cutout (Symmetric Mirror) */}
+              {renderHighlightColumn(rightHighlights, 'right')}
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -365,18 +393,21 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
         className="relative z-10 scroll-mt-24 bg-transparent py-8 lg:py-12"
       >
         <div className="shell space-y-8 lg:space-y-0">
-          <div className="mx-auto max-w-2xl space-y-2 text-center lg:hidden">
-            <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-              Disciplines
-            </span>
-            <h2 className={`font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-              <span className="font-light">Craft &amp; </span>
-              <span className="font-extrabold">Capabilities</span>
-            </h2>
-          </div>
+          <Reveal delay={0}>
+            <div className="mx-auto max-w-2xl space-y-2 text-center lg:hidden">
+              <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
+                Disciplines
+              </span>
+              <h2 className={`font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
+                <span className="font-light">Craft &amp; </span>
+                <span className="font-extrabold">Capabilities</span>
+              </h2>
+            </div>
+          </Reveal>
 
-          <div
-            className={`grid w-full grid-cols-1 divide-y border-y md:grid-cols-3 md:divide-x md:divide-y-0 ${
+          <Reveal delay={80}>
+            <div
+              className={`grid w-full grid-cols-1 divide-y border-y md:grid-cols-3 md:divide-x md:divide-y-0 ${
               isDark ? 'divide-white/10 border-white/10' : 'divide-zinc-200/80 border-zinc-200/80'
             }`}
           >
@@ -456,7 +487,8 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 </div>
               )
             })}
-          </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -466,7 +498,8 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
         className="relative z-10 scroll-mt-24 bg-transparent py-12 sm:py-20"
       >
         <div className="shell relative z-10">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
+          <Reveal delay={0}>
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
             <div>
               <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
                 02 / Selected Showcase
@@ -489,23 +522,26 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               Featured Case Studies
             </span>
           </div>
+          </Reveal>
 
-          <UnifiedProjectGrid projects={featuredProjects} isDark={isDark} layout="featured" />
+          <Reveal delay={80}>
+            <UnifiedProjectGrid projects={featuredProjects} isDark={isDark} layout="featured" />
 
-          {projects.length > 0 && (
-            <div className="mt-8 flex justify-center sm:mt-10">
-              <Link
-                to="/work"
-                className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-6 py-2.5 font-sans text-xs font-semibold transition-colors ${
-                  isDark
-                    ? 'border-white/15 bg-white/[0.04] text-white hover:border-[#3B82F6] hover:text-[#93C5FD]'
-                    : 'border-zinc-300 bg-white/85 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
-                }`}
-              >
-                <span>View All Projects →</span>
-              </Link>
-            </div>
-          )}
+            {projects.length > 0 && (
+              <div className="mt-8 flex justify-center sm:mt-10">
+                <Link
+                  to="/work"
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-6 py-2.5 font-sans text-xs font-semibold transition-colors ${
+                    isDark
+                      ? 'border-white/15 bg-white/[0.04] text-white hover:border-[#3B82F6] hover:text-[#93C5FD]'
+                      : 'border-zinc-300 bg-white/85 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
+                  }`}
+                >
+                  <span>View All Projects →</span>
+                </Link>
+              </div>
+            )}
+          </Reveal>
         </div>
       </section>
 
@@ -523,35 +559,38 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
         <SectionOrnaments variant="highlights" theme={theme} />
 
         <div className="shell relative z-10 space-y-10">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="space-y-4 lg:col-span-9">
-              <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                04 / Craft Manifesto
-              </span>
-              <p
-                aria-label={HIGHLIGHT_STATEMENTS.manifesto}
-                className={`font-display text-[clamp(26px,4.5vw,56px)] font-light tracking-[-0.03em] leading-[1.08] ${
-                  isDark ? 'text-white' : 'text-[#0B0D12]'
-                }`}
-              >
-                &ldquo;Design <strong className="font-extrabold">sharpens</strong> the message. Code{' '}
-                <strong className="font-extrabold">delivers</strong> the speed. Systems{' '}
-                <strong className="font-extrabold">make</strong> it scale.&rdquo;
-              </p>
-            </div>
+          <Reveal delay={0}>
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+              <div className="space-y-4 lg:col-span-9">
+                <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
+                  04 / Craft Manifesto
+                </span>
+                <p
+                  aria-label={HIGHLIGHT_STATEMENTS.manifesto}
+                  className={`font-display text-[clamp(26px,4.5vw,56px)] font-light tracking-[-0.03em] leading-[1.08] ${
+                    isDark ? 'text-white' : 'text-[#0B0D12]'
+                  }`}
+                >
+                  &ldquo;Design <strong className="font-extrabold">sharpens</strong> the message. Code{' '}
+                  <strong className="font-extrabold">delivers</strong> the speed. Systems{' '}
+                  <strong className="font-extrabold">make</strong> it scale.&rdquo;
+                </p>
+              </div>
 
-            <div className="hidden lg:col-span-3 lg:block lg:text-right">
-              <span
-                className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
-                  isDark ? 'text-zinc-400' : 'text-zinc-500'
-                }`}
-              >
-                Core Philosophy
-              </span>
+              <div className="hidden lg:col-span-3 lg:block lg:text-right">
+                <span
+                  className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                    isDark ? 'text-zinc-400' : 'text-zinc-500'
+                  }`}
+                >
+                  Core Philosophy
+                </span>
+              </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <Reveal delay={140}>
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-10 lg:col-start-3">
               {HIGHLIGHT_STATEMENTS.lines.map((line, idx) => {
                 const active = activeHighlightIdx === idx
@@ -605,6 +644,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               })}
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 
