@@ -106,11 +106,25 @@ export type ProjectStackKey =
 export interface ProjectGalleryImage {
   url: string
   caption?: string
+  displayMode?: 'default' | 'full-page' | 'mobile' | 'natural'
   mockupStyle?: ProjectMockupStyle
   mockupFit?: MockupFitMode
   backdropText?: string
   backdropMetaLeft?: string
   backdropMetaRight?: string
+}
+
+export interface ProjectBrandSwatch {
+  name: string
+  hex: string
+  role: string
+  darkText?: boolean
+}
+
+export interface ProjectTypographyNote {
+  family: string
+  role: string
+  sample: string
 }
 
 export interface ProjectMetric {
@@ -157,6 +171,8 @@ export interface Project {
   stackKeys: ProjectStackKey[]
   galleryImages: ProjectGalleryImage[]
   metrics: ProjectMetric[]
+  brandPalette?: ProjectBrandSwatch[]
+  typographyNotes?: ProjectTypographyNote[]
   isFictional: boolean
   isFeaturedHome?: boolean
 }

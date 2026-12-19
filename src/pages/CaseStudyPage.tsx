@@ -71,25 +71,70 @@ function StageImageGrid({
   return (
     <div className={gridClass}>
       {visible.map((img, idx) => {
+        const mode = img.displayMode ?? 'default'
         const isWide = count === 1 || (count === 3 && idx === 0)
         const frameId = `${sectionLabel}-${idx}`
+        const isFullPage = mode === 'full-page'
+        const isMobile = mode === 'mobile'
+        const isNatural = mode === 'natural'
+
+        const cardSizeClass = isFullPage
+          ? `${count > 1 ? 'md:col-span-2' : ''} aspect-auto`
+          : isMobile
+            ? `${count > 1 ? 'md:col-span-2' : ''} aspect-auto`
+            : isNatural
+              ? `${isWide && count === 3 ? 'md:col-span-2' : ''} aspect-auto`
+              : isWide
+                ? `min-h-[230px] sm:aspect-[16/9] sm:min-h-0 ${count === 3 ? 'md:col-span-2' : ''}`
+                : 'min-h-[220px] sm:aspect-[4/3] sm:min-h-0'
+
+        const captionClass = dark
+          ? 'border-t border-white/10 bg-[#0D111A] px-4 py-3 font-sans text-xs leading-relaxed font-light text-zinc-300'
+          : 'border-t border-zinc-100 bg-white px-4 py-3 font-sans text-xs leading-relaxed font-light text-zinc-600'
+
         return (
           <button
             key={`${img.url}-${idx}`}
             type="button"
             onClick={() => onSelect(frameId)}
             aria-label={`Enlarge ${sectionTitle} image ${idx + 1}${img.caption ? `: ${img.caption}` : ''}`}
-            className={`group flex w-full flex-col overflow-hidden rounded-2xl border text-left shadow-2xs transition hover:-translate-y-0.5 hover:shadow-md ${
+            className={`group flex w-full cursor-pointer flex-col overflow-hidden rounded-2xl border text-left shadow-2xs transition hover:-translate-y-0.5 hover:shadow-md ${
               dark
                 ? 'border-white/10 bg-[#0E131D] hover:border-[#3B82F6]/40'
                 : 'border-zinc-200/80 bg-white hover:border-zinc-300'
-            } ${
-              isWide
-                ? `min-h-[230px] sm:aspect-[16/9] sm:min-h-0 ${count === 3 ? 'md:col-span-2' : ''}`
-                : 'min-h-[220px] sm:aspect-[4/3] sm:min-h-0'
-            }`}
+            } ${cardSizeClass}`}
           >
-            <div className="relative flex-1 overflow-hidden">
+            {isFullPage && (
+              <div
+                aria-hidden="true"
+                className={`flex items-center justify-between border-b px-4 py-2.5 ${
+                  dark ? 'border-white/10 bg-[#121622] text-zinc-400' : 'border-zinc-200/80 bg-zinc-50 text-zinc-500'
+                }`}
+              >
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-zinc-400/50" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-zinc-400/35" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-zinc-400/20" />
+                </span>
+                <span className="font-sans text-[10px] font-medium tracking-[0.16em] uppercase">
+                  Full-Page Scroll Capture
+                </span>
+              </div>
+            )}
+
+            <div
+              className={`relative w-full overflow-hidden ${
+                isMobile
+                  ? `flex justify-center px-4 py-8 sm:px-8 sm:py-12 ${
+                      dark
+                        ? 'bg-gradient-to-b from-[#0A0D14] via-[#111725] to-[#0A0D14]'
+                        : 'bg-gradient-to-b from-[#EEF3FA] via-[#E4ECF8] to-[#F3F7FC]'
+                    }`
+                  : isFullPage || isNatural
+                    ? ''
+                    : 'flex-1'
+              }`}
+            >
               {img.mockupStyle && img.mockupStyle !== 'none' ? (
                 <ProjectMockupFrame
                   imageUrl={img.url}
@@ -101,6 +146,35 @@ function StageImageGrid({
                   backdropMetaLeft={img.backdropMetaLeft}
                   backdropMetaRight={img.backdropMetaRight}
                   variant="hero"
+                />
+              ) : isMobile ? (
+                <div
+                  className={`mx-auto w-full max-w-[340px] rounded-[2.2rem] border p-2.5 shadow-2xl sm:max-w-[380px] ${
+                    dark
+                      ? 'border-white/20 bg-[#151821]'
+                      : 'border-zinc-800/20 bg-[#18181B]'
+                  }`}
+                >
+                  <img
+                    src={resolveMediaUrl(img.url)}
+                    alt={img.caption || `${sectionTitle} visual ${idx + 1}`}
+                    className="block h-auto w-full rounded-[1.6rem]"
+                    loading="lazy"
+                  />
+                </div>
+              ) : isFullPage ? (
+                <img
+                  src={resolveMediaUrl(img.url)}
+                  alt={img.caption || `${sectionTitle} visual ${idx + 1}`}
+                  className="block h-auto w-full"
+                  loading="lazy"
+                />
+              ) : isNatural ? (
+                <img
+                  src={resolveMediaUrl(img.url)}
+                  alt={img.caption || `${sectionTitle} visual ${idx + 1}`}
+                  className="cover-zoom-img block h-auto w-full object-contain"
+                  loading="lazy"
                 />
               ) : (
                 <img
@@ -117,11 +191,7 @@ function StageImageGrid({
                 Click to Enlarge
               </span>
             </div>
-            {img.caption && (
-              <p className="border-t border-zinc-100 bg-white px-4 py-3 font-sans text-xs leading-relaxed font-light text-zinc-600">
-                {img.caption}
-              </p>
-            )}
+            {img.caption && <p className={captionClass}>{img.caption}</p>}
           </button>
         )
       })}
@@ -624,6 +694,125 @@ export default function CaseStudyPage() {
           </div>
         )}
       </section>
+
+      {/* Optional Design System: Chromatic Palette & Typography Specimen */}
+      {((project.brandPalette && project.brandPalette.length > 0) ||
+        (project.typographyNotes && project.typographyNotes.length > 0)) && (
+        <section
+          aria-labelledby="design-system-heading"
+          className={`shell space-y-10 border-t py-14 sm:py-20 ${
+            isDark ? 'border-white/10' : 'border-zinc-200/80'
+          }`}
+        >
+          <CaseStudySectionHeader
+            eyebrow="DESIGN SYSTEM"
+            title="Chromatic palette & typographic voices."
+            titleId="design-system-heading"
+            dark={isDark}
+            rightSlot={
+              <p
+                className={`max-w-md text-left font-sans text-sm leading-[1.65] font-light sm:text-base ${
+                  isDark ? 'text-zinc-300' : 'text-zinc-600'
+                }`}
+              >
+                Core surface tokens and font pairing calibrated for high legibility across architectural dark and warm
+                bone surfaces.
+              </p>
+            }
+          />
+
+          {project.brandPalette && project.brandPalette.length > 0 && (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {project.brandPalette.map((swatch) => (
+                <div
+                  key={`${swatch.name}-${swatch.hex}`}
+                  className={`overflow-hidden rounded-2xl border transition hover:-translate-y-0.5 ${
+                    isDark ? 'border-white/12 bg-[#0E131D]' : 'border-zinc-200/80 bg-white'
+                  }`}
+                >
+                  <div
+                    className={`flex h-24 items-end justify-between border-b p-4 ${
+                      isDark ? 'border-white/10' : 'border-zinc-200/60'
+                    }`}
+                    style={{ backgroundColor: swatch.hex }}
+                  >
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 font-sans text-[11px] font-semibold tracking-wider uppercase ${
+                        swatch.darkText
+                          ? 'bg-black/10 text-[#0B0D12]'
+                          : 'bg-white/15 text-white'
+                      }`}
+                    >
+                      {swatch.hex}
+                    </span>
+                  </div>
+                  <div className="space-y-1 p-4">
+                    <p
+                      className={`font-display text-sm font-bold ${
+                        isDark ? 'text-white' : 'text-[#0B0D12]'
+                      }`}
+                    >
+                      {swatch.name}
+                    </p>
+                    <p
+                      className={`font-sans text-xs font-light ${
+                        isDark ? 'text-zinc-400' : 'text-zinc-600'
+                      }`}
+                    >
+                      {swatch.role}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {project.typographyNotes && project.typographyNotes.length > 0 && (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {project.typographyNotes.map((item) => {
+                const isMono = item.family.toLowerCase().includes('mono')
+                const isSerif = item.family.toLowerCase().includes('garamond')
+                return (
+                  <div
+                    key={item.family}
+                    className={`space-y-3 rounded-2xl border p-5 sm:p-6 ${
+                      isDark ? 'border-white/10 bg-[#0E131D]' : 'border-zinc-200/80 bg-white'
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span
+                        className={`font-display text-sm font-bold ${
+                          isDark ? 'text-white' : 'text-[#0B0D12]'
+                        }`}
+                      >
+                        {item.family}
+                      </span>
+                      <span
+                        className={`font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${
+                          isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
+                        }`}
+                      >
+                        {item.role}
+                      </span>
+                    </div>
+                    <p
+                      className={`text-lg leading-snug sm:text-xl ${
+                        isMono
+                          ? 'font-mono text-sm sm:text-base'
+                          : isSerif
+                            ? 'font-serif italic'
+                            : 'font-display font-medium'
+                      } ${isDark ? 'text-zinc-200' : 'text-zinc-800'}`}
+                    >
+                      {item.sample}
+                    </p>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* 4. 02 / PROCESS */}
       {displaySections.length > 0 && (
