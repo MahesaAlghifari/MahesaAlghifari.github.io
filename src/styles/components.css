@@ -93,13 +93,28 @@
 
   .reveal {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translate3d(0, 22px, 0);
     transition:
-      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .reveal.shown {
+  .reveal.reveal-left {
+    transform: translate3d(-26px, 0, 0);
+  }
+
+  .reveal.reveal-right {
+    transform: translate3d(26px, 0, 0);
+  }
+
+  .reveal.reveal-scale {
+    transform: scale(0.95) translate3d(0, 14px, 0);
+  }
+
+  .reveal.shown,
+  .reveal.reveal-left.shown,
+  .reveal.reveal-right.shown,
+  .reveal.reveal-scale.shown {
     opacity: 1;
     transform: none;
   }
@@ -107,7 +122,18 @@
   @keyframes heroFadeUp {
     from {
       opacity: 0;
-      transform: translate3d(0, 18px, 0);
+      transform: translate3d(0, 20px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes wordRise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 105%, 0);
     }
     to {
       opacity: 1;
@@ -133,13 +159,44 @@
     }
   }
 
+  @keyframes radarPing {
+    0% {
+      transform: scale(0.85);
+      opacity: 0.45;
+    }
+    100% {
+      transform: scale(1.22);
+      opacity: 0;
+    }
+  }
+
+  @keyframes shimmerGradient {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 200% 50%;
+    }
+  }
+
+  @keyframes buttonSheen {
+    0%,
+    72% {
+      transform: translate3d(-150%, 0, 0) skewX(-22deg);
+    }
+    100% {
+      transform: translate3d(260%, 0, 0) skewX(-22deg);
+    }
+  }
+
   @keyframes floatBubble {
     0%,
     100% {
       transform: translate3d(0, 0, 0);
     }
     50% {
-      transform: translate3d(0, -5px, 0);
+      transform: translate3d(0, -10px, 0);
     }
   }
 
@@ -149,7 +206,7 @@
       transform: translate3d(0, 0, 0);
     }
     50% {
-      transform: translate3d(0, 4px, 0);
+      transform: translate3d(0, 8px, 0);
     }
   }
 
@@ -158,7 +215,45 @@
       transform: translate3d(0, 0, 0) scale(1);
     }
     100% {
-      transform: translate3d(18px, -14px, 0) scale(1.04);
+      transform: translate3d(36px, -28px, 0) scale(1.1);
+    }
+  }
+
+  @keyframes ambientDriftReverse {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(-34px, 26px, 0) scale(1.1);
+    }
+  }
+
+  @keyframes timelineFlow {
+    0% {
+      transform: translate3d(0, 0, 0);
+      opacity: 0;
+    }
+    12% {
+      opacity: 1;
+    }
+    88% {
+      opacity: 1;
+    }
+    100% {
+      transform: translate3d(0, 520px, 0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes beaconPing {
+    0% {
+      transform: scale(0.95);
+      opacity: 0.75;
+    }
+    75%,
+    100% {
+      transform: scale(1.9);
+      opacity: 0;
     }
   }
 
@@ -168,42 +263,124 @@
       transform: translate3d(0, 0, 0);
     }
     50% {
-      transform: translate3d(0, 4px, 0);
+      transform: translate3d(0, 5px, 0);
     }
   }
 
   .animate-hero-in {
-    animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: heroFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+    will-change: transform, opacity;
+  }
+
+  .animate-word-rise {
+    display: inline-block;
+    animation: wordRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
     will-change: transform, opacity;
   }
 
   .animate-reticle-spin {
     transform-box: fill-box;
     transform-origin: center;
-    animation: reticleSpinSlow 48s linear infinite;
+    animation: reticleSpinSlow 16s linear infinite;
     will-change: transform;
   }
 
   .animate-reticle-spin-reverse {
     transform-box: fill-box;
     transform-origin: center;
-    animation: reticleSpinReverse 64s linear infinite;
+    animation: reticleSpinReverse 24s linear infinite;
     will-change: transform;
   }
 
+  .animate-radar-ping {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: radarPing 4s ease-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .animate-text-shimmer {
+    background-size: 200% auto;
+    animation: shimmerGradient 6s ease-in-out infinite;
+    will-change: background-position;
+  }
+
+  .cta-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.32) 50%,
+      transparent 100%
+    );
+    transform: translate3d(-150%, 0, 0) skewX(-22deg);
+    animation: buttonSheen 4.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .card-sheen-sweep {
+    position: relative;
+  }
+
+  .card-sheen-sweep::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 45%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.22) 50%,
+      transparent 100%
+    );
+    transform: translate3d(-160%, 0, 0) skewX(-20deg);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  .card-sheen-sweep:hover::after {
+    transform: translate3d(320%, 0, 0) skewX(-20deg);
+  }
+
   .animate-float-bubble {
-    animation: floatBubble 5.5s ease-in-out infinite;
+    animation: floatBubble 3.4s ease-in-out infinite;
     will-change: transform;
   }
 
   .animate-float-bubble-alt {
-    animation: floatBubbleAlt 6.5s ease-in-out infinite;
+    animation: floatBubbleAlt 4.1s ease-in-out infinite;
     will-change: transform;
   }
 
   .animate-ambient-drift {
-    animation: ambientDrift 18s ease-in-out infinite alternate;
+    animation: ambientDrift 11s ease-in-out infinite alternate;
     will-change: transform;
+  }
+
+  .animate-ambient-drift-reverse {
+    animation: ambientDriftReverse 13s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .animate-timeline-flow {
+    animation: timelineFlow 4.5s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .animate-beacon-ping {
+    animation: beaconPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    will-change: transform, opacity;
   }
 
   .animate-scroll-bob {
@@ -212,23 +389,40 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .reveal {
+    .reveal,
+    .reveal.reveal-left,
+    .reveal.reveal-right,
+    .reveal.reveal-scale {
       opacity: 1;
       transform: none;
       transition: none;
     }
 
     .animate-hero-in,
+    .animate-word-rise,
     .animate-reticle-spin,
     .animate-reticle-spin-reverse,
+    .animate-radar-ping,
+    .animate-text-shimmer,
+    .cta-sheen::after,
+    .card-sheen-sweep::after,
     .animate-float-bubble,
     .animate-float-bubble-alt,
     .animate-ambient-drift,
+    .animate-ambient-drift-reverse,
+    .animate-timeline-flow,
+    .animate-beacon-ping,
     .animate-scroll-bob {
       animation: none !important;
+      transition: none !important;
       opacity: 1 !important;
       transform: none !important;
       will-change: auto !important;
+    }
+
+    .cta-sheen::after,
+    .card-sheen-sweep::after {
+      opacity: 0 !important;
     }
   }
 

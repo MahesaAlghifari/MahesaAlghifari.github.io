@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Reveal } from '@/components/ui/Reveal'
 import { splitRoleSubtitle, VISIBLE_EXPERIENCE_ROWS } from '@/data/portfolioExtended'
 import { ExperienceInstitutionLogo } from './PartnerLogosStrip'
 
@@ -48,13 +49,19 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
         </div>
 
         {/* Center-Line Timeline */}
-        <div className="relative">
+        <div className="relative overflow-x-clip">
           <div
             aria-hidden="true"
-            className={`absolute top-2 bottom-2 left-5 w-px md:left-1/2 md:-translate-x-1/2 ${
+            className={`absolute top-2 bottom-2 left-5 w-px overflow-hidden md:left-1/2 md:-translate-x-1/2 ${
               isDark ? 'bg-white/15' : 'bg-zinc-300/80'
             }`}
-          />
+          >
+            <span
+              className={`animate-timeline-flow block h-14 w-px bg-gradient-to-b from-transparent to-transparent ${
+                isDark ? 'via-[#60A5FA]' : 'via-[#245bdb]'
+              }`}
+            />
+          </div>
 
           <div className="space-y-8 md:space-y-12">
             {VISIBLE_EXPERIENCE_ROWS.slice(0, 5).map((row, idx) => {
@@ -82,10 +89,20 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                           : 'border border-zinc-300 bg-white text-zinc-600 hover:scale-105 hover:border-[#245bdb] hover:text-[#245bdb]'
                     }`}
                   >
-                    {nodeNumber}
+                    {isOpen && (
+                      <span
+                        aria-hidden="true"
+                        className={`animate-beacon-ping pointer-events-none absolute inset-0 rounded-full ${
+                          isDark ? 'bg-[#3B82F6]/45' : 'bg-[#245bdb]/35'
+                        }`}
+                      />
+                    )}
+                    <span className="relative z-10">{nodeNumber}</span>
                   </button>
 
-                  <div
+                  <Reveal
+                    delay={idx * 70}
+                    variant={isRightSide ? 'right' : 'left'}
                     className={`pl-14 sm:pl-16 md:pl-0 ${
                       isRightSide
                         ? 'md:col-start-2 md:pl-14'
@@ -188,7 +205,7 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                         </div>
                       </div>
                     </div>
-                  </div>
+                  </Reveal>
                 </div>
               )
             })}

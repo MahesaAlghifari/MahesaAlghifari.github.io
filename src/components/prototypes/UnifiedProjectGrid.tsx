@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router'
+import { Reveal } from '@/components/ui/Reveal'
 import { resolveProjectDiscipline } from '@/data/projects'
 import type { Project } from '@/types'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
@@ -297,10 +298,10 @@ export function UnifiedProjectGrid({
             : isPairFeatured
               ? 'text-lg sm:text-xl lg:text-2xl'
               : 'text-lg sm:text-xl'
-          const cardClassName = `group relative block w-full overflow-hidden rounded-2xl border-0 p-0 text-left transition-all duration-300 ease-out hover:-translate-y-1 ${
+          const cardClassName = `group card-sheen-sweep relative block w-full overflow-hidden rounded-2xl border-0 p-0 text-left transition-all duration-300 ease-out hover:-translate-y-1.5 ${
             isDark
-              ? 'bg-[#0E131D] hover:shadow-[0_20px_40px_-18px_rgba(0,0,0,0.65)]'
-              : 'bg-zinc-200/70 hover:shadow-[0_20px_40px_-18px_rgba(11,13,18,0.28)]'
+              ? 'bg-[#0E131D] hover:shadow-[0_24px_48px_-18px_rgba(0,0,0,0.7)]'
+              : 'bg-zinc-200/70 hover:shadow-[0_24px_48px_-18px_rgba(11,13,18,0.3)]'
           } ${spanClass} ${project.videoUrl ? 'cursor-pointer' : ''}`
 
           const innerCard = (
@@ -309,11 +310,15 @@ export function UnifiedProjectGrid({
                 src={imageSrc}
                 alt={project.name}
                 loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
               />
 
               {project.videoUrl && (
                 <span className="pointer-events-none absolute top-3.5 right-3.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/60 px-3 py-1 font-sans text-[11px] font-medium tracking-[0.06em] text-white backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:border-[#3B82F6]/60 group-hover:bg-[#245bdb]">
+                  <span className="relative flex h-2 w-2 items-center justify-center" aria-hidden="true">
+                    <span className="animate-beacon-ping absolute inline-flex h-full w-full rounded-full bg-[#93C5FD]" />
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+                  </span>
                   <svg viewBox="0 0 16 16" fill="currentColor" className="h-3 w-3 shrink-0" aria-hidden="true">
                     <path d="M4.5 3.25a.75.75 0 0 1 1.14-.64l7 4.25a.75.75 0 0 1 0 1.28l-7 4.25A.75.75 0 0 1 4.5 11.75v-8.5Z" />
                   </svg>
@@ -326,39 +331,45 @@ export function UnifiedProjectGrid({
                   isCenter ? 'items-center text-center' : 'items-start text-left'
                 }`}
               >
-                <span className="font-sans text-[11px] font-medium tracking-[0.18em] text-white/75 uppercase">
+                <span className="font-sans text-[11px] font-medium tracking-[0.18em] text-white/75 uppercase transition-transform duration-300 group-hover:-translate-y-0.5">
                   {discipline} · {project.year || '2026'}
                 </span>
 
-                <h3 className={`font-display font-bold tracking-tight text-white ${titleSize}`}>
+                <h3 className={`font-display font-bold tracking-tight text-white transition-transform duration-300 group-hover:-translate-y-0.5 ${titleSize}`}>
                   {project.name}
                 </h3>
 
-                <p className="font-sans text-xs font-light text-white/80">
+                <p className="font-sans text-xs font-light text-white/80 transition-transform duration-300 group-hover:-translate-y-0.5">
                   {project.scopeLabel || project.category}
                 </p>
               </div>
             </>
           )
 
-          if (project.videoUrl) {
-            return (
-              <button
-                key={project.slug}
-                type="button"
-                onClick={() => setActiveVideoProject(project)}
-                aria-label={`Play ${project.name} video demo`}
-                className={cardClassName}
-              >
-                {innerCard}
-              </button>
-            )
-          }
-
-          return (
-            <Link key={project.slug} to={`/work/${project.slug}`} className={cardClassName}>
+          const cardElement = project.videoUrl ? (
+            <button
+              type="button"
+              onClick={() => setActiveVideoProject(project)}
+              aria-label={`Play ${project.name} video demo`}
+              className={cardClassName}
+            >
+              {innerCard}
+            </button>
+          ) : (
+            <Link to={`/work/${project.slug}`} className={cardClassName}>
               {innerCard}
             </Link>
+          )
+
+          return (
+            <Reveal
+              key={project.slug}
+              delay={index * 90}
+              variant="scale"
+              className={isFeaturedHero ? 'sm:col-span-2' : undefined}
+            >
+              {cardElement}
+            </Reveal>
           )
         })}
       </div>

@@ -1,14 +1,25 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 
+type RevealVariant = 'up' | 'left' | 'right' | 'scale'
+
+const VARIANT_CLASS: Record<RevealVariant, string> = {
+  up: '',
+  left: 'reveal-left',
+  right: 'reveal-right',
+  scale: 'reveal-scale',
+}
+
 export function Reveal({
   children,
   className = '',
   delay = 0,
+  variant = 'up',
 }: {
   children: ReactNode
   className?: string
   delay?: number
+  variant?: RevealVariant
 }) {
   const prefersReduced = usePrefersReducedMotion()
   const [shown, setShown] = useState(prefersReduced)
@@ -38,7 +49,7 @@ export function Reveal({
     <div
       ref={elementRef}
       style={!prefersReduced && delay > 0 ? { transitionDelay: `${Math.min(delay, 320)}ms` } : undefined}
-      className={`reveal ${shown ? 'shown' : ''} ${className}`}
+      className={`reveal ${VARIANT_CLASS[variant]} ${shown ? 'shown' : ''} ${className}`}
     >
       {children}
     </div>

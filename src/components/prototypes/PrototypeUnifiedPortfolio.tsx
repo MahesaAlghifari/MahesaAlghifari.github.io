@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'react'
+import { type MouseEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Reveal } from '@/components/ui/Reveal'
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion'
 import {
   ABOUT_SNAPSHOT,
   DISCIPLINE_PILLARS,
@@ -46,17 +47,123 @@ function getBogorTime(): string {
   }
 }
 
+function AnimatedMetricValue({ value }: { value: string }) {
+  const prefersReduced = usePrefersReducedMotion()
+  const ref = useRef<HTMLSpanElement>(null)
+  const match = /^(\d+)(.*)$/.exec(value.trim())
+  const target = match ? Number(match[1]) : null
+  const suffix = match ? match[2] : ''
+  const [displayValue, setDisplayValue] = useState<string>(value)
+
+  useEffect(() => {
+    if (prefersReduced || target === null || !ref.current) {
+      setDisplayValue(value)
+      return
+    }
+
+    const node = ref.current
+    let rafId = 0
+    let started = false
+
+    const startCount = () => {
+      if (started) return
+      started = true
+      const startTime = performance.now()
+      const duration = 750
+
+      const step = (now: number) => {
+        const progress = Math.min((now - startTime) / duration, 1)
+        const eased = 1 - Math.pow(1 - progress, 3)
+        const current = Math.round(eased * target)
+        setDisplayValue(`${current}${suffix}`)
+        if (progress < 1) {
+          rafId = window.requestAnimationFrame(step)
+        } else {
+          setDisplayValue(value)
+        }
+      }
+
+      rafId = window.requestAnimationFrame(step)
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          startCount()
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.2 },
+    )
+
+    observer.observe(node)
+    return () => {
+      observer.disconnect()
+      if (rafId) window.cancelAnimationFrame(rafId)
+    }
+  }, [prefersReduced, suffix, target, value])
+
+  return <span ref={ref}>{displayValue}</span>
+}
+
 export function PrototypeUnifiedPortfolio({ projects, settings, theme }: PrototypeUnifiedPortfolioProps) {
   const isDark = theme === 'dark'
+  const prefersReduced = usePrefersReducedMotion()
+  const heroRef = useRef<HTMLElement>(null)
+  const parallaxRafRef = useRef<number>(0)
   const [wibTime, setWibTime] = useState(getBogorTime)
   const [exposureMode, setExposureMode] = useState<ExposureMode>('natural')
   const [openDisciplineCode, setOpenDisciplineCode] = useState<string>('01')
   const [activeHighlightIdx, setActiveHighlightIdx] = useState(0)
+  const [highlightLocked, setHighlightLocked] = useState(false)
 
   useEffect(() => {
     const id = window.setInterval(() => setWibTime(getBogorTime()), 30000)
     return () => window.clearInterval(id)
   }, [])
+
+  useEffect(() => {
+    if (prefersReduced || highlightLocked) return
+    const total = HIGHLIGHT_STATEMENTS.lines.length
+    if (total <= 1) return
+    const id = window.setInterval(() => {
+      setActiveHighlightIdx((prev) => (prev + 1) % total)
+    }, 3200)
+    return () => window.clearInterval(id)
+  }, [prefersReduced, highlightLocked])
+
+  useEffect(() => {
+    return () => {
+      if (parallaxRafRef.current) {
+        window.cancelAnimationFrame(parallaxRafRef.current)
+      }
+    }
+  }, [])
+
+  const handleHeroMouseMove = (event: MouseEvent<HTMLElement>) => {
+    if (prefersReduced || !heroRef.current) return
+    if (!window.matchMedia('(pointer: fine)').matches) return
+
+    const rect = heroRef.current.getBoundingClientRect()
+    const nx = ((event.clientX - rect.left) / rect.width - 0.5) * 2
+    const ny = ((event.clientY - rect.top) / rect.height - 0.5) * 2
+    const px = Number((nx * 14).toFixed(2))
+    const py = Number((ny * 10).toFixed(2))
+
+    if (parallaxRafRef.current) window.cancelAnimationFrame(parallaxRafRef.current)
+    parallaxRafRef.current = window.requestAnimationFrame(() => {
+      heroRef.current?.style.setProperty('--hero-px', `${px}px`)
+      heroRef.current?.style.setProperty('--hero-py', `${py}px`)
+    })
+  }
+
+  const handleHeroMouseLeave = () => {
+    if (parallaxRafRef.current) window.cancelAnimationFrame(parallaxRafRef.current)
+    parallaxRafRef.current = window.requestAnimationFrame(() => {
+      heroRef.current?.style.setProperty('--hero-px', '0px')
+      heroRef.current?.style.setProperty('--hero-py', '0px')
+    })
+  }
 
   const featuredProjects = useMemo(
     () => getVisibleWorkProjects(projects, 'All', 3, HOME_ALLOWED_DISCIPLINES),
@@ -103,7 +210,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 isDark ? 'text-white' : 'text-[#0B0D12]'
               }`}
             >
-              {item.value}
+              <AnimatedMetricValue value={item.value} />
             </p>
             <p className={`font-sans text-xs font-normal ${accentText}`}>{item.note}</p>
           </div>
@@ -123,36 +230,60 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
 
       {/* 1. Hero Section */}
       <section
+        ref={heroRef}
         id="hero"
-        className="relative z-10 flex min-h-[100svh] flex-col justify-between bg-transparent pt-20 pb-6 lg:pt-28 lg:pb-10"
+        onMouseMove={handleHeroMouseMove}
+        onMouseLeave={handleHeroMouseLeave}
+        className="relative z-10 flex min-h-[100svh] flex-col justify-between overflow-x-clip bg-transparent pt-20 pb-6 lg:pt-28 lg:pb-10"
       >
-        <svg
+        <div
           aria-hidden="true"
-          viewBox="0 0 600 600"
-          className={`pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 sm:h-[540px] sm:w-[540px] ${
-            isDark ? 'text-[#3B82F6]/18' : 'text-[#245bdb]/14'
-          }`}
-          fill="none"
+          style={{
+            transform: 'translate3d(calc(var(--hero-px, 0px) * 1.4), calc(var(--hero-py, 0px) * 1.4), 0)',
+          }}
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-transform duration-300 ease-out"
         >
-          <circle cx="300" cy="300" r="240" stroke="currentColor" strokeWidth="1" />
-          <circle
-            cx="300"
-            cy="300"
-            r="175"
-            stroke="currentColor"
-            strokeWidth="0.75"
-            strokeDasharray="6 8"
-            className="animate-reticle-spin"
-          />
-          <path d="M60 300H540M300 60V540" stroke="currentColor" strokeWidth="0.5" opacity="0.55" />
-        </svg>
+          <svg
+            viewBox="0 0 600 600"
+            className={`h-[420px] w-[420px] sm:h-[540px] sm:w-[540px] ${
+              isDark ? 'text-[#3B82F6]/22' : 'text-[#245bdb]/18'
+            }`}
+            fill="none"
+          >
+            <circle cx="300" cy="300" r="240" stroke="currentColor" strokeWidth="1" />
+            <circle
+              cx="300"
+              cy="300"
+              r="145"
+              stroke="currentColor"
+              strokeWidth="1"
+              className="animate-radar-ping"
+            />
+            <g className="animate-reticle-spin">
+              <circle
+                cx="300"
+                cy="300"
+                r="175"
+                stroke="currentColor"
+                strokeWidth="0.75"
+                strokeDasharray="6 8"
+              />
+              <circle cx="300" cy="125" r="4.5" fill="currentColor" />
+              <circle cx="300" cy="475" r="3.5" fill="currentColor" opacity="0.75" />
+            </g>
+            <path d="M60 300H540M300 60V540" stroke="currentColor" strokeWidth="0.5" opacity="0.55" />
+          </svg>
+        </div>
 
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 overflow-hidden text-center select-none"
         >
           <p
-            className={`font-display text-[clamp(64px,21vw,290px)] font-extrabold tracking-[-0.06em] leading-[0.84] ${
+            style={{
+              transform: 'translate3d(calc(var(--hero-px, 0px) * -1), calc(var(--hero-py, 0px) * -1), 0)',
+            }}
+            className={`font-display text-[clamp(64px,21vw,290px)] font-extrabold tracking-[-0.06em] leading-[0.84] transition-transform duration-300 ease-out ${
               isDark ? 'text-white/[0.04]' : 'text-[#0B0D12]/[0.05]'
             }`}
           >
@@ -204,14 +335,27 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 Multidisciplinary Portfolio
               </p>
               <h1
-                style={{ animationDelay: '180ms' }}
-                className={`animate-hero-in font-display text-[clamp(34px,8.6vw,54px)] tracking-[-0.01em] leading-[1.06] uppercase lg:text-[clamp(44px,7.5vw,96px)] lg:tracking-[-0.025em] lg:leading-[0.98] ${
+                className={`font-display text-[clamp(34px,8.6vw,54px)] tracking-[-0.01em] leading-[1.06] uppercase lg:text-[clamp(44px,7.5vw,96px)] lg:tracking-[-0.025em] lg:leading-[0.98] ${
                   isDark ? 'text-white' : 'text-[#0B0D12]'
                 }`}
               >
-                <span className="font-light">Intuitive UI.</span>
-                <br />
-                <span className="font-extrabold">Functional Web.</span>
+                <span className="block overflow-hidden">
+                  <span style={{ animationDelay: '150ms' }} className="animate-word-rise font-light">
+                    Intuitive UI.
+                  </span>
+                </span>
+                <span className="block overflow-hidden">
+                  <span
+                    style={{ animationDelay: '250ms' }}
+                    className={`animate-word-rise animate-text-shimmer bg-clip-text font-extrabold text-transparent ${
+                      isDark
+                        ? 'bg-gradient-to-r from-white via-[#93C5FD] to-white'
+                        : 'bg-gradient-to-r from-[#0B0D12] via-[#245bdb] to-[#0B0D12]'
+                    }`}
+                  >
+                    Functional Web.
+                  </span>
+                </span>
               </h1>
 
               {/* Mobile-only compact bio + portrait merged into Hero */}
@@ -240,8 +384,8 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 <button
                   type="button"
                   onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
-                  className={`inline-flex min-h-11 w-full max-w-[230px] items-center justify-center gap-2 rounded-full px-6 py-3 font-sans text-xs font-semibold text-white transition-colors lg:w-auto lg:max-w-none ${
-                    isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#0B0D12] hover:bg-[#245bdb]'
+                  className={`cta-sheen inline-flex min-h-11 w-full max-w-[230px] cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 font-sans text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 lg:w-auto lg:max-w-none ${
+                    isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB] hover:shadow-[0_10px_24px_-8px_rgba(59,130,246,0.55)]' : 'bg-[#0B0D12] hover:bg-[#245bdb] hover:shadow-[0_10px_24px_-8px_rgba(36,91,219,0.4)]'
                   }`}
                 >
                   <span>View Projects</span>
@@ -416,8 +560,14 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               return (
                 <div
                   key={pillar.code}
-                  className="group flex flex-col items-center px-5 py-5 text-center sm:px-6 md:py-8 lg:px-8 lg:py-10"
+                  className="group relative flex flex-col items-center px-5 py-5 text-center transition-transform duration-300 ease-out sm:px-6 md:py-8 md:hover:-translate-y-1 lg:px-8 lg:py-10"
                 >
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute top-0 left-1/2 hidden h-[2px] w-24 -translate-x-1/2 origin-center scale-x-0 rounded-full transition-transform duration-300 ease-out group-hover:scale-x-100 md:block ${
+                      isDark ? 'bg-[#3B82F6] shadow-[0_0_12px_rgba(59,130,246,0.7)]' : 'bg-[#245bdb] shadow-[0_0_10px_rgba(36,91,219,0.45)]'
+                    }`}
+                  />
                   <button
                     type="button"
                     aria-expanded={isOpen}
@@ -428,7 +578,10 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                   >
                     <div className="flex w-full items-center justify-between md:justify-center">
                       <span className="h-5 w-5 md:hidden" aria-hidden="true" />
-                      <DisciplineIcon discipline={pillar.discipline} className={`h-5 w-5 ${accentText}`} />
+                      <DisciplineIcon
+                        discipline={pillar.discipline}
+                        className={`h-5 w-5 transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6 ${accentText}`}
+                      />
                       <span
                         aria-hidden="true"
                         className={`inline-flex h-6 w-6 items-center justify-center rounded-full font-sans text-sm font-medium md:hidden ${
@@ -597,12 +750,32 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 return (
                   <div
                     key={line.tag}
-                    onMouseEnter={() => setActiveHighlightIdx(idx)}
-                    onClick={() => setActiveHighlightIdx(idx)}
-                    className={`group flex cursor-pointer items-center gap-3.5 py-3 transition-all duration-300 sm:gap-10 ${
-                      active ? 'sm:translate-x-2' : 'opacity-65 hover:opacity-100'
+                    onMouseEnter={() => {
+                      setHighlightLocked(true)
+                      setActiveHighlightIdx(idx)
+                    }}
+                    onClick={() => {
+                      setHighlightLocked(true)
+                      setActiveHighlightIdx(idx)
+                    }}
+                    className={`group relative flex cursor-pointer items-center gap-3.5 rounded-xl px-2 py-3 transition-all duration-300 sm:gap-10 sm:px-4 ${
+                      active
+                        ? isDark
+                          ? 'bg-white/[0.03] sm:translate-x-2'
+                          : 'bg-[#245bdb]/[0.04] sm:translate-x-2'
+                        : 'opacity-65 hover:opacity-100'
                     }`}
                   >
+                    <span
+                      aria-hidden="true"
+                      className={`h-8 w-0.5 shrink-0 origin-center rounded-full transition-all duration-300 sm:h-10 ${
+                        active
+                          ? isDark
+                            ? 'scale-y-100 bg-[#3B82F6] shadow-[0_0_12px_rgba(59,130,246,0.75)]'
+                            : 'scale-y-100 bg-[#245bdb]'
+                          : 'scale-y-0 bg-transparent'
+                      }`}
+                    />
                     <span
                       className={`w-8 shrink-0 font-display text-2xl font-light tracking-tighter transition-colors sm:w-20 sm:text-5xl ${
                         active

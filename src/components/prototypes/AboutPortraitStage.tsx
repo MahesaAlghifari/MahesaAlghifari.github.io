@@ -41,26 +41,38 @@ export function AboutPortraitStage({
             isDark ? 'text-[#93C5FD]/18' : 'text-[#245bdb]/18'
           }`}
         >
+          <circle
+            cx="190"
+            cy="190"
+            r="68"
+            stroke="currentColor"
+            strokeWidth="1"
+            className="animate-radar-ping"
+          />
           <circle cx="190" cy="190" r="48" stroke="currentColor" strokeWidth="1" />
-          <circle
-            cx="190"
-            cy="190"
-            r="88"
-            stroke="currentColor"
-            strokeWidth="0.9"
-            strokeDasharray="6 8"
-            className="animate-reticle-spin"
-          />
+          <g className="animate-reticle-spin">
+            <circle
+              cx="190"
+              cy="190"
+              r="88"
+              stroke="currentColor"
+              strokeWidth="0.9"
+              strokeDasharray="6 8"
+            />
+            <circle cx="190" cy="102" r="3.5" fill="currentColor" />
+          </g>
           <circle cx="190" cy="190" r="130" stroke="currentColor" strokeWidth="0.85" />
-          <circle
-            cx="190"
-            cy="190"
-            r="172"
-            stroke="currentColor"
-            strokeWidth="0.7"
-            strokeDasharray="4 10"
-            className="animate-reticle-spin-reverse"
-          />
+          <g className="animate-reticle-spin-reverse">
+            <circle
+              cx="190"
+              cy="190"
+              r="172"
+              stroke="currentColor"
+              strokeWidth="0.7"
+              strokeDasharray="4 10"
+            />
+            <circle cx="190" cy="362" r="4" fill="currentColor" />
+          </g>
           <path
             d="M190 8v34M190 338v34M8 190h34M338 190h34"
             stroke="currentColor"
@@ -131,7 +143,7 @@ export function AboutPortraitStage({
         >
           <div className={`flex -rotate-2 items-center gap-2 rounded-full px-3 py-1.5 sm:px-3.5 sm:py-2 ${glassFloatClass}`}>
             <span
-              className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white ${
+              className={`animate-pulse flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-white ${
                 isDark ? 'bg-[#3B82F6]' : 'bg-[#0B0D12]'
               }`}
             >

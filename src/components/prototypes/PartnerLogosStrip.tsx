@@ -91,7 +91,7 @@ function renderPartnerImage(
       title={partner.name}
       loading="lazy"
       decoding="async"
-      className={`h-full w-full cursor-pointer object-contain transition-all duration-300 ease-out hover:scale-[1.03] ${logoFilterClass}`}
+      className={`h-full w-full cursor-pointer object-contain transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-110 ${logoFilterClass}`}
     />
   )
 }
@@ -163,16 +163,15 @@ export function PartnerLogosStrip({ theme }: PartnerLogosStripProps) {
           {/* Desktop (lg+): 2 symmetric rows [2 square - 3 wide - 2 square] */}
           <div className="hidden w-full space-y-8 lg:block lg:space-y-10">
             {rows.map((row, rowIndex) => (
-              <div
-                key={`partner-row-${rowIndex + 1}`}
-                className={row.length === 7 ? SYMMETRIC_ROW_CLASS : FALLBACK_ROW_CLASS}
-              >
-                {row.map((partner) => (
-                  <div key={partner.id} className={SLOT_CLASS_BY_SHAPE[partner.shape]}>
-                    {renderPartnerImage(partner, isDark, logoFilterClass)}
-                  </div>
-                ))}
-              </div>
+              <Reveal key={`partner-row-${rowIndex + 1}`} delay={rowIndex * 110}>
+                <div className={row.length === 7 ? SYMMETRIC_ROW_CLASS : FALLBACK_ROW_CLASS}>
+                  {row.map((partner) => (
+                    <div key={partner.id} className={SLOT_CLASS_BY_SHAPE[partner.shape]}>
+                      {renderPartnerImage(partner, isDark, logoFilterClass)}
+                    </div>
+                  ))}
+                </div>
+              </Reveal>
             ))}
           </div>
         </Reveal>

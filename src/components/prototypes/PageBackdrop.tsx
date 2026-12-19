@@ -17,30 +17,31 @@ export function PageBackdrop({ theme }: PageBackdropProps) {
       {/* Continuous ambient radial glows distributed naturally across page height */}
       <div
         className={`absolute -top-32 left-1/2 h-[540px] w-[540px] -translate-x-1/2 rounded-full blur-[120px] ${
-          isDark ? 'bg-[#3B82F6]/[0.10]' : 'bg-[#245bdb]/[0.07]'
+          isDark ? 'bg-[#3B82F6]/[0.14]' : 'bg-[#245bdb]/[0.10]'
         }`}
       />
       <div
-        style={{ animationDuration: '16s' }}
-        className={`animate-ambient-drift absolute top-[22%] -left-32 h-[520px] w-[520px] rounded-full blur-[130px] ${
-          isDark ? 'bg-[#1D4ED8]/[0.08]' : 'bg-[#93C5FD]/[0.16]'
+        style={{ animationDuration: '10s' }}
+        className={`animate-ambient-drift absolute top-[20%] -left-32 h-[540px] w-[540px] rounded-full blur-[125px] ${
+          isDark ? 'bg-[#2563EB]/[0.13]' : 'bg-[#60A5FA]/[0.22]'
         }`}
       />
       <div
-        style={{ animationDuration: '20s', animationDirection: 'alternate-reverse' }}
-        className={`animate-ambient-drift absolute top-[48%] -right-32 h-[560px] w-[560px] rounded-full blur-[140px] ${
-          isDark ? 'bg-[#3B82F6]/[0.08]' : 'bg-[#245bdb]/[0.06]'
+        style={{ animationDuration: '12.5s' }}
+        className={`animate-ambient-drift-reverse absolute top-[46%] -right-32 h-[580px] w-[580px] rounded-full blur-[135px] ${
+          isDark ? 'bg-[#3B82F6]/[0.12]' : 'bg-[#245bdb]/[0.10]'
         }`}
       />
       <div
-        style={{ animationDuration: '24s' }}
-        className={`animate-ambient-drift absolute top-[74%] left-1/4 h-[520px] w-[520px] rounded-full blur-[130px] ${
-          isDark ? 'bg-[#1E40AF]/[0.09]' : 'bg-[#93C5FD]/[0.14]'
+        style={{ animationDuration: '11.5s' }}
+        className={`animate-ambient-drift absolute top-[72%] left-1/4 h-[520px] w-[520px] rounded-full blur-[125px] ${
+          isDark ? 'bg-[#1D4ED8]/[0.13]' : 'bg-[#93C5FD]/[0.20]'
         }`}
       />
       <div
-        className={`absolute -bottom-32 right-1/4 h-[480px] w-[480px] rounded-full blur-[120px] ${
-          isDark ? 'bg-[#3B82F6]/[0.08]' : 'bg-[#245bdb]/[0.06]'
+        style={{ animationDuration: '13s' }}
+        className={`animate-ambient-drift-reverse absolute -bottom-32 right-1/4 h-[500px] w-[500px] rounded-full blur-[120px] ${
+          isDark ? 'bg-[#3B82F6]/[0.11]' : 'bg-[#245bdb]/[0.09]'
         }`}
       />
     </div>
