@@ -117,6 +117,55 @@ export const TEMPORARY_WEB_DEV_VIDEO_PROJECTS: Project[] = [
   },
 ]
 
+export const TERRANTH_WEB_DEV_PROJECT: Project = {
+  slug: 'terranth-spatial-atelier',
+  name: 'TERRANTH Spatial Atelier',
+  scopeLabel: 'Next.js 16 · Interactive Circadian Web App',
+  overviewTitle: 'Designing an editorial spatial atelier for living light and monolithic craft.',
+  overviewImageUrl: '/media/work/terranth-lab-overview.webp',
+  clientName: 'TERRANTH Atelier',
+  industry: 'Spatial Architecture & Interior Craft',
+  category: 'Web Development',
+  discipline: 'Web Development',
+  year: '2026',
+  services: 'Next.js 16 App Router, Tailwind v4 UI, Interactive Circadian Engine',
+  timeline: '2026 · Full-Stack Frontend Case Study',
+  overview:
+    'Built a tactile Next.js 16 & Tailwind v4 spatial architecture platform featuring a real-time 1900K–6400K circadian lighting lab, pulsing project hotspots, material moodboard sync, scope investment estimator, and PDF/TXT dossier export.',
+  tone: 'visual-navy',
+  mockupStyle: 'none',
+  mockupFit: 'fill',
+  coverImageUrl: '/media/work/terranth-hero.webp',
+  liveUrl: null,
+  repoUrl: null,
+  stackKeys: ['nextjs', 'react', 'typescript', 'tailwindcss'],
+  galleryImages: [],
+  metrics: [
+    {
+      label: 'App Architecture',
+      value: '7 Routes',
+      detail: 'Home, Circadian Lab, Monographs, Materials, Estimator, Case Study & Dossier',
+    },
+    {
+      label: 'Circadian Engine',
+      value: '1900K–6400K',
+      detail: '65–640 lx sinusoidal curve with 4 light circuits & 3 material channels',
+    },
+    {
+      label: 'Responsive QA',
+      value: '1440px–390px',
+      detail: 'Calibrated across desktop monitors and DPR-2 zero-overflow mobile screens',
+    },
+  ],
+  isFictional: false,
+  isFeaturedHome: true,
+}
+
+export const TEMPORARY_WEB_DEV_PROJECTS: Project[] = [
+  ...TEMPORARY_WEB_DEV_VIDEO_PROJECTS,
+  TERRANTH_WEB_DEV_PROJECT,
+]
+
 export const TEMPORARY_WEB_DEV_VIDEO_PROJECT: Project = TEMPORARY_WEB_DEV_VIDEO_PROJECTS[0]
 
 export const PROJECTS: Project[] = [
@@ -336,6 +385,80 @@ const MAGANGHUB_SOCIAL_SECTIONS: CaseStudySection[] = [
 ]
 
 const CASE_STUDY_SECTIONS_BY_SLUG: Record<string, CaseStudySection[]> = {
+  'terranth-spatial-atelier': [
+    {
+      sectionKey: 'architecture',
+      sectionLabel: '03 / ARCHITECTURE',
+      heading: 'Editorial Home & 6-Band Flow',
+      shortSummary: '6-band spatial cadence & 4-voice typography',
+      text: 'Engineered a 6-band editorial homepage flow (Hero, Studio Philosophy, Selected Works, Materiality Strip, 4-Phase Process, and Footer) pairing Syne display, Cormorant Garamond serif, Plus Jakarta Sans UI, and JetBrains Mono telemetry.',
+      deliverables: ['Next.js 16 App Router', '6-Band Editorial Flow', '4-Voice Typography'],
+      images: [
+        {
+          url: '/media/work/terranth-home-full.webp',
+          caption: 'Complete landing page scroll capture & alternating dark charcoal / warm bone cadence',
+        },
+      ],
+      isNotice: false,
+    },
+    {
+      sectionKey: 'flagship-lab',
+      sectionLabel: '04 / FLAGSHIP LAB',
+      heading: 'Circadian Light & Material Lab (/lab)',
+      shortSummary: 'Solar arc 1900K–6400K lighting & live surface sync',
+      text: 'Built a real-time solar arc scrubber (06:00–23:00) with 5 diurnal presets (from 07:00 Crisp Morning to 22:30 Quiet Nocturne), 4 independent architectural light circuit toggles, and a 3-channel wall/timber/textile swap synced via TerranthContext.',
+      deliverables: ['1900K–6400K Scrubber', '4 Light Circuits', 'TerranthContext Sync'],
+      images: [
+        {
+          url: '/media/work/terranth-lab-overview.webp',
+          caption: 'Interactive /lab room envelope with Spatial DNA Calibrator HUD',
+        },
+      ],
+      isNotice: false,
+    },
+    {
+      sectionKey: 'core-modules',
+      sectionLabel: '05 / CORE MODULES',
+      heading: 'Monographs, Materials, Estimator & Consultation',
+      shortSummary: 'Interactive hotspots, moodboard, scope calc & dossier export',
+      text: 'Connected pulsing architectural project hotspots and before/after craft sliders with searchable material archive pinning, a real-time 60–1,200 m2 scope investment estimator, and auto-synced consultation dossiers supporting .TXT and .PDF export.',
+      deliverables: ['Spatial Hotspots', 'Moodboard Pinning', 'Scope Estimator', 'PDF & TXT Export'],
+      images: [
+        {
+          url: '/media/work/terranth-hotspots.webp',
+          caption: 'Monograph pulsing hotspots & before/after craft slider',
+        },
+        {
+          url: '/media/work/terranth-materials.webp',
+          caption: 'Macro Material Archive with search & Moodboard pinning',
+        },
+        {
+          url: '/media/work/terranth-estimator.webp',
+          caption: 'Real-time Scope & Investment Estimator (60–1,200 m2)',
+        },
+        {
+          url: '/media/work/terranth-consultation.webp',
+          caption: 'Auto-synced Atelier Dossier & consultation intake with TXT/PDF export',
+        },
+      ],
+      isNotice: false,
+    },
+    {
+      sectionKey: 'mobile-qa',
+      sectionLabel: '06 / MOBILE QA',
+      heading: 'Zero-Overflow Handheld Calibration',
+      shortSummary: '390x844 DPR-2 responsive verification',
+      text: 'Calibrated the floating pill navbar collapse, stacked material swatch trays, and touch-friendly lighting controls at 390x844 DPR-2 viewports to guarantee zero horizontal overflow alongside crisp custom print/PDF output.',
+      deliverables: ['390x844 Mobile QA', 'Tailwind v4 Tokens', 'Print / Custom PDF'],
+      images: [
+        {
+          url: '/media/work/terranth-mobile-lab.webp',
+          caption: '390x844 DPR-2 mobile layout calibration for Circadian Lab',
+        },
+      ],
+      isNotice: false,
+    },
+  ],
   'maganghub-social-media-1': MAGANGHUB_SOCIAL_SECTIONS,
   'maganghub-social-media-2': MAGANGHUB_SOCIAL_SECTIONS,
   'maganghub-social-media-3': MAGANGHUB_SOCIAL_SECTIONS,

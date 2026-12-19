@@ -3,7 +3,8 @@ import {
   PROJECTS,
   resolveProjectDiscipline,
   TEMPORARY_DESIGN_PROJECTS,
-  TEMPORARY_WEB_DEV_VIDEO_PROJECTS,
+  TEMPORARY_WEB_DEV_PROJECTS,
+  TERRANTH_WEB_DEV_PROJECT,
 } from '@/data/projects'
 import { hasSupabase, supabase } from '@/lib/supabase'
 import type { Project, ProjectCategory, ProjectDetail, ProjectDiscipline } from '@/types'
@@ -65,7 +66,11 @@ function mapProjectRow(row: ProjectRow): Project {
   }
 }
 
-const FALLBACK_DETAIL_PROJECTS: Project[] = [...TEMPORARY_DESIGN_PROJECTS, ...PROJECTS]
+const FALLBACK_DETAIL_PROJECTS: Project[] = [
+  ...TEMPORARY_DESIGN_PROJECTS,
+  TERRANTH_WEB_DEV_PROJECT,
+  ...PROJECTS,
+]
 
 function includeTemporaryShowcases(items: Project[], category?: string): Project[] {
   const allowsDesign = !category || category === 'All Projects' || category === 'Digital Experience'
@@ -79,7 +84,7 @@ function includeTemporaryShowcases(items: Project[], category?: string): Project
     extras.push(...TEMPORARY_DESIGN_PROJECTS)
   }
   if (allowsWebDev && !hasWebDev) {
-    extras.push(...TEMPORARY_WEB_DEV_VIDEO_PROJECTS)
+    extras.push(...TEMPORARY_WEB_DEV_PROJECTS)
   }
 
   return extras.length > 0 ? [...items, ...extras] : items
@@ -122,7 +127,7 @@ export async function getProjects(category?: string): Promise<Project[]> {
 
   const offlineProjects = [
     ...TEMPORARY_DESIGN_PROJECTS,
-    ...TEMPORARY_WEB_DEV_VIDEO_PROJECTS,
+    ...TEMPORARY_WEB_DEV_PROJECTS,
     ...PROJECTS,
   ]
   if (!category || category === 'All Projects') return offlineProjects
