@@ -1,5 +1,7 @@
 import { ABOUT_SNAPSHOT } from '@/data/portfolioExtended'
+import { HOME_COPY } from '@/data/translations'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
+import { pickLang, useSiteLanguage } from '@/utils/siteLanguage'
 import { IconCode } from './PortfolioIcons'
 
 export type ExposureMode = 'natural' | 'monochrome'
@@ -18,6 +20,7 @@ export function AboutPortraitStage({
   onChangeExposure,
   compact = false,
 }: AboutPortraitStageProps) {
+  const [lang] = useSiteLanguage()
   const accentText = isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
   const portraitFilterClass = exposureMode === 'monochrome' ? 'grayscale contrast-125' : ''
   const widthClass = compact
@@ -107,10 +110,10 @@ export function AboutPortraitStage({
         >
           <div className={`-rotate-2 rounded-full px-3 py-1.5 sm:px-3.5 sm:py-2 ${glassFloatClass}`}>
             <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-              Experience
+              {pickLang(lang, HOME_COPY.portrait.experienceLabel)}
             </p>
             <p className={`font-display text-xs font-extrabold leading-tight sm:text-sm ${accentText}`}>
-              4+ Yrs
+              {pickLang(lang, HOME_COPY.portrait.experienceVal)}
             </p>
           </div>
         </div>
@@ -125,7 +128,7 @@ export function AboutPortraitStage({
         >
           <div className={`rotate-3 rounded-2xl px-3 py-1.5 sm:px-3.5 sm:py-2 ${glassFloatClass}`}>
             <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-              Projects
+              {pickLang(lang, HOME_COPY.portrait.projectsLabel)}
             </p>
             <p className="font-display text-xs font-extrabold leading-tight sm:text-sm">
               15+
@@ -151,10 +154,12 @@ export function AboutPortraitStage({
             </span>
             <div>
               <p className={`font-sans text-[9px] font-medium sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                Track Record
+                {pickLang(lang, HOME_COPY.portrait.trackLabel)}
               </p>
               <p className="font-display text-[11px] font-extrabold leading-tight sm:text-xs">
-                {ABOUT_SNAPSHOT.highlights[2]?.value || '5 Roles'}
+                {lang === 'id'
+                  ? HOME_COPY.portrait.trackValId
+                  : ABOUT_SNAPSHOT.highlights[2]?.value || '5 Roles'}
               </p>
             </div>
           </div>
@@ -170,7 +175,7 @@ export function AboutPortraitStage({
         >
           <div className={`rotate-2 rounded-2xl px-3 py-1.5 sm:px-3.5 sm:py-2 ${glassFloatClass}`}>
             <p className={`font-sans text-[9px] font-medium tracking-wide sm:text-[10px] ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-              Availability
+              {pickLang(lang, HOME_COPY.portrait.availabilityLabel)}
             </p>
             <p className="font-display text-[11px] font-extrabold leading-tight sm:text-xs">
               Jabodetabek
@@ -186,7 +191,7 @@ export function AboutPortraitStage({
             isDark ? 'text-zinc-400' : 'text-zinc-500'
           }`}
         >
-          Tone
+          {pickLang(lang, HOME_COPY.portrait.toneLabel)}
         </span>
         <div className="flex gap-1.5 font-sans text-[11px] font-medium tracking-wider uppercase">
           {(['natural', 'monochrome'] as const).map((mode) => (
@@ -204,7 +209,9 @@ export function AboutPortraitStage({
                     : 'text-zinc-500 hover:text-[#0B0D12]'
               }`}
             >
-              {mode === 'monochrome' ? 'B&W' : 'Natural'}
+              {mode === 'monochrome'
+                ? pickLang(lang, HOME_COPY.portrait.toneMonochrome)
+                : pickLang(lang, HOME_COPY.portrait.toneNatural)}
             </button>
           ))}
         </div>

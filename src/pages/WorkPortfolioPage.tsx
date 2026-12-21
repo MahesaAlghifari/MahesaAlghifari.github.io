@@ -1,9 +1,11 @@
 import { useMemo } from 'react'
 import { useLoaderData, useSearchParams } from 'react-router'
 import { DISCIPLINE_FILTERS, resolveProjectDiscipline } from '@/data/projects'
+import { getDisciplineLabel, WORK_PAGE_COPY } from '@/data/translations'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import type { Project, ProjectDiscipline } from '@/types'
 import { useUnifiedThemeMode } from '@/utils/prototypeVariant'
+import { pickLang, useSiteLanguage } from '@/utils/siteLanguage'
 import { PageBackdrop } from '@/components/prototypes/PageBackdrop'
 import { PartnerLogosStrip } from '@/components/prototypes/PartnerLogosStrip'
 import { DisciplineIcon } from '@/components/prototypes/PortfolioIcons'
@@ -23,14 +25,15 @@ export default function WorkPortfolioPage() {
   const projects = useLoaderData() as Project[]
   const [searchParams, setSearchParams] = useSearchParams()
   const [theme] = useUnifiedThemeMode()
+  const [lang] = useSiteLanguage()
   const isDark = theme === 'dark'
 
   const workFilter: ProjectDiscipline =
     parseCategoryParam(searchParams.get('category')) ?? 'Design'
 
   usePageMeta(
-    'Work | Mahesa Alghifari',
-    'Curated archive of UI/UX design systems, web engineering platforms, and editorial photography projects.',
+    pickLang(lang, WORK_PAGE_COPY.metaTitle),
+    pickLang(lang, WORK_PAGE_COPY.metaDesc),
   )
 
   const filteredProjects = useMemo(
@@ -45,6 +48,7 @@ export default function WorkPortfolioPage() {
   }
 
   const accentText = isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
+  const activeFilterLabel = getDisciplineLabel(lang, workFilter)
 
   return (
     <div
@@ -59,7 +63,7 @@ export default function WorkPortfolioPage() {
           {/* Centered Editorial Header */}
           <div className="mx-auto max-w-3xl space-y-5 text-center">
             <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-              01 / Project Archive
+              {pickLang(lang, WORK_PAGE_COPY.eyebrow)}
             </span>
 
             <h1
@@ -67,8 +71,8 @@ export default function WorkPortfolioPage() {
                 isDark ? 'text-white' : 'text-[#0B0D12]'
               }`}
             >
-              <span className="font-light">Selected </span>
-              <span className="font-extrabold">Work &amp; Case Studies</span>
+              <span className="font-light">{pickLang(lang, WORK_PAGE_COPY.titleLight)}</span>
+              <span className="font-extrabold">{pickLang(lang, WORK_PAGE_COPY.titleBold)}</span>
             </h1>
 
             <p
@@ -76,16 +80,18 @@ export default function WorkPortfolioPage() {
                 isDark ? 'text-zinc-300' : 'text-zinc-600'
               }`}
             >
-              Curated case studies across UI/UX systems, full-stack web engineering, and visual photography series.
+              {pickLang(lang, WORK_PAGE_COPY.intro)}
               <span className={`block pt-1 font-sans text-xs font-medium tracking-[0.14em] uppercase ${accentText}`}>
-                {filteredProjects.length} {workFilter} Projects
+                {lang === 'id'
+                  ? `${filteredProjects.length} ${pickLang(lang, WORK_PAGE_COPY.countSuffix)} ${activeFilterLabel}`
+                  : `${filteredProjects.length} ${activeFilterLabel} ${pickLang(lang, WORK_PAGE_COPY.countSuffix)}`}
               </span>
             </p>
 
             <div
               className="flex flex-wrap items-center justify-center gap-2.5 pt-2"
               role="tablist"
-              aria-label="Filter projects by discipline"
+              aria-label={pickLang(lang, WORK_PAGE_COPY.tabListAria)}
             >
               {WORK_DISCIPLINES.map((filter) => {
                 const active = workFilter === filter
@@ -107,14 +113,19 @@ export default function WorkPortfolioPage() {
                     }`}
                   >
                     <DisciplineIcon discipline={filter} className="h-3.5 w-3.5" />
-                    <span>{filter}</span>
+                    <span>{getDisciplineLabel(lang, filter)}</span>
                   </button>
                 )
               })}
             </div>
           </div>
 
-          <UnifiedProjectGrid projects={filteredProjects} isDark={isDark} align="center" emptyLabel={workFilter} />
+          <UnifiedProjectGrid
+            projects={filteredProjects}
+            isDark={isDark}
+            align="center"
+            emptyLabel={activeFilterLabel}
+          />
         </div>
       </section>
 

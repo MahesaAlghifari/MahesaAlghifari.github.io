@@ -1,8 +1,10 @@
 import { Link } from 'react-router'
 import { DISCIPLINE_PILLARS } from '@/data/portfolioExtended'
+import { HOME_COPY, SERVICE_PAGE_COPY } from '@/data/translations'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import type { ProjectDiscipline } from '@/types'
 import { useUnifiedThemeMode } from '@/utils/prototypeVariant'
+import { pickLang, useSiteLanguage } from '@/utils/siteLanguage'
 import { getStackItem, StackLogoIcon } from '@/components/work/StackLogoRegistry'
 import { PageBackdrop } from '@/components/prototypes/PageBackdrop'
 import { DisciplineIcon, IconArrowUpRight } from '@/components/prototypes/PortfolioIcons'
@@ -64,9 +66,10 @@ const WORKFLOW_PHASES = [
 
 /** Renders /service using the 12-column Swiss editorial design grammar matching /about. */
 export default function ServicePortfolioPage() {
+  const [lang] = useSiteLanguage()
   usePageMeta(
-    'Services | Mahesa Alghifari',
-    'Capabilities across Graphic Design, UI/UX Design, and Web Development.',
+    pickLang(lang, SERVICE_PAGE_COPY.metaTitle),
+    pickLang(lang, SERVICE_PAGE_COPY.metaDesc),
   )
   const [theme] = useUnifiedThemeMode()
   const isDark = theme === 'dark'
@@ -90,7 +93,7 @@ export default function ServicePortfolioPage() {
         <div className="shell relative z-10 space-y-8">
           <div className="space-y-4">
             <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-              Services · Capabilities
+              {pickLang(lang, SERVICE_PAGE_COPY.eyebrow)}
             </span>
 
             <h1
@@ -98,31 +101,42 @@ export default function ServicePortfolioPage() {
                 isDark ? 'text-white' : 'text-[#0B0D12]'
               }`}
             >
-              <span className="font-light">End-to-End Craft Across </span>
-              <span className="font-extrabold">Design &amp; Web Development.</span>
+              <span className="font-light">{pickLang(lang, SERVICE_PAGE_COPY.h1Light)}</span>
+              <span className="font-extrabold">{pickLang(lang, SERVICE_PAGE_COPY.h1Bold)}</span>
             </h1>
 
             <p className={`max-w-3xl font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-              From visual brand identity and scalable UI/UX systems to responsive web development, interactive web apps,
-              and seamless API integration.
+              {pickLang(lang, SERVICE_PAGE_COPY.intro)}
             </p>
           </div>
 
           <div className={`grid grid-cols-2 gap-6 border-y py-6 sm:grid-cols-4 ${dividerBorder}`}>
-            {SERVICE_STATS.map((stat) => (
-              <div key={stat.label} className="space-y-1">
-                <p
-                  className={`font-display text-xl font-extrabold tracking-tight sm:text-2xl ${
-                    isDark ? 'text-white' : 'text-[#0B0D12]'
-                  }`}
-                >
-                  {stat.value}
-                </p>
-                <p className={`font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${mutedText}`}>
-                  {stat.label}
-                </p>
-              </div>
-            ))}
+            {SERVICE_STATS.map((stat) => {
+              const localizedStat = SERVICE_PAGE_COPY.statsLabels[stat.label]
+              const displayValue =
+                lang === 'id'
+                  ? stat.label === 'Core Service'
+                    ? `${SERVICE_PILLARS.length} ${localizedStat?.value ?? 'Disiplin'}`
+                    : stat.label === 'Production Stack'
+                      ? `${TOTAL_SERVICE_TOOLS} ${localizedStat?.value ?? 'Alat'}`
+                      : localizedStat?.value ?? stat.value
+                  : stat.value
+              const displayLabel = localizedStat ? pickLang(lang, localizedStat) : stat.label
+              return (
+                <div key={stat.label} className="space-y-1">
+                  <p
+                    className={`font-display text-xl font-extrabold tracking-tight sm:text-2xl ${
+                      isDark ? 'text-white' : 'text-[#0B0D12]'
+                    }`}
+                  >
+                    {displayValue}
+                  </p>
+                  <p className={`font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${mutedText}`}>
+                    {displayLabel}
+                  </p>
+                </div>
+              )
+            })}
           </div>
 
           <div className="flex flex-wrap gap-3">
@@ -132,7 +146,7 @@ export default function ServicePortfolioPage() {
                 isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#0B0D12] hover:bg-[#245bdb]'
               }`}
             >
-              <span>Browse Work</span>
+              <span>{pickLang(lang, SERVICE_PAGE_COPY.browseWork)}</span>
               <IconArrowUpRight className="h-3.5 w-3.5" />
             </Link>
             <Link
@@ -143,7 +157,7 @@ export default function ServicePortfolioPage() {
                   : 'border-zinc-300 bg-white/80 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
               }`}
             >
-              Start Inquiry
+              {pickLang(lang, SERVICE_PAGE_COPY.startInquiry)}
             </Link>
           </div>
         </div>
@@ -155,33 +169,39 @@ export default function ServicePortfolioPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                01 / Service Disciplines
+                {pickLang(lang, SERVICE_PAGE_COPY.sec1Eyebrow)}
               </span>
               <h2 className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                <span className="font-light">Core </span>
-                <span className="font-extrabold">Capabilities</span>
+                <span className="font-light">{pickLang(lang, SERVICE_PAGE_COPY.sec1TitleLight)}</span>
+                <span className="font-extrabold">{pickLang(lang, SERVICE_PAGE_COPY.sec1TitleBold)}</span>
               </h2>
             </div>
             <span className={`hidden font-sans text-[11px] font-medium tracking-[0.2em] uppercase sm:inline-block ${mutedText}`}>
-              Graphic Design · UI/UX · Web
+              {pickLang(lang, SERVICE_PAGE_COPY.sec1Span)}
             </span>
           </div>
 
           <div className={`divide-y border-y ${divideSection}`}>
-            {SERVICE_PILLARS.map((pillar) => (
+            {SERVICE_PILLARS.map((pillar) => {
+              const localizedPillar = lang === 'id' ? HOME_COPY.disciplines.items[pillar.code] : undefined
+              const displayTitle = localizedPillar?.title ?? pillar.title
+              const displayShortTag = localizedPillar?.shortTag ?? pillar.shortTag
+              const displayFocusNote = localizedPillar?.focusNote ?? pillar.focusNote
+              const displayDeliverables = localizedPillar?.deliverables ?? pillar.deliverables
+              return (
                 <article
                   key={pillar.code}
                   className="grid grid-cols-1 gap-4 py-8 lg:grid-cols-12 lg:gap-8"
                 >
                   <div className="space-y-3 lg:col-span-4">
                     <span className={`block font-sans text-[11px] font-medium tracking-[0.18em] uppercase ${mutedText}`}>
-                      {pillar.code} · {pillar.shortTag}
+                      {pillar.code} · {displayShortTag}
                     </span>
 
                     <div className="flex items-center gap-2.5">
                       <DisciplineIcon discipline={pillar.discipline} className={`h-5 w-5 shrink-0 ${accentText}`} />
                       <h3 className={`font-display text-2xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                        {pillar.title}
+                        {displayTitle}
                       </h3>
                     </div>
 
@@ -189,17 +209,17 @@ export default function ServicePortfolioPage() {
                       to={`/work?category=${encodeURIComponent(pillar.discipline)}`}
                       className={`inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-wide transition-colors hover:underline underline-offset-4 ${accentText}`}
                     >
-                      <span>Explore Case Studies →</span>
+                      <span>{pickLang(lang, SERVICE_PAGE_COPY.exploreCases)}</span>
                     </Link>
                   </div>
 
                   <div className="space-y-4 lg:col-span-8">
                     <p className={`max-w-3xl font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-                      {pillar.focusNote}
+                      {displayFocusNote}
                     </p>
 
                     <div className="flex flex-wrap gap-2">
-                      {pillar.deliverables.map((item) => (
+                      {displayDeliverables.map((item) => (
                         <span
                           key={item}
                           className={`inline-flex items-center rounded-full border px-3.5 py-1 font-sans text-xs font-medium ${
@@ -214,7 +234,8 @@ export default function ServicePortfolioPage() {
                     </div>
                   </div>
               </article>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
@@ -225,20 +246,22 @@ export default function ServicePortfolioPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                02 / Delivery Process
+                {pickLang(lang, SERVICE_PAGE_COPY.sec2Eyebrow)}
               </span>
               <h2 className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                <span className="font-light">End-to-End </span>
-                <span className="font-extrabold">Workflow</span>
+                <span className="font-light">{pickLang(lang, SERVICE_PAGE_COPY.sec2TitleLight)}</span>
+                <span className="font-extrabold">{pickLang(lang, SERVICE_PAGE_COPY.sec2TitleBold)}</span>
               </h2>
             </div>
             <span className={`hidden font-sans text-[11px] font-medium tracking-[0.2em] uppercase sm:inline-block ${mutedText}`}>
-              Concept → Testing &amp; Launch
+              {pickLang(lang, SERVICE_PAGE_COPY.sec2Span)}
             </span>
           </div>
 
           <div className={`divide-y border-y ${divideSection}`}>
-            {WORKFLOW_PHASES.map((phase) => (
+            {WORKFLOW_PHASES.map((phase, idx) => {
+              const localizedPhase = lang === 'id' ? SERVICE_PAGE_COPY.phasesId[idx] : undefined
+              return (
               <article
                 key={phase.step}
                 className="grid grid-cols-1 items-center gap-6 py-8 md:grid-cols-12 md:gap-8 sm:py-10"
@@ -252,7 +275,7 @@ export default function ServicePortfolioPage() {
                     {phase.step}
                   </p>
                   <p className={`mt-2 font-sans text-xs font-semibold tracking-[0.16em] uppercase ${accentText}`}>
-                    {phase.phaseLabel}
+                    {localizedPhase?.phaseLabel ?? phase.phaseLabel}
                   </p>
                 </div>
 
@@ -268,19 +291,20 @@ export default function ServicePortfolioPage() {
                         : 'border-[#245bdb]/20 bg-[#245bdb]/[0.06] text-[#245bdb]'
                     }`}
                   >
-                    {phase.badge}
+                    {localizedPhase?.badge ?? phase.badge}
                   </span>
 
                   <h3 className={`font-display text-xl font-bold tracking-tight sm:text-2xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                    {phase.title}
+                    {localizedPhase?.title ?? phase.title}
                   </h3>
 
                   <p className={`max-w-3xl font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-                    {phase.summary}
+                    {localizedPhase?.summary ?? phase.summary}
                   </p>
                 </div>
               </article>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
@@ -290,27 +314,29 @@ export default function ServicePortfolioPage() {
         <div className="shell space-y-12 sm:space-y-14">
           <div className="mx-auto max-w-2xl space-y-3 text-center">
             <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-              03 / Ecosystem &amp; Stack
+              {pickLang(lang, SERVICE_PAGE_COPY.sec3Eyebrow)}
             </span>
             <h2 className={`font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-              <span className="font-light">Production </span>
-              <span className="font-extrabold">Stack &amp; Tools</span>
+              <span className="font-light">{pickLang(lang, SERVICE_PAGE_COPY.sec3TitleLight)}</span>
+              <span className="font-extrabold">{pickLang(lang, SERVICE_PAGE_COPY.sec3TitleBold)}</span>
             </h2>
             <p className={`font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-              Calibrated design tools, full-stack web frameworks, databases, and developer workflow tools powering every
-              deliverable.
+              {pickLang(lang, SERVICE_PAGE_COPY.sec3Desc)}
             </p>
           </div>
 
           <div className={`w-full divide-y border-y ${divideSection}`}>
-            {STACK_ECOSYSTEM_GROUPS.map((group) => (
+            {STACK_ECOSYSTEM_GROUPS.map((group) => {
+              const localizedGroupTitle =
+                lang === 'id' ? HOME_COPY.disciplines.items[group.code]?.title ?? group.title : group.title
+              return (
               <div key={group.code} className="space-y-5 py-7 text-center sm:space-y-6 sm:py-8">
                 <div className="space-y-1">
                   <h3 className={`font-display text-lg font-bold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                    {group.title}
+                    {localizedGroupTitle}
                   </h3>
                   <p className={`font-sans text-[11px] font-medium tracking-[0.18em] uppercase ${mutedText}`}>
-                    {group.stackKeys.length} Tools
+                    {group.stackKeys.length} {pickLang(lang, SERVICE_PAGE_COPY.toolsSuffix)}
                   </p>
                 </div>
 
@@ -343,13 +369,14 @@ export default function ServicePortfolioPage() {
                   })}
                 </div>
               </div>
-            ))}
+              )
+            })}
           </div>
 
           {/* Section 5: Closing Strip Minimalis */}
           <div className={`flex flex-wrap items-center justify-between gap-4 border-t pt-8 ${dividerBorder}`}>
             <p className={`font-sans text-sm font-light ${bodyText}`}>
-              Have a product or brand system in mind? Let&rsquo;s map the scope together.
+              {pickLang(lang, SERVICE_PAGE_COPY.closingPrompt)}
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -360,7 +387,7 @@ export default function ServicePortfolioPage() {
                     : 'border-zinc-300 bg-white/80 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
                 }`}
               >
-                <span>Browse Work</span>
+                <span>{pickLang(lang, SERVICE_PAGE_COPY.browseWork)}</span>
                 <IconArrowUpRight className="h-3.5 w-3.5" />
               </Link>
               <Link
@@ -369,7 +396,7 @@ export default function ServicePortfolioPage() {
                   isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#0B0D12] hover:bg-[#245bdb]'
                 }`}
               >
-                <span>Start Project Inquiry</span>
+                <span>{pickLang(lang, SERVICE_PAGE_COPY.startProjectInquiry)}</span>
                 <IconArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>

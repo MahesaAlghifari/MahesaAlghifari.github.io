@@ -1,4 +1,6 @@
 import type { SiteSettings } from '@/types'
+import { SHARED_COPY } from '@/data/translations'
+import { pickLang, useSiteLanguage } from '@/utils/siteLanguage'
 
 interface FooterProps {
   settings: SiteSettings
@@ -8,6 +10,7 @@ interface FooterProps {
 
 export function Footer({ settings, inert = false, theme = 'light' }: FooterProps) {
   const isDark = theme === 'dark'
+  const [lang] = useSiteLanguage()
 
   return (
     <footer
@@ -19,7 +22,7 @@ export function Footer({ settings, inert = false, theme = 'light' }: FooterProps
       <div className="shell flex items-center justify-center text-center">
         <p className="font-sans text-xs font-light leading-relaxed tracking-wide">
           <span>© {new Date().getFullYear()} {settings.siteName || 'Mahesa Alghifari'}.</span>{' '}
-          <span className="mt-0.5 block sm:mt-0 sm:inline">All rights reserved.</span>
+          <span className="mt-0.5 block sm:mt-0 sm:inline">{pickLang(lang, SHARED_COPY.footer.rights)}</span>
         </p>
       </div>
     </footer>

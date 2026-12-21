@@ -3,8 +3,10 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router'
 import { Reveal } from '@/components/ui/Reveal'
 import { resolveProjectDiscipline } from '@/data/projects'
+import { getDisciplineLabel, SHARED_COPY } from '@/data/translations'
 import type { Project } from '@/types'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
+import { pickLang, useSiteLanguage } from '@/utils/siteLanguage'
 
 interface UnifiedProjectGridProps {
   projects: Project[]
@@ -34,6 +36,7 @@ export function UnifiedProjectGrid({
   emptyLabel,
 }: UnifiedProjectGridProps) {
   const [activeVideoProject, setActiveVideoProject] = useState<Project | null>(null)
+  const [lang] = useSiteLanguage()
   const isCenter = align === 'center'
   const isFeatured = layout === 'featured'
 
@@ -80,7 +83,7 @@ export function UnifiedProjectGrid({
                   isDark ? 'bg-[#93C5FD]' : 'bg-[#245bdb]'
                 }`}
               />
-              Projects Under Curation
+              {pickLang(lang, SHARED_COPY.projectGrid.curatingEyebrow)}
             </span>
           </div>
 
@@ -91,14 +94,17 @@ export function UnifiedProjectGrid({
           >
             {emptyLabel ? (
               <>
-                <span className="font-light">Selected </span>
-                <span className="font-extrabold">{emptyLabel} Works</span>
-                <span className="font-light"> Are In Progress</span>
+                <span className="font-light">{pickLang(lang, SHARED_COPY.projectGrid.emptyDisciplineTitleLead)}</span>
+                <span className="font-extrabold">
+                  {emptyLabel}
+                  {pickLang(lang, SHARED_COPY.projectGrid.emptyDisciplineTitleMid)}
+                </span>
+                <span className="font-light">{pickLang(lang, SHARED_COPY.projectGrid.emptyDisciplineTitleTail)}</span>
               </>
             ) : (
               <>
-                <span className="font-light">Case Studies Are Currently </span>
-                <span className="font-extrabold">In Curation</span>
+                <span className="font-light">{pickLang(lang, SHARED_COPY.projectGrid.emptyAllTitleLead)}</span>
+                <span className="font-extrabold">{pickLang(lang, SHARED_COPY.projectGrid.emptyAllTitleBold)}</span>
               </>
             )}
           </h3>
@@ -108,13 +114,12 @@ export function UnifiedProjectGrid({
               isDark ? 'text-zinc-300' : 'text-zinc-600'
             }`}
           >
-            New project breakdowns and visual previews are currently being prepared and documented. Reach out directly if
-            you would like to preview private work samples.
+            {pickLang(lang, SHARED_COPY.projectGrid.emptyBody)}
           </p>
 
           {emptyLabel && (
             <p className={`font-sans text-xs font-medium ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-              You can also switch discipline tabs above to browse other published works.
+              {pickLang(lang, SHARED_COPY.projectGrid.emptySwitchHint)}
             </p>
           )}
 
@@ -125,7 +130,7 @@ export function UnifiedProjectGrid({
                 isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#0B0D12] hover:bg-[#245bdb]'
               }`}
             >
-              <span>Request Samples / Let&apos;s Talk ↗</span>
+              <span>{pickLang(lang, SHARED_COPY.projectGrid.emptyCtaContact)}</span>
             </Link>
             <Link
               to="/service"
@@ -135,7 +140,7 @@ export function UnifiedProjectGrid({
                   : 'border-zinc-300 bg-white/85 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
               }`}
             >
-              <span>Explore Services ↗</span>
+              <span>{pickLang(lang, SHARED_COPY.projectGrid.emptyCtaService)}</span>
             </Link>
           </div>
         </div>
@@ -188,7 +193,8 @@ export function UnifiedProjectGrid({
                         : 'bg-[#245bdb]/10 text-[#245bdb]'
                     }`}
                   >
-                    {resolveProjectDiscipline(activeVideoProject)} · Video Demo
+                    {getDisciplineLabel(lang, resolveProjectDiscipline(activeVideoProject))} ·{' '}
+                    {pickLang(lang, SHARED_COPY.projectGrid.videoDemoModalSuffix)}
                   </span>
                   <h3
                     id="video-showcase-modal-title"
@@ -201,7 +207,7 @@ export function UnifiedProjectGrid({
                 <button
                   type="button"
                   onClick={() => setActiveVideoProject(null)}
-                  aria-label="Close video modal"
+                  aria-label={pickLang(lang, SHARED_COPY.projectGrid.closeVideoModal)}
                   className={`inline-flex h-10 w-10 min-h-10 min-w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors ${
                     isDark
                       ? 'border-white/15 bg-white/[0.04] text-zinc-200 hover:border-white/30 hover:bg-white/10 hover:text-white'
@@ -264,7 +270,7 @@ export function UnifiedProjectGrid({
                         : 'bg-[#0B0D12] hover:bg-[#245bdb]'
                     }`}
                   >
-                    <span>Live View</span>
+                    <span>{pickLang(lang, SHARED_COPY.projectGrid.liveView)}</span>
                     <span aria-hidden="true">↗</span>
                   </a>
                 )}
@@ -326,7 +332,7 @@ export function UnifiedProjectGrid({
                   <svg viewBox="0 0 16 16" fill="currentColor" className="h-3 w-3 shrink-0" aria-hidden="true">
                     <path d="M4.5 3.25a.75.75 0 0 1 1.14-.64l7 4.25a.75.75 0 0 1 0 1.28l-7 4.25A.75.75 0 0 1 4.5 11.75v-8.5Z" />
                   </svg>
-                  <span>Video Demo</span>
+                  <span>{pickLang(lang, SHARED_COPY.projectGrid.videoDemoBadge)}</span>
                 </span>
               )}
 
@@ -336,7 +342,7 @@ export function UnifiedProjectGrid({
                 }`}
               >
                 <span className="font-sans text-[11px] font-medium tracking-[0.18em] text-white/75 uppercase transition-transform duration-300 group-hover:-translate-y-0.5">
-                  {discipline} · {project.year || '2026'}
+                  {getDisciplineLabel(lang, discipline)} · {project.year || '2026'}
                 </span>
 
                 <h3 className={`font-display font-bold tracking-tight text-white transition-transform duration-300 group-hover:-translate-y-0.5 ${titleSize}`}>

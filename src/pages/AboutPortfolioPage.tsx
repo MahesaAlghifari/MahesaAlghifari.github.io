@@ -11,10 +11,12 @@ import {
   splitRoleSubtitle,
   VISIBLE_EXPERIENCE_ROWS,
 } from '@/data/portfolioExtended'
+import { ABOUT_PAGE_COPY, EXPERIENCE_ID_BY_PERIOD, SHARED_COPY } from '@/data/translations'
 import { getCertifications } from '@/services/portfolioContentService'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
 import { useUnifiedThemeMode } from '@/utils/prototypeVariant'
+import { pickLang, useSiteLanguage } from '@/utils/siteLanguage'
 import { AboutPortraitStage, type ExposureMode } from '@/components/prototypes/AboutPortraitStage'
 import { PageBackdrop } from '@/components/prototypes/PageBackdrop'
 import { ExperienceInstitutionLogo } from '@/components/prototypes/PartnerLogosStrip'
@@ -25,15 +27,12 @@ import {
   IconGraduationCap,
 } from '@/components/prototypes/PortfolioIcons'
 
-const CV_STATS = [
-  { value: '15+', label: 'Project' },
-  { value: '4+ Yrs', label: 'Experience' },
-  { value: '5 Sectors', label: 'Industry' },
-  { value: 'Open', label: 'Availability' },
-] as const
-
 export default function AboutPortfolioPage() {
-  usePageMeta('About | Mahesa Alghifari', ABOUT_FULL_BIO)
+  const [lang] = useSiteLanguage()
+  usePageMeta(
+    pickLang(lang, ABOUT_PAGE_COPY.metaTitle),
+    lang === 'id' ? ABOUT_PAGE_COPY.bio.id : ABOUT_FULL_BIO,
+  )
   const [theme] = useUnifiedThemeMode()
   const isDark = theme === 'dark'
   const [exposureMode, setExposureMode] = useState<ExposureMode>('natural')
@@ -101,7 +100,7 @@ export default function AboutPortfolioPage() {
                     }`}
                   >
                     <span className={`h-1.5 w-1.5 rounded-full ${isDark ? 'bg-emerald-400' : 'bg-emerald-500'}`} />
-                    Available
+                    {pickLang(lang, SHARED_COPY.status.available)}
                   </span>
                 </div>
               </div>
@@ -111,7 +110,7 @@ export default function AboutPortfolioPage() {
             <div className="space-y-7 lg:col-span-7">
               <div className="space-y-3">
                 <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                  About Me · Curriculum Vitae
+                  {pickLang(lang, ABOUT_PAGE_COPY.eyebrow)}
                 </span>
                 <h1
                   className={`font-display text-[clamp(30px,5.4vw,64px)] leading-[1.02] tracking-[-0.035em] ${
@@ -122,26 +121,26 @@ export default function AboutPortfolioPage() {
                   <span className="font-extrabold">Alghifari</span>
                 </h1>
                 <p className={`font-display text-lg font-medium tracking-tight sm:text-xl ${accentText}`}>
-                  Designer &amp; Web Developer
+                  {pickLang(lang, ABOUT_PAGE_COPY.subRole)}
                 </p>
               </div>
 
               <p className={`font-sans text-sm leading-[1.75] font-light sm:text-base ${bodyText}`}>
-                {ABOUT_FULL_BIO}
+                {lang === 'id' ? ABOUT_PAGE_COPY.bio.id : ABOUT_FULL_BIO}
               </p>
 
               <div className={`hidden grid-cols-2 gap-6 border-y py-6 sm:grid sm:grid-cols-4 ${dividerBorder}`}>
-                {CV_STATS.map((stat) => (
-                  <div key={stat.label} className="space-y-1">
+                {ABOUT_PAGE_COPY.stats.map((stat) => (
+                  <div key={stat.enLabel} className="space-y-1">
                     <p
                       className={`font-display text-xl font-extrabold tracking-tight sm:text-2xl ${
                         isDark ? 'text-white' : 'text-[#0B0D12]'
                       }`}
                     >
-                      {stat.value}
+                      {lang === 'id' && 'idValue' in stat ? stat.idValue : stat.value}
                     </p>
                     <p className={`font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${mutedText}`}>
-                      {stat.label}
+                      {lang === 'id' ? stat.idLabel : stat.enLabel}
                     </p>
                   </div>
                 ))}
@@ -154,7 +153,7 @@ export default function AboutPortfolioPage() {
                     isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#0B0D12] hover:bg-[#245bdb]'
                   }`}
                 >
-                  <span>Explore Work</span>
+                  <span>{pickLang(lang, ABOUT_PAGE_COPY.exploreWork)}</span>
                   <IconArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link
@@ -165,7 +164,7 @@ export default function AboutPortfolioPage() {
                       : 'border-zinc-300 bg-white/80 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
                   }`}
                 >
-                  Contact Mahesa
+                  {pickLang(lang, ABOUT_PAGE_COPY.contactMahesa)}
                 </Link>
               </div>
             </div>
@@ -178,11 +177,11 @@ export default function AboutPortfolioPage() {
         <div className="shell space-y-10">
           <div>
             <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-              01 / Academic &amp; Leadership
+              {pickLang(lang, ABOUT_PAGE_COPY.sec1Eyebrow)}
             </span>
             <h2 className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-              <span className="font-light">Education &amp; </span>
-              <span className="font-extrabold">Organization</span>
+              <span className="font-light">{pickLang(lang, ABOUT_PAGE_COPY.sec1TitleLight)}</span>
+              <span className="font-extrabold">{pickLang(lang, ABOUT_PAGE_COPY.sec1TitleBold)}</span>
             </h2>
           </div>
 
@@ -198,13 +197,13 @@ export default function AboutPortfolioPage() {
 
               <div className="space-y-1">
                 <h3 className={`font-display text-2xl font-extrabold tracking-tight sm:text-3xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                  {EDUCATION_INFO.degree}
+                  {lang === 'id' ? ABOUT_PAGE_COPY.education.degree.id : EDUCATION_INFO.degree}
                 </h3>
                 <p className={`font-sans text-base font-medium ${bodyText}`}>{EDUCATION_INFO.institution}</p>
               </div>
 
               <ul className={`space-y-3 border-t pt-5 ${dividerBorder}`}>
-                {EDUCATION_INFO.highlights.map((point) => (
+                {(lang === 'id' ? ABOUT_PAGE_COPY.education.highlights.id : EDUCATION_INFO.highlights).map((point) => (
                   <li key={point} className={`flex items-start gap-3 font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
                     <span
                       aria-hidden="true"
@@ -230,7 +229,7 @@ export default function AboutPortfolioPage() {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className={`inline-flex items-center gap-1.5 font-sans text-xs font-semibold tracking-[0.14em] uppercase ${accentText}`}>
                     <IconBriefcase className="h-3.5 w-3.5" />
-                    <span>Leadership Role</span>
+                    <span>{pickLang(lang, ABOUT_PAGE_COPY.org.badge)}</span>
                   </span>
                   <span className={`font-sans text-xs font-medium ${mutedText}`}>
                     {ORGANIZATIONAL_INFO.period} · {ORGANIZATIONAL_INFO.location}
@@ -239,15 +238,15 @@ export default function AboutPortfolioPage() {
 
                 <div>
                   <h3 className={`font-display text-xl font-bold tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                    {ORGANIZATIONAL_INFO.role}
+                    {lang === 'id' ? ABOUT_PAGE_COPY.org.role.id : ORGANIZATIONAL_INFO.role}
                   </h3>
                   <p className={`mt-0.5 font-sans text-sm font-medium ${bodyText}`}>
-                    {ORGANIZATIONAL_INFO.organization}
+                    {lang === 'id' ? ABOUT_PAGE_COPY.org.organization.id : ORGANIZATIONAL_INFO.organization}
                   </p>
                 </div>
 
                 <p className={`font-sans text-sm leading-relaxed font-light ${bodyText}`}>
-                  {ORGANIZATIONAL_INFO.summary}
+                  {lang === 'id' ? ABOUT_PAGE_COPY.org.summary.id : ORGANIZATIONAL_INFO.summary}
                 </p>
               </article>
             </div>
@@ -261,21 +260,26 @@ export default function AboutPortfolioPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                02 / Professional Roles
+                {pickLang(lang, ABOUT_PAGE_COPY.sec2Eyebrow)}
               </span>
               <h2 className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                <span className="font-light">Work </span>
-                <span className="font-extrabold">Experience</span>
+                <span className="font-light">{pickLang(lang, ABOUT_PAGE_COPY.sec2TitleLight)}</span>
+                <span className="font-extrabold">{pickLang(lang, ABOUT_PAGE_COPY.sec2TitleBold)}</span>
               </h2>
             </div>
             <span className={`hidden font-sans text-[11px] font-medium tracking-[0.2em] uppercase sm:inline-block ${mutedText}`}>
-              2018 – 2026 Chronology
+              {pickLang(lang, ABOUT_PAGE_COPY.sec2Span)}
             </span>
           </div>
 
           <div className={`divide-y border-y ${isDark ? 'divide-white/10 border-white/10' : 'divide-zinc-200/80 border-zinc-200/80'}`}>
             {VISIBLE_EXPERIENCE_ROWS.map((row, idx) => {
               const isOpen = openWorkIdx === idx
+              const localized = lang === 'id' ? EXPERIENCE_ID_BY_PERIOD[row.period] : undefined
+              const displayRole = localized?.role ?? row.role
+              const displayDuration = localized?.durationLabel ?? row.durationLabel
+              const displaySummary = localized?.summary ?? row.summary
+              const displayOutcome = localized?.outcome ?? row.outcome
               return (
                 <article
                   key={`${row.period}-${row.role}`}
@@ -293,7 +297,7 @@ export default function AboutPortfolioPage() {
                       </span>
                       <h3 className={`font-display text-lg font-bold tracking-tight sm:text-xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
                         {(() => {
-                          const [mainRole, subRole] = splitRoleSubtitle(row.role)
+                          const [mainRole, subRole] = splitRoleSubtitle(displayRole)
                           return (
                             <>
                               {mainRole}
@@ -335,10 +339,10 @@ export default function AboutPortfolioPage() {
                     <div className="overflow-hidden">
                       <div className="space-y-2.5 pt-3.5 md:pt-0">
                         <p className={`font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-                          {row.summary}
+                          {displaySummary}
                         </p>
                         <p className={`font-sans text-xs font-semibold tracking-wide ${accentText}`}>
-                          {row.outcome} · {row.durationLabel}
+                          {displayOutcome} · {displayDuration}
                         </p>
                       </div>
                     </div>
@@ -356,21 +360,25 @@ export default function AboutPortfolioPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                03 / Client &amp; System Delivery
+                {pickLang(lang, ABOUT_PAGE_COPY.sec3Eyebrow)}
               </span>
               <h2 className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                <span className="font-light">Project </span>
-                <span className="font-extrabold">Experience</span>
+                <span className="font-light">{pickLang(lang, ABOUT_PAGE_COPY.sec3TitleLight)}</span>
+                <span className="font-extrabold">{pickLang(lang, ABOUT_PAGE_COPY.sec3TitleBold)}</span>
               </h2>
             </div>
             <span className={`hidden font-sans text-[11px] font-medium tracking-[0.2em] uppercase sm:inline-block ${mutedText}`}>
-              End-to-End Systems
+              {pickLang(lang, ABOUT_PAGE_COPY.sec3Span)}
             </span>
           </div>
 
           <div className={`divide-y border-y ${isDark ? 'divide-white/10 border-white/10' : 'divide-zinc-200/80 border-zinc-200/80'}`}>
             {PROJECT_EXPERIENCE_LIST.map((proj, idx) => {
               const isOpen = openProjectIdx === idx
+              const localizedProj = lang === 'id' ? ABOUT_PAGE_COPY.projectExperienceId[proj.name] : undefined
+              const displayMode = localizedProj?.mode ?? proj.mode
+              const displaySummary = localizedProj?.summary ?? proj.summary
+              const displayPoints = localizedProj?.points ?? proj.points
               return (
                 <article
                   key={proj.name}
@@ -389,7 +397,7 @@ export default function AboutPortfolioPage() {
                       <h3 className={`font-display text-lg font-bold tracking-tight sm:text-xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
                         {proj.name}
                       </h3>
-                      <p className={`font-sans text-xs font-medium ${accentText}`}>{proj.mode}</p>
+                      <p className={`font-sans text-xs font-medium ${accentText}`}>{displayMode}</p>
                     </div>
                     <span
                       aria-hidden="true"
@@ -409,12 +417,12 @@ export default function AboutPortfolioPage() {
                     <div className="overflow-hidden">
                       <div className="space-y-3 pt-3.5 md:pt-0">
                         <p className={`font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-                          {proj.summary}
+                          {displaySummary}
                         </p>
 
-                        {proj.points && proj.points.length > 0 && (
+                        {displayPoints && displayPoints.length > 0 && (
                           <ul className="space-y-2 pt-1">
-                            {proj.points.map((pt) => (
+                            {displayPoints.map((pt) => (
                               <li key={pt} className={`flex items-start gap-2.5 font-sans text-sm leading-relaxed font-light ${bodyText}`}>
                                 <span
                                   aria-hidden="true"
@@ -445,22 +453,26 @@ export default function AboutPortfolioPage() {
               <IconAward className={`h-5 w-5 ${accentText}`} />
               <div>
                 <span className={`block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                  04 / Recognition
+                  {pickLang(lang, ABOUT_PAGE_COPY.sec4Eyebrow)}
                 </span>
                 <h2 className={`font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                  <span className="font-light">Awards &amp; </span>
-                  <span className="font-extrabold">Achievements</span>
+                  <span className="font-light">{pickLang(lang, ABOUT_PAGE_COPY.sec4TitleLight)}</span>
+                  <span className="font-extrabold">{pickLang(lang, ABOUT_PAGE_COPY.sec4TitleBold)}</span>
                 </h2>
               </div>
             </div>
             <span className={`hidden font-sans text-[11px] font-medium tracking-[0.2em] uppercase sm:inline-block ${mutedText}`}>
-              National &amp; Regional Competitions
+              {pickLang(lang, ABOUT_PAGE_COPY.sec4Span)}
             </span>
           </div>
 
           <div className={`divide-y border-y ${isDark ? 'divide-white/10 border-white/10' : 'divide-zinc-200/80 border-zinc-200/80'}`}>
             {AWARDS_LIST.map((award, idx) => {
               const displayRank = idx === 0 ? '03' : 'TOP 5'
+              const localizedAward = lang === 'id' ? ABOUT_PAGE_COPY.awardsId[award.title] : undefined
+              const displayRankLabel = localizedAward?.rank ?? award.rank
+              const displayAwardTitle = localizedAward?.title ?? award.title
+              const displayAwardSummary = localizedAward?.summary ?? award.summary
               return (
                 <article
                   key={award.title}
@@ -475,7 +487,7 @@ export default function AboutPortfolioPage() {
                       {displayRank}
                     </p>
                     <p className={`mt-2 font-sans text-xs font-semibold tracking-[0.16em] uppercase ${accentText}`}>
-                      {award.rank}
+                      {displayRankLabel}
                     </p>
                   </div>
 
@@ -500,11 +512,11 @@ export default function AboutPortfolioPage() {
                     </div>
 
                     <h3 className={`font-display text-xl font-bold tracking-tight sm:text-2xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                      {award.title}
+                      {displayAwardTitle}
                     </h3>
 
                     <p className={`max-w-3xl font-sans text-sm leading-relaxed font-light sm:text-base ${bodyText}`}>
-                      {award.summary}
+                      {displayAwardSummary}
                     </p>
                   </div>
                 </article>
@@ -520,15 +532,15 @@ export default function AboutPortfolioPage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                05 / Credentials
+                {pickLang(lang, ABOUT_PAGE_COPY.sec5Eyebrow)}
               </span>
               <h2 className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                <span className="font-light">Certifications &amp; </span>
-                <span className="font-extrabold">Training</span>
+                <span className="font-light">{pickLang(lang, ABOUT_PAGE_COPY.sec5TitleLight)}</span>
+                <span className="font-extrabold">{pickLang(lang, ABOUT_PAGE_COPY.sec5TitleBold)}</span>
               </h2>
             </div>
             <span className={`hidden font-sans text-[11px] font-medium tracking-[0.2em] uppercase sm:inline-block ${mutedText}`}>
-              Click certificate to inspect
+              {pickLang(lang, ABOUT_PAGE_COPY.sec5Hint)}
             </span>
           </div>
 
@@ -541,7 +553,7 @@ export default function AboutPortfolioPage() {
                 <button
                   type="button"
                   onClick={() => setActiveCert(cert)}
-                  aria-label={`Inspect ${cert.title} certificate`}
+                  aria-label={`${pickLang(lang, ABOUT_PAGE_COPY.sec5Hint)}: ${cert.title}`}
                   className={`group relative block aspect-[16/10] w-full overflow-hidden rounded-xl ${
                     isDark ? 'bg-[#121826]' : 'bg-white/90'
                   }`}
@@ -554,7 +566,7 @@ export default function AboutPortfolioPage() {
                   />
                   <div className="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-black/60 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                     <span className="rounded-full bg-white/95 px-3 py-1 font-sans text-[10px] font-semibold tracking-wide text-[#0B0D12]">
-                      Preview ↗
+                      {pickLang(lang, ABOUT_PAGE_COPY.previewBadge)}
                     </span>
                   </div>
                 </button>
@@ -586,7 +598,7 @@ export default function AboutPortfolioPage() {
           {/* Closing Strip */}
           <div className={`mt-14 flex flex-wrap items-center justify-between gap-4 border-t pt-8 ${dividerBorder}`}>
             <p className={`font-sans text-sm font-light ${bodyText}`}>
-              Ready to explore case studies or discuss a role or project?
+              {pickLang(lang, ABOUT_PAGE_COPY.closingPrompt)}
             </p>
             <div className="flex flex-wrap gap-3">
               <Link
@@ -597,7 +609,7 @@ export default function AboutPortfolioPage() {
                     : 'border-zinc-300 bg-white/80 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
                 }`}
               >
-                <span>View Work</span>
+                <span>{pickLang(lang, ABOUT_PAGE_COPY.viewWork)}</span>
                 <IconArrowUpRight className="h-3.5 w-3.5" />
               </Link>
               <Link
@@ -606,7 +618,7 @@ export default function AboutPortfolioPage() {
                   isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#0B0D12] hover:bg-[#245bdb]'
                 }`}
               >
-                <span>Contact Mahesa</span>
+                <span>{pickLang(lang, ABOUT_PAGE_COPY.contactMahesa)}</span>
                 <IconArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
@@ -634,10 +646,10 @@ export default function AboutPortfolioPage() {
               <button
                 type="button"
                 onClick={() => setActiveCert(null)}
-                aria-label="Close certificate preview"
+                aria-label={pickLang(lang, ABOUT_PAGE_COPY.closeModalAria)}
                 className="inline-flex min-h-10 items-center justify-center rounded-full bg-[#3B82F6] px-4 font-sans text-xs font-semibold text-white hover:bg-[#2563EB]"
               >
-                Close
+                {pickLang(lang, ABOUT_PAGE_COPY.closeBtn)}
               </button>
             </div>
 

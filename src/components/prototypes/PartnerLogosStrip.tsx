@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Reveal } from '@/components/ui/Reveal'
 import { PARTNER_LOGOS, type PartnerLogoItem } from '@/data/portfolioExtended'
+import { SHARED_COPY } from '@/data/translations'
 import { getPartnerLogos } from '@/services/portfolioContentService'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
+import { pickLang, useSiteLanguage } from '@/utils/siteLanguage'
 
 interface PartnerLogosStripProps {
   theme: 'light' | 'dark'
@@ -99,6 +101,7 @@ function renderPartnerImage(
 /** Renders partner logos statically across full container width with grayscale-to-color hover. */
 export function PartnerLogosStrip({ theme }: PartnerLogosStripProps) {
   const isDark = theme === 'dark'
+  const [lang] = useSiteLanguage()
   const [logos, setLogos] = useState<PartnerLogoItem[]>(PARTNER_LOGOS)
 
   useEffect(() => {
@@ -118,7 +121,7 @@ export function PartnerLogosStrip({ theme }: PartnerLogosStripProps) {
 
   return (
     <section
-      aria-label="Clients and partner institutions"
+      aria-label={pickLang(lang, SHARED_COPY.partners.ariaLabel)}
       className="relative z-10 bg-transparent py-10 sm:py-12"
     >
       <div className="shell space-y-6 sm:space-y-8">
@@ -128,7 +131,7 @@ export function PartnerLogosStrip({ theme }: PartnerLogosStripProps) {
               isDark ? 'text-zinc-400' : 'text-zinc-500'
             }`}
           >
-            Trusted &amp; Collaborated With
+            {pickLang(lang, SHARED_COPY.partners.eyebrow)}
           </p>
 
           {/* Mobile & Tablet (< lg): 3 square per row + 2 wide per row */}

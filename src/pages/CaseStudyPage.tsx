@@ -11,8 +11,10 @@ import { ProjectGallery } from '@/components/work/ProjectGallery'
 import { ProjectMockupFrame } from '@/components/work/ProjectMockupFrame'
 import { ProjectVisual } from '@/components/work/ProjectVisual'
 import { StackLogoBadge } from '@/components/work/StackLogoRegistry'
+import { CASE_STUDY_COPY, NOT_FOUND_COPY } from '@/data/translations'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
 import { useUnifiedThemeMode } from '@/utils/prototypeVariant'
+import { pickLang, useSiteLanguage } from '@/utils/siteLanguage'
 import NotFoundPage from './NotFoundPage'
 
 const LEGACY_SECTION_KEYS = new Set(['overview', 'challenge', 'strategy', 'execution', 'results', 'learnings'])
@@ -47,6 +49,7 @@ function StageImageGrid({
   sectionLabel,
   projectName,
   dark = false,
+  enlargeLabel = 'Click to Enlarge',
   onSelect,
 }: {
   images: ProjectGalleryImage[]
@@ -54,6 +57,7 @@ function StageImageGrid({
   sectionLabel: string
   projectName: string
   dark?: boolean
+  enlargeLabel?: string
   onSelect: (imageId: string) => void
 }) {
   const count = Math.min(4, images.length)
@@ -188,7 +192,7 @@ function StageImageGrid({
                 aria-hidden="true"
                 className="absolute top-3.5 right-3.5 z-20 inline-flex rounded-full bg-white/95 px-3 py-1 font-sans text-[11px] font-medium text-[#0B0D12] shadow-xs backdrop-blur-sm"
               >
-                Click to Enlarge
+                {enlargeLabel}
               </span>
             </div>
             {img.caption && <p className={captionClass}>{img.caption}</p>}
@@ -202,10 +206,11 @@ function StageImageGrid({
 export default function CaseStudyPage() {
   const project = useLoaderData() as ProjectDetail | null
   const [theme] = useUnifiedThemeMode()
+  const [lang] = useSiteLanguage()
   const isDark = theme === 'dark'
 
   usePageMeta(
-    project ? `${project.name} | Mahesa Alghifari` : 'Page Not Found | Mahesa Alghifari',
+    project ? `${project.name} | Mahesa Alghifari` : pickLang(lang, NOT_FOUND_COPY.metaTitle),
     project?.overview,
     { ogImage: project?.coverImageUrl || project?.overviewImageUrl },
   )
@@ -368,6 +373,7 @@ export default function CaseStudyPage() {
           sectionLabel={section.sectionLabel}
           projectName={project?.name ?? ''}
           dark={isDark}
+          enlargeLabel={pickLang(lang, CASE_STUDY_COPY.clickToEnlarge)}
           onSelect={openLightboxById}
         />
       </article>
@@ -388,8 +394,12 @@ export default function CaseStudyPage() {
         }`}
       >
         <CaseStudySectionHeader
-          eyebrow="MEASURED IMPACT"
-          title={isMarketing ? 'Campaign & Growth Impact' : 'Key Outcomes'}
+          eyebrow={pickLang(lang, CASE_STUDY_COPY.outcomes.eyebrow)}
+          title={
+            isMarketing
+              ? pickLang(lang, CASE_STUDY_COPY.outcomes.marketingTitle)
+              : pickLang(lang, CASE_STUDY_COPY.outcomes.defaultTitle)
+          }
           titleId="outcomes-heading"
           dark={useDarkCard}
           rightSlot={
@@ -398,7 +408,9 @@ export default function CaseStudyPage() {
                 useDarkCard ? 'bg-white/10 text-[#93C5FD]' : 'bg-[#245bdb]/10 text-[#245bdb]'
               }`}
             >
-              {project.isFictional ? 'Sample Benchmark' : 'Verified Outcomes'}
+              {project.isFictional
+                ? pickLang(lang, CASE_STUDY_COPY.outcomes.sampleBadge)
+                : pickLang(lang, CASE_STUDY_COPY.outcomes.verifiedBadge)}
             </span>
           }
         />
@@ -436,7 +448,7 @@ export default function CaseStudyPage() {
 
         {project.isFictional && (
           <p className={`text-left font-sans text-xs font-light ${useDarkCard ? 'text-zinc-400' : 'text-zinc-500'}`}>
-            Concept showcase benchmarks illustrate expected impact targets; no historical client revenue is claimed.
+            {pickLang(lang, CASE_STUDY_COPY.outcomes.fictionalNote)}
           </p>
         )}
       </section>
@@ -475,7 +487,7 @@ export default function CaseStudyPage() {
               }`}
             >
               <span aria-hidden="true">←</span>
-              <span>Back to Work</span>
+              <span>{pickLang(lang, CASE_STUDY_COPY.backToWork)}</span>
             </Link>
 
             <div>
@@ -486,7 +498,9 @@ export default function CaseStudyPage() {
                     : 'border-[#245bdb]/20 bg-white/80 text-[#245bdb]'
                 }`}
               >
-                {project.isFictional ? `${project.category} · Concept Showcase` : project.category}
+                {project.isFictional
+                  ? `${project.category} · ${pickLang(lang, CASE_STUDY_COPY.conceptShowcase)}`
+                  : project.category}
               </span>
             </div>
 
@@ -528,7 +542,7 @@ export default function CaseStudyPage() {
                       isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#0B0D12] hover:bg-[#245bdb]'
                     }`}
                   >
-                    <span>Visit Live Site</span>
+                    <span>{pickLang(lang, CASE_STUDY_COPY.visitLiveSite)}</span>
                     <ArrowIcon />
                   </a>
                 )}
@@ -543,7 +557,7 @@ export default function CaseStudyPage() {
                         : 'border-zinc-300 bg-white text-[#0B0D12] hover:border-[#0B0D12]'
                     }`}
                   >
-                    <span>View Repository</span>
+                    <span>{pickLang(lang, CASE_STUDY_COPY.viewRepository)}</span>
                     <ArrowIcon />
                   </a>
                 )}
@@ -576,7 +590,7 @@ export default function CaseStudyPage() {
         >
           <div className="flex flex-col items-center justify-center px-5 py-6 text-center md:px-6 md:py-8">
             <dt className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-              Client
+              {pickLang(lang, CASE_STUDY_COPY.info.client)}
             </dt>
             <dd className={`mt-1.5 font-display text-sm font-bold sm:text-base ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
               {project.clientName || project.industry}
@@ -584,7 +598,7 @@ export default function CaseStudyPage() {
           </div>
           <div className="flex flex-col items-center justify-center px-5 py-6 text-center md:px-6 md:py-8">
             <dt className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-              Industry
+              {pickLang(lang, CASE_STUDY_COPY.info.industry)}
             </dt>
             <dd className={`mt-1.5 font-display text-sm font-bold sm:text-base ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
               {project.industry}
@@ -592,7 +606,7 @@ export default function CaseStudyPage() {
           </div>
           <div className="flex flex-col items-center justify-center px-5 py-6 text-center md:px-6 md:py-8">
             <dt className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-              Services
+              {pickLang(lang, CASE_STUDY_COPY.info.services)}
             </dt>
             <dd className={`mt-1.5 font-display text-sm font-bold sm:text-base ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
               {project.services}
@@ -601,7 +615,7 @@ export default function CaseStudyPage() {
           {hasTimeline && (
             <div className="flex flex-col items-center justify-center px-5 py-6 text-center md:px-6 md:py-8">
               <dt className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                Timeline
+                {pickLang(lang, CASE_STUDY_COPY.info.timeline)}
               </dt>
               <dd className={`mt-1.5 font-display text-sm font-bold sm:text-base ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
                 {project.timeline}
@@ -614,7 +628,7 @@ export default function CaseStudyPage() {
       {/* 3. 01 / OVERVIEW + Merged Tech Stack */}
       <section id="overview" className="shell space-y-10 py-14 sm:py-20">
         <CaseStudySectionHeader
-          eyebrow="01 / OVERVIEW"
+          eyebrow={pickLang(lang, CASE_STUDY_COPY.overviewTag)}
           title={overviewHeading}
           dark={isDark}
           rightSlot={
@@ -668,7 +682,7 @@ export default function CaseStudyPage() {
               aria-hidden="true"
               className="absolute top-4 right-4 z-20 inline-flex rounded-full bg-white/95 px-3.5 py-1.5 font-sans text-[11px] font-medium text-[#0B0D12] shadow-xs backdrop-blur-sm"
             >
-              Click to Enlarge
+              {pickLang(lang, CASE_STUDY_COPY.clickToEnlarge)}
             </span>
           </button>
         ) : (
@@ -696,10 +710,14 @@ export default function CaseStudyPage() {
                   className={`h-1.5 w-1.5 shrink-0 rounded-full ${isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'}`}
                   aria-hidden="true"
                 />
-                <span>{isMarketing ? 'Tools & Platforms' : 'Tech Stack'}</span>
+                <span>
+                  {isMarketing
+                    ? pickLang(lang, CASE_STUDY_COPY.toolsPlatforms)
+                    : pickLang(lang, CASE_STUDY_COPY.techStack)}
+                </span>
               </h3>
               <span className={`font-sans text-xs font-normal ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
-                {project.stackKeys.length} Core Tools
+                {project.stackKeys.length} {pickLang(lang, CASE_STUDY_COPY.coreToolsSuffix)}
               </span>
             </div>
             <div className="mx-auto grid max-w-4xl grid-cols-2 justify-items-center gap-6 xs:grid-cols-3 sm:grid-cols-[repeat(auto-fit,minmax(120px,1fr))]">
@@ -721,8 +739,8 @@ export default function CaseStudyPage() {
           }`}
         >
           <CaseStudySectionHeader
-            eyebrow="DESIGN SYSTEM"
-            title="Chromatic palette & typographic voices."
+            eyebrow={pickLang(lang, CASE_STUDY_COPY.designSystem.eyebrow)}
+            title={pickLang(lang, CASE_STUDY_COPY.designSystem.title)}
             titleId="design-system-heading"
             dark={isDark}
             rightSlot={
@@ -731,8 +749,7 @@ export default function CaseStudyPage() {
                   isDark ? 'text-zinc-300' : 'text-zinc-600'
                 }`}
               >
-                Core surface tokens and font pairing calibrated for high legibility across architectural dark and warm
-                bone surfaces.
+                {pickLang(lang, CASE_STUDY_COPY.designSystem.desc)}
               </p>
             }
           />
@@ -839,8 +856,12 @@ export default function CaseStudyPage() {
           }`}
         >
           <CaseStudySectionHeader
-            eyebrow="02 / PROCESS"
-            title={isMarketing ? 'How campaigns scale clearly.' : 'From idea to live launch.'}
+            eyebrow={pickLang(lang, CASE_STUDY_COPY.process.eyebrow)}
+            title={
+              isMarketing
+                ? pickLang(lang, CASE_STUDY_COPY.process.marketingTitle)
+                : pickLang(lang, CASE_STUDY_COPY.process.defaultTitle)
+            }
             dark={isDark}
             rightSlot={
               <p
@@ -849,8 +870,8 @@ export default function CaseStudyPage() {
                 }`}
               >
                 {isMarketing
-                  ? 'Each stage connects audience strategy, matched creatives, and clear monthly reporting.'
-                  : 'Structured milestones keep design, development, QA, and team handover completely transparent.'}
+                  ? pickLang(lang, CASE_STUDY_COPY.process.marketingDesc)
+                  : pickLang(lang, CASE_STUDY_COPY.process.defaultDesc)}
               </p>
             }
           />
@@ -925,8 +946,16 @@ export default function CaseStudyPage() {
           }`}
         >
           <CaseStudySectionHeader
-            eyebrow={isMarketing ? 'CREATIVES & FUNNELS' : 'VISUAL WALKTHROUGH'}
-            title={isMarketing ? 'Campaign assets & conversion touchpoints.' : 'Interface & key product screens.'}
+            eyebrow={
+              isMarketing
+                ? pickLang(lang, CASE_STUDY_COPY.gallery.eyebrowMarketing)
+                : pickLang(lang, CASE_STUDY_COPY.gallery.eyebrowDefault)
+            }
+            title={
+              isMarketing
+                ? pickLang(lang, CASE_STUDY_COPY.gallery.titleMarketing)
+                : pickLang(lang, CASE_STUDY_COPY.gallery.titleDefault)
+            }
             dark={isDark}
           />
           <ProjectGallery
@@ -946,20 +975,20 @@ export default function CaseStudyPage() {
           }`}
         >
           <CaseStudySectionHeader
-            eyebrow="NEXT IN PORTFOLIO"
-            title="Continue Exploring"
+            eyebrow={pickLang(lang, CASE_STUDY_COPY.related.eyebrow)}
+            title={pickLang(lang, CASE_STUDY_COPY.related.title)}
             titleId="continue-exploring-heading"
             dark={isDark}
             rightSlot={
               <Link
-                to="/"
+                to="/work"
                 className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-5 font-sans text-xs font-semibold transition-colors ${
                   isDark
                     ? 'border-white/15 bg-white/[0.06] text-white hover:border-[#3B82F6] hover:text-[#93C5FD]'
                     : 'border-zinc-200 bg-white text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
                 }`}
               >
-                <span>Browse All Work</span>
+                <span>{pickLang(lang, CASE_STUDY_COPY.related.browseAll)}</span>
                 <span aria-hidden="true">→</span>
               </Link>
             }
@@ -972,7 +1001,7 @@ export default function CaseStudyPage() {
         </section>
       )}
 
-      <CtaSection title="Ready to build something measurable?" />
+      <CtaSection title={pickLang(lang, CASE_STUDY_COPY.ctaTitle)} />
 
       {/* Lightbox Modal for Stage & Overview Images */}
       {activeLightbox && (
@@ -1007,20 +1036,20 @@ export default function CaseStudyPage() {
                           prev === null ? 0 : (prev - 1 + lightboxPhotos.length) % lightboxPhotos.length,
                         )
                       }
-                      aria-label="Previous image"
+                      aria-label={pickLang(lang, CASE_STUDY_COPY.lightbox.previous)}
                       className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] px-4 font-sans text-xs font-medium text-white hover:bg-white/[0.14]"
                     >
-                      Previous
+                      {pickLang(lang, CASE_STUDY_COPY.lightbox.previous)}
                     </button>
                     <button
                       type="button"
                       onClick={() =>
                         setLightboxIndex((prev) => (prev === null ? 0 : (prev + 1) % lightboxPhotos.length))
                       }
-                      aria-label="Next image"
+                      aria-label={pickLang(lang, CASE_STUDY_COPY.lightbox.next)}
                       className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] px-4 font-sans text-xs font-medium text-white hover:bg-white/[0.14]"
                     >
-                      Next
+                      {pickLang(lang, CASE_STUDY_COPY.lightbox.next)}
                     </button>
                   </>
                 )}
@@ -1028,10 +1057,10 @@ export default function CaseStudyPage() {
                   ref={closeBtnRef}
                   type="button"
                   onClick={closeLightbox}
-                  aria-label="Close lightbox"
+                  aria-label={pickLang(lang, CASE_STUDY_COPY.lightbox.close)}
                   className="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full bg-[#3B82F6] px-4 font-sans text-xs font-semibold text-white hover:bg-[#2563EB]"
                 >
-                  Close
+                  {pickLang(lang, CASE_STUDY_COPY.lightbox.close)}
                 </button>
               </div>
             </div>

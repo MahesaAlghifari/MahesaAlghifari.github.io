@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Reveal } from '@/components/ui/Reveal'
 import { splitRoleSubtitle, VISIBLE_EXPERIENCE_ROWS } from '@/data/portfolioExtended'
+import { EXPERIENCE_ID_BY_PERIOD, HOME_COPY } from '@/data/translations'
+import { pickLang, useSiteLanguage } from '@/utils/siteLanguage'
 import { ExperienceInstitutionLogo } from './PartnerLogosStrip'
 
 interface PrototypeExperienceTimelineProps {
@@ -9,6 +11,7 @@ interface PrototypeExperienceTimelineProps {
 
 export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimelineProps) {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(0)
+  const [lang] = useSiteLanguage()
   const isDark = theme === 'dark'
 
   function handleNodeClick(index: number) {
@@ -28,15 +31,15 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                 isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
               }`}
             >
-              03 / Architectural Chronology
+              {pickLang(lang, HOME_COPY.experience.eyebrow)}
             </span>
             <h2
               className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${
                 isDark ? 'text-white' : 'text-[#0B0D12]'
               }`}
             >
-              <span className="font-light">Selected </span>
-              <span className="font-extrabold">Experience</span>
+              <span className="font-light">{pickLang(lang, HOME_COPY.experience.titleLight)}</span>
+              <span className="font-extrabold">{pickLang(lang, HOME_COPY.experience.titleBold)}</span>
             </h2>
           </div>
           <span
@@ -44,7 +47,7 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
               isDark ? 'text-zinc-400' : 'text-zinc-500'
             }`}
           >
-            Click node to expand
+            {pickLang(lang, HOME_COPY.experience.hint)}
           </span>
         </div>
 
@@ -68,6 +71,11 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
               const isOpen = expandedIndex === idx
               const isRightSide = idx % 2 === 1
               const nodeNumber = String(idx + 1).padStart(2, '0')
+              const localized = lang === 'id' ? EXPERIENCE_ID_BY_PERIOD[row.period] : undefined
+              const displayRole = localized?.role ?? row.role
+              const displayDuration = localized?.durationLabel ?? row.durationLabel
+              const displaySummary = localized?.summary ?? row.summary
+              const displayOutcome = localized?.outcome ?? row.outcome
 
               return (
                 <div
@@ -77,7 +85,7 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                   <button
                     type="button"
                     aria-expanded={isOpen}
-                    aria-label={`${isOpen ? 'Collapse' : 'Expand'} ${row.role}`}
+                    aria-label={`${isOpen ? pickLang(lang, HOME_COPY.experience.collapse) : pickLang(lang, HOME_COPY.experience.expand)} ${displayRole}`}
                     onClick={() => handleNodeClick(idx)}
                     className={`absolute top-0 left-0 z-20 flex h-10 w-10 items-center justify-center rounded-full font-sans text-xs font-semibold tracking-wider transition-all duration-300 sm:h-11 sm:w-11 md:left-1/2 md:-translate-x-1/2 ${
                       isOpen
@@ -148,8 +156,8 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                         }`}
                       >
                         {(() => {
-                          const [mainRole, subRole] = splitRoleSubtitle(row.role)
-                          if (!isOpen || !subRole) return row.role
+                          const [mainRole, subRole] = splitRoleSubtitle(displayRole)
+                          if (!isOpen || !subRole) return displayRole
                           return (
                             <>
                               {mainRole}
@@ -193,14 +201,14 @@ export function PrototypeExperienceTimeline({ theme }: PrototypeExperienceTimeli
                               isDark ? 'text-zinc-300' : 'text-zinc-700'
                             }`}
                           >
-                            {row.summary}
+                            {displaySummary}
                           </p>
                           <p
                             className={`font-sans text-xs font-medium tracking-wide ${
                               isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
                             }`}
                           >
-                            {row.outcome} · {row.durationLabel}
+                            {displayOutcome} · {displayDuration}
                           </p>
                         </div>
                       </div>

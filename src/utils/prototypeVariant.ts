@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react'
 
 export type UnifiedThemeMode = 'light' | 'dark'
 
-export const UNIFIED_THEME_STORAGE_KEY = 'mahesa_06_theme'
+export const UNIFIED_THEME_STORAGE_KEY = 'mahesa_theme'
 
 const listeners = new Set<() => void>()
 
@@ -11,12 +11,12 @@ function isUnifiedThemeMode(value: string | null | undefined): value is UnifiedT
 }
 
 export function getStoredUnifiedThemeMode(): UnifiedThemeMode {
-  if (typeof window === 'undefined') return 'dark'
+  if (typeof window === 'undefined') return 'light'
   try {
     const raw = window.localStorage.getItem(UNIFIED_THEME_STORAGE_KEY)
-    return isUnifiedThemeMode(raw) ? raw : 'dark'
+    return isUnifiedThemeMode(raw) ? raw : 'light'
   } catch {
-    return 'dark'
+    return 'light'
   }
 }
 
@@ -78,7 +78,7 @@ function getSnapshot(): UnifiedThemeMode {
 }
 
 function getServerSnapshot(): UnifiedThemeMode {
-  return 'dark'
+  return 'light'
 }
 
 export function useUnifiedThemeMode(): [UnifiedThemeMode, () => void] {

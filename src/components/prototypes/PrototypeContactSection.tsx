@@ -1,6 +1,8 @@
 import { Reveal } from '@/components/ui/Reveal'
+import { getDisciplineLabel, SHARED_COPY } from '@/data/translations'
 import { useCopyFeedback } from '@/hooks/useCopyFeedback'
 import type { ProjectDiscipline, SiteSettings } from '@/types'
+import { pickLang, useSiteLanguage } from '@/utils/siteLanguage'
 import { buildWhatsAppUrl } from '@/utils/whatsapp'
 import {
   DisciplineIcon,
@@ -18,16 +20,18 @@ interface PrototypeContactSectionProps {
   variantStyle: 'swiss' | 'darkroom' | 'hybrid'
 }
 
-const DISCIPLINE_LABELS: Array<{ value: ProjectDiscipline; label: string }> = [
-  { value: 'Design', label: 'Design' },
-  { value: 'Web Development', label: 'Web Dev' },
-]
+const DISCIPLINE_ITEMS: ProjectDiscipline[] = ['Design', 'Web Development']
 
 export function PrototypeContactSection({ settings, variantStyle }: PrototypeContactSectionProps) {
   const { copied, copy } = useCopyFeedback(2000)
+  const [lang] = useSiteLanguage()
 
   const isDark = variantStyle === 'darkroom' || variantStyle === 'hybrid'
-  const inquiryMessage = settings.whatsappMessage?.trim() || 'Hello Mahesa, I would like to discuss a project.'
+  const inquiryMessage =
+    settings.whatsappMessage?.trim() ||
+    (lang === 'id'
+      ? 'Halo Mahesa, saya ingin berdiskusi tentang proyek.'
+      : 'Hello Mahesa, I would like to discuss a project.')
   const whatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, inquiryMessage)
   const emailHref = `mailto:${settings.contactEmail}?subject=${encodeURIComponent(
     '[Portfolio] Project Inquiry',
@@ -62,7 +66,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
               isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
             }`}
           >
-            05 / Contact
+            {pickLang(lang, SHARED_COPY.contactSection.eyebrow)}
           </span>
 
           <h2
@@ -70,24 +74,28 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
               isDark ? 'text-white' : 'text-[#0B0D12]'
             }`}
           >
-            <span className="font-light">Let&rsquo;s build something </span>
-            <span className="font-extrabold">sharp, functional &amp; lasting.</span>
+            <span className="font-light">{pickLang(lang, SHARED_COPY.contactSection.titleLight)}</span>
+            <span className="font-extrabold">{pickLang(lang, SHARED_COPY.contactSection.titleBold)}</span>
           </h2>
 
           {/* Static Non-Clickable Discipline Labels */}
           <div className="hidden flex-wrap items-center justify-center gap-x-6 gap-y-2 sm:flex">
-            {DISCIPLINE_LABELS.map((item) => (
+            {DISCIPLINE_ITEMS.map((discipline) => (
               <span
-                key={item.value}
+                key={discipline}
                 className={`inline-flex items-center gap-2 font-sans text-xs font-medium tracking-[0.18em] uppercase ${
                   isDark ? 'text-zinc-400' : 'text-zinc-500'
                 }`}
               >
                 <DisciplineIcon
-                  discipline={item.value}
+                  discipline={discipline}
                   className={`h-3.5 w-3.5 ${isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'}`}
                 />
-                <span>{item.label}</span>
+                <span>
+                  {discipline === 'Web Development' && lang === 'en'
+                    ? 'Web Dev'
+                    : getDisciplineLabel(lang, discipline)}
+                </span>
               </span>
             ))}
           </div>
@@ -103,7 +111,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
                 }`}
               >
                 <IconMessage className="h-4 w-4" />
-                <span>Start Conversation</span>
+                <span>{pickLang(lang, SHARED_COPY.contactSection.startConversation)}</span>
                 <IconArrowUpRight className="h-4 w-4" />
               </a>
             )}
@@ -116,12 +124,12 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
               {copied ? (
                 <>
                   <IconCheck className="h-4 w-4 text-emerald-500" />
-                  <span>Copied!</span>
+                  <span>{pickLang(lang, SHARED_COPY.contactSection.copied)}</span>
                 </>
               ) : (
                 <>
                   <IconCopy className="h-4 w-4" />
-                  <span>Copy Email</span>
+                  <span>{pickLang(lang, SHARED_COPY.contactSection.copyEmail)}</span>
                 </>
               )}
             </button>
@@ -141,7 +149,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
                 isDark ? 'text-zinc-400' : 'text-zinc-500'
               }`}
             >
-              Email
+              {pickLang(lang, SHARED_COPY.contactSection.emailLabel)}
             </p>
             <a
               href={emailHref}
@@ -160,14 +168,14 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
                 isDark ? 'text-zinc-400' : 'text-zinc-500'
               }`}
             >
-              Location
+              {pickLang(lang, SHARED_COPY.contactSection.locationLabel)}
             </p>
             <p
               className={`font-display text-base font-bold tracking-tight sm:text-lg ${
                 isDark ? 'text-white' : 'text-[#0B0D12]'
               }`}
             >
-              Bogor, Indonesia · GMT+7
+              {pickLang(lang, SHARED_COPY.contactSection.locationValue)}
             </p>
             <span
               className={`mx-auto inline-flex items-center justify-center gap-1.5 font-sans text-xs font-medium ${
@@ -178,7 +186,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
                 aria-hidden="true"
                 className={`h-1.5 w-1.5 rounded-full ${isDark ? 'bg-emerald-400' : 'bg-emerald-500'}`}
               />
-              <span>Available for projects</span>
+              <span>{pickLang(lang, SHARED_COPY.contactSection.availableForProjects)}</span>
             </span>
           </div>
 
@@ -189,7 +197,7 @@ export function PrototypeContactSection({ settings, variantStyle }: PrototypeCon
                 isDark ? 'text-zinc-400' : 'text-zinc-500'
               }`}
             >
-              Socials
+              {pickLang(lang, SHARED_COPY.contactSection.socialsLabel)}
             </p>
             <div className="flex items-center justify-center gap-2.5">
               <a

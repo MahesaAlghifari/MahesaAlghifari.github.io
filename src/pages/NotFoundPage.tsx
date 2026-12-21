@@ -1,10 +1,13 @@
 import { Link } from 'react-router'
+import { NOT_FOUND_COPY } from '@/data/translations'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import { ArrowIcon } from '@/components/ui/ArrowIcon'
 import { useUnifiedThemeMode } from '@/utils/prototypeVariant'
+import { pickLang, useSiteLanguage } from '@/utils/siteLanguage'
 
 export default function NotFoundPage() {
-  usePageMeta('Page Not Found | Mahesa Alghifari')
+  const [lang] = useSiteLanguage()
+  usePageMeta(pickLang(lang, NOT_FOUND_COPY.metaTitle))
   const [theme] = useUnifiedThemeMode()
   const isDark = theme === 'dark'
 
@@ -22,14 +25,14 @@ export default function NotFoundPage() {
               : 'border-[#245bdb]/25 bg-white/80 text-[#245bdb]'
           }`}
         >
-          404 · Not Found
+          {pickLang(lang, NOT_FOUND_COPY.eyebrow)}
         </span>
         <h1 className="font-display text-[clamp(40px,6vw,68px)] leading-[1.02] tracking-[-0.035em]">
-          <span className="font-light">That page </span>
-          <span className="font-extrabold">isn&rsquo;t here.</span>
+          <span className="font-light">{pickLang(lang, NOT_FOUND_COPY.h1Light)}</span>
+          <span className="font-extrabold">{pickLang(lang, NOT_FOUND_COPY.h1Bold)}</span>
         </h1>
         <p className={`max-w-md font-sans text-sm font-light sm:text-base ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
-          The route you requested could not be found. Return to the main portfolio to browse selected projects.
+          {pickLang(lang, NOT_FOUND_COPY.desc)}
         </p>
         <div className="pt-2">
           <Link
@@ -38,7 +41,7 @@ export default function NotFoundPage() {
               isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB]' : 'bg-[#0B0D12] hover:bg-[#245bdb]'
             }`}
           >
-            <span>Back to Work</span>
+            <span>{pickLang(lang, NOT_FOUND_COPY.backBtn)}</span>
             <ArrowIcon />
           </Link>
         </div>

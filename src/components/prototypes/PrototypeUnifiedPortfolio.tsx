@@ -8,7 +8,9 @@ import {
   getVisibleWorkProjects,
   HIGHLIGHT_STATEMENTS,
 } from '@/data/portfolioExtended'
+import { getDisciplineLabel, HOME_COPY, SHARED_COPY } from '@/data/translations'
 import type { Project, ProjectDiscipline, SiteSettings } from '@/types'
+import { pickLang, useSiteLanguage } from '@/utils/siteLanguage'
 import { AboutPortraitStage, type ExposureMode } from './AboutPortraitStage'
 import { PageBackdrop } from './PageBackdrop'
 import { PartnerLogosStrip } from './PartnerLogosStrip'
@@ -108,6 +110,7 @@ function AnimatedMetricValue({ value }: { value: string }) {
 
 export function PrototypeUnifiedPortfolio({ projects, settings, theme }: PrototypeUnifiedPortfolioProps) {
   const isDark = theme === 'dark'
+  const [lang] = useSiteLanguage()
   const prefersReduced = usePrefersReducedMotion()
   const heroRef = useRef<HTMLElement>(null)
   const parallaxRafRef = useRef<number>(0)
@@ -182,39 +185,45 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           isLeft ? 'lg:order-1 lg:text-right' : 'lg:order-3 lg:text-left'
         } ${isDark ? 'divide-white/10' : 'divide-zinc-200/80'}`}
       >
-        {items.map((item) => (
-          <div key={item.label} className="space-y-1.5 py-6 first:pt-0 last:pb-0">
-            <div className={`flex items-center gap-3 ${isLeft ? 'justify-end' : 'justify-start'}`}>
-              {!isLeft && (
+        {items.map((item) => {
+          const localizedHighlight = lang === 'id' ? HOME_COPY.about.highlights[item.label] : undefined
+          const displayLabel = localizedHighlight?.label ?? item.label
+          const displayValue = localizedHighlight?.value ?? item.value
+          const displayNote = localizedHighlight?.note ?? item.note
+          return (
+            <div key={item.label} className="space-y-1.5 py-6 first:pt-0 last:pb-0">
+              <div className={`flex items-center gap-3 ${isLeft ? 'justify-end' : 'justify-start'}`}>
+                {!isLeft && (
+                  <span
+                    aria-hidden="true"
+                    className={`inline-block h-px w-8 ${isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'}`}
+                  />
+                )}
                 <span
-                  aria-hidden="true"
-                  className={`inline-block h-px w-8 ${isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'}`}
-                />
-              )}
-              <span
-                className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
-                  isDark ? 'text-zinc-400' : 'text-zinc-500'
+                  className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${
+                    isDark ? 'text-zinc-400' : 'text-zinc-500'
+                  }`}
+                >
+                  {displayLabel}
+                </span>
+                {isLeft && (
+                  <span
+                    aria-hidden="true"
+                    className={`inline-block h-px w-8 ${isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'}`}
+                  />
+                )}
+              </div>
+              <p
+                className={`font-display text-2xl font-extrabold tracking-tight sm:text-3xl ${
+                  isDark ? 'text-white' : 'text-[#0B0D12]'
                 }`}
               >
-                {item.label}
-              </span>
-              {isLeft && (
-                <span
-                  aria-hidden="true"
-                  className={`inline-block h-px w-8 ${isDark ? 'bg-[#3B82F6]' : 'bg-[#245bdb]'}`}
-                />
-              )}
+                <AnimatedMetricValue value={displayValue} />
+              </p>
+              <p className={`font-sans text-xs font-normal ${accentText}`}>{displayNote}</p>
             </div>
-            <p
-              className={`font-display text-2xl font-extrabold tracking-tight sm:text-3xl ${
-                isDark ? 'text-white' : 'text-[#0B0D12]'
-              }`}
-            >
-              <AnimatedMetricValue value={item.value} />
-            </p>
-            <p className={`font-sans text-xs font-normal ${accentText}`}>{item.note}</p>
-          </div>
-        ))}
+          )
+        })}
       </div>
     )
   }
@@ -297,7 +306,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
         >
           <div className="flex flex-wrap items-center gap-2">
             {[
-              { label: 'Design', Icon: IconPenTool },
+              { label: getDisciplineLabel(lang, 'Design'), Icon: IconPenTool },
               { label: 'Web Developer', Icon: IconCode },
             ].map(({ label, Icon }) => (
               <span
@@ -321,7 +330,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 : 'border-[#245bdb]/25 bg-white/80 text-[#245bdb]'
             }`}
           >
-            00 / Portfolio · 2026
+            {lang === 'id' ? '00 / Portofolio · 2026' : '00 / Portfolio · 2026'}
           </span>
         </div>
 
@@ -332,7 +341,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 style={{ animationDelay: '110ms' }}
                 className={`animate-hero-in font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}
               >
-                Multidisciplinary Portfolio
+                {pickLang(lang, HOME_COPY.hero.eyebrow)}
               </p>
               <h1
                 className={`font-display text-[clamp(34px,8.6vw,54px)] tracking-[-0.01em] leading-[1.06] uppercase lg:text-[clamp(44px,7.5vw,96px)] lg:tracking-[-0.025em] lg:leading-[0.98] ${
@@ -341,7 +350,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               >
                 <span className="block overflow-hidden">
                   <span style={{ animationDelay: '150ms' }} className="animate-word-rise font-light">
-                    Intuitive UI.
+                    {pickLang(lang, HOME_COPY.hero.headlineLight)}
                   </span>
                 </span>
                 <span className="block overflow-hidden">
@@ -353,7 +362,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                         : 'bg-gradient-to-r from-[#0B0D12] via-[#245bdb] to-[#0B0D12]'
                     }`}
                   >
-                    Functional Web.
+                    {pickLang(lang, HOME_COPY.hero.headlineBold)}
                   </span>
                 </span>
               </h1>
@@ -365,7 +374,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                   isDark ? 'text-zinc-300' : 'text-zinc-700'
                 }`}
               >
-                Designer &amp; Web Developer crafting clear visual identities, UI/UX systems, and fast web products.
+                {pickLang(lang, HOME_COPY.hero.mobileBio)}
               </p>
 
               <div style={{ animationDelay: '260ms' }} className="animate-hero-in my-auto py-2 lg:hidden">
@@ -388,7 +397,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                     isDark ? 'bg-[#3B82F6] hover:bg-[#2563EB] hover:shadow-[0_10px_24px_-8px_rgba(59,130,246,0.55)]' : 'bg-[#0B0D12] hover:bg-[#245bdb] hover:shadow-[0_10px_24px_-8px_rgba(36,91,219,0.4)]'
                   }`}
                 >
-                  <span>View Projects</span>
+                  <span>{pickLang(lang, HOME_COPY.hero.viewProjects)}</span>
                   <IconArrowUpRight className="h-3.5 w-3.5" />
                 </button>
                 <Link
@@ -399,7 +408,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                       : 'border-zinc-300 bg-white/85 text-[#245bdb] hover:border-[#245bdb]'
                   }`}
                 >
-                  <span>Full Profile &amp; Journey →</span>
+                  <span>{pickLang(lang, HOME_COPY.hero.fullProfileCta)}</span>
                 </Link>
                 <button
                   type="button"
@@ -410,7 +419,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                       : 'border-zinc-300 bg-white/85 text-[#0B0D12] hover:border-[#0B0D12]'
                   }`}
                 >
-                  <span>About Mahesa</span>
+                  <span>{pickLang(lang, HOME_COPY.hero.aboutMahesa)}</span>
                 </button>
               </div>
             </div>
@@ -424,11 +433,11 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                   isDark ? 'text-zinc-400' : 'text-zinc-500'
                 }`}
               >
-                Visual Design · UI/UX · Web Dev
+                {pickLang(lang, HOME_COPY.hero.metaSub)}
               </p>
               <p className={`font-display text-xl tracking-tight ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
                 <span className="font-extrabold">2020 – 2026</span>
-                <span className="font-light"> · Cross-Functional</span>
+                <span className="font-light"> · {pickLang(lang, HOME_COPY.hero.metaSpan)}</span>
               </p>
             </div>
           </div>
@@ -448,7 +457,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
               isDark ? 'text-[#93C5FD] hover:text-white' : 'text-[#245bdb] hover:text-[#0B0D12]'
             }`}
           >
-            Scroll ↓
+            {pickLang(lang, HOME_COPY.hero.scrollDown)}
           </button>
         </div>
       </section>
@@ -463,7 +472,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
             <div className="mx-auto mb-10 max-w-2xl space-y-3 text-center">
             <div className="flex flex-wrap items-center justify-center gap-3">
               <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                01 / About Mahesa
+                {pickLang(lang, HOME_COPY.about.eyebrow)}
               </span>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${
@@ -471,14 +480,14 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 }`}
               >
                 <span className={`h-1.5 w-1.5 rounded-full ${isDark ? 'bg-emerald-400' : 'bg-emerald-500'}`} />
-                Available
+                {pickLang(lang, SHARED_COPY.status.available)}
               </span>
               <span
                 className={`font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${
                   isDark ? 'text-zinc-400' : 'text-zinc-500'
                 }`}
               >
-                Open for Full-Time &amp; Contract
+                {pickLang(lang, SHARED_COPY.status.openForRoles)}
               </span>
             </div>
             <h2
@@ -486,15 +495,15 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 isDark ? 'text-white' : 'text-[#0B0D12]'
               }`}
             >
-              <span className="font-light">Design. Code. </span>
-              <span className="font-extrabold">Deliver.</span>
+              <span className="font-light">{pickLang(lang, HOME_COPY.about.headlineLight)}</span>
+              <span className="font-extrabold">{pickLang(lang, HOME_COPY.about.headlineBold)}</span>
             </h2>
             <p
               className={`mx-auto max-w-2xl pt-1 font-sans text-sm leading-relaxed font-light sm:text-base ${
                 isDark ? 'text-zinc-300' : 'text-zinc-700'
               }`}
             >
-              {ABOUT_SNAPSHOT.studioNote}
+              {lang === 'id' ? HOME_COPY.about.studioNote.id : ABOUT_SNAPSHOT.studioNote}
             </p>
           </div>
           </Reveal>
@@ -519,7 +528,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                       isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
                     }`}
                   >
-                    <span>Full Profile &amp; Journey →</span>
+                    <span>{pickLang(lang, HOME_COPY.hero.fullProfileCta)}</span>
                   </Link>
                 </div>
               </div>
@@ -540,11 +549,11 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           <Reveal delay={0}>
             <div className="mx-auto max-w-2xl space-y-2 text-center lg:hidden">
               <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                Disciplines
+                {pickLang(lang, HOME_COPY.disciplines.eyebrow)}
               </span>
               <h2 className={`font-display text-3xl tracking-tight sm:text-4xl ${isDark ? 'text-white' : 'text-[#0B0D12]'}`}>
-                <span className="font-light">Craft &amp; </span>
-                <span className="font-extrabold">Capabilities</span>
+                <span className="font-light">{pickLang(lang, HOME_COPY.disciplines.titleLight)}</span>
+                <span className="font-extrabold">{pickLang(lang, HOME_COPY.disciplines.titleBold)}</span>
               </h2>
             </div>
           </Reveal>
@@ -557,6 +566,10 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
           >
             {HOME_DISCIPLINE_PILLARS.map((pillar) => {
               const isOpen = openDisciplineCode === pillar.code
+              const localizedPillar = lang === 'id' ? HOME_COPY.disciplines.items[pillar.code] : undefined
+              const displayTitle = localizedPillar?.title ?? pillar.title
+              const displayShortTag = localizedPillar?.shortTag ?? pillar.shortTag
+              const displayFocusNote = localizedPillar?.focusNote ?? pillar.focusNote
               return (
                 <div
                   key={pillar.code}
@@ -601,7 +614,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                         isDark ? 'text-zinc-400' : 'text-zinc-500'
                       }`}
                     >
-                      {pillar.code} · {pillar.shortTag}
+                      {pillar.code} · {displayShortTag}
                     </p>
 
                     <h3
@@ -609,7 +622,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                         isDark ? 'text-white' : 'text-[#0B0D12]'
                       }`}
                     >
-                      {pillar.title}
+                      {displayTitle}
                     </h3>
                   </button>
 
@@ -633,7 +646,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                           isDark ? 'text-zinc-300' : 'text-zinc-600'
                         }`}
                       >
-                        {pillar.focusNote}
+                        {displayFocusNote}
                       </p>
                     </div>
                   </div>
@@ -655,15 +668,15 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
             <div>
               <span className={`font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                02 / Selected Showcase
+                {pickLang(lang, HOME_COPY.workShowcase.eyebrow)}
               </span>
               <h2
                 className={`mt-2 font-display text-3xl tracking-tight sm:text-4xl ${
                   isDark ? 'text-white' : 'text-[#0B0D12]'
                 }`}
               >
-                <span className="font-light">Selected </span>
-                <span className="font-extrabold">Work</span>
+                <span className="font-light">{pickLang(lang, HOME_COPY.workShowcase.titleLight)}</span>
+                <span className="font-extrabold">{pickLang(lang, HOME_COPY.workShowcase.titleBold)}</span>
               </h2>
             </div>
 
@@ -672,7 +685,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                 isDark ? 'text-zinc-400' : 'text-zinc-500'
               }`}
             >
-              Featured Case Studies
+              {pickLang(lang, HOME_COPY.workShowcase.rightLabel)}
             </span>
           </div>
           </Reveal>
@@ -690,7 +703,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                       : 'border-zinc-300 bg-white/85 text-[#0B0D12] hover:border-[#245bdb] hover:text-[#245bdb]'
                   }`}
                 >
-                  <span>View All Projects →</span>
+                  <span>{pickLang(lang, HOME_COPY.workShowcase.viewAll)}</span>
                 </Link>
               </div>
             )}
@@ -716,7 +729,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
               <div className="space-y-4 lg:col-span-9">
                 <span className={`inline-block font-sans text-[11px] font-medium tracking-[0.2em] uppercase ${accentText}`}>
-                  04 / Craft Manifesto
+                  {pickLang(lang, HOME_COPY.highlights.eyebrow)}
                 </span>
                 <p
                   aria-label={HIGHLIGHT_STATEMENTS.manifesto}
@@ -724,9 +737,19 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                     isDark ? 'text-white' : 'text-[#0B0D12]'
                   }`}
                 >
-                  &ldquo;Design <strong className="font-extrabold">sharpens</strong> the message. Code{' '}
-                  <strong className="font-extrabold">delivers</strong> the speed. Systems{' '}
-                  <strong className="font-extrabold">make</strong> it scale.&rdquo;
+                  {lang === 'id' ? (
+                    <>
+                      &ldquo;Desain <strong className="font-extrabold">memperkuat</strong> pesan. Kode{' '}
+                      <strong className="font-extrabold">menghadirkan</strong> kecepatan. Sistem{' '}
+                      <strong className="font-extrabold">membuatnya</strong> terus bertumbuh.&rdquo;
+                    </>
+                  ) : (
+                    <>
+                      &ldquo;Design <strong className="font-extrabold">sharpens</strong> the message. Code{' '}
+                      <strong className="font-extrabold">delivers</strong> the speed. Systems{' '}
+                      <strong className="font-extrabold">make</strong> it scale.&rdquo;
+                    </>
+                  )}
                 </p>
               </div>
 
@@ -736,7 +759,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                     isDark ? 'text-zinc-400' : 'text-zinc-500'
                   }`}
                 >
-                  Core Philosophy
+                  {pickLang(lang, HOME_COPY.highlights.philosophyLabel)}
                 </span>
               </div>
             </div>
@@ -747,6 +770,8 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
             <div className="space-y-6 lg:col-span-10 lg:col-start-3">
               {HIGHLIGHT_STATEMENTS.lines.map((line, idx) => {
                 const active = activeHighlightIdx === idx
+                const localizedLine = HOME_COPY.highlights.lines[idx]
+                const lineText = localizedLine ? pickLang(lang, localizedLine) : line.text
                 return (
                   <div
                     key={line.tag}
@@ -800,7 +825,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                               : 'font-light text-zinc-700'
                         }`}
                       >
-                        {line.text}
+                        {lineText}
                       </p>
 
                       <span
@@ -809,7 +834,7 @@ export function PrototypeUnifiedPortfolio({ projects, settings, theme }: Prototy
                         }`}
                       >
                         <DisciplineIcon discipline={line.discipline} className="h-4 w-4" />
-                        <span>{line.discipline}</span>
+                        <span>{getDisciplineLabel(lang, line.discipline)}</span>
                       </span>
                     </div>
                   </div>

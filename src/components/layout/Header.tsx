@@ -4,6 +4,8 @@ import type { SiteSettings } from '@/types'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
 import { IconMoon, IconSun } from '@/components/prototypes/PortfolioIcons'
 import { ArrowIcon } from '@/components/ui/ArrowIcon'
+import { SHARED_COPY } from '@/data/translations'
+import { pickLang, type SiteLanguage, useSiteLanguage } from '@/utils/siteLanguage'
 
 interface HeaderProps {
   settings: SiteSettings
@@ -16,10 +18,12 @@ interface HeaderProps {
 }
 
 const PAGE_NAV = [
-  { label: 'About', to: '/about' },
-  { label: 'Work', to: '/work' },
-  { label: 'Service', to: '/service' },
+  { key: 'about', to: '/about' },
+  { key: 'work', to: '/work' },
+  { key: 'service', to: '/service' },
 ] as const
+
+const LANG_OPTIONS: readonly SiteLanguage[] = ['id', 'en']
 
 export function Header({
   settings,
@@ -32,8 +36,17 @@ export function Header({
 }: HeaderProps) {
   const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
+  const [lang, setLang] = useSiteLanguage()
   const isDark = theme === 'dark'
   const isContactActive = pathname === '/contact'
+  const themeToggleLabel = isDark
+    ? pickLang(lang, SHARED_COPY.theme.toLightAria)
+    : pickLang(lang, SHARED_COPY.theme.toDarkAria)
+  const nextLangLabel = lang === 'en' ? 'ID' : 'EN'
+  const nextLangAria =
+    lang === 'en'
+      ? pickLang(lang, SHARED_COPY.langSwitch.toIdAria)
+      : pickLang(lang, SHARED_COPY.langSwitch.toEnAria)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16)
@@ -130,11 +143,11 @@ export function Header({
                 aria-hidden="true"
                 className={`h-1.5 w-1.5 rounded-full ${isDark ? 'bg-[#3B82F6]' : 'bg-emerald-500'}`}
               />
-              <span>Available</span>
+              <span>{pickLang(lang, SHARED_COPY.status.available)}</span>
             </span>
           </div>
 
-          {/* Center / Right: Transparent Desktop Menu + Underline Active + Theme Switch + Contact CTA */}
+          {/* Center / Right: Transparent Desktop Menu + Underline Active + Language + Theme Switch + Contact CTA */}
           <nav
             id="main-navigation"
             aria-label="Main navigation"
@@ -175,7 +188,7 @@ export function Header({
                             : 'bg-zinc-300'
                       }`}
                     />
-                    <span>{item.label}</span>
+                    <span>{pickLang(lang, SHARED_COPY.nav[item.key])}</span>
                   </>
                 )}
               </NavLink>
@@ -186,15 +199,55 @@ export function Header({
                 isDark ? 'border-white/10' : 'border-zinc-200/70'
               }`}
             >
+              <div
+                role="group"
+                aria-label={pickLang(lang, SHARED_COPY.langSwitch.groupAria)}
+                className={`hidden min-h-10 items-center rounded-full border p-0.5 lg:inline-flex ${
+                  isDark ? 'border-white/15 bg-white/[0.05]' : 'border-zinc-300/70 bg-white/70'
+                }`}
+              >
+                {LANG_OPTIONS.map((option) => {
+                  const active = lang === option
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => setLang(option)}
+                      aria-pressed={active}
+                      aria-label={
+                        option === 'id'
+                          ? pickLang(lang, SHARED_COPY.langSwitch.toIdAria)
+                          : pickLang(lang, SHARED_COPY.langSwitch.toEnAria)
+                      }
+                      className={`inline-flex h-8.5 items-center justify-center rounded-full px-2.5 font-sans text-[11px] font-semibold uppercase tracking-wider transition-all duration-200 ${
+                        active
+                          ? isDark
+                            ? 'bg-[#3B82F6] text-white'
+                            : 'bg-[#0B0D12] text-white'
+                          : isDark
+                            ? 'text-zinc-400 hover:text-white'
+                            : 'text-zinc-500 hover:text-[#0B0D12]'
+                      }`}
+                    >
+                      {option.toUpperCase()}
+                    </button>
+                  )
+                })}
+              </div>
+
               {showThemeToggle && onToggleTheme && (
                 <button
                   type="button"
                   onClick={onToggleTheme}
-                  aria-label={isDark ? 'Switch to Light mode' : 'Switch to Dark mode'}
+                  aria-label={themeToggleLabel}
                   className={`hidden min-h-10 items-center justify-center gap-1.5 rounded-full border px-3.5 py-2 font-sans text-xs font-medium transition-all duration-200 lg:inline-flex ${themeToggleSurface}`}
                 >
                   {isDark ? <IconSun className="h-3.5 w-3.5" /> : <IconMoon className="h-3.5 w-3.5" />}
-                  <span>{isDark ? 'Light' : 'Dark'}</span>
+                  <span>
+                    {isDark
+                      ? pickLang(lang, SHARED_COPY.theme.lightLabel)
+                      : pickLang(lang, SHARED_COPY.theme.darkLabel)}
+                  </span>
                 </button>
               )}
 
@@ -211,7 +264,7 @@ export function Header({
                       : 'bg-[#0B0D12] text-white hover:bg-[#245bdb]'
                 }`}
               >
-                <span>Let&apos;s Talk</span>
+                <span>{pickLang(lang, SHARED_COPY.nav.letsTalk)}</span>
                 <ArrowIcon />
               </Link>
             </div>
@@ -219,12 +272,21 @@ export function Header({
 
           {/* Mobile Controls */}
           <div className="z-3 flex shrink-0 items-center gap-1.5 sm:gap-2 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setLang()}
+              aria-label={nextLangAria}
+              className={`inline-flex h-10 min-w-10 items-center justify-center rounded-full border px-2.5 font-sans text-[11px] font-semibold tracking-wider backdrop-blur-md transition-all duration-200 ${themeToggleSurface}`}
+            >
+              {nextLangLabel}
+            </button>
+
             {showThemeToggle && onToggleTheme && (
               <button
                 type="button"
                 onClick={onToggleTheme}
-                aria-label={isDark ? 'Switch to Light mode' : 'Switch to Dark mode'}
-                className={`inline-flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 ${themeToggleSurface}`}
+                aria-label={themeToggleLabel}
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 ${themeToggleSurface}`}
               >
                 {isDark ? <IconSun className="h-4 w-4" /> : <IconMoon className="h-4 w-4" />}
               </button>
@@ -241,7 +303,11 @@ export function Header({
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-expanded={menuOpen}
               aria-controls="main-navigation"
-              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-label={
+                menuOpen
+                  ? pickLang(lang, SHARED_COPY.menu.closeMenu)
+                  : pickLang(lang, SHARED_COPY.menu.openMenu)
+              }
             >
               <span />
               <span />
@@ -259,7 +325,7 @@ export function Header({
           menuOpen ? 'pointer-events-auto visible opacity-100' : 'pointer-events-none invisible opacity-0'
         }`}
         onClick={() => setMenuOpen(false)}
-        aria-label="Close menu"
+        aria-label={pickLang(lang, SHARED_COPY.menu.closeMenu)}
         aria-hidden={!menuOpen}
         tabIndex={menuOpen ? 0 : -1}
       />
