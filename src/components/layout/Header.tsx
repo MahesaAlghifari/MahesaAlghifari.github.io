@@ -2,7 +2,6 @@ import { type RefObject, useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import type { SiteSettings } from '@/types'
 import { resolveMediaUrl } from '@/utils/mediaUrl'
-import { IconMoon, IconSun } from '@/components/prototypes/PortfolioIcons'
 import { ArrowIcon } from '@/components/ui/ArrowIcon'
 import { SHARED_COPY } from '@/data/translations'
 import { pickLang, type SiteLanguage, useSiteLanguage } from '@/utils/siteLanguage'
@@ -13,8 +12,6 @@ interface HeaderProps {
   setMenuOpen: (open: boolean | ((prev: boolean) => boolean)) => void
   toggleButtonRef: RefObject<HTMLButtonElement | null>
   theme?: 'light' | 'dark'
-  showThemeToggle?: boolean
-  onToggleTheme?: () => void
 }
 
 const PAGE_NAV = [
@@ -31,17 +28,12 @@ export function Header({
   setMenuOpen,
   toggleButtonRef,
   theme = 'light',
-  showThemeToggle = false,
-  onToggleTheme,
 }: HeaderProps) {
   const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [lang, setLang] = useSiteLanguage()
   const isDark = theme === 'dark'
   const isContactActive = pathname === '/contact'
-  const themeToggleLabel = isDark
-    ? pickLang(lang, SHARED_COPY.theme.toLightAria)
-    : pickLang(lang, SHARED_COPY.theme.toDarkAria)
   const nextLangLabel = lang === 'en' ? 'ID' : 'EN'
   const nextLangAria =
     lang === 'en'
@@ -235,22 +227,6 @@ export function Header({
                 })}
               </div>
 
-              {showThemeToggle && onToggleTheme && (
-                <button
-                  type="button"
-                  onClick={onToggleTheme}
-                  aria-label={themeToggleLabel}
-                  className={`hidden min-h-10 items-center justify-center gap-1.5 rounded-full border px-3.5 py-2 font-sans text-xs font-medium transition-all duration-200 lg:inline-flex ${themeToggleSurface}`}
-                >
-                  {isDark ? <IconSun className="h-3.5 w-3.5" /> : <IconMoon className="h-3.5 w-3.5" />}
-                  <span>
-                    {isDark
-                      ? pickLang(lang, SHARED_COPY.theme.lightLabel)
-                      : pickLang(lang, SHARED_COPY.theme.darkLabel)}
-                  </span>
-                </button>
-              )}
-
               <Link
                 to="/contact"
                 onClick={() => setMenuOpen(false)}
@@ -280,17 +256,6 @@ export function Header({
             >
               {nextLangLabel}
             </button>
-
-            {showThemeToggle && onToggleTheme && (
-              <button
-                type="button"
-                onClick={onToggleTheme}
-                aria-label={themeToggleLabel}
-                className={`inline-flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 ${themeToggleSurface}`}
-              >
-                {isDark ? <IconSun className="h-4 w-4" /> : <IconMoon className="h-4 w-4" />}
-              </button>
-            )}
 
             <button
               ref={toggleButtonRef}
