@@ -65,8 +65,8 @@ function StageImageGrid({
     count === 1
       ? 'grid grid-cols-1 gap-4'
       : count === 4
-        ? 'grid grid-cols-1 gap-4 sm:grid-cols-2'
-        : 'grid grid-cols-1 gap-4 md:grid-cols-2'
+        ? 'grid grid-cols-1 items-start gap-4 sm:grid-cols-2'
+        : 'grid grid-cols-1 items-start gap-4 md:grid-cols-2'
 
   return (
     <div className={gridClass}>

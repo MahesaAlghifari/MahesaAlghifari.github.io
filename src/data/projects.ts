@@ -286,10 +286,76 @@ export const KEMNAKER_LMS_PROJECT: Project = {
   isFeaturedHome: true,
 }
 
+export const FITLIFESTYLE_WEB_DEV_PROJECT: Project = {
+  slug: 'fitlifestyle-health-studio',
+  name: 'FitLifestyle Health & Telemetry',
+  scopeLabel: 'Next.js · Smartwatch Telemetry & Health Studio',
+  overviewTitle:
+    'Unifying smartwatch biometrics, Karvonen heart zones, macro timing, and clinical training protocols.',
+  overviewImageUrl: '/media/work/fitlifestyle-home-overview.webp',
+  clientName: 'FitLifestyle Studio',
+  industry: 'Digital Health, Fitness & Wearable Telemetry',
+  category: 'Web Development',
+  discipline: 'Web Development',
+  year: '2026',
+  services: 'Next.js UI Architecture, Biometric Calculators, Local-First State & Interactive Journal',
+  timeline: '2026 · Interactive Product Showcase',
+  overview:
+    'Designed and engineered a local-first Next.js & TypeScript health telemetry platform pairing an aero smartwatch home hub and 5-pillar clinical platform page with live Rest/Zone 2/HIIT/Sleep dashboards, Mifflin-St Jeor TDEE planner, Karvonen HRR zone scrubber, GPS route simulator, and 9 actionable training protocol articles.',
+  tone: 'visual-blue',
+  mockupStyle: 'none',
+  mockupFit: 'fill',
+  coverImageUrl: '/media/work/fitlifestyle-hero.webp',
+  liveUrl: null,
+  repoUrl: null,
+  stackKeys: ['nextjs', 'react', 'typescript', 'tailwindcss'],
+  galleryImages: [],
+  metrics: [
+    {
+      label: 'Interactive Modules',
+      value: '4 Studio Tabs',
+      detail: 'Overview Vitals, TDEE Nutrition Dial, Karvonen Cardio GPS & Watch Sync Log',
+    },
+    {
+      label: 'Clinical Equations',
+      value: 'Mifflin + HRR',
+      detail: 'Live BMR/TDEE macros plus Tanaka max-HR & Karvonen heart rate zone spectrum',
+    },
+    {
+      label: 'Protocol Library',
+      value: '9 Guides',
+      detail: 'Filterable Fitness, Nutrition & Cardio guides syncing directly to Daily Plan',
+    },
+  ],
+  brandPalette: [
+    { name: 'Aero Cobalt', hex: '#1B6BFF', role: 'Primary Telemetry Accent & Active States' },
+    { name: 'Deep Clinical Navy', hex: '#0F2443', role: 'Primary Typography & Dark Contrast Anchors' },
+    { name: 'Clinical Canvas', hex: '#F3F5F9', role: 'Primary Light App Surface', darkText: true },
+    { name: 'Optimal Emerald', hex: '#059669', role: 'Zone Optimal & Recovery Status Indicators' },
+    { name: 'Threshold Rose', hex: '#E11D48', role: 'VO2 Peak & High-Intensity Alert Accents' },
+  ],
+  typographyNotes: [
+    { family: 'Inter', role: 'Primary Display & Clinical UI', sample: 'Track Fast, Recover Smart · 138 BPM Zone 2' },
+    {
+      family: 'SF Pro System Stack',
+      role: 'Apple Watch Telemetry Rhythm',
+      sample: '52.4 VO2 · 68 ms HRV · 2,540 kcal Target',
+    },
+    {
+      family: 'Monospace Tabular',
+      role: 'Timers, Pace & Biometric Readouts',
+      sample: '5:48 /km · 73% Max HR · 1,060 / 2,540 kcal',
+    },
+  ],
+  isFictional: false,
+  isFeaturedHome: true,
+}
+
 export const TEMPORARY_WEB_DEV_PROJECTS: Project[] = [
   ...TEMPORARY_WEB_DEV_VIDEO_PROJECTS,
   TERRANTH_WEB_DEV_PROJECT,
   KEMNAKER_LMS_PROJECT,
+  FITLIFESTYLE_WEB_DEV_PROJECT,
 ]
 
 export const TEMPORARY_WEB_DEV_VIDEO_PROJECT: Project = TEMPORARY_WEB_DEV_VIDEO_PROJECTS[0]
@@ -511,6 +577,88 @@ const MAGANGHUB_SOCIAL_SECTIONS: CaseStudySection[] = [
 ]
 
 const CASE_STUDY_SECTIONS_BY_SLUG: Record<string, CaseStudySection[]> = {
+  'fitlifestyle-health-studio': [
+    {
+      sectionKey: 'full-platform-page',
+      sectionLabel: '03 / FULL PLATFORM PAGE',
+      heading: 'Platform Architecture & Interactive Sensor Lab',
+      shortSummary: '5 Orbital Pillars, optical HR lab & clinical FAQ flow',
+      text: 'Structured the complete /platform experience from the 5 Telemetry Pillars orbital diagram and interactive Rest/Tempo/Sprint sensor switcher to toggleable meal windows, sports-medicine endorsement, clinical FAQ accordions, and weekly dispatch signup.',
+      deliverables: ['5 Orbital Pillars', 'Rest / Tempo / Sprint Lab', 'Clinical Endorsement', 'Accordion FAQ'],
+      images: [
+        {
+          url: '/media/work/fitlifestyle-platform-full.webp',
+          displayMode: 'full-page',
+          caption:
+            'Full /platform flow: 5 Telemetry Pillars orbital diagram, live Rest/Tempo/Sprint sensor switcher, meal window toggles, clinical review & FAQ',
+        },
+      ],
+      isNotice: false,
+    },
+    {
+      sectionKey: 'flagship-mvp',
+      sectionLabel: '04 / FLAGSHIP MVP (/dashboard)',
+      heading: 'Daily Health Check & Smartwatch Studio',
+      shortSummary: '4 Watch modes, Recovery Readiness & synced protocols',
+      text: 'Engineered an interactive Apple Watch Ultra telemetry hub switching live between Rest, Zone 2, HIIT, and Sleep modes while streaming animated HRV/VO2/SpO2 curves, vascular saturation, daily watch protocols, and training sync schedules.',
+      deliverables: ['4 Watch Modes', 'Recovery Readiness Chart', 'Vital Signs', 'Watch Protocols'],
+      images: [
+        {
+          url: '/media/work/fitlifestyle-dashboard-mvp.webp',
+          displayMode: 'natural',
+          caption:
+            'Smartwatch Studio Overview featuring live Watch Mode telemetry, HRV recovery curves, daily checklists & synced training schedule',
+        },
+      ],
+      isNotice: false,
+    },
+    {
+      sectionKey: 'core-features-journal',
+      sectionLabel: '05 / CORE FEATURES & JOURNAL',
+      heading: 'Health Journal, Nutrition Planner & Cardio GPS',
+      shortSummary: 'Full-width protocol library plus 2-column metabolic & GPS tools',
+      text: 'Connected a filterable 9-guide clinical Health Journal supporting direct Apply Protocol drawer synchronization with a live Mifflin-St Jeor TDEE nutrition planner and a Karvonen HRR Zone Spectrum paired with interactive GPS running routes.',
+      deliverables: ['9 Clinical Protocols', 'TDEE & Meal Timeline', 'Karvonen HRR Scrubber', 'GPS Route Simulator'],
+      images: [
+        {
+          url: '/media/work/fitlifestyle-journal.webp',
+          displayMode: 'natural',
+          caption:
+            'Health Journal (/article): searchable library of 9 clinical guides with 6 full protocol cards per page and Apply Protocol drawer sync',
+        },
+        {
+          url: '/media/work/fitlifestyle-nutrition.webp',
+          displayMode: 'natural',
+          caption:
+            'Metabolic Dial & Fuel Timeline calculating Mifflin-St Jeor TDEE targets across 4 interactive meal slots',
+        },
+        {
+          url: '/media/work/fitlifestyle-cardio.webp',
+          displayMode: 'natural',
+          caption:
+            'Heart Zone Spectrum (Karvonen HRR) scrubber paired with interactive Topographic GPS running routes',
+        },
+      ],
+      isNotice: false,
+    },
+    {
+      sectionKey: 'mobile-architecture',
+      sectionLabel: '06 / MOBILE ARCHITECTURE',
+      heading: 'Zero-Overflow Handheld Experience',
+      shortSummary: '390x844 DPR-2 responsive telemetry & bottom tab rail',
+      text: 'Adapted the multi-panel smartwatch dashboard to 390x844 DPR-2 mobile screens with single-column biometric cards, Watch Mode segmented pills, and an ergonomic fixed bottom tab rail for thumb-first navigation.',
+      deliverables: ['390x844 Mobile QA', 'Bottom Tab Rail', 'Responsive Telemetry'],
+      images: [
+        {
+          url: '/media/work/fitlifestyle-mobile.webp',
+          displayMode: 'mobile',
+          caption:
+            '390x844 DPR-2 responsive handheld layout preserving stacked vitals and ergonomic mobile navigation',
+        },
+      ],
+      isNotice: false,
+    },
+  ],
   'web-dev-video-showcase': [
     {
       sectionKey: 'full-landing-page',
