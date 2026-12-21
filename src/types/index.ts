@@ -141,6 +141,7 @@ export interface CaseStudySection {
   text: string
   deliverables?: string[]
   images?: ProjectGalleryImage[]
+  galleryColumns?: 2 | 3 | 4
   isNotice?: boolean
 }
 
@@ -150,6 +151,7 @@ export interface Project {
   industry: string
   category: ProjectCategory
   discipline?: ProjectDiscipline
+  hideProcessSection?: boolean
   year?: string
   services: string
   overview: string

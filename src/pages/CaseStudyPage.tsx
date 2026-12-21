@@ -101,6 +101,7 @@ function StageImageGrid({
   projectName,
   dark = false,
   enlargeLabel = 'Click to Enlarge',
+  galleryColumns,
   onSelect,
 }: {
   images: ProjectGalleryImage[]
@@ -109,19 +110,25 @@ function StageImageGrid({
   projectName: string
   dark?: boolean
   enlargeLabel?: string
+  galleryColumns?: 2 | 3 | 4
   onSelect: (imageId: string) => void
 }) {
-  const count = Math.min(4, images.length)
+  const visible = galleryColumns ? images : images.slice(0, 4)
+  const count = visible.length
   if (count === 0) return null
 
-  const visible = images.slice(0, 4)
-
   const gridClass =
-    count === 1
-      ? 'grid grid-cols-1 gap-4'
-      : count === 4
-        ? 'grid grid-cols-1 items-start gap-4 sm:grid-cols-2'
-        : 'grid grid-cols-1 items-start gap-4 md:grid-cols-2'
+    galleryColumns === 4
+      ? 'grid grid-cols-2 items-stretch gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4'
+      : galleryColumns === 3
+        ? 'grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3'
+        : galleryColumns === 2
+          ? 'grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2'
+          : count === 1
+            ? 'grid grid-cols-1 gap-4'
+            : count === 4
+              ? 'grid grid-cols-1 items-start gap-4 sm:grid-cols-2'
+              : 'grid grid-cols-1 items-start gap-4 md:grid-cols-2'
 
   return (
     <div className={gridClass}>
@@ -134,18 +141,20 @@ function StageImageGrid({
         const isNatural = mode === 'natural'
 
         const cardSizeClass = isFullPage
-          ? `${count > 1 ? 'md:col-span-2' : ''} aspect-auto`
+          ? `${count > 1 && !galleryColumns ? 'md:col-span-2' : ''} aspect-auto`
           : isMobile
-            ? `${count > 1 ? 'md:col-span-2' : ''} aspect-auto`
+            ? `${count > 1 && !galleryColumns ? 'md:col-span-2' : ''} aspect-auto`
             : isNatural
-              ? `${isWide && count === 3 ? 'md:col-span-2' : ''} aspect-auto`
+              ? `${isWide && count === 3 && !galleryColumns ? 'md:col-span-2' : ''} aspect-auto`
               : isWide
-                ? `min-h-[230px] sm:aspect-[16/9] sm:min-h-0 ${count === 3 ? 'md:col-span-2' : ''}`
+                ? `min-h-[230px] sm:aspect-[16/9] sm:min-h-0 ${count === 3 && !galleryColumns ? 'md:col-span-2' : ''}`
                 : 'min-h-[220px] sm:aspect-[4/3] sm:min-h-0'
 
-        const captionClass = dark
-          ? 'border-t border-white/10 bg-[#0D111A] px-4 py-3 font-sans text-xs leading-relaxed font-light text-zinc-300'
-          : 'border-t border-zinc-100 bg-white px-4 py-3 font-sans text-xs leading-relaxed font-light text-zinc-600'
+        const captionClass = `${galleryColumns ? 'flex-1 ' : ''}${
+          dark
+            ? 'border-t border-white/10 bg-[#0D111A] px-4 py-3 font-sans text-xs leading-relaxed font-light text-zinc-300'
+            : 'border-t border-zinc-100 bg-white px-4 py-3 font-sans text-xs leading-relaxed font-light text-zinc-600'
+        }`
 
         return (
           <button
@@ -204,18 +213,20 @@ function StageImageGrid({
                 />
               ) : isMobile ? (
                 <div
-                  className={`mx-auto w-full max-w-[340px] rounded-[2.2rem] border p-2.5 shadow-2xl sm:max-w-[380px] ${
+                  className={`mx-auto w-full max-w-[300px] rounded-[2.2rem] border p-2.5 shadow-2xl sm:max-w-[340px] ${
                     dark
                       ? 'border-white/20 bg-[#151821]'
                       : 'border-zinc-800/20 bg-[#18181B]'
                   }`}
                 >
-                  <img
-                    src={resolveMediaUrl(img.url)}
-                    alt={img.caption || `${sectionTitle} visual ${idx + 1}`}
-                    className="block h-auto w-full rounded-[1.6rem]"
-                    loading="lazy"
-                  />
+                  <div className="aspect-[390/844] overflow-hidden rounded-[1.6rem]">
+                    <img
+                      src={resolveMediaUrl(img.url)}
+                      alt={img.caption || `${sectionTitle} visual ${idx + 1}`}
+                      className="block h-full w-full object-cover object-top"
+                      loading="lazy"
+                    />
+                  </div>
                 </div>
               ) : isFullPage ? (
                 <img
@@ -298,7 +309,7 @@ export default function CaseStudyPage() {
     }
 
     for (const sec of displaySections) {
-      const stageImgs = (sec.images ?? []).slice(0, 4)
+      const stageImgs = sec.galleryColumns ? (sec.images ?? []) : (sec.images ?? []).slice(0, 4)
       stageImgs.forEach((img, idx) => {
         list.push({
           id: `${sec.sectionLabel}-${idx}`,
@@ -388,7 +399,9 @@ export default function CaseStudyPage() {
 
   function renderStageSection(section: CaseStudySection) {
     const deliverables = section.deliverables ?? []
-    const stageImages = (section.images ?? []).slice(0, 4)
+    const stageImages = section.galleryColumns
+      ? (section.images ?? [])
+      : (section.images ?? []).slice(0, 4)
 
     return (
       <article key={section.sectionKey} id={`step-${section.sectionKey}`} className="scroll-mt-28 space-y-6">
@@ -425,6 +438,7 @@ export default function CaseStudyPage() {
           projectName={project?.name ?? ''}
           dark={isDark}
           enlargeLabel={pickLang(lang, CASE_STUDY_COPY.clickToEnlarge)}
+          galleryColumns={section.galleryColumns}
           onSelect={openLightboxById}
         />
       </article>
@@ -976,7 +990,7 @@ export default function CaseStudyPage() {
       )}
 
       {/* 4. 02 / PROCESS */}
-      {displaySections.length > 0 && (
+      {displaySections.length > 0 && !project.hideProcessSection && project.discipline !== 'Design' && (
         <section
           id="process"
           className={`shell space-y-10 border-t py-14 sm:py-20 ${

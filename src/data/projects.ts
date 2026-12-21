@@ -51,6 +51,7 @@ function createMagangHubSocialProject(index: 1 | 2 | 3): Project {
     ],
     isFictional: false,
     isFeaturedHome: true,
+    hideProcessSection: true,
   }
 }
 
@@ -552,31 +553,73 @@ export const PROJECTS: Project[] = [
 
 const MAGANGHUB_SOCIAL_SECTIONS: CaseStudySection[] = [
   {
-    sectionKey: 'visual-direction',
-    sectionLabel: '03 / VISUAL DIRECTION',
-    heading: 'Civic Clarity & Modern Grid Identity',
-    shortSummary: 'Accessible typography & modular grid templates',
-    text: 'Unified ministry announcements, live Q&A schedules, and AI assistant education posts under one clean sky-to-cobalt visual language so dense public information scans effortlessly on mobile.',
-    deliverables: ['Visual Direction', 'Typography Hierarchy', 'Template System'],
-    images: [
-      {
-        url: '/media/work/maganghub-social-thumb.webp',
-        caption: 'Social Media Design key visual and promotional teaser layout for @maganghub.kemnaker',
-      },
-    ],
-    isNotice: false,
-  },
-  {
     sectionKey: 'feed-carousel-system',
     sectionLabel: '04 / FEED & CAROUSEL SYSTEM',
     heading: 'Interactive Feed & Announcement Series',
     shortSummary: 'Multi-slide editorial carousels for nationwide reach',
     text: 'Designed multi-slide onboarding guides, Live QnA posters, briefing cards, and closing announcements tailored for high save and share rates across Indonesian apprenticeship participants.',
     deliverables: ['Carousel Slides', 'Event Announcements', 'Mobile Feed Previews'],
+    galleryColumns: 4,
     images: [
       {
-        url: '/media/work/maganghub-social-overview.webp',
-        caption: 'Curated @maganghub.kemnaker Instagram feed and multi-format campaign cards',
+        url: '/media/work/maganghub-feed-01.webp',
+        displayMode: 'natural',
+        caption: 'AI Assistant MAGANGHUB · Presenter Demo',
+      },
+      {
+        url: '/media/work/maganghub-feed-02.webp',
+        displayMode: 'natural',
+        caption: 'AI Assistant MAGANGHUB · 3D Robot Promo',
+      },
+      {
+        url: '/media/work/maganghub-feed-03.webp',
+        displayMode: 'natural',
+        caption: 'Siap Menjadi Penyelenggara · Magang Nasional Batch 2',
+      },
+      {
+        url: '/media/work/maganghub-feed-04.webp',
+        displayMode: 'natural',
+        caption: 'Larangan Bagi Penyelenggara · Compliance Guide',
+      },
+      {
+        url: '/media/work/maganghub-feed-05.webp',
+        displayMode: 'natural',
+        caption: 'Final Briefing Pemagangan Nasional · Batch 3',
+      },
+      {
+        url: '/media/work/maganghub-feed-06.webp',
+        displayMode: 'natural',
+        caption: 'Development of National Apprenticeship Program 2026',
+      },
+      {
+        url: '/media/work/maganghub-feed-07.webp',
+        displayMode: 'natural',
+        caption: 'Penutupan Pemagangan Nasional · Batch 3',
+      },
+      {
+        url: '/media/work/maganghub-feed-08.webp',
+        displayMode: 'natural',
+        caption: 'Live QnA Peserta Magang Bareng Profmen',
+      },
+      {
+        url: '/media/work/maganghub-feed-09.webp',
+        displayMode: 'natural',
+        caption: 'Skillhub Guide · 03 Asesmen Diri',
+      },
+      {
+        url: '/media/work/maganghub-feed-10.webp',
+        displayMode: 'natural',
+        caption: 'Skillhub Guide · 06 Pendaftaran Berhasil',
+      },
+      {
+        url: '/media/work/maganghub-feed-11.webp',
+        displayMode: 'natural',
+        caption: 'Skillhub Guide · Proses Seleksi & Wawancara',
+      },
+      {
+        url: '/media/work/maganghub-feed-12.webp',
+        displayMode: 'natural',
+        caption: 'Skillhub Pelatihan Vokasi Nasional 2026 · Batch 1',
       },
     ],
     isNotice: false,
