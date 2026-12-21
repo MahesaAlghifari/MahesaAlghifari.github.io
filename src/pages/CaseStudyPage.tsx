@@ -231,7 +231,7 @@ export default function CaseStudyPage() {
     const list: LightboxPhoto[] = []
 
     const overviewVisualUrl = project.overviewImageUrl?.trim() || project.coverImageUrl?.trim() || ''
-    if (overviewVisualUrl) {
+    if (overviewVisualUrl && !project.videoUrl) {
       list.push({
         id: 'overview-hero',
         tag: '01 / OVERVIEW',
@@ -628,7 +628,23 @@ export default function CaseStudyPage() {
           }
         />
 
-        {overviewVisualUrl ? (
+        {project.videoUrl ? (
+          <div
+            className={`aspect-[16/9] w-full overflow-hidden rounded-3xl border bg-black shadow-[0_20px_50px_-24px_rgba(11,13,18,0.16)] ${
+              isDark ? 'border-white/10' : 'border-zinc-200/80'
+            }`}
+          >
+            <video
+              src={resolveMediaUrl(project.videoUrl)}
+              poster={project.coverImageUrl ? resolveMediaUrl(project.coverImageUrl) : undefined}
+              controls
+              playsInline
+              preload="metadata"
+              aria-label={`${project.name} video overview`}
+              className="block h-full w-full bg-black object-contain"
+            />
+          </div>
+        ) : overviewVisualUrl ? (
           <button
             type="button"
             onClick={() => openLightboxById('overview-hero')}

@@ -161,6 +161,7 @@ export interface Project {
   backdropMetaRight?: string | null
   coverImageUrl?: string | null
   videoUrl?: string | null
+  preferVideoModal?: boolean
   scopeLabel?: string | null
   overviewTitle?: string | null
   overviewImageUrl?: string | null

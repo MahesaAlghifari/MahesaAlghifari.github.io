@@ -68,7 +68,7 @@ function mapProjectRow(row: ProjectRow): Project {
 
 const FALLBACK_DETAIL_PROJECTS: Project[] = [
   ...TEMPORARY_DESIGN_PROJECTS,
-  TERRANTH_WEB_DEV_PROJECT,
+  ...TEMPORARY_WEB_DEV_PROJECTS,
   ...PROJECTS,
 ]
 

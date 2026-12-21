@@ -298,11 +298,12 @@ export function UnifiedProjectGrid({
             : isPairFeatured
               ? 'text-lg sm:text-xl lg:text-2xl'
               : 'text-lg sm:text-xl'
+          const shouldOpenVideoModal = Boolean(project.videoUrl && project.preferVideoModal !== false)
           const cardClassName = `group card-sheen-sweep relative block w-full overflow-hidden rounded-2xl border-0 p-0 text-left transition-all duration-300 ease-out hover:-translate-y-1.5 ${
             isDark
               ? 'bg-[#0E131D] hover:shadow-[0_24px_48px_-18px_rgba(0,0,0,0.7)]'
               : 'bg-zinc-200/70 hover:shadow-[0_24px_48px_-18px_rgba(11,13,18,0.3)]'
-          } ${spanClass} ${project.videoUrl ? 'cursor-pointer' : ''}`
+          } ${spanClass} ${shouldOpenVideoModal ? 'cursor-pointer' : ''}`
 
           const innerCard = (
             <>
@@ -313,7 +314,7 @@ export function UnifiedProjectGrid({
                 className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.06]"
               />
 
-              {project.videoUrl && (
+              {shouldOpenVideoModal && (
                 <span className="pointer-events-none absolute top-3.5 right-3.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/60 px-3 py-1 font-sans text-[11px] font-medium tracking-[0.06em] text-white backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:border-[#3B82F6]/60 group-hover:bg-[#245bdb]">
                   <span className="relative flex h-2 w-2 items-center justify-center" aria-hidden="true">
                     <span className="animate-beacon-ping absolute inline-flex h-full w-full rounded-full bg-[#93C5FD]" />
@@ -346,7 +347,7 @@ export function UnifiedProjectGrid({
             </>
           )
 
-          const cardElement = project.videoUrl ? (
+          const cardElement = shouldOpenVideoModal ? (
             <button
               type="button"
               onClick={() => setActiveVideoProject(project)}

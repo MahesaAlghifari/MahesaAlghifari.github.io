@@ -64,27 +64,57 @@ export const TEMPORARY_WEB_DEV_VIDEO_PROJECTS: Project[] = [
   {
     slug: 'web-dev-video-showcase',
     name: 'Dexs Agency Web Platform',
-    scopeLabel: 'Frontend & Interactive UI Demo',
-    overviewTitle: 'Responsive corporate agency web platform with interactive UI architecture.',
-    overviewImageUrl: '/media/videos/web-dev-showcase-poster.webp',
+    scopeLabel: 'Full-Stack Agency Platform · Video Showcase',
+    overviewTitle: 'High-converting digital agency web platform uniting custom engineering and paid acquisition.',
+    overviewImageUrl: '/media/work/dexs-services-overview.webp',
     clientName: 'Dexs Digital',
-    industry: 'Digital Agency & Web Platform',
+    industry: 'Digital Marketing, Web & Creative Agency',
     category: 'Web Development',
     discipline: 'Web Development',
     year: '2026',
-    services: 'Frontend Engineering, Interactive UI, Conversion Web Architecture',
-    timeline: '2026 · Video Showcase',
+    services: 'React Architecture, TypeScript, Tailwind CSS v4, Full-Stack CMS',
+    timeline: '2026 · Production Case Study',
     overview:
-      'Interactive video walkthrough of a production agency web platform featuring responsive layout architecture, conversion-focused hero framing, and smooth UI transitions.',
+      'Engineered a high-converting digital agency web platform built to unify strategic service presentation, dynamic portfolio showcases, editorial insights, bilingual navigation, and direct lead capture inside one cohesive experience.',
     tone: 'visual-blue',
     mockupStyle: 'none',
-    coverImageUrl: '/media/videos/web-dev-showcase-poster.webp',
+    mockupFit: 'fill',
+    coverImageUrl: '/media/work/dexs-hero.webp',
     videoUrl: '/media/videos/web-dev-showcase.mp4',
+    preferVideoModal: false,
     liveUrl: 'https://dexsdigital.com/',
     repoUrl: null,
-    stackKeys: ['react', 'typescript', 'tailwindcss', 'vite'],
+    stackKeys: ['react', 'typescript', 'tailwindcss', 'vite', 'supabase'],
     galleryImages: [],
-    metrics: [],
+    metrics: [
+      {
+        label: 'Performance Targets',
+        value: '99/100 · 0.7s LCP',
+        detail: 'Lean Vite + React 19 route splitting with crisp typographic hierarchy',
+      },
+      {
+        label: 'Public Architecture',
+        value: '8 Core Views',
+        detail: 'Home, Services, Work, Case Study, About, Insights, Contact & Admin CMS',
+      },
+      {
+        label: 'Localization & QA',
+        value: 'ID / EN · 0 Overflow',
+        detail: 'Bilingual toggle, Dark Navy + Cobalt palette & mobile responsiveness',
+      },
+    ],
+    brandPalette: [
+      { name: 'Cobalt Signal', hex: '#245BDB', role: 'Primary Brand Blue & Interactive Accents' },
+      { name: 'Deep Navy', hex: '#111827', role: 'Hero Canvas & Editorial Ink' },
+      { name: 'Ice Surface', hex: '#F3F6FA', role: 'Light Editorial Canvas', darkText: true },
+      { name: 'Soft Blue', hex: '#DCE7FF', role: 'Subtle Pill & Highlight Tint', darkText: true },
+      { name: 'Steel Slate', hex: '#5E6779', role: 'Secondary Body & Metadata Ink' },
+    ],
+    typographyNotes: [
+      { family: 'Manrope', role: 'Display & Geometric Headlines', sample: 'BEYOND TRAFFIC, WE SCALE GROWTH' },
+      { family: 'Inter', role: 'UI Navigation & Body Copy', sample: 'Strategy, creative content & web engineering' },
+      { family: 'Tailwind CSS v4', role: 'Design Tokens & Layout Grid', sample: '01 / Overview · 99/100 · 0.7s LCP' },
+    ],
     isFictional: false,
     isFeaturedHome: true,
   },
@@ -107,6 +137,7 @@ export const TEMPORARY_WEB_DEV_VIDEO_PROJECTS: Project[] = [
     mockupStyle: 'none',
     coverImageUrl: '/media/videos/dexs-admin-showcase-poster.webp',
     videoUrl: '/media/videos/dexs-admin-showcase-720p.mp4',
+    preferVideoModal: true,
     liveUrl: null,
     repoUrl: null,
     stackKeys: ['react', 'typescript', 'tailwindcss', 'vite', 'supabase', 'postgresql'],
@@ -398,6 +429,88 @@ const MAGANGHUB_SOCIAL_SECTIONS: CaseStudySection[] = [
 ]
 
 const CASE_STUDY_SECTIONS_BY_SLUG: Record<string, CaseStudySection[]> = {
+  'web-dev-video-showcase': [
+    {
+      sectionKey: 'full-landing-page',
+      sectionLabel: '03 / FULL LANDING PAGE',
+      heading: 'Complete Home Experience',
+      shortSummary: 'Uncropped 6-band agency growth showcase',
+      text: 'Structured the complete agency landing experience from the Web Development & Performance Marketing hero carousel through brand positioning, interactive 5-column capability strips, client proof logos, agency snapshot, newsletter brief, and enterprise footer.',
+      deliverables: ['Hero Switcher', 'Capability Accordion', 'Client Proof Grid', 'Growth Brief CTA'],
+      images: [
+        {
+          url: '/media/work/dexs-home-full.webp',
+          displayMode: 'full-page',
+          caption:
+            'Complete production homepage flow of dexsdigital.com from hero architecture to newsletter brief and agency footer',
+        },
+      ],
+      isNotice: false,
+    },
+    {
+      sectionKey: 'services-ecosystem',
+      sectionLabel: '04 / SERVICES ARCHITECTURE',
+      heading: 'Strategy, Websites & Paid Acquisition',
+      shortSummary: 'B2B service matrix built for clear scoping',
+      text: 'Organized Web Development, Performance Marketing, SEO/GEO, and Creative Content offerings into scannable tiers connecting custom engineering (landing pages to ERP systems) directly with measurable acquisition funnels.',
+      deliverables: ['Custom Websites & ERP', 'Paid Media Funnels', 'Conversion Copywriting'],
+      images: [
+        {
+          url: '/media/work/dexs-services-overview.webp',
+          displayMode: 'natural',
+          caption: 'Services overview page detailing full-funnel websites, ERP engineering, and paid media acquisition',
+        },
+      ],
+      isNotice: false,
+    },
+    {
+      sectionKey: 'feature-highlights',
+      sectionLabel: '05 / FEATURE HIGHLIGHTS',
+      heading: 'Work, About, Insights & Lead Intake',
+      shortSummary: '2x2 multi-page platform ecosystem without cropping',
+      text: 'Built cohesive subpages across Work showcases, Studio About philosophy, long-form Insights articles, and direct consultation flows styled consistently with Deep Navy (#111827) and Cobalt Signal (#245BDB).',
+      deliverables: ['Work Archive', 'Studio About', 'Editorial Insights', 'Direct Contact'],
+      images: [
+        {
+          url: '/media/work/dexs-work.webp',
+          displayMode: 'natural',
+          caption: 'Work showcase hub designed for case studies and measurable campaign outputs',
+        },
+        {
+          url: '/media/work/dexs-about.webp',
+          displayMode: 'natural',
+          caption: 'About Dexs Digital presenting integrated strategy, creative content, and paid growth teams',
+        },
+        {
+          url: '/media/work/dexs-insights.webp',
+          displayMode: 'natural',
+          caption: 'Insights publication hub covering web conversion architecture and growth systems',
+        },
+        {
+          url: '/media/work/dexs-contact.webp',
+          displayMode: 'natural',
+          caption: 'Direct consultation and lead capture flow built for high-intent B2B inquiries',
+        },
+      ],
+      isNotice: false,
+    },
+    {
+      sectionKey: 'mobile-architecture',
+      sectionLabel: '06 / MOBILE ARCHITECTURE',
+      heading: 'Zero-Overflow Responsive Mobile',
+      shortSummary: '390x844 DPR-2 handheld experience',
+      text: 'Calibrated responsive navigation, ID/EN language switcher, touch targets, and stacked capability cards for crisp mobile readability with zero horizontal scroll.',
+      deliverables: ['390x844 Mobile QA', 'Bilingual ID/EN', 'Touch Navigation'],
+      images: [
+        {
+          url: '/media/work/dexs-mobile-home.webp',
+          displayMode: 'mobile',
+          caption: '390x844 DPR-2 mobile responsive homepage layout with ID/EN switcher and conversion hero',
+        },
+      ],
+      isNotice: false,
+    },
+  ],
   'terranth-spatial-atelier': [
     {
       sectionKey: 'full-landing-page',
