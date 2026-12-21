@@ -451,14 +451,14 @@ const CASE_STUDY_SECTIONS_BY_SLUG: Record<string, CaseStudySection[]> = {
       sectionKey: 'services-ecosystem',
       sectionLabel: '04 / SERVICES ARCHITECTURE',
       heading: 'Strategy, Websites & Paid Acquisition',
-      shortSummary: 'B2B service matrix built for clear scoping',
+      shortSummary: 'Flexible Starter, Growth & Scale performance packages',
       text: 'Organized Web Development, Performance Marketing, SEO/GEO, and Creative Content offerings into scannable tiers connecting custom engineering (landing pages to ERP systems) directly with measurable acquisition funnels.',
       deliverables: ['Custom Websites & ERP', 'Paid Media Funnels', 'Conversion Copywriting'],
       images: [
         {
           url: '/media/work/dexs-services-overview.webp',
           displayMode: 'natural',
-          caption: 'Services overview page detailing full-funnel websites, ERP engineering, and paid media acquisition',
+          caption: 'Performance Marketing collaboration tiers (Starter, Growth & Scale) customizable to client campaign targets and budgets',
         },
       ],
       isNotice: false,
