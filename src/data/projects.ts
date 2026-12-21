@@ -233,9 +233,67 @@ export const TERRANTH_WEB_DEV_PROJECT: Project = {
   isFeaturedHome: true,
 }
 
+export const KEMNAKER_LMS_PROJECT: Project = {
+  slug: 'kemnaker-maganghub-lms',
+  name: 'MagangHub Training Portal LMS',
+  scopeLabel: 'React · TypeScript · Ministry LMS Web App',
+  overviewTitle:
+    'Structured apprenticeship training, module tracking, and certification portal for Kementerian Ketenagakerjaan RI.',
+  overviewImageUrl: '/media/work/maganghub-lms-learning.webp',
+  clientName: 'Kementerian Ketenagakerjaan RI',
+  industry: 'Government EdTech & National Apprenticeship',
+  category: 'Web Development',
+  discipline: 'Web Development',
+  year: '2026',
+  services: 'UI/UX System, Frontend Engineering, Interactive LMS Analytics',
+  timeline: 'Nov 2025 – Aug 2026',
+  overview:
+    'Designed and built the frontend experience for Kementerian Ketenagakerjaan RI MagangHub Training Portal, uniting participant progress analytics, video learning modules, program selection, interactive quizzes, and automated PDF certificate unlocking in one responsive workspace.',
+  tone: 'visual-blue',
+  mockupStyle: 'none',
+  mockupFit: 'fill',
+  coverImageUrl: '/media/work/maganghub-lms-hero.webp',
+  liveUrl: null,
+  repoUrl: null,
+  stackKeys: ['react', 'typescript', 'tailwindcss', 'vite', 'figma'],
+  galleryImages: [],
+  metrics: [
+    {
+      label: 'Portal Architecture',
+      value: '7+ Views',
+      detail: 'Dashboard, Training Programs, Learning Player, Certificates, Profile, Admin & Auth',
+    },
+    {
+      label: 'Data & Analytics UI',
+      value: 'Progress & Charts',
+      detail: '5-module SVG donut chart, weekly study bar log & streak tracker',
+    },
+    {
+      label: 'Responsive QA',
+      value: '1440px–390px',
+      detail: 'Slide-out mobile drawer and single-column card layout with zero overflow',
+    },
+  ],
+  brandPalette: [
+    { name: 'Ministry Navy', hex: '#172A46', role: 'Primary Headings, Lattice Mark & Typography Ink' },
+    { name: 'Portal Cobalt', hex: '#2563EB', role: 'Primary Action Buttons, Active States & Charts' },
+    { name: 'Slate Canvas', hex: '#F8FAFC', role: 'Clean Dashboard Surface Canvas', darkText: true },
+    { name: 'Sky Ring Blue', hex: '#93C5FD', role: 'Module Progress Rings & Subtle Highlights', darkText: true },
+    { name: 'Cool Mist Line', hex: '#E2E8F0', role: 'Card Borders & Metric Grid Dividers', darkText: true },
+  ],
+  typographyNotes: [
+    { family: 'Inter', role: 'Primary Dashboard UI & Forms', sample: 'Good evening, Ahmad · 18 / 25 items completed' },
+    { family: 'Plus Jakarta Sans', role: 'Section Headings & Nav Labels', sample: 'MagangHub Training Portal · Cohort Track' },
+    { family: 'JetBrains Mono', role: 'Tabular Progress & Time Logs', sample: '72% · 3.6 hours · Thu 50m · 18m 24s' },
+  ],
+  isFictional: false,
+  isFeaturedHome: true,
+}
+
 export const TEMPORARY_WEB_DEV_PROJECTS: Project[] = [
   ...TEMPORARY_WEB_DEV_VIDEO_PROJECTS,
   TERRANTH_WEB_DEV_PROJECT,
+  KEMNAKER_LMS_PROJECT,
 ]
 
 export const TEMPORARY_WEB_DEV_VIDEO_PROJECT: Project = TEMPORARY_WEB_DEV_VIDEO_PROJECTS[0]
@@ -617,6 +675,90 @@ const CASE_STUDY_SECTIONS_BY_SLUG: Record<string, CaseStudySection[]> = {
           url: '/media/work/dexs-admin-mobile.webp',
           displayMode: 'mobile',
           caption: '390x844 DPR-2 responsive Admin view with collapsible sidebar drawer and mobile-ready controls',
+        },
+      ],
+      isNotice: false,
+    },
+  ],
+  'kemnaker-maganghub-lms': [
+    {
+      sectionKey: 'full-workspace',
+      sectionLabel: '03 / FULL WORKSPACE',
+      heading: 'Participant Dashboard Overview',
+      shortSummary: '72% curriculum analytics, donut chart & weekly study log',
+      text: 'Built a single-screen participant command center uniting Continue Learning playback cards, 72% curriculum progress telemetry, pending quiz & assignment deadlines, a 5-module SVG donut chart, Mon–Sun weekly study activity bars, and certificate readiness.',
+      deliverables: ['Continue Learning', 'SVG Donut Ring', 'Weekly Study Log', 'Streak & Badges'],
+      images: [
+        {
+          url: '/media/work/maganghub-lms-dashboard-full.webp',
+          displayMode: 'full-page',
+          caption:
+            'Full vertical /participant/dashboard workspace showing curriculum progress, evaluation deadlines, module donut chart, weekly activity bar log & certificate status',
+        },
+      ],
+      isNotice: false,
+    },
+    {
+      sectionKey: 'flagship-module',
+      sectionLabel: '04 / FLAGSHIP MODULE (/participant/learning)',
+      heading: 'Course Player & Interactive Curriculum',
+      shortSummary: 'Embedded lecture playback, discussion tabs & module tracker',
+      text: 'Designed the interactive Learning Materials view combining an embedded course video player, completion gating before unlocking evaluation quizzes, structured Summary/Notes/Discussion tabs, and a collapsible accordion syllabus tracking 0/7 module items.',
+      deliverables: ['Embedded Video Player', 'Summary & Discussion', 'Attachment Downloads', 'Module Checklist'],
+      images: [
+        {
+          url: '/media/work/maganghub-lms-learning.webp',
+          displayMode: 'natural',
+          caption:
+            'Learning Materials workspace combining embedded video lectures, module completion tracking, instructor notes, Q&A tabs & downloadable PDF/ZIP assets',
+        },
+      ],
+      isNotice: false,
+    },
+    {
+      sectionKey: 'core-workspaces',
+      sectionLabel: '05 / CORE WORKSPACES',
+      heading: 'Programs, Certificates, Profile & Admin Portal',
+      shortSummary: '2x2 multi-role portal views without cropping',
+      text: 'Extended the portal ecosystem across training scheme selection with enrollment lock rules, live printable certificate credential previews, a 6-tab participant CV profile, and an administrator analytics dashboard.',
+      deliverables: ['Program Lock Flow', 'PDF Certificate Check', '6-Tab Profile CV', 'Admin Dashboard'],
+      images: [
+        {
+          url: '/media/work/maganghub-lms-schemes.webp',
+          displayMode: 'natural',
+          caption: 'Training Programs directory with search filters and cohort enrollment lock flow',
+        },
+        {
+          url: '/media/work/maganghub-lms-certificate.webp',
+          displayMode: 'natural',
+          caption: 'Program Certificate workspace with live credential zoom preview & quiz eligibility checklist',
+        },
+        {
+          url: '/media/work/maganghub-lms-profile.webp',
+          displayMode: 'natural',
+          caption: '6-tab Participant Profile organizing bio, education, work history, BNSP credentials & skills',
+        },
+        {
+          url: '/media/work/maganghub-lms-admin.webp',
+          displayMode: 'natural',
+          caption: 'Admin MagangHub portal dashboard managing training paths, modules, participants & certificates',
+        },
+      ],
+      isNotice: false,
+    },
+    {
+      sectionKey: 'mobile-architecture',
+      sectionLabel: '06 / MOBILE ARCHITECTURE',
+      heading: 'Zero-Overflow Handheld Portal',
+      shortSummary: '390x844 DPR-2 responsive navigation & stacked analytics',
+      text: 'Adapted the sidebar into a responsive slide-out mobile drawer trigger and stacked analytics cards at 390x844 DPR-2 viewports so participants complete lessons and check quiz deadlines seamlessly from mobile devices.',
+      deliverables: ['390x844 Mobile QA', 'Slide-Out Drawer', 'Compact Progress'],
+      images: [
+        {
+          url: '/media/work/maganghub-lms-mobile.webp',
+          displayMode: 'mobile',
+          caption:
+            '390x844 DPR-2 mobile responsive layout featuring slide-out navigation drawer trigger and stacked analytics cards',
         },
       ],
       isNotice: false,
