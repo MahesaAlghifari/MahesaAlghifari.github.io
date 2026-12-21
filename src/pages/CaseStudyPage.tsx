@@ -43,6 +43,57 @@ function safeExternalHttpUrl(raw?: string | null): string | null {
   return /^https?:\/\//i.test(trimmed) ? trimmed : null
 }
 
+const TYPE_SCALE_TOKENS = ['34 px', '28 px', '22 px', '18 px', '14 px', '12 px'] as const
+const TYPE_WEIGHT_SPECIMENS = [
+  { label: 'Regular', className: 'font-normal' },
+  { label: 'Medium', className: 'font-medium' },
+  { label: 'SemiBold', className: 'font-semibold' },
+  { label: 'Bold', className: 'font-bold' },
+] as const
+
+function parseHexChannels(rawHex: string): [number, number, number] | null {
+  const cleaned = rawHex.trim().replace(/^#/, '')
+  if (/^[0-9a-f]{3}$/i.test(cleaned)) {
+    return [
+      Number.parseInt(cleaned[0] + cleaned[0], 16),
+      Number.parseInt(cleaned[1] + cleaned[1], 16),
+      Number.parseInt(cleaned[2] + cleaned[2], 16),
+    ]
+  }
+  if (/^[0-9a-f]{6}$/i.test(cleaned)) {
+    return [
+      Number.parseInt(cleaned.slice(0, 2), 16),
+      Number.parseInt(cleaned.slice(2, 4), 16),
+      Number.parseInt(cleaned.slice(4, 6), 16),
+    ]
+  }
+  return null
+}
+
+function getHexLuminance(hex: string): number | null {
+  const channels = parseHexChannels(hex)
+  if (!channels) return null
+  const [r, g, b] = channels
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255
+}
+
+function hexToRgbLabel(hex: string): string {
+  const channels = parseHexChannels(hex)
+  if (!channels) return hex.toUpperCase()
+  return `R: ${channels[0]} G: ${channels[1]} B: ${channels[2]}`
+}
+
+function getFontFamilyStack(family: string): string {
+  const lower = family.toLowerCase()
+  if (lower.includes('cormorant') || lower.includes('garamond')) {
+    return "'Cormorant Garamond', Georgia, serif"
+  }
+  if (lower.includes('manrope')) {
+    return "'Manrope', ui-sans-serif, system-ui, sans-serif"
+  }
+  return "'Inter', ui-sans-serif, system-ui, sans-serif"
+}
+
 function StageImageGrid({
   images,
   sectionTitle,
@@ -754,96 +805,173 @@ export default function CaseStudyPage() {
             }
           />
 
-          {project.brandPalette && project.brandPalette.length > 0 && (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {project.brandPalette.map((swatch) => (
+          {project.brandPalette && project.brandPalette.length > 0 && (() => {
+            const primarySwatch = project.brandPalette[0]
+            const secondarySwatches = project.brandPalette.slice(1)
+
+            const resolveCardTone = (hex: string, darkText?: boolean) => {
+              const lum = getHexLuminance(hex)
+              const useDarkText = typeof darkText === 'boolean' ? darkText : lum !== null && lum > 0.65
+              const needsLightBorder = !isDark && lum !== null && lum > 0.78
+              const needsDarkBorder = isDark && lum !== null && lum < 0.16
+              const borderClass = needsLightBorder
+                ? 'border border-zinc-200/90'
+                : needsDarkBorder
+                  ? 'border border-white/15'
+                  : 'border border-transparent'
+              const textClass = useDarkText ? 'text-[#0B0D12]' : 'text-white'
+              return { borderClass, textClass }
+            }
+
+            const primaryTone = resolveCardTone(primarySwatch.hex, primarySwatch.darkText)
+
+            return (
+              <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-12">
                 <div
-                  key={`${swatch.name}-${swatch.hex}`}
-                  className={`overflow-hidden rounded-2xl border transition hover:-translate-y-0.5 ${
-                    isDark ? 'border-white/12 bg-[#0E131D]' : 'border-zinc-200/80 bg-white'
-                  }`}
+                  className={`flex min-h-[190px] flex-col justify-between rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-0.5 sm:p-6 lg:col-span-5 lg:min-h-[252px] ${primaryTone.borderClass} ${primaryTone.textClass}`}
+                  style={{ backgroundColor: primarySwatch.hex }}
                 >
-                  <div
-                    className={`flex h-24 items-end justify-between border-b p-4 ${
-                      isDark ? 'border-white/10' : 'border-zinc-200/60'
-                    }`}
-                    style={{ backgroundColor: swatch.hex }}
-                  >
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 font-sans text-[11px] font-semibold tracking-wider uppercase ${
-                        swatch.darkText
-                          ? 'bg-black/10 text-[#0B0D12]'
-                          : 'bg-white/15 text-white'
-                      }`}
-                    >
-                      {swatch.hex}
+                  <div className="flex items-start justify-end">
+                    <span className="text-right font-display text-sm font-bold tracking-tight sm:text-base">
+                      {primarySwatch.name}
                     </span>
                   </div>
-                  <div className="space-y-1 p-4">
-                    <p
-                      className={`font-display text-sm font-bold ${
-                        isDark ? 'text-white' : 'text-[#0B0D12]'
-                      }`}
-                    >
-                      {swatch.name}
+                  <div className="space-y-1 text-left">
+                    <p className="font-sans text-xs font-semibold tracking-[0.06em] uppercase tabular-nums">
+                      {primarySwatch.hex.toUpperCase()}
                     </p>
-                    <p
-                      className={`font-sans text-xs font-light ${
-                        isDark ? 'text-zinc-400' : 'text-zinc-600'
-                      }`}
-                    >
-                      {swatch.role}
+                    <p className="font-sans text-[11px] font-medium opacity-85 tabular-nums">
+                      {hexToRgbLabel(primarySwatch.hex)}
+                    </p>
+                    <p className="pt-0.5 font-sans text-xs font-light opacity-80">
+                      {primarySwatch.role}
                     </p>
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
 
-          {project.typographyNotes && project.typographyNotes.length > 0 && (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {project.typographyNotes.map((item) => {
-                const isMono = item.family.toLowerCase().includes('mono')
-                const isSerif = item.family.toLowerCase().includes('garamond')
-                return (
-                  <div
-                    key={item.family}
-                    className={`space-y-3 rounded-2xl border p-5 sm:p-6 ${
-                      isDark ? 'border-white/10 bg-[#0E131D]' : 'border-zinc-200/80 bg-white'
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span
-                        className={`font-display text-sm font-bold ${
-                          isDark ? 'text-white' : 'text-[#0B0D12]'
-                        }`}
-                      >
-                        {item.family}
-                      </span>
-                      <span
-                        className={`font-sans text-[11px] font-medium tracking-[0.16em] uppercase ${
-                          isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
-                        }`}
-                      >
-                        {item.role}
-                      </span>
-                    </div>
-                    <p
-                      className={`text-lg leading-snug sm:text-xl ${
-                        isMono
-                          ? 'font-mono text-sm sm:text-base'
-                          : isSerif
-                            ? 'font-serif italic'
-                            : 'font-display font-medium'
-                      } ${isDark ? 'text-zinc-200' : 'text-zinc-800'}`}
+                {secondarySwatches.length > 0 && (
+                  <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:col-span-7">
+                    {secondarySwatches.map((swatch) => {
+                      const tone = resolveCardTone(swatch.hex, swatch.darkText)
+                      return (
+                        <div
+                          key={`${swatch.name}-${swatch.hex}`}
+                          className={`flex min-h-[118px] flex-col justify-between rounded-2xl p-4 transition-transform duration-300 hover:-translate-y-0.5 sm:p-5 ${tone.borderClass} ${tone.textClass}`}
+                          style={{ backgroundColor: swatch.hex }}
+                        >
+                          <div className="flex items-start justify-end">
+                            <span className="text-right font-display text-sm font-bold tracking-tight">
+                              {swatch.name}
+                            </span>
+                          </div>
+                          <div className="space-y-0.5 text-left">
+                            <p className="font-sans text-xs font-semibold tracking-[0.06em] uppercase tabular-nums">
+                              {swatch.hex.toUpperCase()}
+                            </p>
+                            <p className="font-sans text-[11px] font-medium opacity-80 tabular-nums">
+                              {hexToRgbLabel(swatch.hex)}
+                            </p>
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
+            )
+          })()}
+
+          {project.typographyNotes && project.typographyNotes.length > 0 && (() => {
+            const primaryFont = project.typographyNotes[0]
+            const primaryFontStyle = { fontFamily: getFontFamilyStack(primaryFont.family) }
+
+            return (
+              <div
+                className={`grid grid-cols-1 gap-6 border-t pt-8 lg:grid-cols-12 lg:items-center ${
+                  isDark ? 'border-white/10' : 'border-zinc-200/80'
+                }`}
+              >
+                <div className="space-y-4 lg:col-span-6">
+                  <div className="space-y-1.5">
+                    <span
+                      className={`inline-block font-sans text-[11px] font-semibold tracking-[0.16em] uppercase ${
+                        isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
+                      }`}
                     >
-                      {item.sample}
+                      {primaryFont.role}
+                    </span>
+                    <p
+                      style={primaryFontStyle}
+                      className={`text-3xl font-bold tracking-tight sm:text-5xl ${
+                        isDark ? 'text-white' : 'text-[#0B0D12]'
+                      }`}
+                    >
+                      {primaryFont.family}
                     </p>
                   </div>
-                )
-              })}
-            </div>
-          )}
+
+                  <div className="space-y-1.5">
+                    <span
+                      className={`block font-sans text-[10px] font-medium tracking-[0.14em] uppercase ${
+                        isDark ? 'text-zinc-400' : 'text-zinc-500'
+                      }`}
+                    >
+                      {pickLang(lang, CASE_STUDY_COPY.designSystem.fontSizeScaleLabel)}
+                    </span>
+                    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1.5">
+                      {TYPE_SCALE_TOKENS.map((sizeLabel) => (
+                        <span
+                          key={sizeLabel}
+                          className={`font-sans text-xs font-medium tabular-nums sm:text-sm ${
+                            isDark ? 'text-zinc-300' : 'text-zinc-700'
+                          }`}
+                        >
+                          {sizeLabel}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-5 lg:col-span-6">
+                  <p
+                    className={`font-sans text-sm leading-[1.65] font-light sm:text-base ${
+                      isDark ? 'text-zinc-300' : 'text-zinc-600'
+                    }`}
+                  >
+                    {primaryFont.sample}
+                  </p>
+
+                  <div
+                    className={`space-y-1.5 border-t pt-4 ${
+                      isDark ? 'border-white/10' : 'border-zinc-200/80'
+                    }`}
+                  >
+                    <span
+                      className={`block font-sans text-[10px] font-medium tracking-[0.14em] uppercase ${
+                        isDark ? 'text-zinc-400' : 'text-zinc-500'
+                      }`}
+                    >
+                      {pickLang(lang, CASE_STUDY_COPY.designSystem.weightSpecimenLabel)}
+                    </span>
+                    <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+                      {TYPE_WEIGHT_SPECIMENS.map((weight) => (
+                        <span
+                          key={weight.label}
+                          style={primaryFontStyle}
+                          className={`text-base sm:text-lg ${weight.className} ${
+                            isDark ? 'text-white' : 'text-[#0B0D12]'
+                          }`}
+                        >
+                          {weight.label}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )
+          })()}
         </section>
       )}
 
@@ -876,48 +1004,128 @@ export default function CaseStudyPage() {
             }
           />
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {displaySections.map((section, idx) => {
-              const stepNum =
-                section.sectionLabel.match(/^\d{2}/)?.[0] ?? String(idx + 3).padStart(2, '0')
-              return (
-                <a
-                  key={section.sectionKey}
-                  href={`#step-${section.sectionKey}`}
-                  className={`group flex flex-col justify-between rounded-2xl border p-6 transition hover:-translate-y-0.5 hover:shadow-sm ${
-                    isDark
-                      ? 'border-white/10 bg-[#0E131D] hover:border-[#3B82F6]/45'
-                      : 'border-zinc-200/80 bg-white hover:border-[#245bdb]/35'
-                  }`}
+          <div className="relative mx-auto w-full">
+            {displaySections.length > 1 && (
+              <>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 z-0 hidden h-[2px] -translate-y-1/2 overflow-hidden lg:block"
+                  style={{
+                    left: `${50 / displaySections.length}%`,
+                    right: `${50 / displaySections.length}%`,
+                  }}
                 >
-                  <div>
-                    <span
-                      className={`font-sans text-xs font-semibold tracking-[0.16em] tabular-nums ${
-                        isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
-                      }`}
-                    >
-                      {stepNum}
-                    </span>
-                    <h3
-                      className={`mt-3 font-display text-lg leading-[1.25] font-bold tracking-[-0.015em] transition-colors ${
+                  <div
+                    className={`h-full w-full ${
+                      isDark ? 'bg-[#3B82F6]/25' : 'bg-[#245bdb]/20'
+                    }`}
+                  />
+                  <div
+                    className={`process-flow-shimmer-x absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent to-transparent ${
+                      isDark ? 'via-[#93C5FD]/80' : 'via-[#245bdb]/75'
+                    }`}
+                  />
+                </div>
+
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-[105px] bottom-[105px] left-1/2 z-0 w-[2px] -translate-x-1/2 overflow-hidden lg:hidden"
+                >
+                  <div
+                    className={`h-full w-full ${
+                      isDark ? 'bg-[#3B82F6]/25' : 'bg-[#245bdb]/20'
+                    }`}
+                  />
+                  <div
+                    className={`process-flow-shimmer-y absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-transparent to-transparent ${
+                      isDark ? 'via-[#93C5FD]/80' : 'via-[#245bdb]/75'
+                    }`}
+                  />
+                </div>
+              </>
+            )}
+
+            <div className="relative z-10 flex flex-col items-center gap-10 lg:grid lg:grid-flow-col lg:auto-cols-fr lg:items-center lg:gap-6">
+              {displaySections.map((section, idx) => {
+                const stepNum =
+                  section.sectionLabel.match(/^\d{2}/)?.[0] ?? String(idx + 3).padStart(2, '0')
+                const hasNext = idx < displaySections.length - 1
+                return (
+                  <div
+                    key={section.sectionKey}
+                    className="relative flex w-full items-center justify-center"
+                  >
+                    <a
+                      href={`#step-${section.sectionKey}`}
+                      className={`group relative z-10 mx-auto flex aspect-square w-[210px] flex-col items-center justify-center rounded-full border p-5 text-center transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 sm:w-[220px] lg:w-full lg:max-w-[210px] ${
                         isDark
-                          ? 'text-white group-hover:text-[#93C5FD]'
-                          : 'text-[#0B0D12] group-hover:text-[#245bdb]'
+                          ? 'border-white/15 bg-[#0E131D] hover:border-[#3B82F6]/65 hover:shadow-[0_16px_38px_rgba(59,130,246,0.22)] focus-visible:outline-[#3B82F6]'
+                          : 'border-zinc-200/90 bg-white hover:border-[#245bdb]/50 hover:shadow-[0_14px_34px_rgba(36,91,219,0.16)] focus-visible:outline-[#245bdb]'
                       }`}
                     >
-                      {section.heading}
-                    </h3>
-                    <p
-                      className={`mt-1.5 line-clamp-2 font-sans text-sm leading-[1.6] font-light ${
-                        isDark ? 'text-zinc-400' : 'text-zinc-600'
-                      }`}
-                    >
-                      {section.shortSummary?.trim() || section.text}
-                    </p>
+                      <span
+                        className={`inline-flex h-7 min-w-7 items-center justify-center rounded-full px-2.5 font-sans text-[11px] font-bold tracking-[0.14em] tabular-nums ${
+                          isDark
+                            ? 'bg-[#3B82F6]/15 text-[#93C5FD]'
+                            : 'bg-[#245bdb]/10 text-[#245bdb]'
+                        }`}
+                      >
+                        {stepNum}
+                      </span>
+                      <h3
+                        className={`mt-2.5 line-clamp-2 max-w-[152px] font-display text-sm leading-snug font-bold tracking-[-0.015em] transition-colors sm:text-base ${
+                          isDark
+                            ? 'text-white group-hover:text-[#93C5FD]'
+                            : 'text-[#0B0D12] group-hover:text-[#245bdb]'
+                        }`}
+                      >
+                        {section.heading}
+                      </h3>
+                      <p
+                        className={`mt-1.5 line-clamp-2 max-w-[146px] font-sans text-xs leading-[1.45] font-light ${
+                          isDark ? 'text-zinc-400' : 'text-zinc-600'
+                        }`}
+                      >
+                        {section.shortSummary?.trim() || section.text}
+                      </p>
+                      <span
+                        aria-hidden="true"
+                        className={`mt-2 inline-flex h-5 w-5 items-center justify-center rounded-full font-sans text-[11px] opacity-55 transition-all duration-300 group-hover:translate-y-0.5 group-hover:opacity-100 ${
+                          isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
+                        }`}
+                      >
+                        ↓
+                      </span>
+                    </a>
+
+                    {hasNext && (
+                      <>
+                        <span
+                          aria-hidden="true"
+                          className={`pointer-events-none absolute top-1/2 left-[calc(100%+12px)] z-20 hidden h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border font-sans text-xs font-bold lg:inline-flex ${
+                            isDark
+                              ? 'border-[#3B82F6]/40 bg-[#08090C] text-[#93C5FD]'
+                              : 'border-[#245bdb]/25 bg-[#F4F8FD] text-[#245bdb]'
+                          }`}
+                        >
+                          →
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className={`pointer-events-none absolute top-[calc(100%+8px)] left-1/2 z-20 inline-flex h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full border font-sans text-xs font-bold lg:hidden ${
+                            isDark
+                              ? 'border-[#3B82F6]/40 bg-[#08090C] text-[#93C5FD]'
+                              : 'border-[#245bdb]/25 bg-[#F4F8FD] text-[#245bdb]'
+                          }`}
+                        >
+                          ↓
+                        </span>
+                      </>
+                    )}
                   </div>
-                </a>
-              )
-            })}
+                )
+              })}
+            </div>
           </div>
         </section>
       )}

@@ -107,9 +107,12 @@ export const TEMPORARY_WEB_DEV_VIDEO_PROJECTS: Project[] = [
       { name: 'Steel Slate', hex: '#5E6779', role: 'Secondary Body & Metadata Ink' },
     ],
     typographyNotes: [
-      { family: 'Manrope', role: 'Display & Geometric Headlines', sample: 'BEYOND TRAFFIC, WE SCALE GROWTH' },
-      { family: 'Inter', role: 'UI Navigation & Body Copy', sample: 'Strategy, creative content & web engineering' },
-      { family: 'Tailwind CSS v4', role: 'Design Tokens & Layout Grid', sample: '01 / Overview · 99/100 · 0.7s LCP' },
+      {
+        family: 'Manrope',
+        role: 'Primary Brand Display',
+        sample:
+          'Manrope pairs modern geometric proportion with tight visual contrast for high-converting agency headlines, KPI dashboards, and editorial CTAs.',
+      },
     ],
     isFictional: false,
     isFeaturedHome: true,
@@ -163,9 +166,12 @@ export const TEMPORARY_WEB_DEV_VIDEO_PROJECTS: Project[] = [
       { name: 'Emerald Verified', hex: '#059669', role: 'Published State & Qualified Lead Status' },
     ],
     typographyNotes: [
-      { family: 'Manrope', role: 'KPI Counters & Workspace Headings', sample: '4 New Inquiries · 28 Total Leads · 6 Live' },
-      { family: 'Inter', role: 'Sidebar Nav, Forms & Table Rows', sample: 'Role-based CMS & real-time Supabase CRUD' },
-      { family: 'Supabase + RLS', role: 'Security & Bundle Isolation', sample: 'Lazy /admin Chunk · 7 Protected Routes' },
+      {
+        family: 'Manrope',
+        role: 'Primary Brand Display',
+        sample:
+          'Manrope pairs modern geometric proportion with tight visual contrast for high-converting agency headlines, KPI dashboards, and editorial CTAs.',
+      },
     ],
     isFictional: false,
     isFeaturedHome: true,
@@ -220,10 +226,12 @@ export const TERRANTH_WEB_DEV_PROJECT: Project = {
     { name: 'Muted Sand', hex: '#A89F95', role: 'Secondary Editorial Ink', darkText: true },
   ],
   typographyNotes: [
-    { family: 'Syne', role: 'Display & Wordmark', sample: 'TERRANTH ATELIER' },
-    { family: 'Cormorant Garamond', role: 'Editorial Serif Headlines', sample: 'Grounded forms. Living light.' },
-    { family: 'Plus Jakarta Sans', role: 'UI & Body Copy', sample: 'Spatial architecture & bespoke craft' },
-    { family: 'JetBrains Mono', role: 'Circadian & Acoustic Telemetry', sample: '2700K · 180 lx · RT60 0.31s · 340 m2' },
+    {
+      family: 'Cormorant Garamond',
+      role: 'Primary Editorial Display',
+      sample:
+        'Cormorant Garamond brings sculptural editorial rhythm and poetic warmth across architectural headlines, monographs, and tactile studio storytelling.',
+    },
   ],
   isFictional: false,
   isFeaturedHome: true,
@@ -278,9 +286,12 @@ export const KEMNAKER_LMS_PROJECT: Project = {
     { name: 'Cool Mist Line', hex: '#E2E8F0', role: 'Card Borders & Metric Grid Dividers', darkText: true },
   ],
   typographyNotes: [
-    { family: 'Inter', role: 'Primary Dashboard UI & Forms', sample: 'Good evening, Ahmad · 18 / 25 items completed' },
-    { family: 'Plus Jakarta Sans', role: 'Section Headings & Nav Labels', sample: 'MagangHub Training Portal · Cohort Track' },
-    { family: 'JetBrains Mono', role: 'Tabular Progress & Time Logs', sample: '72% · 3.6 hours · Thu 50m · 18m 24s' },
+    {
+      family: 'Inter',
+      role: 'Primary UI Typeface',
+      sample:
+        'Inter delivers neutral, structured readability across participant course modules, progress charts, certification tables, and multi-tab profiles.',
+    },
   ],
   isFictional: false,
   isFeaturedHome: true,
@@ -335,16 +346,11 @@ export const FITLIFESTYLE_WEB_DEV_PROJECT: Project = {
     { name: 'Threshold Rose', hex: '#E11D48', role: 'VO2 Peak & High-Intensity Alert Accents' },
   ],
   typographyNotes: [
-    { family: 'Inter', role: 'Primary Display & Clinical UI', sample: 'Track Fast, Recover Smart · 138 BPM Zone 2' },
     {
-      family: 'SF Pro System Stack',
-      role: 'Apple Watch Telemetry Rhythm',
-      sample: '52.4 VO2 · 68 ms HRV · 2,540 kcal Target',
-    },
-    {
-      family: 'Monospace Tabular',
-      role: 'Timers, Pace & Biometric Readouts',
-      sample: '5:48 /km · 73% Max HR · 1,060 / 2,540 kcal',
+      family: 'Inter',
+      role: 'Primary Sans-Serif',
+      sample:
+        'Inter is a clean, Clinical-grade sans-serif engineered for high legibility across biometric readouts, macro tables, and smartwatch telemetry screens.',
     },
   ],
   isFictional: false,
@@ -352,10 +358,11 @@ export const FITLIFESTYLE_WEB_DEV_PROJECT: Project = {
 }
 
 export const TEMPORARY_WEB_DEV_PROJECTS: Project[] = [
-  ...TEMPORARY_WEB_DEV_VIDEO_PROJECTS,
+  FITLIFESTYLE_WEB_DEV_PROJECT,
   TERRANTH_WEB_DEV_PROJECT,
   KEMNAKER_LMS_PROJECT,
-  FITLIFESTYLE_WEB_DEV_PROJECT,
+  TEMPORARY_WEB_DEV_VIDEO_PROJECTS[0],
+  TEMPORARY_WEB_DEV_VIDEO_PROJECTS[1],
 ]
 
 export const TEMPORARY_WEB_DEV_VIDEO_PROJECT: Project = TEMPORARY_WEB_DEV_VIDEO_PROJECTS[0]

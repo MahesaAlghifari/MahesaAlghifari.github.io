@@ -1590,3 +1590,36 @@
     }
   }
 }
+
+@keyframes process-flow-slide-x {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes process-flow-slide-y {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(300%);
+  }
+}
+
+.process-flow-shimmer-x {
+  animation: process-flow-slide-x 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.process-flow-shimmer-y {
+  animation: process-flow-slide-y 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-flow-shimmer-x,
+  .process-flow-shimmer-y {
+    animation: none;
+  }
+}

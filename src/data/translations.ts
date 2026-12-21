@@ -479,12 +479,14 @@ export const CASE_STUDY_COPY = {
   techStack: { en: 'Tech Stack', id: 'Tech Stack' },
   coreToolsSuffix: { en: 'Core Tools', id: 'Alat Utama' },
   designSystem: {
-    eyebrow: { en: 'DESIGN SYSTEM', id: 'SISTEM DESAIN' },
-    title: { en: 'Chromatic palette & typographic voices.', id: 'Palet warna & sistem tipografi.' },
+    eyebrow: { en: 'DESIGN SYSTEM & STYLE GUIDE', id: 'SISTEM DESAIN & PANDUAN GAYA' },
+    title: { en: 'Color tokens & primary typography.', id: 'Token warna & tipografi utama.' },
     desc: {
-      en: 'Core surface tokens and font pairing calibrated for high legibility across light and dark interfaces.',
-      id: 'Token warna permukaan dan pasangan tipografi yang dikalibrasi untuk keterbacaan tinggi di antarmuka terang maupun gelap.',
+      en: 'Core color tokens and a single primary typeface calibrated for clarity across light and dark product interfaces.',
+      id: 'Token warna inti dan satu jenis huruf utama yang dikalibrasi untuk keterbacaan di antarmuka terang maupun gelap.',
     },
+    fontSizeScaleLabel: { en: 'Type Scale', id: 'Skala Ukuran' },
+    weightSpecimenLabel: { en: 'Weight Specimen', id: 'Spektrum Ketebalan' },
   },
   process: {
     eyebrow: { en: '02 / PROCESS', id: '02 / PROSES' },
