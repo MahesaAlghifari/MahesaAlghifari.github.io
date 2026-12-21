@@ -144,12 +144,15 @@ export function UnifiedProjectGrid({
   }
 
   const isSingleFeatured = isFeatured && projects.length === 1
+  const isSingleGrid = !isFeatured && projects.length === 1
   const isPairFeatured = isFeatured && projects.length === 2
   const isBentoFeatured = isFeatured && projects.length >= 3
 
   const containerClass = isSingleFeatured
     ? 'grid grid-cols-1 gap-3'
-    : 'grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4'
+    : isSingleGrid
+      ? 'mx-auto grid w-full max-w-4xl grid-cols-1 gap-3'
+      : 'grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4'
 
   const safeLiveUrl = activeVideoProject ? getSafeExternalUrl(activeVideoProject.liveUrl) : null
 

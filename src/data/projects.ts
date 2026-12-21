@@ -54,11 +54,7 @@ function createMagangHubSocialProject(index: 1 | 2 | 3): Project {
   }
 }
 
-export const TEMPORARY_DESIGN_PROJECTS: Project[] = [
-  createMagangHubSocialProject(1),
-  createMagangHubSocialProject(2),
-  createMagangHubSocialProject(3),
-]
+export const TEMPORARY_DESIGN_PROJECTS: Project[] = [createMagangHubSocialProject(1)]
 
 export const TEMPORARY_WEB_DEV_VIDEO_PROJECTS: Project[] = [
   {
@@ -849,8 +845,6 @@ const CASE_STUDY_SECTIONS_BY_SLUG: Record<string, CaseStudySection[]> = {
     },
   ],
   'maganghub-social-media-1': MAGANGHUB_SOCIAL_SECTIONS,
-  'maganghub-social-media-2': MAGANGHUB_SOCIAL_SECTIONS,
-  'maganghub-social-media-3': MAGANGHUB_SOCIAL_SECTIONS,
   'kinetik-design-system': [
     {
       sectionKey: 'research',
