@@ -76,15 +76,25 @@ function includeTemporaryShowcases(items: Project[], category?: string): Project
   const allowsDesign = !category || category === 'All Projects' || category === 'Digital Experience'
   const allowsWebDev = !category || category === 'All Projects' || category === 'Web Development'
 
-  const hasDesign = items.some((project) => resolveProjectDiscipline(project) === 'Design')
+  const existingSlugs = new Set(items.map((project) => project.slug))
   const hasWebDev = items.some((project) => resolveProjectDiscipline(project) === 'Web Development')
 
   const extras: Project[] = []
-  if (allowsDesign && !hasDesign) {
-    extras.push(...TEMPORARY_DESIGN_PROJECTS)
+  if (allowsDesign) {
+    for (const designProject of TEMPORARY_DESIGN_PROJECTS) {
+      if (!existingSlugs.has(designProject.slug)) {
+        extras.push(designProject)
+        existingSlugs.add(designProject.slug)
+      }
+    }
   }
   if (allowsWebDev && !hasWebDev) {
-    extras.push(...TEMPORARY_WEB_DEV_PROJECTS)
+    for (const webProject of TEMPORARY_WEB_DEV_PROJECTS) {
+      if (!existingSlugs.has(webProject.slug)) {
+        extras.push(webProject)
+        existingSlugs.add(webProject.slug)
+      }
+    }
   }
 
   return extras.length > 0 ? [...items, ...extras] : items

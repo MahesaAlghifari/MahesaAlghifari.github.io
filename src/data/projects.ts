@@ -55,7 +55,99 @@ function createMagangHubSocialProject(index: 1 | 2 | 3): Project {
   }
 }
 
-export const TEMPORARY_DESIGN_PROJECTS: Project[] = [createMagangHubSocialProject(1)]
+export const TEMPORARY_DESIGN_PROJECTS: Project[] = [
+  createMagangHubSocialProject(1),
+  {
+    slug: 'asinan-sedap-social-media',
+    name: 'Asinan Sedap Gedung Dalam Social Media',
+    scopeLabel: 'Social Media Design · F&B Campaign Visuals',
+    overviewTitle:
+      'Consistent Instagram feed architecture blending heritage Bogor culinary warmth with playful everyday hooks.',
+    overviewImageUrl: '/media/work/asinan-sedap-social-thumb.webp',
+    clientName: 'Asinan Sedap Gedung Dalam Bogor',
+    industry: 'F&B & Heritage Culinary Brand',
+    category: 'Digital Experience',
+    discipline: 'Design',
+    year: '2025',
+    services: 'Social Media Design, F&B Art Direction, Campaign Storytelling',
+    timeline: 'Content Series · 2025',
+    overview:
+      'Designed a cohesive 15-post Instagram feed series for heritage culinary icon Asinan Sedap Gedung Dalam Bogor, pairing crimson brand energy with relatable daily storytelling, Bogor landmark trivia, and GoFood conversion prompts.',
+    tone: 'visual-blue',
+    mockupStyle: 'none',
+    mockupFit: 'fill',
+    coverImageUrl: '/media/work/asinan-sedap-social-thumb.webp',
+    liveUrl: null,
+    repoUrl: null,
+    stackKeys: ['illustrator', 'photoshop', 'canva', 'figma'],
+    galleryImages: [],
+    metrics: [
+      {
+        label: 'Feed Library',
+        value: '15 Published Designs',
+        detail: 'Complete seasonal F&B content grid across humor, trivia, and product spots',
+      },
+      {
+        label: 'Visual Identity',
+        value: 'Crimson & Gold Palette',
+        detail: 'Unified crimson backdrops, crisp product bowls, and persistent footer CTA',
+      },
+      {
+        label: 'Channel Focus',
+        value: 'GoFood & IG Activation',
+        detail: 'Relatable Bogor local hooks crafted to turn daily views into delivery orders',
+      },
+    ],
+    isFictional: false,
+    isFeaturedHome: true,
+    hideProcessSection: true,
+  },
+  {
+    slug: 'dexs-social-media',
+    name: 'DEXS Digital Social Media Design',
+    scopeLabel: 'Social Media Design · B2B Agency Visuals',
+    overviewTitle:
+      'High-contrast B2B Instagram series positioning full-funnel marketing, SEO, and conversion web design.',
+    overviewImageUrl: '/media/work/dexs-social-thumb.webp',
+    clientName: 'Dexs Digital Solution',
+    industry: 'Digital Marketing & Performance Agency',
+    category: 'Digital Experience',
+    discipline: 'Design',
+    year: '2025',
+    services: 'B2B Social Media Design, Visual Metaphor Art Direction, Conversion Hooks',
+    timeline: 'Agency Campaign Series · 2025–2026',
+    overview:
+      'Created 14 B2B social media creatives for Dexs Digital Solution spanning Google Ads education, SEO comparison cards, mobile speed awareness, and seasonal 2027 agency planning inside a cohesive Cobalt and Deep Navy visual language.',
+    tone: 'visual-navy',
+    mockupStyle: 'none',
+    mockupFit: 'fill',
+    coverImageUrl: '/media/work/dexs-social-thumb.webp',
+    liveUrl: null,
+    repoUrl: null,
+    stackKeys: ['photoshop', 'illustrator', 'figma', 'canva'],
+    galleryImages: [],
+    metrics: [
+      {
+        label: 'Asset Output',
+        value: '14 Feed & Carousel Assets',
+        detail: 'Educational B2B hooks, visual metaphors, and agency positioning cards',
+      },
+      {
+        label: 'Color System',
+        value: 'Cobalt & Deep Navy',
+        detail: 'Consistent brand header bar and domain footer across light and dark frames',
+      },
+      {
+        label: 'Acquisition Angles',
+        value: 'Multi-Service Hooks',
+        detail: 'Covers Google Ads, SEO strategy, speed UX, and seasonal calendar planning',
+      },
+    ],
+    isFictional: false,
+    isFeaturedHome: true,
+    hideProcessSection: true,
+  },
+]
 
 export const TEMPORARY_WEB_DEV_VIDEO_PROJECTS: Project[] = [
   {
@@ -1043,6 +1135,179 @@ const CASE_STUDY_SECTIONS_BY_SLUG: Record<string, CaseStudySection[]> = {
     },
   ],
   'maganghub-social-media-1': MAGANGHUB_SOCIAL_SECTIONS,
+  'asinan-sedap-social-media': [
+    {
+      sectionKey: 'feed-carousel-system',
+      sectionLabel: '04 / FEED & CAROUSEL SYSTEM',
+      heading: 'Culinary Storytelling & Daily Feed Series',
+      shortSummary: '15 cohesive F&B creatives balancing local culture and GoFood conversion',
+      text: 'Structured 15 standalone feed posts for @asinansedapgedungdalam using bold typography, relatable daily prompts, Bogor cultural references, and clean product photography tailored for Instagram engagement.',
+      deliverables: ['15 Feed Posts', 'F&B Art Direction', 'GoFood Funnel Hooks'],
+      galleryColumns: 4,
+      images: [
+        {
+          url: '/media/work/asinan-sedap-feed-01.webp',
+          displayMode: 'natural',
+          caption: 'Alokasi Gaji Tiap Bulan · Culinary Budget Breakdown',
+        },
+        {
+          url: '/media/work/asinan-sedap-feed-02.webp',
+          displayMode: 'natural',
+          caption: 'Pengen Yang Seger? · Asinan Campur Hook',
+        },
+        {
+          url: '/media/work/asinan-sedap-feed-03.webp',
+          displayMode: 'natural',
+          caption: 'Update Status: Pengen Asinan · Interactive Pill Card',
+        },
+        {
+          url: '/media/work/asinan-sedap-feed-04.webp',
+          displayMode: 'natural',
+          caption: 'Kenapa Lagu Lama Selalu Bawa Kenangan? · Nostalgic Reel',
+        },
+        {
+          url: '/media/work/asinan-sedap-feed-05.webp',
+          displayMode: 'natural',
+          caption: 'Sedia Asinan Sebelum Hujan · Rainy Day Craving',
+        },
+        {
+          url: '/media/work/asinan-sedap-feed-06.webp',
+          displayMode: 'natural',
+          caption: 'Hal Kecil Yang Dulu Bikin Bahagia · Family Table Series',
+        },
+        {
+          url: '/media/work/asinan-sedap-feed-07.webp',
+          displayMode: 'natural',
+          caption: 'Kota Bogor Liburan Paling Lengkap · Wisata & Culinary Puzzle',
+        },
+        {
+          url: '/media/work/asinan-sedap-feed-08.webp',
+          displayMode: 'natural',
+          caption: 'Niatnya Mau Tidur, Malah Scroll Sampai Pagi · Late-Night Hook',
+        },
+        {
+          url: '/media/work/asinan-sedap-feed-09.webp',
+          displayMode: 'natural',
+          caption: 'Mager Keluar Rumah? · GoFood Convenience & Tote Mockup',
+        },
+        {
+          url: '/media/work/asinan-sedap-feed-10.webp',
+          displayMode: 'natural',
+          caption: 'Fakta Menarik Tugu Kujang · Bogor Landmark Trivia',
+        },
+        {
+          url: '/media/work/asinan-sedap-feed-11.webp',
+          displayMode: 'natural',
+          caption: 'POV: Besok Hari Senin · Workplace Engagement Meme',
+        },
+        {
+          url: '/media/work/asinan-sedap-feed-12.webp',
+          displayMode: 'natural',
+          caption: 'Kesenjangan Sosial · Dialogue Humor & Product Bowl',
+        },
+        {
+          url: '/media/work/asinan-sedap-feed-13.webp',
+          displayMode: 'natural',
+          caption: 'Rebahan di Rumah vs Jalan-Jalan ke Alam · Poll Visual',
+        },
+        {
+          url: '/media/work/asinan-sedap-feed-14.webp',
+          displayMode: 'natural',
+          caption: 'Gaada Waktu Lagi · Time-Urgency Cat Craving Card',
+        },
+        {
+          url: '/media/work/asinan-sedap-feed-15.webp',
+          displayMode: 'natural',
+          caption: 'Fresh Mood! · Asinan Gedung Dalam Red Locker Reveal',
+        },
+      ],
+      isNotice: false,
+    },
+  ],
+  'dexs-social-media': [
+    {
+      sectionKey: 'feed-carousel-system',
+      sectionLabel: '04 / FEED & CAROUSEL SYSTEM',
+      heading: 'Performance Agency Campaign Series',
+      shortSummary: '14 B2B visual essays, comparisons, and seasonal acquisition hooks',
+      text: 'Designed 14 agency Instagram creatives for Dexs Digital Solution combining bold editorial typography, metaphor graphics, SEO vs Google Ads comparisons, and consistent brand attribution frames.',
+      deliverables: ['14 Feed Posts', 'B2B Visual Metaphors', 'Conversion Messaging'],
+      galleryColumns: 4,
+      images: [
+        {
+          url: '/media/work/dexs-feed-01.webp',
+          displayMode: 'natural',
+          caption: 'Your 2027 Marketing Plan Starts Now · Editorial Pin Note',
+        },
+        {
+          url: '/media/work/dexs-feed-02.webp',
+          displayMode: 'natural',
+          caption: 'Be The Answer When They Search · Google Ads Search Benefit',
+        },
+        {
+          url: '/media/work/dexs-feed-03.webp',
+          displayMode: 'natural',
+          caption: "What's on Your Business's Christmas Wishlist? · Seasonal Lead Hooks",
+        },
+        {
+          url: '/media/work/dexs-feed-04.webp',
+          displayMode: 'natural',
+          caption: 'Even Santa Needs a Content Calendar · Holiday Content Planning',
+        },
+        {
+          url: '/media/work/dexs-feed-05.webp',
+          displayMode: 'natural',
+          caption: 'POV: First Monday of 2027 · Workplace Checklist Engagement',
+        },
+        {
+          url: '/media/work/dexs-feed-06.webp',
+          displayMode: 'natural',
+          caption: 'Website Loading... 3 Seconds Later: Tab Closed · Page Speed Awareness',
+        },
+        {
+          url: '/media/work/dexs-feed-07.webp',
+          displayMode: 'natural',
+          caption: 'The Year Is Still New So Are Your Opportunities · 3D Puzzle Key',
+        },
+        {
+          url: '/media/work/dexs-feed-08.webp',
+          displayMode: 'natural',
+          caption: 'Looks Perfect on Desktop, Then You Open It on Mobile · Responsive Web',
+        },
+        {
+          url: '/media/work/dexs-feed-09.webp',
+          displayMode: 'natural',
+          caption: 'SEO vs Google Ads: Which Team Are You? · Side-by-Side Comparison',
+        },
+        {
+          url: '/media/work/dexs-feed-10.webp',
+          displayMode: 'natural',
+          caption: 'Stop Posting Without a Strategy · Traffic Light Content Framework',
+        },
+        {
+          url: '/media/work/dexs-feed-11.webp',
+          displayMode: 'natural',
+          caption: 'Make Your Next Move · Chess Strategy & Pain-Point Poll',
+        },
+        {
+          url: '/media/work/dexs-feed-12.webp',
+          displayMode: 'natural',
+          caption: 'The Wrong Trend Can Trap Your Brand · Content Strategy Warning',
+        },
+        {
+          url: '/media/work/dexs-feed-13.webp',
+          displayMode: 'natural',
+          caption: "Whenever There's a Task, AI Is the First Thing We Turn To · Direction Hook",
+        },
+        {
+          url: '/media/work/dexs-feed-14.webp',
+          displayMode: 'natural',
+          caption: 'Build Your Online Presence, One Step at a Time · SEO Brick Metaphor',
+        },
+      ],
+      isNotice: false,
+    },
+  ],
   'kinetik-design-system': [
     {
       sectionKey: 'research',
