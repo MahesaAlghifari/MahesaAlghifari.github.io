@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useLoaderData, useSearchParams } from 'react-router'
 import { DISCIPLINE_FILTERS, resolveProjectDiscipline } from '@/data/projects'
+import { PHOTOGRAPHY_GALLERY_ITEMS } from '@/data/photographyGallery'
 import { getDisciplineLabel, WORK_PAGE_COPY } from '@/data/translations'
 import { usePageMeta } from '@/hooks/usePageMeta'
 import type { Project, ProjectDiscipline } from '@/types'
@@ -8,6 +9,7 @@ import { useUnifiedThemeMode } from '@/utils/prototypeVariant'
 import { pickLang, useSiteLanguage } from '@/utils/siteLanguage'
 import { PageBackdrop } from '@/components/prototypes/PageBackdrop'
 import { PartnerLogosStrip } from '@/components/prototypes/PartnerLogosStrip'
+import { PhotographyGalleryGrid } from '@/components/prototypes/PhotographyGalleryGrid'
 import { DisciplineIcon } from '@/components/prototypes/PortfolioIcons'
 import { UnifiedProjectGrid } from '@/components/prototypes/UnifiedProjectGrid'
 
@@ -49,6 +51,8 @@ export default function WorkPortfolioPage() {
 
   const accentText = isDark ? 'text-[#93C5FD]' : 'text-[#245bdb]'
   const activeFilterLabel = getDisciplineLabel(lang, workFilter)
+  const isPhotography = workFilter === 'Photography'
+  const visibleCount = isPhotography ? PHOTOGRAPHY_GALLERY_ITEMS.length : filteredProjects.length
 
   return (
     <div
@@ -83,8 +87,8 @@ export default function WorkPortfolioPage() {
               {pickLang(lang, WORK_PAGE_COPY.intro)}
               <span className={`block pt-1 font-sans text-xs font-medium tracking-[0.14em] uppercase ${accentText}`}>
                 {lang === 'id'
-                  ? `${filteredProjects.length} ${pickLang(lang, WORK_PAGE_COPY.countSuffix)} ${activeFilterLabel}`
-                  : `${filteredProjects.length} ${activeFilterLabel} ${pickLang(lang, WORK_PAGE_COPY.countSuffix)}`}
+                  ? `${visibleCount} ${pickLang(lang, isPhotography ? WORK_PAGE_COPY.countSuffixPhoto : WORK_PAGE_COPY.countSuffix)} ${activeFilterLabel}`
+                  : `${visibleCount} ${activeFilterLabel} ${pickLang(lang, isPhotography ? WORK_PAGE_COPY.countSuffixPhoto : WORK_PAGE_COPY.countSuffix)}`}
               </span>
             </p>
 
@@ -120,12 +124,16 @@ export default function WorkPortfolioPage() {
             </div>
           </div>
 
-          <UnifiedProjectGrid
-            projects={filteredProjects}
-            isDark={isDark}
-            align="center"
-            emptyLabel={activeFilterLabel}
-          />
+          {isPhotography ? (
+            <PhotographyGalleryGrid isDark={isDark} />
+          ) : (
+            <UnifiedProjectGrid
+              projects={filteredProjects}
+              isDark={isDark}
+              align="center"
+              emptyLabel={activeFilterLabel}
+            />
+          )}
         </div>
       </section>
 

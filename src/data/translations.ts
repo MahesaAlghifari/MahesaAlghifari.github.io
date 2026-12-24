@@ -238,6 +238,7 @@ export const WORK_PAGE_COPY = {
     id: 'Kumpulan studi kasus lintas sistem UI/UX, pengembangan web full-stack, dan seri fotografi visual.',
   },
   countSuffix: { en: 'Projects', id: 'Proyek' },
+  countSuffixPhoto: { en: 'Photos', id: 'Foto' },
   tabListAria: { en: 'Filter projects by discipline', id: 'Filter proyek berdasarkan disiplin' },
 } as const
 
